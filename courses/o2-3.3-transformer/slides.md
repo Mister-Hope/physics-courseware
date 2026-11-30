@@ -483,19 +483,20 @@ clickAnimation: none
 <div class="l2-ct-col">
 <div class="l2-ct-head">电压互感器</div>
 <div class="l2-ct-fig"><VoltageTransformerSvg /></div>
-<div class="l2-ct-line">原线圈<strong>并联</strong>在高压电路中</div>
+<div class="l2-ct-line">原线圈接在<strong>火线与零线</strong>之间（并联）</div>
 <div class="l2-ct-line">副线圈接<strong>电压表</strong></div>
-<div class="l2-ct-line">高电压 → 低电压（<Latex tex="n_1>n_2" />）</div>
+<div class="l2-ct-line">把高电压变成低电压（<Latex tex="n_1>n_2" />）</div>
 <div v-click="1" class="l2-ct-line text-accent"><Latex tex="\dfrac{U_1}{U_2}=\dfrac{n_1}{n_2}" /></div>
 </div>
 <div class="l2-ct-col">
 <div class="l2-ct-head">电流互感器</div>
 <div class="l2-ct-fig"><CurrentTransformerSvg /></div>
-<div class="l2-ct-line">原线圈<strong>串联</strong>在交流电路中（1 匝）</div>
+<div class="l2-ct-line">原线圈就是<strong>一根导线</strong>（串联）</div>
 <div class="l2-ct-line">副线圈接<strong>电流表</strong></div>
-<div class="l2-ct-line">大电流 → 小电流（<Latex tex="n_2>n_1" />）</div>
+<div class="l2-ct-line">把大电流变成小电流（<Latex tex="n_2>n_1" />）</div>
 <div v-click="1" class="l2-ct-line text-accent"><Latex tex="I_1 n_1 = I_2 n_2" /></div>
 </div>
+<div class="l2-ct-note">表量程很小，靠互感器把高电压、大电流按比例缩小后再测。</div>
 </div>
 
 ---
@@ -624,7 +625,7 @@ clickAnimation: none
 </div>
 <div class="step-item" v-click="2">
 <span class="step-no">2</span>
-<div class="l2-sum-text"><b>互感器</b>：电压互感器并联、降压、配电压表；电流互感器串联、1 匝、升压、配电流表 —— 都是让小量程电表去测大电压、大电流。</div>
+<div class="l2-sum-text"><b>互感器</b>：电压互感器并联、降压、配电压表；电流互感器串联、升压、配电流表 —— 都是让小量程电表去测大电压、大电流。</div>
 </div>
 <div class="step-item" v-click="3">
 <span class="step-no">3</span>

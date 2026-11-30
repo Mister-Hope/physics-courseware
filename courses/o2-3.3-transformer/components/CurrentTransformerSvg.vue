@@ -1,38 +1,62 @@
 <!--
-  第二课时：电流互感器的接法 —— 高压线本身穿过铁芯，就是只有 1 匝的原线圈（串联在电路中）；
-  副线圈（匝数多）绕在铁芯下柱上，接电流表。副线圈电流远小于原线圈，把大电流变成小电流后再测量。
+  第二课时：电流互感器的接法（按课本实物图画法）——火线（或零线）中的**这一根**导线
+  绕在方形铁芯的上柱（原线圈，串联在交流电路中）；副线圈绕在同一下柱，接电流表，一端接地。
 -->
 <script setup lang="ts">
-import { computed } from "vue";
-
-/** 副线圈：绕在铁芯下柱（y = 160），3 个半圆向下鼓，两端引线向下接电流表 */
-const secondary = computed(() => {
-  const r = 10;
-  let d = "M 90 160";
-  for (let i = 0; i < 3; i += 1) d += ` A ${r} ${r} 0 0 1 ${90 + (i + 1) * 2 * r} 160`;
-  return d;
-});
+/** 方形铁芯：外框 60~~180 × 64~~146，环宽 14 */
+const corePath = "M 60 64 H 180 V 146 H 60 Z M 74 78 H 166 V 132 H 74 Z";
+/** 上柱中心线 71、下柱中心线 139 */
+const barTop = 71;
+const barBottom = 139;
+const loopRx = 7;
+const loopRy = 13;
+/** 原线圈（那一根导线本身，绕成连续的几圈，两端就是接入电路的那根线）、副线圈 4 匝 */
+const primaryTurns = [103, 117, 131];
+const secondaryTurns = [96, 110, 124, 138];
+const meterX = 117;
+const meterY = 176;
+const meterR = 14;
 </script>
 
 <template>
-  <svg viewBox="10 26 240 192" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <!-- 铁芯：闭合矩形环 -->
-    <rect x="60" y="50" width="120" height="110" fill="none" stroke="var(--c-text-dim)" stroke-width="2.2" />
-    <rect x="76" y="66" width="88" height="78" fill="none" stroke="var(--c-text-dim)" stroke-width="2.2" />
+  <svg viewBox="0 0 240 196" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- 铁芯 -->
+    <path :d="corePath" fill-rule="evenodd" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="1.8" stroke-linejoin="round" />
 
-    <!-- 高压线连续穿过铁芯窗口：这 1 匝就是原线圈（串联） -->
-    <path d="M 16 105 H 244" fill="none" stroke="var(--c-text)" stroke-width="1.8" stroke-linecap="round" />
-    <text x="16" y="96" font-size="12" fill="var(--c-text-dim)">高压线</text>
+    <!-- 原线圈：只有一根导线，自己绕在铁芯上柱上，两端就是接入电路的那根线 -->
+    <g fill="none" stroke="var(--c-accent-2)" stroke-width="2.2">
+      <ellipse v-for="cx in primaryTurns" :key="`p${cx}`" :cx="cx" :cy="barTop" :rx="loopRx" :ry="loopRy" />
+    </g>
+    <path d="M 12 22 H 96 V 71 M 138 71 V 22 H 228" fill="none" stroke="var(--c-accent-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="12" y="15" font-size="12" fill="var(--c-text-dim)">火线（或零线）</text>
 
-    <!-- 副线圈：接电流表 -->
-    <path :d="secondary" fill="none" stroke="var(--c-physics)" stroke-width="2.4" stroke-linejoin="round" />
-    <path d="M 90 160 V 196 H 106 M 134 196 H 150 V 160" fill="none" stroke="var(--c-text)" stroke-width="1.8" stroke-linejoin="round" />
-    <CircuitMeter :x="120" :y="196" kind="a" :r="14" color="var(--c-physics)" />
+    <!-- 副线圈：绕在下柱，4 匝 -->
+    <g fill="none" stroke="var(--c-physics)" stroke-width="2.2">
+      <ellipse v-for="cx in secondaryTurns" :key="`s${cx}`" :cx="cx" :cy="barBottom" :rx="loopRx" :ry="loopRy" />
+    </g>
+    <!-- 副线圈两端接电流表，右端接地 -->
+    <path
+      d="M 89 139 V 176 H 103 M 131 176 H 145 V 139"
+      fill="none"
+      stroke="var(--c-physics)"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <CircuitMeter :x="meterX" :y="meterY" kind="a" :r="meterR" color="var(--c-physics)" />
 
-    <text x="166" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="var(--c-physics)">
+    <!-- 接地 -->
+    <path d="M 145 176 V 182" fill="none" stroke="var(--c-text-dim)" stroke-width="1.8" />
+    <path d="M 132 182 H 158 M 137 186 H 153 M 141 190 H 149" fill="none" stroke="var(--c-text-dim)" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- 匝数标注 -->
+    <text x="186" y="74" font-size="14" fill="var(--c-accent-2)">
+      <tspan font-family="KaTeX_Math" font-style="italic">n</tspan>
+      <tspan dy="4" font-size="10" font-family="KaTeX_Main">1</tspan>
+    </text>
+    <text x="186" y="144" font-size="14" fill="var(--c-physics)">
       <tspan font-family="KaTeX_Math" font-style="italic">n</tspan>
       <tspan dy="4" font-size="10" font-family="KaTeX_Main">2</tspan>
     </text>
-    <text x="120" y="38" text-anchor="middle" font-size="12" fill="var(--c-accent-2)">原线圈：只有 1 匝</text>
   </svg>
 </template>

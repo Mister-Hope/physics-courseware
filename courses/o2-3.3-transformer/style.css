@@ -338,7 +338,6 @@
   line-height: 1.5;
 }
 
-
 .ex-step-sm > b {
   display: inline-block;
   margin-bottom: 0.1rem;
@@ -386,7 +385,6 @@
 }
 
 .l2-fsum::after {
-
   content: "";
 
   position: absolute;
@@ -483,7 +481,7 @@
 }
 
 .l2-ct-fig {
-  max-width: 330px;
+  max-width: 318px;
   margin: 0 auto 0.25rem;
 }
 
@@ -496,6 +494,16 @@
 .l2-ct-line {
   font-size: 0.82rem;
   line-height: 1.5;
+}
+
+.l2-ct-note {
+  grid-column: 1 / -1;
+
+  margin-top: -0.4rem;
+
+  color: var(--c-text-dim);
+  font-size: 0.78rem;
+  text-align: center;
 }
 
 .l2-mat {
