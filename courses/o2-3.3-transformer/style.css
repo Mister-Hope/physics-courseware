@@ -327,3 +327,227 @@
   font-weight: 600;
   font-size: 1.35rem;
 }
+
+/* P15 例2：解析内容多，字号略收一档，避免第三段贴到页底 */
+.ex-analysis:has(> .ex-step-sm) {
+  gap: 0.5rem;
+}
+
+.ex-step-sm {
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+
+.ex-step-sm > b {
+  display: inline-block;
+  margin-bottom: 0.1rem;
+}
+
+/* ===== 第二课时 ===== */
+.l2-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.l2-two-item {
+  min-width: 0;
+  text-align: center;
+}
+
+.l2-two-fig {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.l2-two-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-two-cap {
+  margin-top: 0.2rem;
+  color: var(--c-text-dim);
+  font-size: 0.8rem;
+}
+
+/* P19 公式复习：左右分栏 —— 一个副线圈 / 多个副线圈 */
+.l2-fsum {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+}
+
+.l2-fsum-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7rem;
+  align-items: center;
+
+  padding: 0 1rem;
+}
+
+.l2-fsum-col + .l2-fsum-col {
+  border-left: 1px solid var(--c-border);
+}
+
+.l2-fsum-head {
+  color: var(--c-accent);
+
+  font-size: 1.02rem;
+  letter-spacing: 0.06em;
+}
+
+.l2-fsum-line {
+  font-size: 1.5rem;
+}
+
+.l2-auto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  margin-top: 0.3rem;
+}
+
+.l2-auto-item svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-hint-sm {
+  font-size: 0.8rem;
+}
+
+.l2-auto-cap {
+  margin-top: 0.1rem;
+  color: var(--c-text-dim);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.l2-variac {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.l2-variac-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-variac-body {
+  min-width: 0;
+}
+
+.l2-variac-body > div {
+  margin-bottom: 0.45rem;
+  line-height: 1.55;
+}
+
+.l2-freq {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.l2-ct {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.l2-ct-col {
+  min-width: 0;
+}
+
+.l2-ct-head {
+  margin-bottom: 0.2rem;
+
+  color: var(--c-accent);
+
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-align: center;
+}
+
+.l2-ct-fig {
+  max-width: 330px;
+  margin: 0 auto 0.25rem;
+}
+
+.l2-ct-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-ct-line {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.l2-mat {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.l2-mat th,
+.l2-mat td {
+  padding: 0.3rem 0.4rem;
+}
+
+.l2-lam {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.l2-lam-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-lam-body {
+  min-width: 0;
+}
+
+.l2-lam-body > div {
+  margin-bottom: 0.55rem;
+  line-height: 1.55;
+}
+
+.l2-eq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.l2-eq-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-eq-body {
+  min-width: 0;
+}
+
+.l2-eq-body > div {
+  margin-bottom: 0.55rem;
+  line-height: 1.55;
+}
+
+.l2-sum-text {
+  line-height: 1.55;
+}
