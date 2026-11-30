@@ -374,34 +374,38 @@
   font-size: 0.8rem;
 }
 
-/* P19 公式复习：左右分栏 —— 一个副线圈 / 多个副线圈 */
+/* P19 公式复习：左右分栏 —— 一个副线圈 / 多个副线圈
+   两侧共用一个 grid，行高由较宽的一侧决定，标题与三行公式才对齐 */
 .l2-fsum {
+  position: relative;
+
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  row-gap: 1.7rem;
   align-items: center;
 }
 
-.l2-fsum-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.7rem;
-  align-items: center;
+.l2-fsum::after {
 
-  padding: 0 1rem;
-}
+  content: "";
 
-.l2-fsum-col + .l2-fsum-col {
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: 42.5%;
+
   border-left: 1px solid var(--c-border);
 }
 
 .l2-fsum-head {
+  justify-self: center;
   color: var(--c-accent);
-
   font-size: 1.02rem;
   letter-spacing: 0.06em;
 }
 
 .l2-fsum-line {
+  justify-self: center;
   font-size: 1.5rem;
 }
 

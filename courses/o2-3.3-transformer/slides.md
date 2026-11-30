@@ -380,18 +380,14 @@ clickAnimation: none
 # 公式复习
 
 <div class="page-grow l2-fsum">
-<div class="l2-fsum-col">
 <div class="l2-fsum-head">一个副线圈</div>
-<div class="l2-fsum-line"><Latex tex="\dfrac{U_1}{U_2}=\dfrac{n_1}{n_2}" /></div>
-<div class="l2-fsum-line"><Latex tex="P_1=P_2" /></div>
-<div class="l2-fsum-line"><Latex tex="\dfrac{I_1}{I_2}=\dfrac{n_2}{n_1}" /></div>
-</div>
-<div class="l2-fsum-col">
 <div class="l2-fsum-head">多个副线圈</div>
+<div class="l2-fsum-line"><Latex tex="\dfrac{U_1}{U_2}=\dfrac{n_1}{n_2}" /></div>
 <div class="l2-fsum-line"><Latex tex="\dfrac{U_1}{n_1}=\dfrac{U_2}{n_2}=\dfrac{U_3}{n_3}" /></div>
+<div class="l2-fsum-line"><Latex tex="P_1=P_2" /></div>
 <div class="l2-fsum-line"><Latex tex="P_1=P_2+P_3" /></div>
+<div class="l2-fsum-line"><Latex tex="\dfrac{I_1}{I_2}=\dfrac{n_2}{n_1}" /></div>
 <div class="l2-fsum-line"><Latex tex="n_1I_1=n_2I_2+n_3I_3+\cdots" /></div>
-</div>
 </div>
 
 ---
