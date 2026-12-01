@@ -23,6 +23,7 @@ const {
   y = 0,
   orientation = "horizontal",
   length: size = 48,
+  thickness = 0,
   slider = 0.5,
   label = "",
   labelDx = 0,
@@ -40,6 +41,8 @@ const {
   orientation?: "horizontal" | "vertical";
   /** 线圈沿导线方向的长边（默认 48） */
   length?: number;
+  /** 线圈垂直导线方向的短边；`0`（默认）= 自动取 `length / 3`（默认锁定长宽比 3:1；想画窄长的变阻器就传 16 这类值） */
+  thickness?: number;
   /**
    * 滑片：数字 = 位置（`0` 长边起点 ~ `1` 长边终点）；也可写成对象精调： `{ at?: number; side?: 1 | -1; length?: number
    * }`（`side` 默认 `1` = `v > 0` 侧，`length` 默认 16）。
@@ -62,8 +65,8 @@ const {
 }>();
 
 const horizontal = computed(() => orientation === "horizontal");
-/** 垂直导线方向的短边（锁定长宽比 3:1，与 `CircuitResistor` 一致） */
-const cross = computed(() => size / 3);
+/** 垂直导线方向的短边（默认锁定长宽比 3:1，与 `CircuitResistor` 一致） */
+const cross = computed(() => (thickness > 0 ? thickness : size / 3));
 
 /** 滑片参数（数字/对象两种写法归一） */
 const sliderAt = computed(() => (typeof slider === "number" ? slider : (slider.at ?? 0.5)));

@@ -40,12 +40,12 @@ import CircuitTransformerPair from "./CircuitTransformerPair.vue";
       <path d="M 258 104 V 148" />
       <path d="M 310 48 V 56" />
       <path d="M 310 140 V 148" />
-      <path d="M 334 94 H 360" />
+      <path d="M 334 94 H 360 V 106" />
       <path d="M 360 142 V 148" />
     </g>
     <CircuitMeter :x="258" :y="88" kind="v" />
-    <CircuitRheostat :x="310" :y="98" orientation="vertical" :length="84" :slider="0.45" />
-    <CircuitResistor :x="360" :y="118" orientation="vertical" :length="48" />
+    <CircuitRheostat :x="310" :y="98" orientation="vertical" :length="84" :thickness="16" :slider="0.45" />
+    <CircuitResistor :x="360" :y="124" orientation="vertical" :length="36" />
     <circle cx="258" cy="48" r="3" fill="var(--c-text)" />
     <circle cx="258" cy="148" r="3" fill="var(--c-text)" />
     <circle cx="310" cy="148" r="3" fill="var(--c-text)" />

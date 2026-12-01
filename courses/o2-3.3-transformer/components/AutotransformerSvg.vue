@@ -10,7 +10,7 @@ import { computed } from "vue";
 const { variant = "down", showCore = false } = defineProps<{
   /** 接法：`down` = 降压（U1 跨整段），`up` = 升压（U2 跨整段） */
   variant?: "down" | "up";
-  /** 是否画铁芯（两道竖线）；教材不画，默认关 */
+  /** 是否画铁芯（右侧一条竖线）；教材不画，默认关 */
   showCore?: boolean;
 }>();
 
@@ -50,11 +50,8 @@ const tapDotY = computed(() => (isDown.value ? coilBottom : coilTop));
 
 <template>
   <svg viewBox="28 42 304 158" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <!-- 铁芯（右侧两根竖线）：教材不画，需要时再开 -->
-    <g v-if="showCore">
-      <line :x1="coilX + 8" :y1="coilTop - 10" :x2="coilX + 8" :y2="coilBottom + 10" stroke="var(--c-text-dim)" stroke-width="2.4" />
-      <line :x1="coilX + 14" :y1="coilTop - 10" :x2="coilX + 14" :y2="coilBottom + 10" stroke="var(--c-text-dim)" stroke-width="2.4" />
-    </g>
+    <!-- 铁芯（右侧一条竖线，与习题画法一致）：教材不画，需要时再开 -->
+    <line v-if="showCore" :x1="coilX + 11" :y1="coilTop - 10" :x2="coilX + 11" :y2="coilBottom + 10" stroke="var(--c-text-dim)" stroke-width="2.4" />
 
     <!-- 三根引线：上端、抽头、下端 -->
     <g fill="none" stroke="var(--c-text)" stroke-width="1.8" stroke-linecap="round">

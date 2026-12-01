@@ -1,5 +1,5 @@
 <!--
-  电路图里的变压器线圈对（两列半圆相对鼓出 + 可选铁芯竖线），供第二课时的动态分析题共用。
+  电路图里的变压器线圈对（两列半圆相对鼓出；电路图按教材画法，不画铁芯竖线），供第二课时的动态分析题共用。
   只画两列线圈和它们的横向引线；引线的终点由页面用 left-top-x / left-bottom-x / right-top-x / right-bottom-x 指定
   （不给就停在竖直中线上，等于不画引线），其余接线由页面手画。
 -->
@@ -12,8 +12,6 @@ const {
   height = 100,
   turns = 4,
   coilColor = "var(--c-text)",
-  coreColor = "var(--c-text-dim)",
-  showCore = true,
   leftTopX = null,
   leftBottomX = null,
   rightTopX = null,
@@ -28,8 +26,6 @@ const {
   /** 每列半圆个数 */
   turns?: number;
   coilColor?: string;
-  coreColor?: string;
-  showCore?: boolean;
   leftTopX?: number | null;
   leftBottomX?: number | null;
   rightTopX?: number | null;
@@ -62,24 +58,6 @@ const rightPath = computed(() =>
 
 <template>
   <g class="circuit-transformer-pair">
-    <template v-if="showCore">
-      <line
-        :x1="x - 2"
-        :y1="top - 8"
-        :x2="x - 2"
-        :y2="bottom + 8"
-        :stroke="coreColor"
-        stroke-width="2"
-      />
-      <line
-        :x1="x + 2"
-        :y1="top - 8"
-        :x2="x + 2"
-        :y2="bottom + 8"
-        :stroke="coreColor"
-        stroke-width="2"
-      />
-    </template>
     <path
       :d="leftPath"
       fill="none"

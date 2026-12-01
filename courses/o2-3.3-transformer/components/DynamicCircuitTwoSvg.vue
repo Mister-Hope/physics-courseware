@@ -37,12 +37,12 @@ import CircuitTransformerPair from "./CircuitTransformerPair.vue";
       <path d="M 322 48 H 340" />
       <path d="M 340 48 V 56" />
       <path d="M 340 140 V 148" />
-      <path d="M 364 94 H 390" />
+      <path d="M 364 94 H 390 V 106" />
       <path d="M 390 142 V 148" />
     </g>
     <CircuitResistor :x="300" :y="48" :length="44" />
-    <CircuitRheostat :x="340" :y="98" orientation="vertical" :length="84" :slider="0.45" />
-    <CircuitResistor :x="390" :y="118" orientation="vertical" :length="48" />
+    <CircuitRheostat :x="340" :y="98" orientation="vertical" :length="84" :thickness="16" :slider="0.45" />
+    <CircuitResistor :x="390" :y="124" orientation="vertical" :length="36" />
     <circle cx="340" cy="148" r="3" fill="var(--c-text)" />
 
     <text x="100" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="var(--c-text)">

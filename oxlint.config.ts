@@ -21,6 +21,12 @@ export default defineHopeConfig(
     plugins: ["vue"],
     rules: { "vue/max-props": ["warn", { maxProps: 12 }] },
   },
+  // 滑动变阻器符号：线圈**短边**要能单独给（`thickness`），才能画出习题里那种窄长的变阻器，
+  // 与 `CircuitResistor` 已有的 `thickness` 对齐；13 个 props 就是这个符号的全部旋钮（位置 / 朝向 / 长 / 宽 / 滑片 / 标签 / 线型颜色）。
+  {
+    files: ["workspace/shared/components/CircuitRheostat.vue"],
+    rules: { "vue/max-props": ["warn", { maxProps: 13 }] },
+  },
   // `CoordAxes` 是共享坐标图的**唯一实现**：坐标轴 / 刻度 / 曲线 / 标注 / 区域填充 / 分步全在一处，
   // 拆开会让 ` ```comp ` 代码块的 props 契约碎成一摊（页面侧体验更差），因此允许它超过 500 行。
   {
