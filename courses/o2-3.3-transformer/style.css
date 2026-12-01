@@ -407,11 +407,16 @@
   font-size: 1.5rem;
 }
 
+/* P22 一个线圈也能变压：甲（降压）/ 乙（升压）两张电路图并排，下面两条小字提示 */
 .l2-auto {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.1rem;
-  margin-top: 0.3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.l2-auto-item {
+  min-width: 0;
 }
 
 .l2-auto-item svg {
@@ -420,22 +425,33 @@
   height: auto;
 }
 
-.l2-hint-sm {
+.l2-auto-cap {
+  margin-top: 0.2rem;
+
+  color: var(--c-text-dim);
+
   font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: center;
 }
 
-.l2-auto-cap {
-  margin-top: 0.1rem;
-  color: var(--c-text-dim);
-  font-size: 0.78rem;
-  text-align: center;
+/* 本页两条提示压小一号：内容四块，按默认 1.02rem 会把版面顶出画布 */
+.l2-hint-sm {
+  --hint-pad-y: 0.45rem;
+  --hint-pad-x: 0.95rem;
+
+  font-size: 0.82rem;
 }
 
 .l2-variac {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 1rem;
   align-items: center;
+}
+
+.l2-variac-fig {
+  min-width: 0;
 }
 
 .l2-variac-fig svg {
@@ -451,6 +467,19 @@
 .l2-variac-body > div {
   margin-bottom: 0.45rem;
   line-height: 1.55;
+
+  /* 右栏变窄后让几行长度均衡，别出现末行只剩「上。」的孤字 */
+  text-wrap: balance;
+}
+
+/* 气泡里的长句用 pretty（balance 会把「连续变化」切成两半） */
+.l2-variac-body .tip-hint {
+  --hint-pad-y: 0.5rem;
+  --hint-pad-x: 0.9rem;
+
+  font-size: 0.94rem;
+
+  text-wrap: pretty;
 }
 
 .l2-freq {

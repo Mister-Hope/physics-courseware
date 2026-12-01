@@ -2,35 +2,41 @@
   第二课时：环形自耦调压器（自耦变压器最常见的一种实物形态）示意图 —— 俯视（精修版）
   物理结构与视觉规约：
     1. 环形铁芯与非封闭铜绕组：
-       - 居中布置比例均衡的环形铁芯（rIn=40, rOut=86），左侧保留 48° 裸露铁芯缺口，明确体现绕组两端与铁芯结构；
+       - 居中布置比例均衡的环形铁芯（rIn=44, rOut=88），左侧保留 48° 裸露铁芯缺口，明确体现绕组两端与铁芯结构；
        - 铜绕组均匀紧密缠绕在铁芯上（-156° 至 +156°），两端分别接出输入端 U₁；
-    2. 中心旋钮与外侧箭头滑动触头：
-       - 电刷臂从中心旋钮向外伸出越过线圈外缘，在最外侧滑块支架上安装清晰的青色箭头触头，
-         箭尖径向朝内精准压在变压器线圈最外侧（r = 86）上；
-       - 支持鼠标/触屏拖拽旋钮或点击复原（默认竖直向上 -90°），转动时实时高亮电刷与下端之间的有效副线圈匝数段 n₂；
+    2. 上端穿过铁芯的白线与中央可旋转内指指针：
+       - U₂ 上接线柱引出的白线从上方垂直穿过环形铁芯区域到达圆心（穿过铁芯的部分画成半透明白线，
+         直观体现导线从上方穿过/跨过铁芯到达中央转轴）；
+       - 中央转轴指针默认指向右上方（-45°），从圆心出发径向指向线圈最内侧（r = rIn + 2 = 46）；
+       - 支持鼠标/触屏拖拽旋转指针或双击复原，转动时实时高亮指针与下端之间的有效副线圈匝数段 n₂；
     3. 完整自耦双端取电电路：
-       - 右侧规范引出 U₂ 双接线柱：上端自电刷触头引出，下端自绕组下端共用节点引出，清晰体现 U₂ 从「电刷 ↔ 绕组一端」取出。
+       - 右侧规范引出 U₂ 双接线柱：上端自中央指针转轴引出，下端自绕组下端共用节点引出，清晰体现 U₂ 从「电刷 ↔ 绕组一端」取出。
 -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
 
-const { angle = -90 } = defineProps<{
-  /** 电刷角度（度，0° 为正右，-90° 为正上，+156° 为绕组下端） */
-  angle?: number;
-}>();
+const props = withDefaults(
+  defineProps<{
+    /** 电刷指针角度（度，0° 为正右，-45° 为右上方，-90° 为正上，+156° 为绕组下端） */
+    angle?: number;
+  }>(),
+  {
+    angle: -45,
+  },
+);
 
 const cx = 268;
 const cy = 158;
-const rIn = 40;
-const rOut = 86;
-const hubR = 19;
+const rIn = 44;
+const rOut = 88;
+const hubR = 10;
 
 // 绕组起止角度（顺时针从 -156° 到 +156°，左侧 +156°~+204° 留出裸露铁芯缺口）
 const START_DEG = -156;
 const END_DEG = 156;
 
-// 支持课堂交互拖拽旋转电刷臂（默认 -90° 正上方）
-const internalDeg = ref<number>(angle);
+// 支持课堂交互拖拽旋转中央指针（默认 -45° 右上方）
+const internalDeg = ref<number>(props.angle);
 const svgRef = ref<SVGSVGElement | null>(null);
 let dragging = false;
 
@@ -40,11 +46,11 @@ const updateAngleFromPointer = (e: PointerEvent): void => {
   if (!svgRef.value) return;
   const rect = svgRef.value.getBoundingClientRect();
   if (rect.width <= 0 || rect.height <= 0) return;
-  // 映射到 viewBox 0 0 540 310
-  const sx = ((e.clientX - rect.left) / rect.width) * 540;
+  // 映射到 viewBox 0 0 560 310
+  const sx = ((e.clientX - rect.left) / rect.width) * 560;
   const sy = ((e.clientY - rect.top) / rect.height) * 310;
   let deg = (Math.atan2(sy - cy, sx - cx) * 180) / Math.PI;
-  // 限制在合法绕组区间 [-142°, +142°] 内（避免撞到左右接线端）
+  // 限制在合法绕组区间 [-142°, +142°] 内（避免越过左右端点缺口）
   if (deg > 156 || deg < -156) deg = deg > 0 ? 142 : -142;
   else deg = Math.max(-142, Math.min(142, deg));
 
@@ -75,17 +81,17 @@ onBeforeUnmount(() => {
 });
 
 const resetBrush = (): void => {
-  internalDeg.value = angle;
+  internalDeg.value = props.angle;
 };
 
 defineExpose({ resetBrush, currentDeg });
 
 const toRad = (deg: number): number => (deg * Math.PI) / 180;
 
-// 绕组铜线匝（52 匝均匀沿铁芯排布，略包覆铁芯内外缘以呈现缠绕立体感）
+// 绕组铜线匝（51 匝均匀沿铁芯排布，正上方 -90° 处留出清晰通道方便半透明白线穿过铁芯）
 const windingTicks = computed(() => {
-  const count = 52;
-  const r1 = rIn + 3;
+  const count = 51;
+  const r1 = rIn + 2;
   const r2 = rOut - 2;
   return Array.from({ length: count }, (_, i) => {
     const deg = START_DEG + ((END_DEG - START_DEG) * i) / (count - 1);
@@ -102,7 +108,7 @@ const windingTicks = computed(() => {
   });
 });
 
-// 铁芯裸露扇区弧线路径（用于视觉层次增强）
+// 有效副绕组区间（n₂：指针当前位置至绕组下端）柔金底晕
 const activeArcPath = computed(() => {
   const rMid = (rIn + rOut) / 2;
   const a1 = toRad(currentDeg.value);
@@ -116,52 +122,42 @@ const activeArcPath = computed(() => {
   return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rMid} ${rMid} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
 });
 
-// 电刷臂与外侧指向线圈最外侧的箭头触头几何
-const brushGeom = computed(() => {
+// 中央旋转指针：从圆心 (cx, cy) 出发，径向向外指向线圈最内侧 (r = rIn + 2 = 46)
+const pointerGeom = computed(() => {
   const rad = toRad(currentDeg.value);
   const ux = Math.cos(rad);
   const uy = Math.sin(rad);
   const nx = -uy;
   const ny = ux;
 
-  // 1. 中心转臂（从中心旋钮向外伸出，越过线圈外缘到支架中心 r = rOut + 26）
-  const rArmStart = hubR - 2;
-  const rCarriage = rOut + 26; // 112
-  const armStart = { x: cx + rArmStart * ux, y: cy + rArmStart * uy };
-  const armEnd = { x: cx + rCarriage * ux, y: cy + rCarriage * uy };
+  const rTip = rIn + 2; // 精确落在内侧线圈最内缘 r = 46
+  const rHeadBase = rTip - 13; // 33
+  const rShaftEnd = rHeadBase + 2; // 35
 
-  // 2. 外侧滑块托架横梁（垂直于半径，在线圈外侧承托箭头触头）
-  const bHalf = 10;
-  const bracketA = { x: armEnd.x + nx * bHalf, y: armEnd.y + ny * bHalf };
-  const bracketB = { x: armEnd.x - nx * bHalf, y: armEnd.y - ny * bHalf };
-
-  // 3. 触头箭头：位于线圈最外侧外部，箭尖径向朝内精准压在线圈最外沿（r = rOut - 1 = 85）
-  const rTip = rOut - 1;
-  const rHeadBase = rOut + 15;
-  const rTail = rCarriage - 1;
+  const shaftEnd = { x: cx + rShaftEnd * ux, y: cy + rShaftEnd * uy };
   const tip = { x: cx + rTip * ux, y: cy + rTip * uy };
-  const tail = { x: cx + rTail * ux, y: cy + rTail * uy };
-  const hHalf = 6.2;
+  const hHalf = 5.6;
   const headBaseL = { x: cx + rHeadBase * ux + nx * hHalf, y: cy + rHeadBase * uy + ny * hHalf };
   const headBaseR = { x: cx + rHeadBase * ux - nx * hHalf, y: cy + rHeadBase * uy - ny * hHalf };
   const arrowPoints = `${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${headBaseL.x.toFixed(1)},${headBaseL.y.toFixed(1)} ${headBaseR.x.toFixed(1)},${headBaseR.y.toFixed(1)}`;
 
-  // 4. 旋钮表面方向指示刻度线
-  const knobLineEnd = { x: cx + (hubR - 5) * ux, y: cy + (hubR - 5) * uy };
+  // 标注引线端点：当指针位于右半区时精确跟在箭杆中段，避免跨过圆心
+  const leaderDeg = Math.max(-110, Math.min(35, currentDeg.value));
+  const leaderRad = toRad(leaderDeg);
+  const leaderTarget = {
+    x: cx + 22 * Math.cos(leaderRad),
+    y: cy + 22 * Math.sin(leaderRad),
+  };
 
   return {
-    armStart,
-    armEnd,
-    bracketA,
-    bracketB,
+    shaftEnd,
     tip,
-    tail,
     arrowPoints,
-    knobLineEnd,
+    leaderTarget,
   };
 });
 
-// 绕组左右端接线柱坐标
+// 绕组端点接线坐标
 const tapPoint = (deg: number, r = rOut - 2) => {
   const rad = toRad(deg);
   return {
@@ -170,50 +166,40 @@ const tapPoint = (deg: number, r = rOut - 2) => {
   };
 };
 
-const inTopStart = tapPoint(START_DEG); // -156° -> (191.3, 123.8)
-const inBotStart = tapPoint(END_DEG); // +156° -> (191.3, 192.2)
+const inTopStart = tapPoint(START_DEG);
+const inBotStart = tapPoint(END_DEG);
+const inTopInner = tapPoint(START_DEG, rIn + 2);
+const inBotInner = tapPoint(END_DEG, rIn + 2);
 
 const termInTop = { x: 84, y: inTopStart.y };
 const termInBot = { x: 84, y: inBotStart.y };
 
 // U₂ 右侧双接线柱（与 U₁ 左右对称居中于 cy=158）
-const termOutTop = { x: 454, y: 116 };
-const termOutBot = { x: 454, y: 200 };
+const elbowX = 468;
+const topWireY = 40;
+const termOutTop = { x: 500, y: 116 };
+const termOutBot = { x: 500, y: 200 };
 
 // 绕组下端共用节点（与下端 U₁ 导线共点引出至 U₂ 下接线柱）
 const commonNode = { x: 146, y: inBotStart.y };
-
-// 自电刷中心转轴或外侧滑块引出的 U₂ 上端导线（当电刷转动时顺滑随动连接）
-const outTopWirePath = computed(() => {
-  const deg = currentDeg.value;
-  // 从中心绝缘集电环引出或从正上方滑块平滑接入 U2 上端
-  if (Math.abs(deg + 90) <= 55) {
-    const start = brushGeom.value.armEnd;
-    const elbowX = 404;
-    return `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} L ${start.x.toFixed(1)} 46 L ${elbowX} 46 L ${elbowX} ${termOutTop.y} L ${termOutTop.x} ${termOutTop.y}`;
-  }
-  // 角度转至右侧或下方时，导线由中心集电环优雅引出（保证永不与线圈交叉）
-  const elbowX = 404;
-  return `M ${cx} ${cy} L ${cx} 46 L ${elbowX} 46 L ${elbowX} ${termOutTop.y} L ${termOutTop.x} ${termOutTop.y}`;
-});
 </script>
 
 <template>
   <svg
     ref="svgRef"
-    viewBox="0 0 540 310"
+    viewBox="0 0 560 310"
     width="100%"
     xmlns="http://www.w3.org/2000/svg"
     role="img"
-    aria-label="环形自耦调压器俯视示意图：环形铁芯绕有连续铜绕组，中心旋钮带动外侧箭头滑动触头压在绕组最外沿，U2 取自电刷与绕组共用下端"
+    aria-label="环形自耦调压器俯视示意图：U2 上接线柱白线从上方穿过环形铁芯到达中央，中央可旋转指针默认指向右上方线圈内侧"
     class="select-none overflow-visible"
     style="display: block; margin: 0 auto"
     @dblclick.stop="resetBrush"
   >
     <defs>
-      <!-- 电刷触头柔和辉光 -->
+      <!-- 指针触头柔和辉光 -->
       <filter id="var-glow" x="-40%" y="-40%" width="180%" height="180%">
-        <feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#2dd4bf" flood-opacity="0.55" />
+        <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#2dd4bf" flood-opacity="0.55" />
       </filter>
     </defs>
 
@@ -223,13 +209,13 @@ const outTopWirePath = computed(() => {
     <circle :cx="cx" :cy="cy" :r="rOut" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="2" />
     <!-- 铁芯环形微高光环带 -->
     <circle :cx="cx" :cy="cy" :r="(rIn + rOut) / 2" fill="none" stroke="rgba(148, 163, 184, 0.10)" :stroke-width="rOut - rIn - 8" />
-    <!-- 有效副绕组区间（n2：电刷至共用下端）柔金底晕 -->
+    <!-- 有效副绕组区间（n₂：指针至共用下端）柔金底晕 -->
     <path :d="activeArcPath" fill="none" stroke="rgba(226, 168, 70, 0.14)" :stroke-width="rOut - rIn - 8" stroke-linecap="butt" />
     <!-- 内圆孔 -->
     <circle :cx="cx" :cy="cy" :r="rIn" fill="var(--c-bg)" stroke="var(--c-text-dim)" stroke-width="1.8" />
 
     <!-- ════════════════════════════════════════════════
-         2. 绕组（52 匝均匀缠绕在铁芯上，左侧留裸露铁芯缺口）
+         2. 绕组（51 匝均匀缠绕在铁芯上，内侧导电滑道与左侧铁芯缺口清晰）
     ════════════════════════════════════════════════ -->
     <g stroke-linecap="round">
       <line
@@ -243,16 +229,17 @@ const outTopWirePath = computed(() => {
         :stroke-width="t.isActiveN2 ? 2.1 : 1.7"
       />
     </g>
-    <!-- 绕组最外沿导电滑道细线 -->
+    <!-- 绕组最内沿导电滑道细线（标示内侧接触滑环面） -->
     <path
-      :d="`M ${inTopStart.x.toFixed(1)} ${inTopStart.y.toFixed(1)} A ${rOut - 2} ${rOut - 2} 0 1 1 ${inBotStart.x.toFixed(1)} ${inBotStart.y.toFixed(1)}`"
+      :d="`M ${inTopInner.x.toFixed(1)} ${inTopInner.y.toFixed(1)} A ${rIn + 2} ${rIn + 2} 0 1 1 ${inBotInner.x.toFixed(1)} ${inBotInner.y.toFixed(1)}`"
       fill="none"
-      stroke="rgba(251, 191, 36, 0.35)"
-      stroke-width="1.2"
+      stroke="rgba(251, 191, 36, 0.45)"
+      stroke-width="1.3"
     />
 
     <!-- ════════════════════════════════════════════════
-         3. 左输入 U₁ 与右输出 U₂ 电路连线
+         3. 左输入 U₁ 与右输出 U₂ 电路白线
+            （U₂ 上端白线从上方进入，穿过铁芯部分画成半透明白线直达圆心）
     ════════════════════════════════════════════════ -->
     <!-- U₁ 输入线（接绕组首尾两端） -->
     <g fill="none" stroke="var(--c-text)" stroke-width="1.9" stroke-linecap="round">
@@ -262,9 +249,9 @@ const outTopWirePath = computed(() => {
     <circle :cx="inTopStart.x" :cy="inTopStart.y" r="2.6" fill="var(--c-accent)" />
     <circle :cx="inBotStart.x" :cy="inBotStart.y" r="2.6" fill="var(--c-accent)" />
 
-    <!-- U₂ 共用下端线（自绕组下端共用节点引向 U₂ 下接线柱，完全绕开环形铁芯） -->
+    <!-- U₂ 共用下端白线（自绕组下端共用节点引向 U₂ 下接线柱，完全绕开环形铁芯） -->
     <path
-      :d="`M ${commonNode.x} ${commonNode.y} V 288 H 404 V ${termOutBot.y} H ${termOutBot.x}`"
+      :d="`M ${commonNode.x} ${commonNode.y} V 288 H ${elbowX} V ${termOutBot.y} H ${termOutBot.x}`"
       fill="none"
       stroke="var(--c-text)"
       stroke-width="1.9"
@@ -273,8 +260,22 @@ const outTopWirePath = computed(() => {
     />
     <circle :cx="commonNode.x" :cy="commonNode.y" r="3.4" fill="var(--c-text)" />
 
-    <!-- U₂ 电刷上端线 -->
-    <path :d="outTopWirePath" fill="none" stroke="var(--c-text)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- U₂ 上端白线 —— 铁芯外部上方段（实色白线） -->
+    <path
+      :d="`M ${cx} ${topWireY} H ${elbowX} V ${termOutTop.y} H ${termOutTop.x}`"
+      fill="none"
+      stroke="var(--c-text)"
+      stroke-width="1.9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <line :x1="cx" :y1="topWireY" :x2="cx" :y2="cy - rOut" stroke="var(--c-text)" stroke-width="1.9" stroke-linecap="butt" />
+
+    <!-- U₂ 上端白线 —— 穿过环形铁芯段（半透明白线，直观示意从上方穿过铁芯） -->
+    <line :x1="cx" :y1="cy - rOut" :x2="cx" :y2="cy - rIn" stroke="var(--c-text)" stroke-width="2" stroke-linecap="butt" opacity="0.35" />
+
+    <!-- U₂ 上端白线 —— 进入圆孔内抵达圆心段（实色白线） -->
+    <line :x1="cx" :y1="cy - rIn" :x2="cx" :y2="cy" stroke="var(--c-text)" stroke-width="1.9" stroke-linecap="butt" />
 
     <!-- 左右四个接线端子圆圈 -->
     <g fill="var(--c-bg)" stroke="var(--c-text)" stroke-width="1.8">
@@ -285,64 +286,26 @@ const outTopWirePath = computed(() => {
     </g>
 
     <!-- ════════════════════════════════════════════════
-         4. 中心旋钮、绝缘旋转臂与外侧“指向最外侧线圈”的箭头触头
+         4. 中央可旋转指针（从圆心出发，默认指向右上方 -45° 线圈内侧）
     ════════════════════════════════════════════════ -->
     <g class="cursor-grab active:cursor-grabbing" @pointerdown="onPointerDown">
-      <!-- 电刷绝缘旋转臂（连接中心转轴到外侧触头支架） -->
-      <line
-        :x1="brushGeom.armStart.x"
-        :y1="brushGeom.armStart.y"
-        :x2="brushGeom.armEnd.x"
-        :y2="brushGeom.armEnd.y"
-        stroke="#0f172a"
-        stroke-width="8"
-        stroke-linecap="round"
-      />
-      <line
-        :x1="brushGeom.armStart.x"
-        :y1="brushGeom.armStart.y"
-        :x2="brushGeom.armEnd.x"
-        :y2="brushGeom.armEnd.y"
-        stroke="var(--c-physics)"
-        stroke-width="3.6"
-        stroke-linecap="round"
-        opacity="0.9"
-      />
+      <!-- 透明拖拽热区（覆盖圆孔与中心转轴，方便课堂随时拖动） -->
+      <circle :cx="cx" :cy="cy" :r="rIn + 6" fill="transparent" />
 
-      <!-- 线圈外侧的触头滑块横梁 -->
-      <line
-        :x1="brushGeom.bracketA.x"
-        :y1="brushGeom.bracketA.y"
-        :x2="brushGeom.bracketB.x"
-        :y2="brushGeom.bracketB.y"
-        stroke="var(--c-physics)"
-        stroke-width="4"
-        stroke-linecap="round"
-      />
+      <!-- 中央转轴微边框 -->
+      <circle :cx="cx" :cy="cy" :r="hubR" fill="rgba(15, 23, 42, 0.72)" stroke="rgba(45, 212, 191, 0.45)" stroke-width="1.4" />
 
-      <!-- 箭头触头：位于线圈外侧，箭尖径向朝内精准指向并压在线圈最外侧 -->
+      <!-- 从圆心出发指向线圈内侧的青色指针箭头 -->
       <g filter="url(#var-glow)">
-        <line
-          :x1="brushGeom.tail.x"
-          :y1="brushGeom.tail.y"
-          :x2="(brushGeom.tip.x + brushGeom.tail.x) / 2"
-          :y2="(brushGeom.tip.y + brushGeom.tail.y) / 2"
-          stroke="var(--c-physics)"
-          stroke-width="2.6"
-          stroke-linecap="round"
-        />
-        <polygon :points="brushGeom.arrowPoints" fill="var(--c-physics)" />
+        <line :x1="cx" :y1="cy" :x2="pointerGeom.shaftEnd.x" :y2="pointerGeom.shaftEnd.y" stroke="var(--c-physics)" stroke-width="3.2" stroke-linecap="round" />
+        <polygon :points="pointerGeom.arrowPoints" fill="var(--c-physics)" />
       </g>
 
-      <!-- 接触亮点（标示电刷尖端压接点） -->
-      <circle :cx="brushGeom.tip.x" :cy="brushGeom.tip.y" r="2.6" fill="#fef3c7" />
+      <!-- 指针压接内侧线圈接触亮点 -->
+      <circle :cx="pointerGeom.tip.x" :cy="pointerGeom.tip.y" r="2.5" fill="#fef3c7" />
 
-      <!-- 中心旋钮（可拖拽旋转调压） -->
-      <circle :cx="cx" :cy="cy" :r="hubR" fill="var(--c-surface-solid)" stroke="var(--c-accent)" stroke-width="2.2" />
-      <circle :cx="cx" :cy="cy" :r="hubR - 5" fill="rgba(15, 23, 42, 0.72)" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1" />
-      <!-- 旋钮指针刻度条 -->
-      <line :x1="cx" :y1="cy" :x2="brushGeom.knobLineEnd.x" :y2="brushGeom.knobLineEnd.y" stroke="var(--c-physics)" stroke-width="2.4" stroke-linecap="round" />
-      <circle :cx="cx" :cy="cy" r="3.4" fill="var(--c-physics)" />
+      <!-- 中心转轴接点（白线与指针在此交汇） -->
+      <circle :cx="cx" :cy="cy" r="4" fill="var(--c-physics)" stroke="#0f172a" stroke-width="1.2" />
     </g>
 
     <!-- ════════════════════════════════════════════════
@@ -355,7 +318,7 @@ const outTopWirePath = computed(() => {
     </text>
 
     <!-- 输出电压 U₂ -->
-    <text x="470" y="163" text-anchor="start" font-size="16" font-weight="700" fill="var(--c-physics)">
+    <text x="516" y="163" text-anchor="start" font-size="16" font-weight="700" fill="var(--c-physics)">
       <tspan font-family="KaTeX_Math, serif" font-style="italic">U</tspan>
       <tspan dy="4" font-size="11.5" font-family="KaTeX_Main, serif">2</tspan>
     </text>
@@ -366,12 +329,12 @@ const outTopWirePath = computed(() => {
       <path d="M 164 88 L 198 106" />
       <!-- 环形铁芯标注引线（避开 y=288 导线） -->
       <path :d="`M ${cx} ${cy + rOut + 2} V 256`" />
-      <!-- 电刷标注引线 -->
-      <path d="M 218 46 L 248 64" stroke="var(--c-physics)" opacity="0.75" />
+      <!-- 电刷指针标注引线（避开上方 y=40 白线与右侧 y=468 竖线） -->
+      <path :d="`M 336 65 L ${pointerGeom.leaderTarget.x.toFixed(1)} ${pointerGeom.leaderTarget.y.toFixed(1)}`" stroke="var(--c-physics)" opacity="0.72" />
     </g>
 
     <text x="158" y="88" text-anchor="end" font-size="14" fill="var(--c-text-dim)">绕组</text>
     <text :x="cx" y="271" text-anchor="middle" font-size="14" fill="var(--c-text-dim)">环形铁芯</text>
-    <text x="212" y="47" text-anchor="end" font-size="14" font-weight="600" fill="var(--c-physics)">电刷（滑动触头）</text>
+    <text x="342" y="68" text-anchor="start" font-size="14" font-weight="600" fill="var(--c-physics)">电刷（滑动触头）</text>
   </svg>
 </template>
