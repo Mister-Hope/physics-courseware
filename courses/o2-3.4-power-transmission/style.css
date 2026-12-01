@@ -461,7 +461,7 @@
 .p15b-line {
   display: flex;
   align-items: center;
-  min-height: 2.15rem;
+  min-height: 1.85rem;
   font-size: 0.98rem;
 }
 
@@ -655,9 +655,15 @@
   text-align: center;
 }
 
-/* p19 课堂小结 */
+/* p19 课堂小结：四条结论在页内均匀撑开 */
+.page-grow.pt19 {
+  display: flex;
+  flex-direction: column;
+}
+
 .p19-list {
-  gap: 0.8rem;
+  flex: 1 1 auto;
+  justify-content: space-between;
 }
 
 .p19-text {
@@ -696,4 +702,202 @@
 
 .p20-note {
   margin-top: 0.2rem;
+}
+
+/* ── 第 13 页：三个回路 ── */
+.pt-loop {
+  gap: 0.5rem;
+}
+
+.loop-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.loop-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.loop-part {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  justify-content: center;
+
+  min-width: 0;
+
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.loop-part b {
+  flex: none;
+  color: var(--c-accent);
+}
+
+.loop-part span {
+  color: var(--c-text-dim);
+}
+
+.loop-note {
+  text-align: center;
+}
+
+/* ── 第 14 页：两个联系 ── */
+.pt-link {
+  gap: 1.4rem;
+  justify-content: center;
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.2rem;
+}
+
+.link-card {
+  min-width: 0;
+  text-align: center;
+}
+
+.link-card + .link-card {
+  padding-left: 2.2rem;
+  border-left: 1px solid var(--c-border);
+}
+
+.link-title {
+  margin-bottom: 0.4rem;
+  color: var(--c-text-dim);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.link-eq {
+  font-size: 1.3rem;
+  line-height: 2.1;
+}
+
+/* ── 第 15 页：三个重要关联式 ── */
+.pt-rel {
+  gap: 1rem;
+  justify-content: center;
+}
+
+.rel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.rel-card {
+  min-width: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--c-border);
+  border-radius: 1.1rem;
+
+  background: rgb(255 255 255 / 3%);
+
+  text-align: center;
+}
+
+.rel-tag {
+  color: var(--c-accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+}
+
+.rel-eq {
+  margin-top: 0.3rem;
+  font-size: 1.25rem;
+  line-height: 2;
+}
+
+.rel-why {
+  margin-top: 0.35rem;
+  color: var(--c-text-dim);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* ── 第 16 页：功率损失的四种计算方法 ── */
+.pt-algo {
+  gap: 0.5rem;
+}
+
+.algo-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.algo-row {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+
+  min-height: 3.4rem;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.algo-row:last-child {
+  border-bottom: none;
+}
+
+.algo-eq {
+  font-size: 1.15rem;
+  text-align: right;
+}
+
+.algo-why {
+  color: var(--c-text-dim);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ── 第 9、10、17 页：例题的解析就是几行推导，不用编号圆标（那是分步演示用的） ── */
+.ex-sol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+/* 解析里的公式按正文字号走，别让 KaTeX 的 1.21em 把行盒撑高 */
+.ex-sol .katex {
+  font-size: 1em;
+}
+
+/* 题量大的一页：题干与选项字号压一档 */
+.ex-tight .ex-stem,
+.ex-tight .ex-options {
+  font-size: 0.88rem;
+}
+
+.ex-tight .ex-stem .katex,
+.ex-tight .ex-options .katex {
+  font-size: 1em;
+}
+
+.ex-tight .ex-sol {
+  gap: 0.32rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+/* ── 第 17 页：例 2 的电路图给到图栏 56%（元件与电表标签要看得清） ── */
+.ex-tight .ex-fig {
+  max-width: 52%;
+}
+
+/* 题干括号里的答案：宽度常驻，点击后只填字，不让整行重排 */
+.ans-slot {
+  display: inline-block;
+  min-width: 3rem;
+  text-align: center;
+  font-weight: 700;
 }

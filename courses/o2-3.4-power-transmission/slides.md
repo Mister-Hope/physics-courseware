@@ -84,7 +84,7 @@ title: 输电线上的损耗
       </div>
       <div class="p4-formula" v-click="2">
         <div class="p4-tag">电压损失</div>
-        <div class="p4-math"><Latex tex="U_{\text{损}} = Ir" /></div>
+        <div class="p4-math"><Latex tex="\Delta U = Ir" /></div>
       </div>
     </div>
   </div>
@@ -156,6 +156,76 @@ clicks: 3
 
 ---
 layout: base-flex
+title: 电压与线路损耗
+clicks: 1
+---
+
+# 电压与线路损耗
+
+<div class="page-grow pt9">
+  <div class="ask">输送功率 <Latex tex="P" /> 和输电线电阻 <Latex tex="r" /> 不变，提高输电电压 <Latex tex="U" />，损耗怎样变？</div>
+  <PowerLossDemo />
+  <div class="tip-hint" v-click="1">电压升高 <Latex tex="n" /> 倍，电流变为 <Latex tex="\dfrac{1}{n}" />，功率损失变为 <Latex tex="\dfrac{1}{n^2}" />。</div>
+</div>
+
+---
+layout: exercise-split
+clicks: 2
+hideQaMark: true
+class: ex-tight
+title: 例1 输电电压升高 n 倍
+---
+
+<template v-slot:stem>
+
+<div><b class="ex-no">例 1</b>　（多选）远距离输送一定功率的交变电流，若输电电压升高为原来的 <Latex tex="n" /> 倍，则下列关于输电线上的电压损失和功率损失的说法正确的是（不考虑电抗产生的损失）（<span class="ans-slot" :style="$clicks >= 2 ? { color: 'var(--c-accent)' } : {}"><span v-if="$clicks >= 2">B、C</span></span>）</div>
+
+<div class="ex-options">
+<div><b>A．</b>功率损失是原来的 <Latex tex="\dfrac{1}{n}" /></div>
+<div :style="$clicks >= 2 ? { color: 'var(--c-accent)' } : {}"><b>B．</b>功率损失是原来的 <Latex tex="\dfrac{1}{n^2}" /></div>
+<div :style="$clicks >= 2 ? { color: 'var(--c-accent)' } : {}"><b>C．</b>电压损失是原来的 <Latex tex="\dfrac{1}{n}" /></div>
+<div><b>D．</b>电压损失是原来的 <Latex tex="n" /> 倍</div>
+</div>
+
+</template>
+
+<div class="ex-sol">
+  <div v-click="1">输送功率不变，电压升为 <Latex tex="nU" /> ⇒ <Latex tex="I=P/U" /> 变为 <Latex tex="I/n" />。</div>
+  <div v-click="1">电压损失 <Latex tex="\Delta U=Ir" /> 变为 <Latex tex="\dfrac{1}{n}" />（C 对，D 错）。</div>
+  <div v-click="1">功率损失 <Latex tex="P_{\text{损}}=I^2r" /> 变为 <Latex tex="\dfrac{1}{n^2}" />（B 对，A 错）。</div>
+</div>
+
+
+---
+layout: exercise-split
+clicks: 2
+hideQaMark: true
+class: ex-tight
+title: 变式1 功率损失与用户得到的功率
+---
+
+<template v-slot:stem>
+
+<div><b class="ex-no">变式 1</b>　在远距离输电时，输送的电功率为 <Latex tex="P" />，送电的电压为 <Latex tex="U" />，所用导线的电阻率为 <Latex tex="\rho" />，横截面积为 <Latex tex="S" />，线路总长度为 <Latex tex="L" />，输电线损失的电功率为 <Latex tex="\Delta P" />，用户得到的电功率为 <Latex tex="P'" />，则下列关系式正确的为（<span class="ans-slot" :style="$clicks >= 2 ? { color: 'var(--c-accent)' } : {}"><span v-if="$clicks >= 2">B</span></span>）</div>
+
+<div class="ex-options">
+<div><b>A．</b><Latex tex="\Delta P=\dfrac{P^2\rho L}{U^2S}" />，<Latex tex="P'=P-\dfrac{U^2S}{P^2\rho L}" /></div>
+<div :style="$clicks >= 2 ? { color: 'var(--c-accent)' } : {}"><b>B．</b><Latex tex="\Delta P=\dfrac{P^2\rho L}{U^2S}" />，<Latex tex="P'=P\left(1-\dfrac{P\rho L}{U^2S}\right)" /></div>
+<div><b>C．</b><Latex tex="\Delta P=\dfrac{U^2S}{P^2\rho L}" />，<Latex tex="P'=P\left(1-\dfrac{P\rho L}{U^2S}\right)" /></div>
+<div><b>D．</b><Latex tex="\Delta P=\dfrac{U^2S}{P^2\rho L}" />，<Latex tex="P'=P-\dfrac{U^2S}{P^2\rho L}" /></div>
+</div>
+
+</template>
+
+<div class="ex-sol">
+  <div v-click="1">导线电阻 <Latex tex="r=\rho L/S" />，输电线中的电流 <Latex tex="I=P/U" />。</div>
+  <div v-click="1"><Latex tex="\Delta P=I^2r=\left(\dfrac{P}{U}\right)^2\dfrac{\rho L}{S}=\dfrac{P^2\rho L}{U^2S}" />。</div>
+  <div v-click="1"><Latex tex="P'=P-\Delta P=P\left(1-\dfrac{P\rho L}{U^2S}\right)" />。</div>
+</div>
+
+
+---
+layout: base-flex
 title: 我国的输电电压
 clicks: 1
 ---
@@ -183,20 +253,6 @@ clicks: 1
 
 ---
 layout: base-flex
-title: 电压与线路损耗
-clicks: 1
----
-
-# 电压与线路损耗
-
-<div class="page-grow pt9">
-  <div class="ask">输送功率 <Latex tex="P" /> 和输电线电阻 <Latex tex="r" /> 不变，提高输电电压 <Latex tex="U" />，损耗怎样变？</div>
-  <PowerLossDemo />
-  <div class="tip-hint" v-click="1">电压升高 <Latex tex="n" /> 倍，电流变为 <Latex tex="\dfrac{1}{n}" />，功率损失变为 <Latex tex="\dfrac{1}{n^2}" />。</div>
-</div>
-
----
-layout: base-flex
 title: 远距离输电的系统
 clicks: 1
 ---
@@ -206,41 +262,142 @@ clicks: 1
 <div class="page-grow pt10">
   <div class="ask">发电站发出的 <Latex tex="10\ \text{kV}" /> 电压，为什么要先升高、再逐级降低？</div>
   <PowerChainSvg :step="$clicks" />
-  <div class="tip-hint" v-click="1">升压是为了减小输电线电流，降压是为了让用户安全用电。</div>
+  <div class="tip-hint" v-click="1">升压是为了减小输电线电流；降压要经过好几级变电站。二次高压变电站出来的 <Latex tex="10\ \text{kV}" /> 一部分直接供工业用户，其余再降到 <Latex tex="220\ \text{V}/380\ \text{V}" />。</div>
 </div>
 
 ---
 layout: base-flex
-title: 输电链路中的功率与电压
+title: 远距离输电的三个回路
+clicks: 2
 ---
 
-# 输电链路中的功率与电压
+# 远距离输电的三个回路
 
-<div class="page-grow pt11">
-  <div class="mini-note p11-legend">升压变压器原、副线圈电压为 <Latex tex="U_1" />、<Latex tex="U_2" />，降压变压器为 <Latex tex="U_3" />、<Latex tex="U_4" />；输电线中的电流为 <Latex tex="I_{\text{线}}" />。</div>
-  <div class="p11-grid">
-    <div class="p11-card">
-      <div class="mini-title">升压变压器</div>
-      <div class="p11-eq"><Latex tex="\dfrac{U_1}{U_2} = \dfrac{n_1}{n_2}" /></div>
-      <div class="p11-eq"><Latex tex="P_1 = P_2" /></div>
+<div class="page-grow pt-loop">
+  <div class="loop-fig"><TransmissionLoopSvg /></div>
+  <div class="loop-legend" v-click="1">
+    <div class="loop-part"><b>回路 1</b><span>发电机 + 升压变压器</span></div>
+    <div class="loop-part"><b>回路 2</b><span>输电线，总电阻 <Latex tex="r" /></span></div>
+    <div class="loop-part"><b>回路 3</b><span>降压变压器 + 用户</span></div>
+  </div>
+  <div class="mini-note loop-note" v-click="2"><b>本节的两点简化</b>：所有变压器都是理想变压器；不计导线之间的电容、电感，也就是不计容抗、感抗。实际输电中这两项都要考虑——这里只保留输电线的电阻 <Latex tex="r" />，为的是把损耗算得出来。</div>
+</div>
+
+---
+layout: base-flex
+title: 两个联系：变压器的基本关系
+---
+
+# 两个联系：变压器的基本关系
+
+<div class="page-grow pt-link">
+  <div class="link-grid">
+    <div class="link-card">
+      <div class="link-title">回路 1 → 回路 2　升压变压器</div>
+      <div class="link-eq"><Latex tex="\dfrac{U_1}{U_2}=\dfrac{n_1}{n_2}" /></div>
+      <div class="link-eq"><Latex tex="\dfrac{I_1}{I_2}=\dfrac{n_2}{n_1}" /></div>
+      <div class="link-eq"><Latex tex="P_1=P_2" /></div>
     </div>
-    <div class="p11-card">
-      <div class="mini-title">输电线</div>
-      <div class="p11-eq"><Latex tex="I_{\text{线}} = I_2 = I_3" /></div>
-      <div class="p11-eq"><Latex tex="U_{\text{损}} = I_{\text{线}} r" />，<Latex tex="P_{\text{损}} = I_{\text{线}}^2 r" /></div>
-    </div>
-    <div class="p11-card">
-      <div class="mini-title">降压变压器</div>
-      <div class="p11-eq"><Latex tex="\dfrac{U_3}{U_4} = \dfrac{n_3}{n_4}" /></div>
-      <div class="p11-eq"><Latex tex="P_3 = P_4" /></div>
-    </div>
-    <div class="p11-card p11-result">
-      <div class="mini-title">线路前后</div>
-      <div class="p11-eq"><Latex tex="U_3 = U_2 - U_{\text{损}}" /></div>
-      <div class="p11-eq"><Latex tex="P_4 = P_1 - P_{\text{损}}" /></div>
+    <div class="link-card">
+      <div class="link-title">回路 2 → 回路 3　降压变压器</div>
+      <div class="link-eq"><Latex tex="\dfrac{U_3}{U_4}=\dfrac{n_3}{n_4}" /></div>
+      <div class="link-eq"><Latex tex="\dfrac{I_3}{I_4}=\dfrac{n_4}{n_3}" /></div>
+      <div class="link-eq"><Latex tex="P_3=P_4" /></div>
     </div>
   </div>
 </div>
+
+---
+layout: base-flex
+title: 三个重要关联式
+clicks: 3
+---
+
+# 三个重要关联式
+
+<div class="page-grow pt-rel">
+  <div class="rel-grid">
+    <div class="rel-card" v-click="1">
+      <div class="rel-tag">功率</div>
+      <div class="rel-eq"><Latex tex="P_2=\Delta P+P_3" /></div>
+      <div class="rel-why"><Latex tex="\Delta P=\Delta U\,I_{\text{线}}=I_{\text{线}}^2r=\dfrac{(\Delta U)^2}{r}" /></div>
+    </div>
+    <div class="rel-card" v-click="2">
+      <div class="rel-tag">电压</div>
+      <div class="rel-eq"><Latex tex="U_2=\Delta U+U_3" /></div>
+      <div class="rel-why"><Latex tex="\Delta U=I_{\text{线}}r" /></div>
+    </div>
+    <div class="rel-card" v-click="3">
+      <div class="rel-tag">电流</div>
+      <div class="rel-eq"><Latex tex="I_2=I_{\text{线}}=I_3" /></div>
+      <div class="rel-why">升压副线圈、输电线、降压原线圈在同一个回路里</div>
+    </div>
+  </div>
+</div>
+
+---
+layout: base-flex
+title: 功率损失的四种计算方法
+clicks: 1
+---
+
+# 功率损失的四种计算方法
+
+<div class="page-grow pt-algo">
+  <div class="algo-table">
+    <div class="algo-row">
+      <div class="algo-eq"><Latex tex="P_{\text{损}}=I_{\text{线}}^2r" /></div>
+      <div class="algo-why"><Latex tex="I_{\text{线}}" /> 为输电线上的电流，<Latex tex="r" /> 为线路电阻</div>
+    </div>
+    <div class="algo-row">
+      <div class="algo-eq"><Latex tex="P_{\text{损}}=\dfrac{(\Delta U)^2}{r}" /></div>
+      <div class="algo-why"><Latex tex="\Delta U" /> 为输电线路上损失的电压，<Latex tex="r" /> 为线路电阻</div>
+    </div>
+    <div class="algo-row">
+      <div class="algo-eq"><Latex tex="P_{\text{损}}=\Delta U\,I_{\text{线}}" /></div>
+      <div class="algo-why"><Latex tex="\Delta U" /> 为损失的电压，<Latex tex="I_{\text{线}}" /> 为输电线上的电流</div>
+    </div>
+    <div class="algo-row" v-click="1">
+      <div class="algo-eq"><Latex tex="P_{\text{损}}=\left(\dfrac{P}{U}\right)^2\rho\dfrac{L}{S}" /></div>
+      <div class="algo-why"><Latex tex="P" /> 为发电站输出功率，<Latex tex="U" /> 为输电电压，<Latex tex="\rho" /> 为电阻率，<Latex tex="L" /> 为输电线总长度，<Latex tex="S" /> 为横截面积</div>
+    </div>
+  </div>
+  <div class="warn-hint" v-click="1"><Latex tex="\dfrac{U^2}{r}" /> 里的 <Latex tex="U" /> 不能代输电电压，必须是线路上的电压损失 <Latex tex="\Delta U" />。</div>
+</div>
+
+---
+layout: exercise-split
+clicks: 3
+hideQaMark: true
+class: ex-tight
+title: 例2 负载变化时各表如何变化
+---
+
+<template v-slot:stem>
+
+<div><b class="ex-no">例 2</b>　（多选）如图为某水电站远距离输电的原理图。升压变压器的原、副线圈匝数比为 <Latex tex="k" />，输电线的总电阻为 <Latex tex="R" />，升压变压器和降压变压器均为理想变压器，发电厂输出的电压恒为 <Latex tex="U" />。若由于用户端负载变化，使发电厂输出功率增加了 <Latex tex="\Delta P" />，下列说法正确的是（<span class="ans-slot" :style="$clicks >= 3 ? { color: 'var(--c-accent)' } : {}"><span v-if="$clicks >= 3">B、C</span></span>）</div>
+
+<div class="ex-options">
+<div><b>A．</b>电压表 <Latex tex="\text{V}_1" /> 示数不变、<Latex tex="\text{V}_2" /> 示数增大</div>
+<div :style="$clicks >= 3 ? { color: 'var(--c-accent)' } : {}"><b>B．</b>电流表 <Latex tex="\text{A}_1" />、<Latex tex="\text{A}_2" /> 的示数均增大</div>
+<div :style="$clicks >= 3 ? { color: 'var(--c-accent)' } : {}"><b>C．</b>输电线上损失的电压增加了 <Latex tex="\dfrac{Rk\Delta P}{U}" /></div>
+<div><b>D．</b>输电线上损失的功率增加了 <Latex tex="\dfrac{R(k\Delta P)^2}{U^2}" /></div>
+</div>
+
+</template>
+
+<template #fig>
+
+<ExampleLoadChangeSvg />
+
+</template>
+
+<div class="ex-sol">
+  <div v-click="1"><Latex tex="\text{V}_1" /> 读 <Latex tex="U_2=U/k" />，不变；负载增 ⇒ <Latex tex="I" /> 增 ⇒ <Latex tex="\text{A}_1" />、<Latex tex="\text{A}_2" /> 示数都增（B 对）。</div>
+  <div v-click="2"><Latex tex="\Delta I=k\Delta P/U" /> ⇒ <Latex tex="\Delta U=Rk\Delta P/U" />（C 对）。</div>
+  <div v-click="3"><Latex tex="U_3=U_2-\Delta U" /> 减小 ⇒ <Latex tex="\text{V}_2" /> 减小（A 错）；<Latex tex="\Delta P_{\text{损}}" /> 不是 <Latex tex="(\Delta I)^2R" />（D 错）。</div>
+</div>
+
 
 ---
 layout: base-flex
@@ -286,13 +443,13 @@ title: 输电损耗的估算
   <div class="p13-case" v-click="1">
     <div class="p13-head"><Latex tex="U_1=1\,100\,\text{V}" /></div>
     <div class="p13-line"><Latex tex="I_1=\dfrac{P}{U_1}\approx 181.8\,\text{A}" /></div>
-    <div class="p13-line"><Latex tex="U_{\text{损}1}=I_1r\approx 9.09\,\text{V}" /></div>
+    <div class="p13-line"><Latex tex="\Delta U_1=I_1r\approx 9.09\,\text{V}" /></div>
     <div class="p13-line is-extra"><Latex tex="P_{\text{损}1}=I_1^2r\approx 1.65\,\text{kW}" /></div>
   </div>
   <div class="p13-case" v-click="2">
     <div class="p13-head"><Latex tex="U_2=11\,\text{kV}" /></div>
     <div class="p13-line"><Latex tex="I_2=\dfrac{P}{U_2}\approx 18.18\,\text{A}" /></div>
-    <div class="p13-line"><Latex tex="U_{\text{损}2}=I_2r\approx 0.909\,\text{V}" /></div>
+    <div class="p13-line"><Latex tex="\Delta U_2=I_2r\approx 0.909\,\text{V}" /></div>
     <div class="p13-line is-extra"><Latex tex="P_{\text{损}2}=I_2^2r\approx 16.5\,\text{W}" /></div>
   </div>
 </div>
@@ -306,7 +463,7 @@ title: 远距离输电的设计计算
 
 <template v-slot:stem>
 
-某小水电站输出功率为 <Latex tex="100\,\text{kW}" />，用户端电压为 <Latex tex="220\,\text{V}" />；输电线总电阻为 <Latex tex="8\,\Omega" />。要求线损为 <Latex tex="5\,\text{kW}" />（用户得到 <Latex tex="95\,\text{kW}" />）。求：(1) 降压变压器输出电流和输电线电流。
+某小水电站输出功率为 <Latex tex="100\,\text{kW}" />，输电线总电阻为 <Latex tex="8\,\Omega" />，用户端电压为 <Latex tex="220\,\text{V}" />。要求输电线上的功率损失为 <Latex tex="5\,\text{kW}" />（用户得到 <Latex tex="95\,\text{kW}" />）。求：(1) 用户端电流和输电线电流。
 
 </template>
 
@@ -330,14 +487,14 @@ title: 远距离输电的设计计算
 
 <template v-slot:stem>
 
-接上题：升压变压器输出功率 <Latex tex="P_2=P_1=100\,\text{kW}" />，线电流 <Latex tex="I_{\text{线}}=25\,\text{A}" />，输电线电阻 <Latex tex="r=8\,\Omega" />。求：(2) 线损电压、升压变压器输出电压和降压变压器输入电压。
+某小水电站输出功率为 <Latex tex="100\,\text{kW}" />，输电线总电阻为 <Latex tex="8\,\Omega" />，要求输电线上的功率损失为 <Latex tex="5\,\text{kW}" />（用户得到 <Latex tex="95\,\text{kW}" />），已求得输电线电流 <Latex tex="I_{\text{线}}=25\,\text{A}" />。求：(2) 输电线上的电压损失、升压变压器的输出电压 <Latex tex="U_2" /> 和降压变压器的输入电压 <Latex tex="U_3" />。
 
 </template>
 
 <div class="p15b-steps">
   <div class="p15b-step" v-click="1">
     <div class="p15b-step-title">输电线电压损失</div>
-    <div class="p15b-line"><Latex tex="U_{\text{损}}=I_{\text{线}}r=25\times 8=200\,\text{V}" /></div>
+    <div class="p15b-line"><Latex tex="\Delta U=I_{\text{线}}r=25\times 8=200\,\text{V}" /></div>
   </div>
   <div class="p15b-step" v-click="2">
     <div class="p15b-step-title">升压变压器输出电压</div>
@@ -345,7 +502,7 @@ title: 远距离输电的设计计算
   </div>
   <div class="p15b-step" v-click="3">
     <div class="p15b-step-title">降压变压器输入电压</div>
-    <div class="p15b-line"><Latex tex="U_3=U_2-U_{\text{损}}=3\,800\,\text{V}" /></div>
+    <div class="p15b-line"><Latex tex="U_3=U_2-\Delta U=3\,800\,\text{V}" /></div>
   </div>
 </div>
 
@@ -356,7 +513,7 @@ title: 远距离输电的设计计算
 
 <template v-slot:stem>
 
-在上题中，发电机输出电压 <Latex tex="U_1=250\,\text{V}" />，升压变压器输出电压 <Latex tex="U_2=4\,000\,\text{V}" />，降压变压器输入电压 <Latex tex="U_3=3\,800\,\text{V}" />，用户电压 <Latex tex="U_4=220\,\text{V}" />。求两个变压器的匝数比。
+某小水电站发电机输出电压 <Latex tex="U_1=250\,\text{V}" />，输出功率 <Latex tex="100\,\text{kW}" />，输电线电流 <Latex tex="I_{\text{线}}=25\,\text{A}" />，输电线上的电压损失 <Latex tex="\Delta U=200\,\text{V}" />，升压变压器输出电压 <Latex tex="U_2=4\,000\,\text{V}" />，用户端电压 <Latex tex="U_4=220\,\text{V}" />。求两个变压器的匝数比。
 
 </template>
 
@@ -394,8 +551,8 @@ title: 错解辨析
   </div>
   <div class="ask p16-ask">这段推导错在哪里？</div>
   <div class="p16-fix" v-click="1">
-    <div class="p16-line"><b>错在</b>把输电电压 <Latex tex="U" /> 当成了输电线上的电压损失 <Latex tex="U_{\text{损}}" />。</div>
-    <div class="p16-line"><Latex tex="P_{\text{损}}=U_{\text{损}}I=I^2r" />，其中 <Latex tex="U_{\text{损}}=Ir" />。</div>
+    <div class="p16-line"><b>错在</b>把输电电压 <Latex tex="U" /> 当成了输电线上的电压损失 <Latex tex="\Delta U" />。</div>
+    <div class="p16-line"><Latex tex="P_{\text{损}}=\Delta U\,I=I^2r" />，其中 <Latex tex="\Delta U=Ir" />。</div>
   </div>
   <div class="tip-hint p16-end" v-click="2">输送功率不变时，提高输电电压，电流变小，<Latex tex="P_{\text{损}}=I^2r" /> 随之变小。</div>
 </div>
@@ -418,6 +575,7 @@ title: 直流输电
       <div class="mini-title">直流输电</div>
       <div class="p18-item"><mdi-flash class="icon-md p18-icon-good" /><span>送端整流，用户端逆变</span></div>
       <div class="p18-item"><mdi-transmission-tower class="icon-md p18-icon-good" /><span>减少感抗、容抗的影响</span></div>
+      <div class="p18-item"><mdi-cog-outline class="icon-md p18-icon-good" /><span>大功率整流、逆变设备过去是最大障碍，现已解决</span></div>
     </div>
   </div>
   <div class="p18-chain">
@@ -445,7 +603,7 @@ title: 课堂小结
   <div class="step-list p19-list">
     <div class="step-item" v-click="1">
       <span class="step-no">1</span>
-      <div class="p19-text"><b>损耗</b>：<Latex tex="P_{\text{损}}=I^2r" />，<Latex tex="U_{\text{损}}=Ir" />。</div>
+      <div class="p19-text"><b>损耗</b>：<Latex tex="P_{\text{损}}=I^2r=\dfrac{(\Delta U)^2}{r}=\Delta U\,I_{\text{线}}" />。</div>
     </div>
     <div class="step-item" v-click="2">
       <span class="step-no">2</span>
@@ -453,7 +611,7 @@ title: 课堂小结
     </div>
     <div class="step-item" v-click="3">
       <span class="step-no">3</span>
-      <div class="p19-text"><b>远距离输电</b>：升压—输电—降压；<Latex tex="P_4=P_1-P_{\text{损}}" />，<Latex tex="U_3=U_2-U_{\text{损}}" />。</div>
+      <div class="p19-text"><b>三级链路</b>：三个回路、三个关联式——<Latex tex="P_2=\Delta P+P_3" />，<Latex tex="U_2=\Delta U+U_3" />，<Latex tex="I_2=I_{\text{线}}=I_3" />。</div>
     </div>
     <div class="step-item" v-click="4">
       <span class="step-no">4</span>
