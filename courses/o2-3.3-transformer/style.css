@@ -357,7 +357,7 @@
 }
 
 .l2-two-fig {
-  max-width: 360px;
+  max-width: 404px;
   margin: 0 auto;
 }
 
@@ -531,6 +531,7 @@
   margin-top: -0.4rem;
 
   color: var(--c-text-dim);
+
   font-size: 0.78rem;
   text-align: center;
 }

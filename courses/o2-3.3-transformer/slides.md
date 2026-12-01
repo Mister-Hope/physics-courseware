@@ -414,11 +414,10 @@ clickAnimation: none
 <div class="l2-two-cap">教材的画法：只画两个线圈</div>
 </div>
 <div class="l2-two-item">
-<div class="l2-two-fig"><TransformerSymbolSvg :show-core="true" /></div>
-<div class="l2-two-cap">很多习题、大学教材：加两道竖线表示铁芯</div>
+<div class="l2-two-fig"><TransformerSymbolSvg :show-core="true" :turns-left="3" :turns-right="5" /></div>
+<div class="l2-two-cap">很多习题、大学教材：中间一条竖线表示铁芯</div>
 </div>
 </div>
-<div class="mini-note">两道竖线就是闭合铁芯，指的还是同一个变压器，两种画法都对。</div>
 </div>
 
 ---
