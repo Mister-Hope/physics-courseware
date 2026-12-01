@@ -376,94 +376,49 @@
   line-height: 1.45;
 }
 
-/* ── 第 19 页：四个名词的关系 ───────────────── */
-.rw-concept {
-  display: flex;
-  gap: 0.8rem;
-  align-items: center;
-  justify-content: center;
-
+/* ── 第 19 页：几个名词的对照表 ─────────────── */
+.rw-terms {
   width: 100%;
-  margin-top: 0.35rem;
-}
+  margin-top: 0.15rem;
 
-.rw-concept-main {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  /* 用 separate 而不是 collapse：collapse 下边框画在表格网格上，
+     未点击的行 `visibility: hidden` 时会留下一排空行分隔线 */
+  border-collapse: separate;
+  border-spacing: 0;
 
-  padding: 1rem 1.2rem;
-  border: 1px solid var(--c-border-glow);
-  border-radius: var(--radius-md);
-
-  background: rgb(226 168 70 / 10%);
-  color: var(--c-accent);
-
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-.rw-concept-branches {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.rw-concept-split {
-  color: var(--c-accent);
-  font-size: 1.3rem;
-  line-height: 1;
-}
-
-.rw-concept-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-
-  min-width: 200px;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-md);
-
-  background: var(--c-surface);
-}
-
-.rw-concept-card b {
-  font-size: 0.95rem;
-}
-
-.rw-concept-card span {
-  color: var(--c-text-dim);
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-
-.rw-concept-arrow {
-  color: var(--c-text-dim);
   font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.rw-terms th {
+  padding: 0.22rem 0.8rem;
+  border-bottom: 1px solid var(--c-border);
+
+  color: var(--c-text-dim);
+
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.rw-terms td {
+  padding: 0.32rem 0.8rem;
+  border-bottom: 1px solid rgb(148 163 184 / 12%);
+  vertical-align: middle;
+}
+
+.rw-terms tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rw-terms td:first-child {
+  width: 5.6rem;
+  color: var(--c-accent);
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.rw-concept-demod {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-
-  min-width: 200px;
-  padding: 0.7rem 0.95rem;
-  border: 1px solid rgb(45 212 191 / 35%);
-  border-radius: var(--radius-md);
-
-  background: rgb(45 212 191 / 8%);
-}
-
-.rw-concept-demod b {
-  color: var(--c-physics);
-  font-size: 1rem;
-}
-
-.rw-concept-demod span {
+.rw-terms td:last-child {
+  width: 13.5rem;
   color: var(--c-text-dim);
-  font-size: 0.78rem;
-  line-height: 1.4;
 }

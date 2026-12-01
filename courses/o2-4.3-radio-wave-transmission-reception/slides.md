@@ -151,7 +151,7 @@ clickAnimation: none
 <div class="page-grow">
 <div class="ask">接收电路的固有频率与电磁波频率相同时，会发生什么？</div>
 <div class="rw-figure-720"><TuningCircuitSvg /></div>
-<div class="tip-hint" v-click="1">电谐振：接收电路中的振荡电流最强。改变电容 <Latex tex="C" />，使电路的固有频率与要接收的电磁波频率相同，这个过程叫调谐。</div>
+<div class="tip-hint" v-click="1">电谐振就是电磁振荡中的共振：电路频率与电磁波频率相同时，振荡电流最强。改变电容 <Latex tex="C" /> 让两者相等的过程叫调谐；电谐振是现象，调谐是操作。</div>
 </div>
 
 ---
@@ -294,25 +294,28 @@ title: 无线电波的应用
 </div>
 
 ---
-title: 调制、调幅、调频与解调
+title: 概念辨析
 clicks: 3
 clickAnimation: none
 ---
 
-# 调制、调幅、调频与解调
-
 <div class="page-grow">
-<div class="ask">调制、调幅、调频、解调之间是什么关系？</div>
-<div class="rw-concept">
-<div class="rw-concept-main">调制</div>
-<div class="rw-concept-split" v-click="1">→</div>
-<div class="rw-concept-branches">
-<div class="rw-concept-card" v-click="1"><b>调幅（AM）</b><span>载波的振幅随信号改变</span></div>
-<div class="rw-concept-card" v-click="2"><b>调频（FM）</b><span>载波的频率随信号改变</span></div>
-</div>
-<div class="rw-concept-arrow" v-click="3">逆过程 →</div>
-<div class="rw-concept-demod" v-click="3"><b>解调</b><span>从已调波中还原信号；调幅波的解调叫检波</span></div>
-</div>
+<div class="ask">调幅和调频、解调和检波、调谐和电谐振——这三对，分得清吗？</div>
+<table class="rw-terms">
+<thead>
+<tr><th>名词</th><th>是什么</th><th>关系</th></tr>
+</thead>
+<tbody>
+<tr v-click="1"><td>调制</td><td>使载波随各种信号而改变的技术</td><td>调幅、调频都属于调制</td></tr>
+<tr v-click="1"><td>调幅（AM）</td><td>载波的振幅随信号强弱而变</td><td>调制的一种方式</td></tr>
+<tr v-click="1"><td>调频（FM）</td><td>载波的频率随信号强弱而变</td><td>调制的一种方式</td></tr>
+<tr v-click="2"><td>调谐</td><td>改变电容 <Latex tex="C" />，使电路频率对准某个电台</td><td>操作过程，也是解调的前提</td></tr>
+<tr v-click="2"><td>电谐振</td><td>电路频率与电磁波频率相同时，振荡电流最强</td><td>电磁振荡中的共振（现象）</td></tr>
+<tr v-click="3"><td>解调</td><td>从已调波中还原出信号</td><td>调制的逆过程</td></tr>
+<tr v-click="3"><td>检波</td><td>调幅波的解调</td><td>解调的一种特例</td></tr>
+</tbody>
+</table>
+<div class="tip-hint" v-click="3">调谐是解调的前提——不先选出这个电台，就谈不上解调。</div>
 </div>
 
 ---
