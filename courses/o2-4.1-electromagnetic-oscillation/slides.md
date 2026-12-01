@@ -233,7 +233,6 @@ clickAnimation: none
 x-range: [0, 4.3]
 y-range: [0, 1.12]
 x-axis: { quantity: t, side: below }
-y-axis: { quantity: E }
 view: { width: 480, height: 330 }
 ticks: { x: [], y: [], labels: false }
 curves:
@@ -265,6 +264,18 @@ curves:
 <div v-click="4" class="step-line">磁场能最大时，<Latex tex="i" /> 最大、<Latex tex="q" /> 为零。</div>
 </div>
 </div>
+</div>
+
+---
+title: 电场、磁场各量之间的关系
+clicks: 3
+clickAnimation: none
+---
+
+<div class="page-grow">
+<div class="ask ask-lead">一个周期里，电场和磁场的变化有什么关系？</div>
+<EmCoupleFigure />
+<div v-click="3" class="tip-hint">两组步调相反：板间场强最大时，线圈中的磁感应强度为零。</div>
 </div>
 
 ---
@@ -367,6 +378,30 @@ clickAnimation: none
 
 <div class="page-grow">
 <LcPeriodLab />
+</div>
+
+---
+title: 电感与电容由什么决定
+clicks: 3
+clickAnimation: none
+---
+
+<div class="page-grow">
+<div class="ask ask-lead"><Latex tex="L" /> 和 <Latex tex="C" /> 的大小由什么决定？</div>
+<div class="half-grid divider-l" style="align-items: start">
+<div class="stack-tight">
+<div class="mini-title">线圈的自感 <Latex tex="L" /></div>
+<div v-click="1" class="step-line">线圈越长、横截面积越大、单位长度上的匝数越多，自感系数越大；有<strong>铁芯</strong>时显著增大。</div>
+</div>
+<div class="stack-tight">
+<div class="mini-title">电容器的电容 <Latex tex="C" /></div>
+<div v-click="2" class="stack-tight">
+<Latex tex="C = \dfrac{\varepsilon_{\text{r}} S}{4\pi k d}" display />
+<div class="step-line">介电常数越大、正对面积越大、板间距离越小，电容越大。</div>
+</div>
+</div>
+</div>
+<div v-click="3" class="tip-hint">要改变周期和频率，只能改变 <Latex tex="L" /> 或 <Latex tex="C" />，也就是改变线圈或电容器的结构。</div>
 </div>
 
 ---
