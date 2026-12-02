@@ -863,6 +863,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
   font-size: 0.96rem;
   line-height: 1.55;
 }
@@ -898,6 +899,6 @@
 .ans-slot {
   display: inline-block;
   min-width: 3rem;
-  text-align: center;
   font-weight: 700;
+  text-align: center;
 }

@@ -56,6 +56,7 @@
   grid-template-columns: minmax(0, 1fr) 5.6rem minmax(0, 1fr);
   gap: 1rem;
   align-items: stretch;
+
   width: 100%;
 }
 
@@ -65,10 +66,10 @@
   gap: 0.5rem;
 
   padding: 1rem 1.15rem 1.1rem;
-
-  background: var(--c-surface);
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
+
+  background: var(--c-surface);
 }
 
 .panel-electric {
@@ -82,13 +83,12 @@
 
   margin-bottom: 0.15rem;
   padding-bottom: 0.5rem;
-
   border-bottom: 1px solid var(--c-border);
 }
 
 .panel-tag {
-  font-size: 1.15rem;
   font-weight: 700;
+  font-size: 1.15rem;
   letter-spacing: 0.08em;
 }
 
@@ -101,15 +101,14 @@
 }
 
 .panel-where {
-  font-size: 0.82rem;
   color: var(--c-text-dim);
+  font-size: 0.82rem;
 }
 
 .qty {
   display: flex;
   gap: 0.7rem;
   align-items: center;
-
   font-size: 1.05rem;
 }
 
@@ -119,8 +118,10 @@
   justify-content: center;
 
   min-width: 2.1rem;
-  font-size: 1.12rem;
+
   color: var(--c-text);
+
+  font-size: 1.12rem;
 }
 
 .qty-name {
@@ -134,8 +135,8 @@
 
   margin-top: 0.2rem;
   padding: 0.45rem 0.8rem;
-
   border-radius: var(--radius-md);
+
   background: var(--c-surface-solid);
 }
 
@@ -148,16 +149,16 @@
 }
 
 .link-note {
-  font-size: 0.82rem;
   color: var(--c-text-dim);
+  font-size: 0.82rem;
 }
 
 .flow {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
 .flow-item {
@@ -170,8 +171,8 @@
 }
 
 .flow-label {
-  font-size: 0.82rem;
   color: var(--c-text-dim);
+  font-size: 0.82rem;
   letter-spacing: 0.06em;
 }
 
@@ -182,7 +183,6 @@
 
   width: 84%;
   height: 0;
-
   border-top: 1.5px solid var(--c-text-dim);
 }
 
@@ -194,7 +194,6 @@
 
   width: 0;
   height: 0;
-
   border-top: 4px solid transparent;
   border-bottom: 4px solid transparent;
 }

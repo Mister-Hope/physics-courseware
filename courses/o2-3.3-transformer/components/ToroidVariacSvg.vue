@@ -15,15 +15,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
 
-const props = withDefaults(
-  defineProps<{
-    /** 电刷指针角度（度，0° 为正右，-45° 为右上方，-90° 为正上，+156° 为绕组下端） */
-    angle?: number;
-  }>(),
-  {
-    angle: -45,
-  },
-);
+const { angle = -45 } = defineProps<{
+  /** 电刷指针角度（度，0° 为正右，-45° 为右上方，-90° 为正上，+156° 为绕组下端） */
+  angle?: number;
+}>();
 
 const cx = 268;
 const cy = 158;
@@ -36,7 +31,7 @@ const START_DEG = -156;
 const END_DEG = 156;
 
 // 支持课堂交互拖拽旋转中央指针（默认 -45° 右上方）
-const internalDeg = ref<number>(props.angle);
+const internalDeg = ref<number>(angle);
 const svgRef = ref<SVGSVGElement | null>(null);
 let dragging = false;
 
@@ -57,13 +52,6 @@ const updateAngleFromPointer = (e: PointerEvent): void => {
   internalDeg.value = Math.round(deg);
 };
 
-const onPointerDown = (e: PointerEvent): void => {
-  dragging = true;
-  updateAngleFromPointer(e);
-  window.addEventListener("pointermove", onPointerMove);
-  window.addEventListener("pointerup", onPointerUp);
-};
-
 const onPointerMove = (e: PointerEvent): void => {
   if (!dragging) return;
   updateAngleFromPointer(e);
@@ -71,17 +59,24 @@ const onPointerMove = (e: PointerEvent): void => {
 
 const onPointerUp = (): void => {
   dragging = false;
-  window.removeEventListener("pointermove", onPointerMove);
-  window.removeEventListener("pointerup", onPointerUp);
+  globalThis.removeEventListener("pointermove", onPointerMove);
+  globalThis.removeEventListener("pointerup", onPointerUp);
+};
+
+const onPointerDown = (e: PointerEvent): void => {
+  dragging = true;
+  updateAngleFromPointer(e);
+  globalThis.addEventListener("pointermove", onPointerMove);
+  globalThis.addEventListener("pointerup", onPointerUp);
 };
 
 onBeforeUnmount(() => {
-  window.removeEventListener("pointermove", onPointerMove);
-  window.removeEventListener("pointerup", onPointerUp);
+  globalThis.removeEventListener("pointermove", onPointerMove);
+  globalThis.removeEventListener("pointerup", onPointerUp);
 });
 
 const resetBrush = (): void => {
-  internalDeg.value = props.angle;
+  internalDeg.value = angle;
 };
 
 defineExpose({ resetBrush, currentDeg });
@@ -158,7 +153,7 @@ const pointerGeom = computed(() => {
 });
 
 // 绕组端点接线坐标
-const tapPoint = (deg: number, r = rOut - 2) => {
+const tapPoint = (deg: number, r = rOut - 2): { x: number; y: number } => {
   const rad = toRad(deg);
   return {
     x: cx + r * Math.cos(rad),
