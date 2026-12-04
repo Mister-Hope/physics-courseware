@@ -208,8 +208,8 @@ catalogs:
       specifier: 8.3.8
       version: 8.3.8
     vue:
-      specifier: 3.5.46
-      version: 3.5.46
+      specifier: 3.5.47
+      version: 3.5.47
 
 packageExtensionsChecksum: sha256-/Em21y2hhuacBYyfD+0C0q6ILOia7Dal8+ScXo6EsEo=
 
@@ -267,7 +267,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -282,7 +282,7 @@ importers:
         version: 0.19.1
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/1.2-time-displacement:
     dependencies:
@@ -291,7 +291,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -306,7 +306,7 @@ importers:
         version: 0.19.1
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/1.3-velocity:
     dependencies:
@@ -315,7 +315,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -327,7 +327,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/1.4-acceleration:
     dependencies:
@@ -336,7 +336,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -348,7 +348,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/1.x-vectors:
     dependencies:
@@ -357,7 +357,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -369,7 +369,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/10.1-electric-potential-energy:
     dependencies:
@@ -378,7 +378,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -390,7 +390,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/10.2-potential-difference:
     dependencies:
@@ -399,7 +399,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -411,7 +411,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/10.3-potential-and-field:
     dependencies:
@@ -420,7 +420,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -432,7 +432,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/10.4-capacitor:
     dependencies:
@@ -441,7 +441,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -453,7 +453,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/10.5-charged-particle-in-field:
     dependencies:
@@ -462,7 +462,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -474,7 +474,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/11.1-source-and-current:
     dependencies:
@@ -483,7 +483,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -495,7 +495,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/11.2-conductor-resistance:
     dependencies:
@@ -504,7 +504,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -516,7 +516,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/11.3-resistivity-experiment:
     dependencies:
@@ -525,7 +525,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -543,7 +543,7 @@ importers:
         version: 0.187.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/11.4-series-parallel-circuits:
     dependencies:
@@ -552,7 +552,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -564,7 +564,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/11.5-multimeter-experiment:
     dependencies:
@@ -573,7 +573,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -585,7 +585,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/12.1-energy-conversion-in-circuits:
     dependencies:
@@ -594,7 +594,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -606,7 +606,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/12.2-closed-circuit-ohm-law:
     dependencies:
@@ -615,7 +615,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -627,7 +627,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/12.3-emf-internal-resistance:
     dependencies:
@@ -636,7 +636,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -648,7 +648,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/12.4-energy-sustainability:
     dependencies:
@@ -657,7 +657,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -669,7 +669,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/13.1-magnetic-field-lines:
     dependencies:
@@ -678,7 +678,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -690,7 +690,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/13.2-magnetic-induction-flux:
     dependencies:
@@ -699,7 +699,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -711,7 +711,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/13.3-electromagnetic-induction-phenomenon:
     dependencies:
@@ -720,7 +720,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -732,7 +732,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/13.4-electromagnetic-wave:
     dependencies:
@@ -741,7 +741,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -753,7 +753,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/13.5-energy-quantization:
     dependencies:
@@ -762,7 +762,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -774,7 +774,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/2.1-speed-time-experiment:
     dependencies:
@@ -783,7 +783,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -795,7 +795,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/2.2-2.3-uniform-acceleration:
     dependencies:
@@ -804,7 +804,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -816,7 +816,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/2.4-free-fall:
     dependencies:
@@ -825,7 +825,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -837,7 +837,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/2.x-motion-exercises:
     dependencies:
@@ -846,7 +846,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -858,7 +858,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/3.1-gravity-elastic-force:
     dependencies:
@@ -867,7 +867,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -879,7 +879,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/3.2-friction:
     dependencies:
@@ -888,7 +888,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -900,7 +900,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/3.3-newtons-third-law:
     dependencies:
@@ -909,7 +909,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -921,7 +921,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/3.4-force-composition-decomposition:
     dependencies:
@@ -930,7 +930,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -942,7 +942,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/3.5-force-equilibrium:
     dependencies:
@@ -951,7 +951,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -963,7 +963,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/4.1-newtons-first-law:
     dependencies:
@@ -972,7 +972,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -984,7 +984,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/4.2-acceleration-force-mass:
     dependencies:
@@ -993,7 +993,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1005,7 +1005,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/4.3-newtons-second-law:
     dependencies:
@@ -1014,7 +1014,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1026,7 +1026,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/4.4-unit-system:
     dependencies:
@@ -1035,7 +1035,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1047,7 +1047,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/4.5-newton-laws-application:
     dependencies:
@@ -1056,7 +1056,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1068,7 +1068,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/4.6-weightlessness:
     dependencies:
@@ -1077,7 +1077,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1089,7 +1089,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/4.6-weightlessness-openclass:
     dependencies:
@@ -1098,7 +1098,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1110,7 +1110,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/5.1-curvilinear-motion:
     dependencies:
@@ -1119,7 +1119,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1131,7 +1131,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/5.2-composition-decomposition-of-motion:
     dependencies:
@@ -1140,7 +1140,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1152,7 +1152,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/5.3-projectile-motion-experiment:
     dependencies:
@@ -1161,7 +1161,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1173,7 +1173,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/5.4-projectile-motion:
     dependencies:
@@ -1182,7 +1182,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1194,7 +1194,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/6.1-circular-motion:
     dependencies:
@@ -1203,7 +1203,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1215,7 +1215,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/6.2-centripetal-force:
     dependencies:
@@ -1224,7 +1224,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1236,7 +1236,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/6.3-centripetal-acceleration:
     dependencies:
@@ -1245,7 +1245,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1257,7 +1257,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/6.4-circular-motion-in-life:
     dependencies:
@@ -1266,7 +1266,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1278,7 +1278,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/7.1-planetary-motion:
     dependencies:
@@ -1287,7 +1287,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1299,7 +1299,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/7.2-law-of-universal-gravitation:
     dependencies:
@@ -1308,7 +1308,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1320,7 +1320,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/7.3-achievements-of-gravitation:
     dependencies:
@@ -1329,7 +1329,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1341,7 +1341,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/7.4-space-travel:
     dependencies:
@@ -1350,7 +1350,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1362,7 +1362,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/7.5-relativity-spacetime:
     dependencies:
@@ -1371,7 +1371,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1383,7 +1383,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/8.1-work-power:
     dependencies:
@@ -1392,7 +1392,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1404,7 +1404,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/8.2-gravitational-potential-energy:
     dependencies:
@@ -1413,7 +1413,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1425,7 +1425,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/8.3-kinetic-energy-theorem:
     dependencies:
@@ -1434,7 +1434,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1446,7 +1446,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/8.4-conservation-of-mechanical-energy:
     dependencies:
@@ -1455,7 +1455,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1467,7 +1467,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/8.5-verify-mechanical-energy-experiment:
     dependencies:
@@ -1476,7 +1476,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1488,7 +1488,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/9.1-charges:
     dependencies:
@@ -1497,7 +1497,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1509,7 +1509,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/9.2-coulomb-law:
     dependencies:
@@ -1518,7 +1518,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1530,7 +1530,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/9.3-electric-field:
     dependencies:
@@ -1539,7 +1539,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1557,7 +1557,7 @@ importers:
         version: 0.187.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/9.4-electrostatic-prevention:
     dependencies:
@@ -1566,7 +1566,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1578,7 +1578,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-1.1-momentum:
     dependencies:
@@ -1587,7 +1587,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1599,7 +1599,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-1.2-impulse-momentum-theorem:
     dependencies:
@@ -1608,7 +1608,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1620,7 +1620,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-1.3-conservation-of-momentum:
     dependencies:
@@ -1629,7 +1629,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1641,7 +1641,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-1.4-experiment-momentum-conservation:
     dependencies:
@@ -1650,7 +1650,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1662,7 +1662,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-1.5-elastic-and-inelastic-collisions:
     dependencies:
@@ -1671,7 +1671,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1683,7 +1683,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-1.6-recoil-and-rocket:
     dependencies:
@@ -1692,7 +1692,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1704,7 +1704,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-2.1-simple-harmonic-motion:
     dependencies:
@@ -1713,7 +1713,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1725,7 +1725,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-2.2-describing-simple-harmonic-motion:
     dependencies:
@@ -1734,7 +1734,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1746,7 +1746,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-2.3-shm-restoring-force-and-energy:
     dependencies:
@@ -1755,7 +1755,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1767,7 +1767,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-2.4-simple-pendulum:
     dependencies:
@@ -1776,7 +1776,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1788,7 +1788,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-2.5-experiment-pendulum-g:
     dependencies:
@@ -1797,7 +1797,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1809,7 +1809,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-2.6-forced-vibration-and-resonance:
     dependencies:
@@ -1818,7 +1818,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1830,7 +1830,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-3.1-formation-of-waves:
     dependencies:
@@ -1839,7 +1839,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1851,7 +1851,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-3.2-describing-waves:
     dependencies:
@@ -1860,7 +1860,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1872,7 +1872,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-3.3-wave-reflection-refraction-diffraction:
     dependencies:
@@ -1881,7 +1881,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1893,7 +1893,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-3.4-wave-interference:
     dependencies:
@@ -1902,7 +1902,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1914,7 +1914,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-3.5-doppler-effect:
     dependencies:
@@ -1923,7 +1923,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1935,7 +1935,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-4.1-refraction-of-light:
     dependencies:
@@ -1944,7 +1944,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1956,7 +1956,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-4.2-total-internal-reflection:
     dependencies:
@@ -1965,7 +1965,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1977,7 +1977,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-4.3-light-interference:
     dependencies:
@@ -1986,7 +1986,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -1998,7 +1998,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-4.4-double-slit-experiment:
     dependencies:
@@ -2007,7 +2007,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2019,7 +2019,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-4.5-light-diffraction:
     dependencies:
@@ -2028,7 +2028,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2040,7 +2040,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o1-4.6-polarization-and-laser:
     dependencies:
@@ -2049,7 +2049,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2061,7 +2061,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-1.1-ampere-force:
     dependencies:
@@ -2070,7 +2070,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2082,7 +2082,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-1.2-lorentz-force:
     dependencies:
@@ -2091,7 +2091,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2109,7 +2109,7 @@ importers:
         version: 0.187.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-1.3-charged-particle-motion:
     dependencies:
@@ -2118,7 +2118,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2130,7 +2130,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-1.4-mass-spectrometer-cyclotron:
     dependencies:
@@ -2139,7 +2139,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2151,7 +2151,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-1.x-speed-matching:
     dependencies:
@@ -2160,7 +2160,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2172,7 +2172,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-2.1-lenz-law:
     dependencies:
@@ -2181,7 +2181,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2193,7 +2193,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-2.2-faraday-law:
     dependencies:
@@ -2202,7 +2202,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2214,7 +2214,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-2.3-eddy-current:
     dependencies:
@@ -2223,7 +2223,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2235,7 +2235,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-2.4-mutual-and-self-induction:
     dependencies:
@@ -2244,7 +2244,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2256,7 +2256,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-3.1-alternating-current:
     dependencies:
@@ -2265,7 +2265,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2277,7 +2277,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-3.2-describing-alternating-current:
     dependencies:
@@ -2286,7 +2286,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2298,7 +2298,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-3.3-transformer:
     dependencies:
@@ -2307,7 +2307,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2325,7 +2325,7 @@ importers:
         version: 0.187.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-3.4-power-transmission:
     dependencies:
@@ -2334,7 +2334,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2346,7 +2346,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-4.1-electromagnetic-oscillation:
     dependencies:
@@ -2355,7 +2355,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2367,7 +2367,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-4.2-electromagnetic-field-and-wave:
     dependencies:
@@ -2376,7 +2376,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2388,7 +2388,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-4.3-radio-wave-transmission-reception:
     dependencies:
@@ -2397,7 +2397,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2409,7 +2409,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-4.4-electromagnetic-spectrum:
     dependencies:
@@ -2418,7 +2418,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2430,7 +2430,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-5.1-sensor-introduction:
     dependencies:
@@ -2439,7 +2439,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2451,7 +2451,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-5.2-common-sensor-principles:
     dependencies:
@@ -2460,7 +2460,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2472,7 +2472,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o2-5.3-sensor-auto-control:
     dependencies:
@@ -2481,7 +2481,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2493,7 +2493,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-1.1-kinetic-theory-basics:
     dependencies:
@@ -2502,7 +2502,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2514,7 +2514,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-1.2-oil-film-experiment:
     dependencies:
@@ -2523,7 +2523,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2535,7 +2535,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-1.3-molecular-speed-distribution:
     dependencies:
@@ -2544,7 +2544,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2556,7 +2556,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-1.4-molecular-kinetic-and-potential-energy:
     dependencies:
@@ -2565,7 +2565,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2577,7 +2577,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-2.1-temperature-and-temperature-scale:
     dependencies:
@@ -2586,7 +2586,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2598,7 +2598,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-2.2-isothermal-process-of-gas:
     dependencies:
@@ -2607,7 +2607,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2619,7 +2619,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-2.3-isobaric-and-isochoric-processes:
     dependencies:
@@ -2628,7 +2628,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2640,7 +2640,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-2.4-solids:
     dependencies:
@@ -2649,7 +2649,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2661,7 +2661,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-2.5-liquids:
     dependencies:
@@ -2670,7 +2670,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2682,7 +2682,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-3.1-work-heat-and-internal-energy:
     dependencies:
@@ -2691,7 +2691,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2703,7 +2703,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-3.2-first-law-of-thermodynamics:
     dependencies:
@@ -2712,7 +2712,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2724,7 +2724,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-3.3-law-of-energy-conservation:
     dependencies:
@@ -2733,7 +2733,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2745,7 +2745,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-3.4-second-law-of-thermodynamics:
     dependencies:
@@ -2754,7 +2754,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2766,7 +2766,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-4.1-planck-blackbody-radiation:
     dependencies:
@@ -2775,7 +2775,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2787,7 +2787,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-4.2-photoelectric-effect:
     dependencies:
@@ -2796,7 +2796,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2808,7 +2808,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-4.3-nuclear-model-of-atom:
     dependencies:
@@ -2817,7 +2817,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2829,7 +2829,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-4.4-hydrogen-spectrum-and-bohr-model:
     dependencies:
@@ -2838,7 +2838,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2850,7 +2850,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-4.5-wave-particle-duality-and-quantum-mechanics:
     dependencies:
@@ -2859,7 +2859,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2871,7 +2871,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-5.1-composition-of-nucleus:
     dependencies:
@@ -2880,7 +2880,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2892,7 +2892,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-5.2-radioactive-decay:
     dependencies:
@@ -2901,7 +2901,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2913,7 +2913,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-5.3-nuclear-force-and-binding-energy:
     dependencies:
@@ -2922,7 +2922,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2934,7 +2934,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-5.4-nuclear-fission-and-fusion:
     dependencies:
@@ -2943,7 +2943,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2955,7 +2955,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   courses/o3-5.5-elementary-particles:
     dependencies:
@@ -2964,7 +2964,7 @@ importers:
         version: 1.2.3
       '@iconify/vue':
         specifier: 'catalog:'
-        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
+        version: 5.0.5(vue@3.5.47(typescript@6.0.3))
       '@slidev/cli':
         specifier: 'catalog:'
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@types/markdown-it@14.2.0)(@types/node@22.20.5)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(lightningcss@1.33.0)(markdown-it@14.3.3)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.33)(rolldown@1.3.3)(srvx@1.0.8)
@@ -2976,7 +2976,7 @@ importers:
         version: 0.25.0
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
   workspace/homepage:
     devDependencies:
@@ -2994,7 +2994,7 @@ importers:
         version: 0.19.1
       vue:
         specifier: 'catalog:'
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.47(typescript@6.0.3)
 
 packages:
 
@@ -4620,14 +4620,26 @@ packages:
   '@vue/compiler-core@3.5.46':
     resolution: {integrity: sha512-yb+N8/mgBcoeqCJPVyJI/D3OphLrSMXnB3ZQUNmRLU/1fsMW4bFfdJWNi9oIj7+EA3ULKKkP7b/VCpcYQYeiuQ==}
 
+  '@vue/compiler-core@3.5.47':
+    resolution: {integrity: sha512-xbUKXtPx9xM48gdpGatozxMydqwwCxwa3N3HRH2bsDwlwgwVPPAY5Of7Zjn9tRuf1bQi9IrNEUvfriA7xYALhA==}
+
   '@vue/compiler-dom@3.5.46':
     resolution: {integrity: sha512-Bj3lCSw3DQnDRDxw115XqdLDd0+18Nftlgd8OXSGG+ud74hxJIE17eYrM+VWgQrTMsvJbLh9Hzf2MkwAzru36Q==}
+
+  '@vue/compiler-dom@3.5.47':
+    resolution: {integrity: sha512-FSRyMXkIo+qfYNAUFpPipSvXzsbH7uQ2cIcNIk4/kpcSwoy2osIIrVyuPNG1vW6Anvf6kU8Oib+iYs2hBRoikA==}
 
   '@vue/compiler-sfc@3.5.46':
     resolution: {integrity: sha512-hjUvMxGh+QIgegwksfp6BRBYleE/a8veZHvTR6sa+o+bM4HU+WnrUZlhN0X+pDcsl8Lhwmbu72xPvLMk3XUwog==}
 
+  '@vue/compiler-sfc@3.5.47':
+    resolution: {integrity: sha512-T2DRi7JtfgcHcrs8Anx3nR04DXmNvyQ63H6zAWCgKSybqZJFlH+U1A6tMwapFrxJLZC7fklLDP8C9BxIuLnHLQ==}
+
   '@vue/compiler-ssr@3.5.46':
     resolution: {integrity: sha512-qebChL3aP0m1k+TlSf+fZWvOwAf3flBCi5o+n01ykR3DX4mTIWheFltmoiQ12+z66/4cGeXqbB2P7sPWkGhQNQ==}
+
+  '@vue/compiler-ssr@3.5.47':
+    resolution: {integrity: sha512-7Ck+2eIkftCCw/07GaGJhPoH5UB2GLmP4XQz5BjyVyuL0CEKw0WQvLVb0iTdhMsSdcvcWfKTC+/Tf/NJGOa27w==}
 
   '@vue/devtools-api@8.2.1':
     resolution: {integrity: sha512-6u4vXBlIBAC1wMplIZgpyPn7uh/s4Bf6F5bMzvLv+EdJ0aHs/+4B7Ygv864EStQSjRbsRzTko/kUG1A1IejQ3A==}
@@ -4644,17 +4656,23 @@ packages:
   '@vue/reactivity@3.5.46':
     resolution: {integrity: sha512-+FHtYTvGxgFoX3oRs7soz6JHizGv50Q26WJN6PWtXuTLXRfkfUpDUTRuoTA/kiZVVt8NMeMpsPQLh9h++ReUjQ==}
 
-  '@vue/runtime-core@3.5.46':
-    resolution: {integrity: sha512-eJUzKAUaHAmtnys/l9qduPzUnBrYMkmsCU7TN+vbSOSpm8kcETT7nacKxIO4MBej/XiOraVzq+lSeZv7o1//jQ==}
+  '@vue/reactivity@3.5.47':
+    resolution: {integrity: sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA==}
 
-  '@vue/runtime-dom@3.5.46':
-    resolution: {integrity: sha512-6L7lbBvXTYBFFjIt25a0pgdpmn3Ns8RqUnNVibRzF4bgyiWJvqOhKEV5MXYWKlCttZE3aGeJN8mveo+6IrIKXA==}
+  '@vue/runtime-core@3.5.47':
+    resolution: {integrity: sha512-hd5oji/0YlB14d4kLvma8nj9q0ltYuWLS9Oi7IBNdqhNTPNxzmMRi4iRfI6X7I6uf6a7GtD7PZYdGZb/9fvixw==}
 
-  '@vue/server-renderer@3.5.46':
-    resolution: {integrity: sha512-4mc0YWREc6OZ5pDCigvKPDzIUV+aciiH92yvyTS6xaHHxW/80rMceQQn11pYe7OEEBt2YQgYWR9zF8QF30GJUQ==}
+  '@vue/runtime-dom@3.5.47':
+    resolution: {integrity: sha512-uESQlsglAWF40lkSuO9Ymto+NCagWP1DbLpZpMvXNCV+AADqxuH5aaxJruy//Yuy0Vt2th/25PYcEawPl3YnBw==}
+
+  '@vue/server-renderer@3.5.47':
+    resolution: {integrity: sha512-WoHtOIi0msvWk85150TcCEWdKfeEcPO2wo8yQ0lWi1UWiNjiVWi+5ZKYhO4gHe4D5Nb0uBVBzZJOtJfS+JAstA==}
 
   '@vue/shared@3.5.46':
     resolution: {integrity: sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==}
+
+  '@vue/shared@3.5.47':
+    resolution: {integrity: sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==}
 
   '@vueuse/core@13.9.0':
     resolution: {integrity: sha512-ts3regBQyURfCE2BcytLqzm8+MmLlo5Ln/KLoxDVcsZ2gzIwVNnQpQOL/UKV8alUqjSZOlpFZcRNsLRqj+OzyA==}
@@ -6256,6 +6274,10 @@ packages:
     resolution: {integrity: sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==}
     engines: {node: '>=6.0.0'}
 
+  source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
+    engines: {node: '>=6.0.0'}
+
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
 
@@ -6735,8 +6757,8 @@ packages:
     peerDependencies:
       typescript: '>=5.0.0'
 
-  vue@3.5.46:
-    resolution: {integrity: sha512-0kW5CgfjMPBqmH158049SaE1muufp+K/ZyrwvSEwrwYky6QB7zL2y8kXfruneKb9O12eh0xAJL6CVSpzb9o0Kg==}
+  vue@3.5.47:
+    resolution: {integrity: sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w==}
     peerDependencies:
       typescript: '*'
     peerDependenciesMeta:
@@ -7128,10 +7150,10 @@ snapshots:
       '@iconify/types': 2.0.0
       import-meta-resolve: 4.2.0
 
-  '@iconify/vue@5.0.5(vue@3.5.46(typescript@6.0.3))':
+  '@iconify/vue@5.0.5(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@iconify/types': 2.0.0
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
 
   '@inquirer/ansi@2.1.1': {}
 
@@ -7710,13 +7732,13 @@ snapshots:
     dependencies:
       '@shikijs/types': 4.6.0
 
-  '@shikijs/magic-move@4.6.0(shiki@4.6.0)(vue@3.5.46(typescript@6.0.3))':
+  '@shikijs/magic-move@4.6.0(shiki@4.6.0)(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       diff-match-patch-es: 2.0.1
       ohash: 2.0.12
     optionalDependencies:
       shiki: 4.6.0
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
 
   '@shikijs/markdown-it@4.6.0':
     dependencies:
@@ -7756,7 +7778,7 @@ snapshots:
   '@shikijs/vitepress-twoslash@4.6.0(@nuxt/kit@3.21.11)(typescript@6.0.3)':
     dependencies:
       '@shikijs/twoslash': 4.6.0(typescript@6.0.3)
-      floating-vue: 5.4.0(@nuxt/kit@3.21.11)(vue@3.5.46(typescript@6.0.3))
+      floating-vue: 5.4.0(@nuxt/kit@3.21.11)(vue@3.5.47(typescript@6.0.3))
       lz-string-es: 1.0.0
       magic-string: 1.4.5
       markdown-it: 15.0.3
@@ -7767,7 +7789,7 @@ snapshots:
       shiki: 4.6.0
       twoslash: 0.3.9(typescript@6.0.3)
       twoslash-vue: 0.3.9(typescript@6.0.3)
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
     transitivePeerDependencies:
       - '@nuxt/kit'
       - supports-color
@@ -7786,7 +7808,7 @@ snapshots:
       '@lillallol/outline-pdf': 4.0.0
       '@modelcontextprotocol/node': 2.1.2(@modelcontextprotocol/server@2.4.0)
       '@modelcontextprotocol/server': 2.4.0
-      '@shikijs/magic-move': 4.6.0(shiki@4.6.0)(vue@3.5.46(typescript@6.0.3))
+      '@shikijs/magic-move': 4.6.0(shiki@4.6.0)(vue@3.5.47(typescript@6.0.3))
       '@shikijs/markdown-it': 4.6.0
       '@shikijs/twoslash': 4.6.0(typescript@6.0.3)
       '@shikijs/vitepress-twoslash': 4.6.0(@nuxt/kit@3.21.11)(typescript@6.0.3)
@@ -7795,8 +7817,8 @@ snapshots:
       '@slidev/types': 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(rolldown@1.3.3)(srvx@1.0.8)(typescript@6.0.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       '@unocss/extractor-mdc': 66.13.0
       '@unocss/reset': 66.13.0
-      '@vitejs/plugin-vue': 6.0.11(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
-      '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      '@vitejs/plugin-vue': 6.0.11(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       ansis: 4.5.0
       chokidar: 6.0.0
       cli-progress: 3.12.0
@@ -7834,7 +7856,7 @@ snapshots:
       unhead: 3.5.2(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       unocss: 66.13.0(@oxc-project/types@0.159.0)(cac@7.1.1)(rolldown@1.3.3)(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       unplugin-icons: 24.0.0(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
-      unplugin-vue-components: 32.1.0(@nuxt/kit@3.21.11)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      unplugin-vue-components: 32.1.0(@nuxt/kit@3.21.11)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       unplugin-vue-markdown: 32.1.1(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       untun: 0.2.2
       uqr: 0.1.3
@@ -7843,9 +7865,9 @@ snapshots:
       vite-plugin-inspect: 12.1.0(@nuxt/kit@3.21.11)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       vite-plugin-remote-assets: 2.1.0(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       vite-plugin-static-copy: 4.1.1(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
-      vite-plugin-vue-server-ref: 1.0.0(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      vite-plugin-vue-server-ref: 1.0.0(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       vitefu: 1.1.4(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
       yaml: 2.9.1
       yargs: 18.2.0
       zod: 4.6.7
@@ -7908,26 +7930,26 @@ snapshots:
       '@iconify-json/ph': 1.2.2
       '@iconify-json/svg-spinners': 1.2.4
       '@shikijs/engine-javascript': 4.6.0
-      '@shikijs/magic-move': 4.6.0(shiki@4.6.0)(vue@3.5.46(typescript@6.0.3))
+      '@shikijs/magic-move': 4.6.0(shiki@4.6.0)(vue@3.5.47(typescript@6.0.3))
       '@shikijs/monaco': 4.6.0
       '@shikijs/vitepress-twoslash': 4.6.0(@nuxt/kit@3.21.11)(typescript@6.0.3)
       '@slidev/parser': 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(rolldown@1.3.3)(srvx@1.0.8)(typescript@6.0.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       '@slidev/rough-notation': 0.1.0
       '@slidev/types': 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(rolldown@1.3.3)(srvx@1.0.8)(typescript@6.0.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       '@typescript/ata': 0.9.8(typescript@6.0.3)
-      '@unhead/vue': 3.5.2(@oxc-project/types@0.159.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(lightningcss@1.33.0)(oxc-parser@0.153.0)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      '@unhead/vue': 3.5.2(@oxc-project/types@0.159.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(lightningcss@1.33.0)(oxc-parser@0.153.0)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       '@unocss/extractor-mdc': 66.13.0
       '@unocss/preset-mini': 66.13.0
       '@unocss/reset': 66.13.0
       '@vue/reactivity': 3.5.46
-      '@vueuse/core': 15.1.0(vue@3.5.46(typescript@6.0.3))
-      '@vueuse/math': 15.1.0(vue@3.5.46(typescript@6.0.3))
-      '@vueuse/motion': 3.0.3(vue@3.5.46(typescript@6.0.3))
+      '@vueuse/core': 15.1.0(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/math': 15.1.0(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/motion': 3.0.3(vue@3.5.47(typescript@6.0.3))
       ansis: 4.5.0
       drauu: 1.0.0
       file-saver: 2.0.5
       fitty: 2.4.2
-      floating-vue: 5.4.0(@nuxt/kit@3.21.11)(vue@3.5.46(typescript@6.0.3))
+      floating-vue: 5.4.0(@nuxt/kit@3.21.11)(vue@3.5.47(typescript@6.0.3))
       fuse.js: 7.5.0
       katex: 0.19.1
       lz-string: 1.5.0
@@ -7940,8 +7962,8 @@ snapshots:
       shiki: 4.6.0
       typescript: 6.0.3
       unocss: 66.13.0(@oxc-project/types@0.159.0)(cac@7.1.1)(rolldown@1.3.3)(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
-      vue: 3.5.46(typescript@6.0.3)
-      vue-router: 5.5.1(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      vue: 3.5.47(typescript@6.0.3)
+      vue-router: 5.5.1(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       yaml: 2.9.1
     transitivePeerDependencies:
       - '@devframes/agentic'
@@ -7990,26 +8012,26 @@ snapshots:
       '@iconify-json/ph': 1.2.2
       '@iconify-json/svg-spinners': 1.2.4
       '@shikijs/engine-javascript': 4.6.0
-      '@shikijs/magic-move': 4.6.0(shiki@4.6.0)(vue@3.5.46(typescript@6.0.3))
+      '@shikijs/magic-move': 4.6.0(shiki@4.6.0)(vue@3.5.47(typescript@6.0.3))
       '@shikijs/monaco': 4.6.0
       '@shikijs/vitepress-twoslash': 4.6.0(@nuxt/kit@3.21.11)(typescript@6.0.3)
       '@slidev/parser': 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(rolldown@1.3.3)(srvx@1.0.8)(typescript@6.0.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       '@slidev/rough-notation': 0.1.0
       '@slidev/types': 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.159.0)(@vue/compiler-sfc@3.5.46)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(rolldown@1.3.3)(srvx@1.0.8)(typescript@6.0.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       '@typescript/ata': 0.9.8(typescript@6.0.3)
-      '@unhead/vue': 3.5.2(@oxc-project/types@0.159.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(lightningcss@1.33.0)(oxc-parser@0.153.0)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      '@unhead/vue': 3.5.2(@oxc-project/types@0.159.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(lightningcss@1.33.0)(oxc-parser@0.153.0)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       '@unocss/extractor-mdc': 66.13.0
       '@unocss/preset-mini': 66.13.0
       '@unocss/reset': 66.13.0
       '@vue/reactivity': 3.5.46
-      '@vueuse/core': 15.1.0(vue@3.5.46(typescript@6.0.3))
-      '@vueuse/math': 15.1.0(vue@3.5.46(typescript@6.0.3))
-      '@vueuse/motion': 3.0.3(vue@3.5.46(typescript@6.0.3))
+      '@vueuse/core': 15.1.0(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/math': 15.1.0(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/motion': 3.0.3(vue@3.5.47(typescript@6.0.3))
       ansis: 4.5.0
       drauu: 1.0.0
       file-saver: 2.0.5
       fitty: 2.4.2
-      floating-vue: 5.4.0(@nuxt/kit@3.21.11)(vue@3.5.46(typescript@6.0.3))
+      floating-vue: 5.4.0(@nuxt/kit@3.21.11)(vue@3.5.47(typescript@6.0.3))
       fuse.js: 7.5.0
       katex: 0.19.1
       lz-string: 1.5.0
@@ -8022,8 +8044,8 @@ snapshots:
       shiki: 4.6.0
       typescript: 6.0.3
       unocss: 66.13.0(@oxc-project/types@0.159.0)(cac@7.1.1)(rolldown@1.3.3)(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
-      vue: 3.5.46(typescript@6.0.3)
-      vue-router: 5.5.1(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      vue: 3.5.47(typescript@6.0.3)
+      vue-router: 5.5.1(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       yaml: 2.9.1
     transitivePeerDependencies:
       - '@devframes/agentic'
@@ -8118,8 +8140,8 @@ snapshots:
     dependencies:
       '@antfu/utils': 9.3.0
       '@shikijs/markdown-it': 4.6.0
-      '@vitejs/plugin-vue': 6.0.11(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
-      '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      '@vitejs/plugin-vue': 6.0.11(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       katex: 0.19.1
       mermaid: 12.3.0
       monaco-editor: 0.57.0
@@ -8130,9 +8152,9 @@ snapshots:
       vite-plugin-inspect: 12.1.0(@nuxt/kit@3.21.11)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       vite-plugin-remote-assets: 2.1.0(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       vite-plugin-static-copy: 4.1.1(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
-      vite-plugin-vue-server-ref: 1.0.0(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
-      vue: 3.5.46(typescript@6.0.3)
-      vue-router: 5.5.1(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+      vite-plugin-vue-server-ref: 1.0.0(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      vue: 3.5.47(typescript@6.0.3)
+      vue-router: 5.5.1(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
     transitivePeerDependencies:
       - '@devframes/agentic'
       - '@farmfe/core'
@@ -8376,13 +8398,13 @@ snapshots:
       - rollup
       - unloader
 
-  '@unhead/vue@3.5.2(@oxc-project/types@0.159.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(lightningcss@1.33.0)(oxc-parser@0.153.0)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))':
+  '@unhead/vue@3.5.2(@oxc-project/types@0.159.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(lightningcss@1.33.0)(oxc-parser@0.153.0)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@unhead/bundler': 3.5.2(@oxc-project/types@0.159.0)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(lightningcss@1.33.0)(oxc-parser@0.153.0)(rolldown@1.3.3)(unhead@3.5.2(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       hookable: 6.1.2
       unhead: 3.5.2(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       unplugin: 3.7.0(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
     optionalDependencies:
       vite: 8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -8598,7 +8620,7 @@ snapshots:
       - ocache
       - srvx
 
-  '@vitejs/plugin-vue-jsx@5.1.6(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))':
+  '@vitejs/plugin-vue-jsx@5.1.6(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@babel/core': 7.29.13
       '@babel/plugin-syntax-typescript': 7.29.7(@babel/core@7.29.13)
@@ -8606,15 +8628,15 @@ snapshots:
       '@rolldown/pluginutils': 1.1.1
       '@vue/babel-plugin-jsx': 2.0.1(@babel/core@7.29.13)
       vite: 8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
 
-  '@vitejs/plugin-vue@6.0.11(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))':
+  '@vitejs/plugin-vue@6.0.11(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
 
   '@volar/language-core@2.4.30':
     dependencies:
@@ -8640,7 +8662,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@vue-macros/common@3.1.4(vue@3.5.46(typescript@6.0.3))':
+  '@vue-macros/common@3.1.4(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@vue/compiler-sfc': 3.5.46
       ast-kit: 2.2.0
@@ -8648,7 +8670,7 @@ snapshots:
       magic-string-ast: 1.0.3
       unplugin-utils: 0.3.2
     optionalDependencies:
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
 
   '@vue/babel-helper-vue-transform-on@2.0.1': {}
 
@@ -8687,10 +8709,23 @@ snapshots:
       estree-walker: 2.0.2
       source-map-js: 1.2.4
 
+  '@vue/compiler-core@3.5.47':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@vue/shared': 3.5.47
+      entities: 7.0.1
+      estree-walker: 2.0.2
+      source-map-js: 1.3.0
+
   '@vue/compiler-dom@3.5.46':
     dependencies:
       '@vue/compiler-core': 3.5.46
       '@vue/shared': 3.5.46
+
+  '@vue/compiler-dom@3.5.47':
+    dependencies:
+      '@vue/compiler-core': 3.5.47
+      '@vue/shared': 3.5.47
 
   '@vue/compiler-sfc@3.5.46':
     dependencies:
@@ -8704,10 +8739,27 @@ snapshots:
       postcss: 8.5.33
       source-map-js: 1.2.4
 
+  '@vue/compiler-sfc@3.5.47':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@vue/compiler-core': 3.5.47
+      '@vue/compiler-dom': 3.5.47
+      '@vue/compiler-ssr': 3.5.47
+      '@vue/shared': 3.5.47
+      estree-walker: 2.0.2
+      magic-string: 0.30.21
+      postcss: 8.5.33
+      source-map-js: 1.3.0
+
   '@vue/compiler-ssr@3.5.46':
     dependencies:
       '@vue/compiler-dom': 3.5.46
       '@vue/shared': 3.5.46
+
+  '@vue/compiler-ssr@3.5.47':
+    dependencies:
+      '@vue/compiler-dom': 3.5.47
+      '@vue/shared': 3.5.47
 
   '@vue/devtools-api@8.2.1':
     dependencies:
@@ -8736,70 +8788,76 @@ snapshots:
     dependencies:
       '@vue/shared': 3.5.46
 
-  '@vue/runtime-core@3.5.46':
+  '@vue/reactivity@3.5.47':
     dependencies:
-      '@vue/reactivity': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/shared': 3.5.47
 
-  '@vue/runtime-dom@3.5.46':
+  '@vue/runtime-core@3.5.47':
     dependencies:
-      '@vue/reactivity': 3.5.46
-      '@vue/runtime-core': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/reactivity': 3.5.47
+      '@vue/shared': 3.5.47
+
+  '@vue/runtime-dom@3.5.47':
+    dependencies:
+      '@vue/reactivity': 3.5.47
+      '@vue/runtime-core': 3.5.47
+      '@vue/shared': 3.5.47
       csstype: 3.2.4
 
-  '@vue/server-renderer@3.5.46':
+  '@vue/server-renderer@3.5.47':
     dependencies:
-      '@vue/compiler-ssr': 3.5.46
-      '@vue/runtime-dom': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/compiler-ssr': 3.5.47
+      '@vue/runtime-dom': 3.5.47
+      '@vue/shared': 3.5.47
 
   '@vue/shared@3.5.46': {}
 
-  '@vueuse/core@13.9.0(vue@3.5.46(typescript@6.0.3))':
+  '@vue/shared@3.5.47': {}
+
+  '@vueuse/core@13.9.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@types/web-bluetooth': 0.0.21
       '@vueuse/metadata': 13.9.0
-      '@vueuse/shared': 13.9.0(vue@3.5.46(typescript@6.0.3))
-      vue: 3.5.46(typescript@6.0.3)
+      '@vueuse/shared': 13.9.0(vue@3.5.47(typescript@6.0.3))
+      vue: 3.5.47(typescript@6.0.3)
 
-  '@vueuse/core@15.1.0(vue@3.5.46(typescript@6.0.3))':
+  '@vueuse/core@15.1.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@types/web-bluetooth': 0.0.22
       '@vueuse/metadata': 15.1.0
-      '@vueuse/shared': 15.1.0(vue@3.5.46(typescript@6.0.3))
-      vue: 3.5.46(typescript@6.0.3)
+      '@vueuse/shared': 15.1.0(vue@3.5.47(typescript@6.0.3))
+      vue: 3.5.47(typescript@6.0.3)
 
-  '@vueuse/math@15.1.0(vue@3.5.46(typescript@6.0.3))':
+  '@vueuse/math@15.1.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@vueuse/shared': 15.1.0(vue@3.5.46(typescript@6.0.3))
-      vue: 3.5.46(typescript@6.0.3)
+      '@vueuse/shared': 15.1.0(vue@3.5.47(typescript@6.0.3))
+      vue: 3.5.47(typescript@6.0.3)
 
   '@vueuse/metadata@13.9.0': {}
 
   '@vueuse/metadata@15.1.0': {}
 
-  '@vueuse/motion@3.0.3(vue@3.5.46(typescript@6.0.3))':
+  '@vueuse/motion@3.0.3(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@vueuse/core': 13.9.0(vue@3.5.46(typescript@6.0.3))
-      '@vueuse/shared': 13.9.0(vue@3.5.46(typescript@6.0.3))
+      '@vueuse/core': 13.9.0(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/shared': 13.9.0(vue@3.5.47(typescript@6.0.3))
       defu: 6.1.7
       framesync: 6.1.2
       popmotion: 11.0.5
       style-value-types: 5.1.2
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
     optionalDependencies:
       '@nuxt/kit': 3.21.11
     transitivePeerDependencies:
       - magicast
 
-  '@vueuse/shared@13.9.0(vue@3.5.46(typescript@6.0.3))':
+  '@vueuse/shared@13.9.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
 
-  '@vueuse/shared@15.1.0(vue@3.5.46(typescript@6.0.3))':
+  '@vueuse/shared@15.1.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
 
   acorn@8.19.0: {}
 
@@ -9380,10 +9438,10 @@ snapshots:
 
   fitty@2.4.2: {}
 
-  floating-vue@5.4.0(@nuxt/kit@3.21.11)(vue@3.5.46(typescript@6.0.3)):
+  floating-vue@5.4.0(@nuxt/kit@3.21.11)(vue@3.5.47(typescript@6.0.3)):
     dependencies:
       '@floating-ui/dom': 1.8.0
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
     optionalDependencies:
       '@nuxt/kit': 3.21.11
 
@@ -10503,6 +10561,8 @@ snapshots:
 
   source-map-js@1.2.4: {}
 
+  source-map-js@1.3.0: {}
+
   space-separated-tokens@2.0.2: {}
 
   sprintf-js@1.0.3: {}
@@ -10819,7 +10879,7 @@ snapshots:
       pathe: 2.0.3
       picomatch: 4.0.7
 
-  unplugin-vue-components@32.1.0(@nuxt/kit@3.21.11)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3)):
+  unplugin-vue-components@32.1.0(@nuxt/kit@3.21.11)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)):
     dependencies:
       chokidar: 5.0.0
       local-pkg: 1.2.1
@@ -10830,7 +10890,7 @@ snapshots:
       tinyglobby: 0.2.17
       unplugin: 3.7.0(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       unplugin-utils: 0.3.2
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
     optionalDependencies:
       '@nuxt/kit': 3.21.11
     transitivePeerDependencies:
@@ -10961,14 +11021,14 @@ snapshots:
       tinyglobby: 0.2.17
       vite: 8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
 
-  vite-plugin-vue-server-ref@1.0.0(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3)):
+  vite-plugin-vue-server-ref@1.0.0(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)):
     dependencies:
       debug: 4.4.3
       klona: 2.0.6
       mlly: 1.8.2
       ufo: 1.6.4
       vite: 8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
 
@@ -11002,9 +11062,9 @@ snapshots:
 
   vscode-uri@3.2.0: {}
 
-  vue-router@5.5.1(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3)):
+  vue-router@5.5.1(@vue/compiler-sfc@3.5.46)(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)):
     dependencies:
-      '@vue-macros/common': 3.1.4(vue@3.5.46(typescript@6.0.3))
+      '@vue-macros/common': 3.1.4(vue@3.5.47(typescript@6.0.3))
       '@vue/devtools-api': 8.2.1
       ast-walker-scope: 0.10.0
       chokidar: 6.0.0
@@ -11020,7 +11080,7 @@ snapshots:
       tinyglobby: 0.2.17
       unplugin: 3.7.0(rolldown@1.3.3)(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))
       unplugin-utils: 0.3.2
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.47(typescript@6.0.3)
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.46
       vite: 8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
@@ -11041,13 +11101,13 @@ snapshots:
       '@vue/language-core': 3.3.14
       typescript: 6.0.3
 
-  vue@3.5.46(typescript@6.0.3):
+  vue@3.5.47(typescript@6.0.3):
     dependencies:
-      '@vue/compiler-dom': 3.5.46
-      '@vue/compiler-sfc': 3.5.46
-      '@vue/runtime-dom': 3.5.46
-      '@vue/server-renderer': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/compiler-dom': 3.5.47
+      '@vue/compiler-sfc': 3.5.47
+      '@vue/runtime-dom': 3.5.47
+      '@vue/server-renderer': 3.5.47
+      '@vue/shared': 3.5.47
     optionalDependencies:
       typescript: 6.0.3
 
