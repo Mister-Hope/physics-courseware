@@ -90,8 +90,8 @@ const displayTeacher = computed(() => lessonParams.teacher || teacher);
 <!--
   封面布局（共享 addon，所有课件共用；不要再在 slides.md 里手写封面 HTML）：
   - 由 addon 的 layouts/ 目录自动注册，headmatter 里写 `layout: course-cover`；
-  - 章节行、课题名、授课信息都在这里渲染，底部固定一行 14px 的「原创：东北育才学校 张伯望」＋ GitHub 图标
-    （图标点击在浏览器新标签页打开项目仓库）；
+  - 章节行、课题名、授课信息都在这里渲染，底部固定一行 14px 的「原创：东北育才学校 张伯望」＋ 可点的 GitHub 图标
+    （点击在浏览器新标签页打开项目仓库，图标本身就是项目地址的入口，不在封面上铺开写地址）；
   - 装饰 SVG 走默认插槽（课件里直接写 `<CoverXxxSvg />`），定位与样式沿用 .cover-decoration；
   - 样式在 workspace/shared/styles/common.css，课件自己的 style.css 仍可覆盖 .cover-title / .cover-decoration。
 -->

@@ -54,15 +54,59 @@ body {
 }
 
 #app {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 3rem 2rem;
+  padding: 2rem 2rem 3rem;
 }
 
-/* ── Hero ── */
-.hero {
-  padding: 1.5rem 0 2rem;
-  text-align: center;
+/* ── 顶部：第一行标题 + 搜索，第二行授权说明 + 上课入口 ── */
+.site-head {
+  display: flex;
+  gap: 1.25rem;
+  align-items: stretch;
+
+  padding: 1.5rem 0 1.25rem;
+}
+
+/* 左栏：标题行 + 协议长条；右栏整块留给「我要上课」 */
+.head-left {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.1rem;
+
+  min-width: 0;
+}
+
+.head-top {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+  justify-content: flex-start;
+
+  min-width: 0;
+}
+
+/* 标题 + 作者小字（页脚太靠下，没人会滚到底，所以署名片头也要有） */
+.head-title {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.7rem;
+  align-items: baseline;
+
+  min-width: 0;
+}
+
+.hero-by {
+  color: #cbd5e1;
+
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
+  opacity: 0.95;
 }
 
 .hero-title {
@@ -75,61 +119,88 @@ body {
   background-clip: text;
 
   font-weight: 700;
-  font-size: 2rem;
+  font-size: 1.9rem;
   letter-spacing: -0.02em;
+  text-align: left;
 
   -webkit-text-fill-color: transparent;
 }
 
-/* ── 授权说明条（上半部分常显，详情看 /license/） ── */
+/* ── 授权说明条（左侧小卡，详情看 /license/） ── */
 .license-band {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.65rem;
   align-items: center;
 
-  margin-bottom: 1.25rem;
-  padding: 0.85rem 1.15rem;
+  min-width: 0;
+  padding: 0.85rem 1.1rem;
   border: 1px solid rgb(226 168 70 / 16%);
   border-radius: var(--radius-lg);
 
   background: linear-gradient(
-    120deg,
-    rgb(226 168 70 / 8%) 0%,
-    rgb(30 41 59 / 45%) 45%,
+    140deg,
+    rgb(226 168 70 / 9%) 0%,
+    rgb(30 41 59 / 45%) 60%,
     rgb(59 130 246 / 8%) 100%
   );
 
   backdrop-filter: blur(12px);
+
+  color: inherit;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.license-band:hover {
+  border-color: rgb(226 168 70 / 36%);
 }
 
 .license-band-icon {
   display: inline-flex;
   flex-shrink: 0;
+
   color: var(--c-accent);
+}
+
+.license-band-title {
+  flex-shrink: 0;
+
+  color: var(--c-accent);
+
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .license-band-text {
-  flex: 1;
-  color: var(--c-text-dim);
-  font-size: 0.8rem;
-  line-height: 1.7;
-}
+  min-width: 0;
+  overflow: hidden;
 
-.license-band-text b {
-  color: var(--c-accent);
-  font-weight: 600;
+  color: var(--c-text-dim);
+
+  font-size: 0.74rem;
+  line-height: 1.7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .license-band-more {
   display: inline-flex;
   flex-shrink: 0;
-  gap: 0.3rem;
+  gap: 0.25rem;
   align-items: center;
 
   color: var(--c-accent);
 
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
   text-decoration: none;
   white-space: nowrap;
 
@@ -139,15 +210,17 @@ body {
 }
 
 .license-band-more:hover {
-  gap: 0.5rem;
+  gap: 0.45rem;
   opacity: 0.85;
 }
 
 /* ── 搜索 ── */
 .search {
   display: flex;
-  justify-content: center;
-  padding: 0 0 1.25rem;
+  flex: 0 1 16rem;
+  justify-content: flex-end;
+
+  min-width: 12rem;
 }
 
 .search-box {
@@ -284,33 +357,41 @@ body {
   display: none;
 }
 
-/* ── 列表统计 ── */
-.list-meta {
-  padding: 0 0 0.75rem;
+/* ── 工具栏：分类页签 + 课件数，同一行 ── */
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
 
+  padding: 0 0 0.9rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.list-meta {
   color: var(--c-text-dim);
 
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   letter-spacing: 0.02em;
-  text-align: center;
+  white-space: nowrap;
 
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 /* ── Tabs ── */
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
+  gap: 0.45rem;
+  justify-content: flex-start;
 
-  padding: 0 0 1.25rem;
+  padding: 0;
 }
 
 .tab {
   display: inline-block;
 
-  padding: 0.45rem 1.1rem;
+  padding: 0.36rem 0.95rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
 
@@ -318,7 +399,7 @@ body {
   color: var(--c-text-dim);
 
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-family: inherit;
   line-height: normal;
   text-decoration: none;
@@ -343,12 +424,92 @@ body {
   color: var(--c-accent);
 }
 
-/* ── Course Grid ── */
+/* ── 课件列表：按分册 / 章分组 ── */
+.course-list {
+  display: flex;
+  flex-direction: column;
+
+  padding-bottom: 3rem;
+}
+
+.chapter-group {
+  padding-top: 1.35rem;
+}
+
+.book-head,
+.chapter-head {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.book-head {
+  margin-top: 1.6rem;
+  color: var(--c-text);
+
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.book-head a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.book-head a:hover {
+  color: var(--c-accent);
+}
+
+.book-meta {
+  color: var(--c-text-dim);
+
+  font-weight: 400;
+  font-size: 0.74rem;
+}
+
+.chapter-head {
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.chapter-no {
+  color: var(--c-accent);
+
+  font-size: 0.92rem;
+  font-family: Georgia, "Times New Roman", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.chapter-title {
+  color: var(--c-text);
+
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.chapter-count {
+  margin-left: auto;
+  color: var(--c-text-dim);
+
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
 .course-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1.25rem;
-  padding: 1rem 0 3rem;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 0.85rem;
+}
+
+/* 公式类片段：v-t、F=ma 这类在无衬线字体里字形难看，改用衬线斜体 */
+.math-term {
+  font-family: "Times New Roman", "STIX Two Text", "Cambria Math", "Latin Modern Math", serif;
+  font-style: italic;
+  letter-spacing: 0.02em;
 }
 
 /* ── Course Card ── */
@@ -357,11 +518,11 @@ body {
 
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.3rem;
 
-  padding: 1.5rem;
+  padding: 1rem 1.05rem 0.8rem;
   border: 1px solid var(--c-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
 
   background: var(--c-surface);
   color: inherit;
@@ -388,38 +549,47 @@ body {
 
 .card-chapter {
   position: absolute;
-  top: 1rem;
-  right: 1.25rem;
+  top: 0.85rem;
+  right: 1rem;
 
   color: var(--c-text-dim);
 
-  font-size: 0.95rem;
+  font-size: 0.78rem;
   font-family: Georgia, "Times New Roman", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
   letter-spacing: 0.04em;
 }
 
 .card-title {
-  padding-right: 4rem;
+  padding-right: 3.2rem;
 
   color: var(--c-text);
 
   font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.3;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  min-height: 2.7em;
 }
 
 .card-desc {
-  flex: 1;
+  display: -webkit-box;
+  overflow: hidden;
+
   color: var(--c-text-dim);
-  font-size: 0.85rem;
-  line-height: 1.65;
+
+  font-size: 0.78rem;
+  line-height: 1.6;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .card-footer {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.4rem;
   align-items: center;
 
+  margin-top: auto;
+  padding-top: 0.55rem;
   padding-top: 0.5rem;
   border-top: 1px solid var(--c-border);
 }
@@ -436,14 +606,14 @@ body {
 .tag {
   display: inline-block;
 
-  padding: 0.2rem 0.6rem;
+  padding: 0.14rem 0.5rem;
   border-radius: 999px;
 
   background: rgb(59 130 246 / 12%);
   color: var(--c-accent-2);
 
   font-weight: 500;
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   letter-spacing: 0.02em;
 }
 
@@ -594,18 +764,12 @@ body {
   opacity: 1;
 }
 
+/* 用 CC 的官方标记形状（simple-icons，CC0）代替文字「CC」 */
 .footer-badge-cc {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
 
-  width: 1.55rem;
-  height: 1.55rem;
-  border: 1px solid currentcolor;
-  border-radius: 999px;
-
-  font-weight: 700;
-  font-size: 0.55rem;
-  letter-spacing: 0.02em;
+  color: inherit;
 }
 
 .footer-link {
@@ -625,10 +789,6 @@ body {
 }
 
 /* ── 我要上课 ── */
-.teach-entry {
-  padding-top: 1.75rem;
-  text-align: center;
-}
 
 /* display:flex 会覆盖 [hidden] 的 UA 样式，必须显式补回（否则弹窗常驻全屏挡点击） */
 .teach-backdrop[hidden],
@@ -638,19 +798,26 @@ body {
 }
 
 .teach-btn {
-  padding: 0.7rem 2.2rem;
-  border: 1px solid var(--c-border-glow);
-  border-radius: 999px;
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
 
-  background: linear-gradient(135deg, rgb(226 168 70 / 18%) 0%, rgb(59 130 246 / 12%) 100%);
-  color: var(--c-accent);
+  min-width: 20rem;
+  padding: 1rem 2.4rem;
+  border: 1px solid rgb(226 168 70 / 45%);
+  border-radius: var(--radius-lg);
 
-  font-weight: 600;
-  font-size: 1rem;
+  background: linear-gradient(135deg, var(--c-accent) 0%, #d4952f 100%);
+  color: #0b1020;
+
+  font-weight: 700;
+  font-size: 1.95rem;
   font-family: inherit;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 
-  backdrop-filter: blur(12px);
   cursor: pointer;
 
   transition:
@@ -659,12 +826,11 @@ body {
     background 0.2s ease;
 }
 
+/* hover 只加光晕，不做上下浮动（浮动会让文字跟着抖） */
 .teach-btn:hover {
-  background: rgb(226 168 70 / 22%);
   box-shadow:
-    0 6px 24px rgb(226 168 70 / 25%),
-    0 0 0 1px rgb(226 168 70 / 35%);
-  transform: translateY(-2px);
+    0 8px 26px rgb(226 168 70 / 32%),
+    0 0 0 1px rgb(226 168 70 / 55%);
 }
 
 /* ── 弹窗 ── */
@@ -980,6 +1146,10 @@ body {
 }
 
 .teach-btn-primary {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+
   padding: 0.7rem 2.4rem;
   border: none;
   border-radius: 999px;
@@ -1004,41 +1174,230 @@ body {
   transform: translateY(-2px);
 }
 
+/* ── 弹窗里的课件选择器：分册 chips + 章节 + 搜索 + 列表 ── */
+.teach-picker {
+  gap: 0.55rem;
+}
+
+.teach-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.teach-chip {
+  padding: 0.3rem 0.72rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--c-text-dim);
+
+  font-size: 0.78rem;
+  font-family: inherit;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.teach-chip:hover {
+  border-color: rgb(226 168 70 / 40%);
+  color: var(--c-text);
+}
+
+.teach-chip.is-active {
+  border-color: rgb(226 168 70 / 55%);
+
+  background: rgb(226 168 70 / 14%);
+  color: var(--c-accent);
+}
+
+.teach-filter-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.teach-filter-row .teach-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.teach-filter-row .teach-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.teach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  overflow-y: auto;
+  max-height: 13.5rem;
+  padding: 0.3rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+
+  background: rgb(2 6 23 / 35%);
+}
+
+.teach-item {
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+
+  padding: 0.42rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+
+  background: transparent;
+  color: var(--c-text);
+
+  font-family: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.teach-item:hover {
+  background: rgb(30 41 59 / 60%);
+}
+
+.teach-item.is-active {
+  border-color: rgb(226 168 70 / 45%);
+
+  background: rgb(226 168 70 / 12%);
+  color: var(--c-accent);
+}
+
+.teach-item-chapter {
+  flex-shrink: 0;
+
+  color: var(--c-text-dim);
+
+  font-size: 0.7rem;
+  font-family: Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+}
+
+.teach-item.is-active .teach-item-chapter {
+  color: var(--c-accent);
+}
+
+.teach-item-title {
+  min-width: 0;
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.teach-empty {
+  padding: 0.8rem 0.6rem;
+
+  color: var(--c-text-dim);
+
+  font-size: 0.8rem;
+  text-align: center;
+}
+
 /* ── Responsive ── */
-@media (width <= 768px) {
-  #app {
-    padding: 2rem 1rem;
-  }
-
+@media (width <= 1180px) {
   .hero-title {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
   }
 
-  .license-band {
-    flex-wrap: wrap;
-    align-items: flex-start;
+  .teach-btn {
+    min-width: 15rem;
+    padding: 0.95rem 2rem;
+    font-size: 1.6rem;
   }
 
+  /* 左栏变窄后，协议长条允许文字换行，避免整句被截成省略号 */
   .license-band-text {
-    flex-basis: calc(100% - 2.5rem);
-    font-size: 0.76rem;
+    white-space: normal;
+  }
+}
+
+/* 1024px 以下双栏头部放不下：改回单列，按钮通栏 */
+@media (width <= 1024px) {
+  #app {
+    padding: 1.25rem 1rem 2rem;
   }
 
-  .license-band-more {
-    margin-left: 2.25rem;
+  .site-head {
+    flex-direction: column;
+    gap: 0.9rem;
+
+    padding: 0.5rem 0 1rem;
+  }
+
+  .head-left {
+    gap: 0.9rem;
+  }
+
+  .head-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  /* 窄屏标题独占一行，作者小字排在标题下方 */
+  .head-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .search {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    width: 100%;
   }
 
   .search-box {
     width: 100%;
   }
 
+  .hero-title {
+    font-size: 1.6rem;
+  }
+
+  .license-band {
+    flex-wrap: wrap;
+  }
+
+  .license-band-text {
+    white-space: normal;
+  }
+
+  .teach-btn {
+    width: 100%;
+    min-width: 0;
+
+    padding: 0.8rem 1.6rem;
+
+    font-size: 1.28rem;
+  }
+}
+
+@media (width <= 768px) {
+  /* 手机上没有物理键盘，「/」快捷键提示只会挤占输入框 */
+  .search-kbd {
+    display: none;
+  }
+
   .search-input {
     font-size: 0.85rem;
   }
 
-  /* 手机上没有物理键盘，「/」快捷键提示只会挤占输入框 */
-  .search-kbd {
-    display: none;
+  .search {
+    max-width: none;
   }
 
   .footer-badges {
@@ -1046,9 +1405,20 @@ body {
     justify-content: center;
   }
 
-  /* 栅格最小列宽 340px，窄屏必须降成单列，否则 360px 及以下手机横向溢出 */
+  /* 栅格最小列宽 285px，窄屏必须降成单列，否则 360px 及以下手机横向溢出 */
   .course-grid {
     grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .chapter-count,
+  .book-meta {
+    margin-left: 0;
   }
 }
 

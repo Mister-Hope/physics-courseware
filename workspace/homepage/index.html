@@ -9,88 +9,107 @@
   </head>
   <body>
     <div id="app">
-      <header class="hero">
-        <h1 class="hero-title">高中物理人教版课件</h1>
-        <div class="teach-entry">
-          <button class="teach-btn" id="teach-btn" type="button">我要上课</button>
+      <header class="site-head">
+        <div class="head-left">
+          <div class="head-top">
+            <div class="head-title">
+              <h1 class="hero-title">高中物理人教版课件</h1>
+              <span class="hero-by">by 东北育才物理张伯望</span>
+            </div>
+            <div class="search" role="search">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                </span>
+                <input
+                  class="search-input"
+                  id="course-search"
+                  type="search"
+                  placeholder="搜索课件名称或关键词"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="60"
+                  aria-label="搜索课件标题或标签"
+                />
+                <kbd class="search-kbd" aria-hidden="true">/</kbd>
+                <button
+                  class="search-clear"
+                  id="search-clear"
+                  type="button"
+                  title="清除搜索"
+                  aria-label="清除搜索"
+                  hidden
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <a class="license-band" href="/license/" aria-label="授权协议 CC BY-NC-SA 4.0，查看详情">
+            <span class="license-band-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3 4.5 6v5.2c0 4.4 3.1 8.1 7.5 9.8 4.4-1.7 7.5-5.4 7.5-9.8V6L12 3Z" />
+                <path d="m8.7 12 2.2 2.2 4.4-4.4" />
+              </svg>
+            </span>
+            <span class="license-band-title">CC BY-NC-SA 4.0</span>
+            <span class="license-band-text"
+              >保留首页原创署名与 GitHub 入口，不得商用，改编须同协议开源</span
+            >
+            <span class="license-band-more">
+              协议详情
+              <svg
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h15" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </span>
+          </a>
         </div>
+
+        <button class="teach-btn" id="teach-btn" type="button">
+          <span>我要上课</span>
+        </button>
       </header>
 
-      <!-- 授权说明条：上半部分常显，详情见 /license/（协议详情页） -->
-      <section class="license-band" aria-label="授权协议">
-        <span class="license-band-icon" aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 3 4.5 6v5.2c0 4.4 3.1 8.1 7.5 9.8 4.4-1.7 7.5-5.4 7.5-9.8V6L12 3Z" />
-            <path d="m8.7 12 2.2 2.2 4.4-4.4" />
-          </svg>
-        </span>
-        <p class="license-band-text">
-          本项目（含全部课件、组件与素材）采用
-          <b>CC BY-NC-SA 4.0</b
-          >（署名—非商业性使用—相同方式共享）协议开放：可自由用于课堂教学与改编，须保留署名、不得商用，改编后须以同一协议公开完整源文件。
-        </p>
-        <a class="license-band-more" href="/license/">
-          协议详情
-          <span aria-hidden="true">→</span>
-        </a>
-      </section>
-
-      <div class="search" role="search">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-          </span>
-          <input
-            class="search-input"
-            id="course-search"
-            type="search"
-            placeholder="搜索课件标题或标签，如：电容"
-            autocomplete="off"
-            spellcheck="false"
-            maxlength="60"
-            aria-label="搜索课件标题或标签"
-          />
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          <button
-            class="search-clear"
-            id="search-clear"
-            type="button"
-            title="清除搜索"
-            aria-label="清除搜索"
-            hidden
-          >
-            ×
-          </button>
-        </div>
+      <div class="toolbar">
+        <nav class="tabs" id="tabs">
+          <!-- 动态渲染 -->
+        </nav>
+        <p class="list-meta" id="result-meta" aria-live="polite"></p>
       </div>
 
-      <nav class="tabs" id="tabs">
-        <!-- 动态渲染 -->
-      </nav>
-
-      <p class="list-meta" id="result-meta" aria-live="polite"></p>
-
-      <main class="course-grid" id="course-grid">
+      <main class="course-list" id="course-list">
         <!-- 动态渲染 -->
       </main>
 
@@ -100,7 +119,19 @@
         >
         <div class="footer-badges">
           <a class="footer-badge" href="/license/" title="授权协议：CC BY-NC-SA 4.0">
-            <span class="footer-badge-cc" aria-hidden="true">CC</span>
+            <span class="footer-badge-cc" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M11.983 0c-3.292 0-6.19 1.217-8.428 3.485C1.25 5.819 0 8.844 0 12c0 3.189 1.217 6.148 3.522 8.45C5.827 22.75 8.822 24 11.983 24c3.16 0 6.222-1.25 8.593-3.583C22.815 18.214 24 15.287 24 12c0-3.255-1.186-6.214-3.458-8.483C18.238 1.217 15.275 0 11.983 0zm.033 2.17c2.7 0 5.103 1.02 6.98 2.893 1.843 1.841 2.83 4.274 2.83 6.937 0 2.696-.954 5.063-2.798 6.872-1.943 1.906-4.444 2.926-7.012 2.926-2.601 0-5.038-1.019-6.914-2.893-1.877-1.875-2.93-4.34-2.93-6.905 0-2.597 1.053-5.063 2.93-6.97 1.844-1.874 4.214-2.86 6.914-2.86zM8.68 8.278C6.723 8.278 5.165 9.66 5.165 12c0 2.38 1.465 3.722 3.581 3.722 1.358 0 2.516-.744 3.155-1.874l-1.491-.758c-.333.798-.839 1.037-1.478 1.037-1.105 0-1.61-.917-1.61-2.126 0-1.21.426-2.127 1.61-2.127.32 0 .96.173 1.332.97l1.597-.838c-.68-1.236-1.837-1.728-3.181-1.728zm6.932 0c-1.957 0-3.514 1.382-3.514 3.722 0 2.38 1.464 3.722 3.58 3.722 1.359 0 2.516-.744 3.155-1.874l-1.49-.758c-.333.798-.84 1.037-1.478 1.037-1.105 0-1.611-.917-1.611-2.126 0-1.21.426-2.127 1.61-2.127.32 0 .96.173 1.332.97l1.597-.838c-.68-1.236-1.837-1.728-3.181-1.728z"
+                />
+              </svg>
+            </span>
             <span>BY-NC-SA 4.0</span>
           </a>
           <a
@@ -178,10 +209,37 @@
               </div>
             </fieldset>
 
-            <label class="teach-field">
-              <span class="teach-label">选择课件</span>
-              <select class="teach-input teach-select" id="teach-course"></select>
-            </label>
+            <div class="teach-field teach-picker">
+              <span class="teach-label" id="teach-course-label">选择课件</span>
+              <div
+                class="teach-chips"
+                id="teach-books"
+                role="group"
+                aria-labelledby="teach-course-label"
+              ></div>
+              <div class="teach-filter-row">
+                <select
+                  class="teach-input teach-select"
+                  id="teach-chapter"
+                  aria-label="按章节筛选"
+                ></select>
+                <input
+                  class="teach-input teach-search"
+                  id="teach-course-search"
+                  type="search"
+                  placeholder="搜索标题或标签"
+                  autocomplete="off"
+                  aria-label="搜索课件标题或标签"
+                />
+              </div>
+              <div
+                class="teach-list"
+                id="teach-course-list"
+                role="listbox"
+                aria-labelledby="teach-course-label"
+              ></div>
+              <input type="hidden" id="teach-course" />
+            </div>
 
             <div class="teach-field teach-field-row">
               <span class="teach-label">起始页</span>
@@ -212,7 +270,23 @@
             </div>
 
             <div class="teach-actions">
-              <button class="teach-btn-primary" id="teach-go" type="submit">去上课 →</button>
+              <button class="teach-btn-primary" id="teach-go" type="submit">
+                <span>去上课</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h15" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </button>
             </div>
           </form>
         </div>

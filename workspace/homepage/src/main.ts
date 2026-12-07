@@ -1,10 +1,12 @@
 import "./style.css";
 import { coursePages } from "virtual:course-pages";
 
+import { chapterNoOf } from "./course-groups";
 import { textbooks } from "./courses.config";
-import type { CourseMeta } from "./courses.config";
+import type { CourseMeta, TextbookGroup } from "./courses.config";
 import { escapeHtml, highlight, searchCourses } from "./search";
 import type { SearchHit } from "./search";
+import { createCoursePicker } from "./teach-picker";
 
 /* ---------- 状态 ---------- */
 
@@ -46,6 +48,23 @@ const LOGO_MAX_BYTES = 1.5 * 1024 * 1024;
 /* ---------- 渲染 ---------- */
 
 /**
+ * 描述 / 标签里的公式片段：`v-t`、`F=ma`、`R=ρl/S` 这类。
+ *
+ * 无衬线中文字体里这些字母字形难看，统一包成衬线斜体（`.math-term`）。
+ */
+const MATH_TERM =
+  /(?<!\w-)(?:[A-Za-z][\w]{0,3}\s*=\s*[A-Za-z0-9()+√²³·/×−–\u0370-\u03FF°]*[A-Za-z0-9)]|[A-Za-z](?:[–—-][A-Za-z])+)(?!\w-)/gu;
+
+/**
+ * 转义文本，再把公式片段包进 `<em class="math-term">`。
+ *
+ * @param text 原始文本
+ * @returns 可直接插入 HTML 的字符串
+ */
+const renderMathText = (text: string): string =>
+  escapeHtml(text).replaceAll(MATH_TERM, (term) => `<em class="math-term">${term}</em>`);
+
+/**
  * 渲染一张课件卡片。
  *
  * @param course 课件元数据
@@ -59,7 +78,7 @@ const renderCourseCard = (course: CourseMeta, hit?: SearchHit): string => {
       const ranges = hit?.tagRanges.get(tag);
 
       return `<span class="tag${ranges ? " tag-match" : ""}">${
-        ranges ? highlight(tag, ranges) : escapeHtml(tag)
+        ranges ? highlight(tag, ranges) : renderMathText(tag)
       }</span>`;
     })
     .join("");
@@ -68,7 +87,7 @@ const renderCourseCard = (course: CourseMeta, hit?: SearchHit): string => {
   return `<a class="course-card" href="/${course.slug}/" target="_blank">
       <div class="card-chapter">${escapeHtml(course.chapter)}</div>
       <h3 class="card-title">${title}</h3>
-      <p class="card-desc">${escapeHtml(course.description)}</p>
+      <p class="card-desc">${renderMathText(course.description)}</p>
       <div class="card-footer">
         ${book}
         <div class="card-tags">
@@ -115,35 +134,104 @@ const renderMeta = (): void => {
     ? (group?.courses.length ?? 0)
     : textbooks.reduce((sum, item) => sum + item.courses.length, 0);
 
-  meta.textContent = group ? `${group.name} · 共 ${total} 门课件` : `共 ${total} 门课件`;
+  meta.textContent = group
+    ? `${group.name} · 共 ${total} 门课件`
+    : `${textbooks.length} 个分册 · 共 ${total} 门课件`;
+};
+
+/**
+ * 一组卡片（分组视图与搜索结果共用同一套栅格）。
+ *
+ * @param courses 课件列表
+ * @returns 卡片栅格 HTML
+ */
+const renderCards = (courses: CourseMeta[]): string =>
+  `<div class="course-grid">${courses.map((course) => renderCourseCard(course)).join("")}</div>`;
+
+/**
+ * 一章的标题行 + 该章课件卡片。
+ *
+ * @param label 左侧标签（「第 1 章」/「其他」）
+ * @param title 章名
+ * @param courses 该章课件
+ * @returns 分组 HTML
+ */
+const renderChapter = (label: string, title: string, courses: CourseMeta[]): string =>
+  `<section class="chapter-group">
+        <div class="chapter-head">
+          <span class="chapter-no">${escapeHtml(label)}</span>
+          <h2 class="chapter-title">${escapeHtml(title)}</h2>
+          <span class="chapter-count">${courses.length} 门</span>
+        </div>
+        ${renderCards(courses)}
+      </section>`;
+
+/**
+ * 渲染一个分册：按 `chapters` 的章序分组，章号对不上的归入「其他」。
+ *
+ * @param group 分册
+ * @param options 选项
+ * @param options.showBookHead 是否显示分册大标题（「全部」视图显示，单个分册视图不显示）
+ * @returns 分组 HTML
+ */
+const renderBook = (group: TextbookGroup, options: { showBookHead: boolean }): string => {
+  const chapters = group.chapters ?? [];
+  const buckets = new Map<number, CourseMeta[]>();
+  const rest: CourseMeta[] = [];
+
+  for (const course of group.courses) {
+    const no = course.chapterNo ?? chapterNoOf(course.chapter);
+
+    if (no == null || !chapters.some((chapter) => chapter.no === no)) {
+      rest.push(course);
+      continue;
+    }
+
+    buckets.set(no, [...(buckets.get(no) ?? []), course]);
+  }
+
+  const sections = chapters
+    .filter((chapter) => (buckets.get(chapter.no)?.length ?? 0) > 0)
+    .map((chapter) =>
+      renderChapter(`第 ${chapter.no} 章`, chapter.title, buckets.get(chapter.no) ?? []),
+    );
+
+  if (rest.length > 0) sections.push(renderChapter("其他", "习题课与扩展", rest));
+
+  const bookHead = options.showBookHead
+    ? `<h2 class="book-head">
+          <a href="${bookHref(group.slug)}">${escapeHtml(group.name)}</a>
+          <span class="book-meta">${group.courses.length} 门</span>
+        </h2>`
+    : "";
+
+  return `<div class="book-group">${bookHead}${sections.join("")}</div>`;
 };
 
 const renderContent = (): void => {
-  const grid = document.querySelector("#course-grid");
-  if (!grid) return;
+  const list = document.querySelector("#course-list");
+  if (!list) return;
 
-  grid.classList.add("is-flat");
-
-  // 搜索态：全部分册一起搜，结果按相关度排序（卡片上带分册角标）
+  // 搜索态：全部分册一起搜，结果按相关度排序（卡片上带分册角标），不再分组
   if (searchQuery) {
     const hits = searchCourses(searchQuery, textbooks)?.hits ?? [];
 
-    grid.innerHTML =
+    list.innerHTML =
       hits.length === 0
-        ? renderSearchEmpty()
-        : hits.map((hit) => renderCourseCard(hit.course, hit)).join("");
+        ? `<div class="course-grid">${renderSearchEmpty()}</div>`
+        : `<div class="course-grid">${hits.map((hit) => renderCourseCard(hit.course, hit)).join("")}</div>`;
     renderMeta();
     return;
   }
 
-  const allCourses = activeSlug
-    ? textbooks.filter((g) => g.slug === activeSlug).flatMap((g) => g.courses)
-    : textbooks.flatMap((g) => g.courses);
+  const groups = (
+    activeSlug ? textbooks.filter((group) => group.slug === activeSlug) : textbooks
+  ).filter((group) => group.courses.length > 0);
 
-  grid.innerHTML =
-    allCourses.length === 0
-      ? '<div class="group-empty">暂无课件</div>'
-      : allCourses.map((course) => renderCourseCard(course)).join("");
+  list.innerHTML =
+    groups.length === 0
+      ? `<div class="course-grid"><div class="group-empty">暂无课件</div></div>`
+      : groups.map((group) => renderBook(group, { showBookHead: activeSlug === "" })).join("");
   renderMeta();
 };
 
@@ -224,7 +312,11 @@ const teach = {
   backdrop: query("#teach-backdrop") as HTMLDivElement,
   form: query("#teach-form") as HTMLFormElement,
   name: query("#teach-name") as HTMLInputElement,
-  course: query("#teach-course") as HTMLSelectElement,
+  course: query("#teach-course") as HTMLInputElement,
+  books: query("#teach-books"),
+  chapter: query("#teach-chapter") as HTMLSelectElement,
+  courseSearch: query("#teach-course-search") as HTMLInputElement,
+  list: query("#teach-course-list"),
   page: query("#teach-page") as HTMLInputElement,
   pageHint: query("#teach-page-hint"),
   logoCustom: query("#teach-logo-custom") as HTMLDivElement,
@@ -262,26 +354,6 @@ const syncPageHint = (): void => {
   teach.page.max = String(total);
   teach.page.min = "1";
   clampPage();
-};
-
-/** 下拉列表按分册分组 */
-const renderCourseSelect = (): void => {
-  const groups = textbooks.filter((g) => g.courses.length > 0);
-  const flat = groups.flatMap((g) => g.courses);
-
-  teach.course.innerHTML = groups
-    .map(
-      (group) =>
-        `<optgroup label="${group.name}">${group.courses
-          .map(
-            (course) =>
-              `<option value="${course.slug}"${course.slug === flat[0]?.slug ? " selected" : ""}>${course.chapter} ${course.title}</option>`,
-          )
-          .join("")}</optgroup>`,
-    )
-    .join("");
-
-  syncPageHint();
 };
 
 /**
@@ -416,10 +488,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 teach.name.addEventListener("input", updateLink);
-teach.course.addEventListener("change", () => {
-  syncPageHint();
-  updateLink();
-});
 teach.page.addEventListener("input", () => {
   clampPage();
   updateLink();
@@ -580,7 +648,7 @@ const bindSearch = (): void => {
 
   search.clear.addEventListener("click", clearSearch);
   // 空态是动态渲染的，用事件委托接「清除搜索」
-  document.querySelector("#course-grid")?.addEventListener("click", (event) => {
+  document.querySelector("#course-list")?.addEventListener("click", (event) => {
     if ((event.target as Element | null)?.closest(".search-empty-clear")) {
       event.preventDefault();
       clearSearch();
@@ -612,7 +680,21 @@ globalThis.addEventListener("popstate", () => {
 const yearEl = document.querySelector("#footer-year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-renderCourseSelect();
+const coursePicker = createCoursePicker(
+  {
+    books: teach.books,
+    chapter: teach.chapter,
+    search: teach.courseSearch,
+    list: teach.list,
+    course: teach.course,
+  },
+  () => {
+    syncPageHint();
+    updateLink();
+  },
+);
+
+coursePicker.render();
 bindTabs();
 bindSearch();
 setActiveSlug(activeSlug);
