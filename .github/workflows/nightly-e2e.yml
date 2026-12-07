@@ -18,7 +18,11 @@ jobs:
   e2e-full:
     name: E2E full
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # 全量 128 门课件 × 平均约 107s ÷ 并发 3 ≈ 73 分钟**只是已跑完课件的时长**，
+    # 尾部还会同时挂着 3 门（o2-1.2-lorentz-force 单门就 452s），启动/编译开销另算。
+    # 2026-11-25 起每天都被 75 分钟上限取消（日志：跑到 122/126 门时被 kill），
+    # 而取消会盖掉真实失败（o3-5.5 溢出的 ✗ 被埋在 cancelled 里）——放宽到 120 分钟。
+    timeout-minutes: 120
     env:
       # 每门课件一个 Slidev dev server + 一个 Chromium：4 门并发会把 4 vCPU 的 runner 挤满，
       # 导航/编译慢 3 倍（2026-11 就因此出过 `gotoSlideStep` 假超时），降到 3 门换稳定性。
