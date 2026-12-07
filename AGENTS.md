@@ -47,7 +47,8 @@
 workspace/                 ← 工程代码
   homepage/src/courses.config.ts ← 薄壳：读根目录 courses.json 并导出类型（新增课件不用改它）
   shared/                      ← 共享 addon（顶栏/底栏组件、layouts/（base-flex、course-cover）、styles/、logo）
-courses.json                   ← **课件注册表正本**（按分册组织；带 $schema，编辑器可自动补全）
+courses.json                   ← **课件注册表正本**（按分册组织，公开课等专题课件单独成组；带 $schema，编辑器可自动补全）
+  ↳ 写 chapters 的分组＝教材分册（首页按章分组）；不写 chapters 的分组＝专题（如公开课分类），首页直接平铺卡片
 courses.schema.json            ← 注册表的 JSON Schema（字段说明 / 必填 / 分册 slug 枚举）
 resources/textbooks/           ← 人教版教材 Markdown（必修 1–13 章齐全；选必待录入）
   init-slidev-courseware/      ← 给"不懂代码的老教师"的独立课件生成工具（平行工具，不读本仓库资源）

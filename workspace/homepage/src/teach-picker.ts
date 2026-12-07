@@ -97,6 +97,15 @@ const renderChapters = (ui: PickerElements, state: PickerState): void => {
     return;
   }
 
+  // 专题分组（如公开课）没有章目录：只保留「全部章节」，别再给一个「其他」筛选项
+  if ((group.chapters ?? []).length === 0) {
+    ui.chapter.disabled = true;
+    ui.chapter.innerHTML = `<option value="all">全部章节</option>`;
+    state.chapter = "all";
+
+    return;
+  }
+
   ui.chapter.disabled = false;
 
   const chapters = (group.chapters ?? []).map((item) => {

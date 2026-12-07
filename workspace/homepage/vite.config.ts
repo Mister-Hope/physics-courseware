@@ -28,9 +28,9 @@ const coursePagesPlugin = (): Plugin => ({
 });
 
 /**
- * 分册 slug 列表（与根目录 courses.json 一致，首页 Tab 路径用）。
+ * 分册 / 专题分组 slug 列表（与根目录 courses.json 一致，首页 Tab 路径用）。
  *
- * @returns 6 个分册的 slug
+ * @returns 各分组的 slug（顺序即 Tab 顺序）
  */
 const readBookSlugs = (): string[] => {
   const file = readFileSync(fileURLToPath(new URL("../../courses.json", import.meta.url)), "utf8");

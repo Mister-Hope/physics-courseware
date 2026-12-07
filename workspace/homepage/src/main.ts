@@ -123,7 +123,7 @@ const renderMeta = (): void => {
     // 无结果由列表里的空态说明，统计行让位（免得同一句话说两遍）
     meta.hidden = hits.length === 0;
     meta.textContent =
-      hits.length > 0 ? `找到 ${hits.length} 门课件 · 来自 ${bookCount} 个分册` : "";
+      hits.length > 0 ? `找到 ${hits.length} 门课件 · 来自 ${bookCount} 个分组` : "";
     return;
   }
 
@@ -134,9 +134,15 @@ const renderMeta = (): void => {
     ? (group?.courses.length ?? 0)
     : textbooks.reduce((sum, item) => sum + item.courses.length, 0);
 
+  // 「全部」视图里专题分组（公开课）不是分册，按名字列出来，别把分组数说成分册数
+  const bookGroupCount = textbooks.filter((item) => (item.chapters ?? []).length > 0).length;
+  const specialNames = textbooks
+    .filter((item) => (item.chapters ?? []).length === 0)
+    .map((item) => item.name);
+
   meta.textContent = group
     ? `${group.name} · 共 ${total} 门课件`
-    : `${textbooks.length} 个分册 · 共 ${total} 门课件`;
+    : `${bookGroupCount} 个分册${specialNames.map((name) => ` + ${name}`).join("")} · 共 ${total} 门课件`;
 };
 
 /**
@@ -167,15 +173,27 @@ const renderChapter = (label: string, title: string, courses: CourseMeta[]): str
       </section>`;
 
 /**
- * 渲染一个分册：按 `chapters` 的章序分组，章号对不上的归入「其他」。
+ * 渲染一个分组：按 `chapters` 的章序分组，章号对不上的归入「其他」；没有章目录的专题分组（如公开课）直接平铺卡片。
  *
- * @param group 分册
+ * @param group 分组
  * @param options 选项
- * @param options.showBookHead 是否显示分册大标题（「全部」视图显示，单个分册视图不显示）
+ * @param options.showBookHead 是否显示分组大标题（「全部」视图显示，单个分组视图不显示）
  * @returns 分组 HTML
  */
 const renderBook = (group: TextbookGroup, options: { showBookHead: boolean }): string => {
   const chapters = group.chapters ?? [];
+
+  const bookHead = options.showBookHead
+    ? `<h2 class="book-head">
+          <a href="${bookHref(group.slug)}">${escapeHtml(group.name)}</a>
+          <span class="book-meta">${group.courses.length} 门</span>
+        </h2>`
+    : "";
+
+  // 专题分组没有章目录：卡片平铺，不套「其他 / 习题课与扩展」这个小节
+  if (chapters.length === 0)
+    return `<div class="book-group">${bookHead}${renderCards(group.courses)}</div>`;
+
   const buckets = new Map<number, CourseMeta[]>();
   const rest: CourseMeta[] = [];
 
@@ -197,13 +215,6 @@ const renderBook = (group: TextbookGroup, options: { showBookHead: boolean }): s
     );
 
   if (rest.length > 0) sections.push(renderChapter("其他", "习题课与扩展", rest));
-
-  const bookHead = options.showBookHead
-    ? `<h2 class="book-head">
-          <a href="${bookHref(group.slug)}">${escapeHtml(group.name)}</a>
-          <span class="book-meta">${group.courses.length} 门</span>
-        </h2>`
-    : "";
 
   return `<div class="book-group">${bookHead}${sections.join("")}</div>`;
 };

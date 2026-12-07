@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "课件注册表（courses.json）",
-  "description": "高中物理交互式课件的唯一数据源：按人教版教材分册组织。新增一门课只需在对应分册的 courses 数组里加一项，不必修改任何 TS 文件（pnpm create:course --textbook <分册> 会自动登记）。",
+  "description": "高中物理交互式课件的唯一数据源：按人教版教材分册组织，公开课等专题课件单独成组。新增一门课只需在对应分组的 courses 数组里加一项，不必修改任何 TS 文件（pnpm create:course --textbook <分组> 会自动登记）。",
   "type": "object",
   "required": ["textbooks"],
   "additionalProperties": false,
@@ -13,14 +13,14 @@
     },
     "textbooks": {
       "type": "array",
-      "description": "教材分册列表。顺序即首页 Tab 顺序与「我要上课」下拉的分组顺序；暂无课件的分册也要保留（courses 为空数组）。",
+      "description": "分册 / 专题分组列表。顺序即首页 Tab 顺序与「我要上课」下拉的分组顺序；暂无课件也要保留（courses 为空数组）。教材分册必须写 chapters，公开课这类专题组不写 chapters（首页直接把卡片平铺出来）。",
       "items": { "$ref": "#/$defs/textbookGroup" }
     }
   },
   "$defs": {
     "textbookGroup": {
       "type": "object",
-      "description": "一个教材分册（如「必修第一册」）及其课件列表。",
+      "description": "一个教材分册（如「必修第一册」）或一个专题分组（如「公开课」）及其课件列表。",
       "required": ["name", "shortName", "slug", "courses"],
       "additionalProperties": false,
       "properties": {
@@ -37,18 +37,18 @@
           "examples": ["必修1"]
         },
         "slug": {
-          "enum": ["bx1", "bx2", "bx3", "xx1", "xx2", "xx3"],
-          "description": "分册 slug，也是首页 Tab 的 data-slug 与 pnpm create:course --textbook 的取值：必修 bx1/bx2/bx3，选择性必修 xx1/xx2/xx3。",
-          "examples": ["bx1", "xx2"]
+          "enum": ["bx1", "bx2", "bx3", "xx1", "xx2", "xx3", "openclass"],
+          "description": "分册 / 专题分组 slug，也是首页 Tab 的 data-slug 与 pnpm create:course --textbook 的取值：必修 bx1/bx2/bx3，选择性必修 xx1/xx2/xx3，公开课 openclass。",
+          "examples": ["bx1", "xx2", "openclass"]
         },
         "courses": {
           "type": "array",
-          "description": "该分册下的课件列表。顺序即首页卡片顺序（选修册按各自登记顺序展示）。",
+          "description": "该分组下的课件列表。顺序即首页卡片顺序（选修册按各自登记顺序展示）。",
           "items": { "$ref": "#/$defs/course" }
         },
         "chapters": {
           "type": "array",
-          "description": "该分册的章目录（章号 + 章名），供首页按章分组用。章的先后即首页分组顺序；课件里 chapter 以「§章号.」开头就归入对应章，匹配不上的（如「数学扩展」「第二章习题课」）归入「其他」。新增分册或补录章节时一起登记。",
+          "description": "该分册的章目录（章号 + 章名），供首页按章分组用。章的先后即首页分组顺序；课件里 chapter 以「§章号.」开头就归入对应章，匹配不上的（如「数学扩展」「第二章习题课」）归入「其他」。新增分册或补录章节时一起登记；专题分组（如公开课）不写这个字段，首页直接平铺卡片、不再分章。",
           "items": {
             "type": "object",
             "required": ["no", "title"],

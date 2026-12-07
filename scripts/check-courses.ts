@@ -28,12 +28,14 @@ const REGISTRY_NAME = "courses.json";
 // 注册表首行的 `$schema`：编辑器据此自动补全 / 校验
 const SCHEMA_REF = "./courses.schema.json";
 const ROOT_KEYS = ["$schema", "textbooks"];
-const TEXTBOOK_KEYS = ["name", "shortName", "slug", "courses", "chapters"];
+const TEXTBOOK_KEYS = ["name", "shortName", "slug", "courses"];
+// 可选字段：公开课这类专题分组不写 chapters（首页直接平铺卡片，不分章）
+const TEXTBOOK_OPTIONAL_KEYS = ["chapters"];
 const COURSE_KEYS = ["slug", "title", "chapter", "description", "tags"];
 // 可选字段：chapterNo 用于把「数学扩展」这类非小节课件归到某章
 const COURSE_OPTIONAL_KEYS = ["chapterNo"];
-// 分册 slug：与 courses.schema.json 的 enum 保持一致（新增分册要两边一起改）
-const TEXTBOOK_SLUGS = ["bx1", "bx2", "bx3", "xx1", "xx2", "xx3"];
+// 分册 / 专题分组 slug：与 courses.schema.json 的 enum 保持一致（新增分组要两边一起改）
+const TEXTBOOK_SLUGS = ["bx1", "bx2", "bx3", "xx1", "xx2", "xx3", "openclass"];
 // 课件 slug 的形状：章节前缀 + 英文名（3.5-force-equilibrium / 1.x-vectors / o2-1.2-lorentz-force）
 const SLUG_PATTERN = /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/u;
 // 描述的建议长度：现有少量历史条目更长，故只警告不报错
@@ -246,7 +248,7 @@ const checkCourse = (course: unknown, where: string, seenSlugs: Map<string, stri
 // 校验分册的章目录（首页按章分组用）：章号唯一、章名非空；课件章号对不上目录时提示一句
 const checkChapters = (chapters: unknown, courses: unknown, where: string): void => {
   if (!Array.isArray(chapters)) {
-    errors.push(`${where}.chapters 必须是数组（不分组时整个字段可以不写）`);
+    errors.push(`${where}.chapters 必须是数组（专题分组不分章时整个字段不写）`);
 
     return;
   }
@@ -292,7 +294,7 @@ const checkChapters = (chapters: unknown, courses: unknown, where: string): void
   }
 };
 
-// 校验一个分册，返回它登记了几门课件
+// 校验一个分册 / 专题分组，返回它登记了几门课件
 const checkTextbook = (
   textbook: unknown,
   where: string,
@@ -305,7 +307,7 @@ const checkTextbook = (
     return 0;
   }
 
-  checkKeys(textbook, TEXTBOOK_KEYS, where);
+  checkKeys(textbook, TEXTBOOK_KEYS, where, TEXTBOOK_OPTIONAL_KEYS);
 
   const { slug, courses } = textbook;
 
@@ -327,7 +329,8 @@ const checkTextbook = (
       checkCourse(course, `${where}.courses[${index}]`, seenCourseSlugs);
     });
 
-    checkChapters(textbook.chapters, courses, where);
+    // chapters 可选：公开课这类专题分组不写（首页直接平铺卡片，不分章）
+    if ("chapters" in textbook) checkChapters(textbook.chapters, courses, where);
 
     return courses.length;
   }
@@ -375,7 +378,7 @@ const report = (textbooks: unknown): void => {
   for (const warning of warnings) console.warn(`⚠️  ${warning}`);
 
   console.log(
-    `✅ ${REGISTRY_NAME} 校验通过：${groupCount} 个分册 / ${courseCount} 门课件（字段齐全、slug 唯一且都有同名目录）`,
+    `✅ ${REGISTRY_NAME} 校验通过：${groupCount} 个分组 / ${courseCount} 门课件（字段齐全、slug 唯一且都有同名目录）`,
   );
 };
 
