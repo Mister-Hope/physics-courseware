@@ -64,18 +64,17 @@ body {
   display: flex;
   gap: 1.25rem;
   align-items: stretch;
-
   padding: 1.5rem 0 1.25rem;
 }
 
 /* 左栏：标题行 + 协议长条；右栏整块留给「我要上课」 */
 .head-left {
-  container-type: inline-size;
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 1.1rem;
 
+  container-type: inline-size;
   min-width: 0;
 }
 
@@ -101,8 +100,8 @@ body {
 .hero-by {
   color: #cbd5e1;
 
-  font-size: 0.98rem;
   font-weight: 500;
+  font-size: 0.98rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
 
@@ -143,12 +142,11 @@ body {
     rgb(30 41 59 / 45%) 60%,
     rgb(59 130 246 / 8%) 100%
   );
-
-  backdrop-filter: blur(12px);
-
   color: inherit;
+
   text-decoration: none;
 
+  backdrop-filter: blur(12px);
   cursor: pointer;
 
   transition:
@@ -163,7 +161,6 @@ body {
 .license-band-icon {
   display: inline-flex;
   flex-shrink: 0;
-
   color: var(--c-accent);
 }
 
@@ -179,8 +176,9 @@ body {
 }
 
 .license-band-text {
-  min-width: 0;
   overflow: hidden;
+
+  min-width: 0;
 
   color: var(--c-text-dim);
 
@@ -200,7 +198,6 @@ body {
 
   font-weight: 600;
   font-size: 0.74rem;
-  white-space: nowrap;
   text-decoration: none;
   white-space: nowrap;
 
@@ -219,7 +216,6 @@ body {
   display: flex;
   flex: 0 1 16rem;
   justify-content: flex-end;
-
   min-width: 12rem;
 }
 
@@ -428,7 +424,6 @@ body {
 .course-list {
   display: flex;
   flex-direction: column;
-
   padding-bottom: 3rem;
 }
 
@@ -439,15 +434,14 @@ body {
 .book-head,
 .chapter-head {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
   align-items: baseline;
-  flex-wrap: wrap;
 }
 
 .book-head {
   margin-top: 1.6rem;
   color: var(--c-text);
-
   font-weight: 700;
   font-size: 1.05rem;
 }
@@ -463,7 +457,6 @@ body {
 
 .book-meta {
   color: var(--c-text-dim);
-
   font-weight: 400;
   font-size: 0.74rem;
 }
@@ -485,7 +478,6 @@ body {
 
 .chapter-title {
   color: var(--c-text);
-
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: 0.01em;
@@ -494,7 +486,6 @@ body {
 .chapter-count {
   margin-left: auto;
   color: var(--c-text-dim);
-
   font-size: 0.72rem;
   white-space: nowrap;
 }
@@ -507,8 +498,8 @@ body {
 
 /* 公式类片段：v-t、F=ma 这类在无衬线字体里字形难看，改用衬线斜体 */
 .math-term {
-  font-family: "Times New Roman", "STIX Two Text", "Cambria Math", "Latin Modern Math", serif;
   font-style: italic;
+  font-family: "Times New Roman", "STIX Two Text", "Cambria Math", "Latin Modern Math", serif;
   letter-spacing: 0.02em;
 }
 
@@ -560,6 +551,7 @@ body {
 }
 
 .card-title {
+  min-height: 2.7em;
   padding-right: 3.2rem;
 
   color: var(--c-text);
@@ -567,11 +559,11 @@ body {
   font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.35;
-  min-height: 2.7em;
 }
 
 .card-desc {
   display: -webkit-box;
+
   overflow: hidden;
 
   color: var(--c-text-dim);
@@ -589,7 +581,6 @@ body {
   align-items: center;
 
   margin-top: auto;
-  padding-top: 0.55rem;
   padding-top: 0.5rem;
   border-top: 1px solid var(--c-border);
 }
@@ -768,7 +759,6 @@ body {
 .footer-badge-cc {
   display: inline-flex;
   align-items: center;
-
   color: inherit;
 }
 
@@ -1211,7 +1201,6 @@ body {
 
 .teach-chip.is-active {
   border-color: rgb(226 168 70 / 55%);
-
   background: rgb(226 168 70 / 14%);
   color: var(--c-accent);
 }
@@ -1237,6 +1226,7 @@ body {
   gap: 0.15rem;
 
   overflow-y: auto;
+
   max-height: 13.5rem;
   padding: 0.3rem;
   border: 1px solid var(--c-border);
@@ -1257,8 +1247,8 @@ body {
   background: transparent;
   color: var(--c-text);
 
-  font-family: inherit;
   font-size: 0.82rem;
+  font-family: inherit;
   text-align: left;
 
   cursor: pointer;
@@ -1270,7 +1260,6 @@ body {
 
 .teach-item.is-active {
   border-color: rgb(226 168 70 / 45%);
-
   background: rgb(226 168 70 / 12%);
   color: var(--c-accent);
 }
@@ -1290,18 +1279,15 @@ body {
 }
 
 .teach-item-title {
-  min-width: 0;
   overflow: hidden;
-
-  white-space: nowrap;
+  min-width: 0;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .teach-empty {
   padding: 0.8rem 0.6rem;
-
   color: var(--c-text-dim);
-
   font-size: 0.8rem;
   text-align: center;
 }
@@ -1333,7 +1319,6 @@ body {
   .site-head {
     flex-direction: column;
     gap: 0.9rem;
-
     padding: 0.5rem 0 1rem;
   }
 
@@ -1343,15 +1328,15 @@ body {
 
   .head-top {
     flex-direction: column;
-    align-items: stretch;
     gap: 0.9rem;
+    align-items: stretch;
   }
 
   /* 窄屏标题独占一行，作者小字排在标题下方 */
   .head-title {
     flex-direction: column;
-    align-items: flex-start;
     gap: 0.15rem;
+    align-items: flex-start;
   }
 
   .search {
@@ -1379,9 +1364,7 @@ body {
   .teach-btn {
     width: 100%;
     min-width: 0;
-
     padding: 0.8rem 1.6rem;
-
     font-size: 1.28rem;
   }
 }
@@ -1411,9 +1394,9 @@ body {
   }
 
   .toolbar {
-    align-items: flex-start;
     flex-direction: column;
     gap: 0.6rem;
+    align-items: flex-start;
   }
 
   .chapter-count,
