@@ -5,6 +5,12 @@
       "name": "必修第一册",
       "shortName": "必修1",
       "slug": "bx1",
+      "chapters": [
+        { "no": 1, "title": "运动的描述" },
+        { "no": 2, "title": "匀变速直线运动的研究" },
+        { "no": 3, "title": "相互作用——力" },
+        { "no": 4, "title": "运动和力的关系" }
+      ],
       "courses": [
         {
           "slug": "1.1-motion-description",
@@ -24,6 +30,7 @@
           "slug": "1.x-vectors",
           "title": "矢量与向量",
           "chapter": "数学扩展",
+          "chapterNo": 1,
           "description": "由位移区分矢量与标量、向量与数；把所有矢量移到同一起点建系，讲矢量加减的三角形与平行四边形法则，说明坐标的依据是正交分解，最后用正六边形合位移的两种解法印证。",
           "tags": ["矢量", "标量", "向量", "正交分解"]
         },
@@ -159,6 +166,12 @@
       "name": "必修第二册",
       "shortName": "必修2",
       "slug": "bx2",
+      "chapters": [
+        { "no": 5, "title": "抛体运动" },
+        { "no": 6, "title": "圆周运动" },
+        { "no": 7, "title": "万有引力与宇宙航行" },
+        { "no": 8, "title": "机械能守恒定律" }
+      ],
       "courses": [
         {
           "slug": "5.1-curvilinear-motion",
@@ -292,6 +305,13 @@
       "name": "必修第三册",
       "shortName": "必修3",
       "slug": "bx3",
+      "chapters": [
+        { "no": 9, "title": "静电场及其应用" },
+        { "no": 10, "title": "静电场中的能量" },
+        { "no": 11, "title": "电路及其应用" },
+        { "no": 12, "title": "电能 能量守恒定律" },
+        { "no": 13, "title": "电磁感应与电磁波初步" }
+      ],
       "courses": [
         {
           "slug": "9.1-charges",
@@ -460,6 +480,12 @@
       "name": "选择性必修第一册",
       "shortName": "选必1",
       "slug": "xx1",
+      "chapters": [
+        { "no": 1, "title": "动量守恒定律" },
+        { "no": 2, "title": "机械振动" },
+        { "no": 3, "title": "机械波" },
+        { "no": 4, "title": "光" }
+      ],
       "courses": [
         {
           "slug": "o1-1.1-momentum",
@@ -628,6 +654,13 @@
       "name": "选择性必修第二册",
       "shortName": "选必2",
       "slug": "xx2",
+      "chapters": [
+        { "no": 1, "title": "安培力与洛伦兹力" },
+        { "no": 2, "title": "电磁感应" },
+        { "no": 3, "title": "交变电流" },
+        { "no": 4, "title": "电磁振荡与电磁波" },
+        { "no": 5, "title": "传感器" }
+      ],
       "courses": [
         {
           "slug": "o2-1.1-ampere-force",
@@ -775,6 +808,13 @@
       "name": "选择性必修第三册",
       "shortName": "选必3",
       "slug": "xx3",
+      "chapters": [
+        { "no": 1, "title": "分子动理论" },
+        { "no": 2, "title": "气体、固体和液体" },
+        { "no": 3, "title": "热力学定律" },
+        { "no": 4, "title": "原子结构和波粒二象性" },
+        { "no": 5, "title": "原子核" }
+      ],
       "courses": [
         {
           "slug": "o3-1.1-kinetic-theory-basics",

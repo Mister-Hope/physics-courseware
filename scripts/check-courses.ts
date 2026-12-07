@@ -4,7 +4,7 @@
 //
 // 检查项（手写校验，不引入任何依赖）：
 // 1) JSON 能解析；根结构、`$schema` 指向、键集都符合约定；
-// 2) 必填字段齐全、类型正确（分册 4 项 / 课件 5 项，出现未知键也算错）；
+// 2) 必填字段齐全、类型正确（分册 4 项 / 课件 5 项 + 可选 chapterNo，出现未知键也算错）；
 // 3) 课件 slug 全局唯一、分册 slug 不重复、slug 形状合法；
 // 4) 每门课的 slug 在 courses/ 下确实存在同名目录；
 // 5) 登记的 title 与 slides.md headmatter 的 title 一致（硬校验：两处是同一课题名的正本，脱节会导致首页卡片与顶栏不一致）；
@@ -28,8 +28,10 @@ const REGISTRY_NAME = "courses.json";
 // 注册表首行的 `$schema`：编辑器据此自动补全 / 校验
 const SCHEMA_REF = "./courses.schema.json";
 const ROOT_KEYS = ["$schema", "textbooks"];
-const TEXTBOOK_KEYS = ["name", "shortName", "slug", "courses"];
+const TEXTBOOK_KEYS = ["name", "shortName", "slug", "courses", "chapters"];
 const COURSE_KEYS = ["slug", "title", "chapter", "description", "tags"];
+// 可选字段：chapterNo 用于把「数学扩展」这类非小节课件归到某章
+const COURSE_OPTIONAL_KEYS = ["chapterNo"];
 // 分册 slug：与 courses.schema.json 的 enum 保持一致（新增分册要两边一起改）
 const TEXTBOOK_SLUGS = ["bx1", "bx2", "bx3", "xx1", "xx2", "xx3"];
 // 课件 slug 的形状：章节前缀 + 英文名（3.5-force-equilibrium / 1.x-vectors / o2-1.2-lorentz-force）
@@ -72,9 +74,16 @@ const checkString = (value: unknown, where: string): value is string => {
 };
 
 // 校验必填键齐全、没有多余键（对应 schema 的 required / additionalProperties: false）
-const checkKeys = (value: Record<string, unknown>, keys: string[], where: string): void => {
+const checkKeys = (
+  value: Record<string, unknown>,
+  keys: string[],
+  where: string,
+  optionalKeys: string[] = [],
+): void => {
   const missing = keys.filter((key) => !(key in value));
-  const extra = Object.keys(value).filter((key) => !keys.includes(key));
+  const extra = Object.keys(value).filter(
+    (key) => !keys.includes(key) && !optionalKeys.includes(key),
+  );
 
   for (const key of missing) errors.push(`${where} 缺少必填字段 "${key}"`);
 
@@ -171,7 +180,7 @@ const checkCourse = (course: unknown, where: string, seenSlugs: Map<string, stri
     return;
   }
 
-  checkKeys(course, COURSE_KEYS, where);
+  checkKeys(course, COURSE_KEYS, where, COURSE_OPTIONAL_KEYS);
 
   const { slug, title, description, tags } = course;
   let registeredTitle: string | undefined;
@@ -180,6 +189,14 @@ const checkCourse = (course: unknown, where: string, seenSlugs: Map<string, stri
   if (checkString(title, `${where}.title`)) registeredTitle = title;
 
   checkString(course.chapter, `${where}.chapter`);
+
+  // 可选的 chapterNo：只用来把「数学扩展」这类非小节课件归到某章
+  if (course.chapterNo != null) {
+    const { chapterNo } = course;
+
+    if (typeof chapterNo !== "number" || !Number.isInteger(chapterNo) || chapterNo < 1)
+      errors.push(`${where}.chapterNo 必须是正整数，实际是 ${JSON.stringify(chapterNo)}`);
+  }
 
   if (checkString(description, `${where}.description`)) {
     const { length } = description;
@@ -226,6 +243,55 @@ const checkCourse = (course: unknown, where: string, seenSlugs: Map<string, stri
   }
 };
 
+// 校验分册的章目录（首页按章分组用）：章号唯一、章名非空；课件章号对不上目录时提示一句
+const checkChapters = (chapters: unknown, courses: unknown, where: string): void => {
+  if (!Array.isArray(chapters)) {
+    errors.push(`${where}.chapters 必须是数组（不分组时整个字段可以不写）`);
+
+    return;
+  }
+
+  const seen = new Set<number>();
+
+  chapters.forEach((chapter, index) => {
+    const chapterWhere = `${where}.chapters[${index}]`;
+
+    if (!isRecord(chapter)) {
+      errors.push(`${chapterWhere} 必须是对象，实际是 ${describe(chapter)}`);
+
+      return;
+    }
+
+    const { no, title } = chapter;
+    const extra = Object.keys(chapter).filter((key) => key !== "no" && key !== "title");
+
+    for (const key of extra) errors.push(`${chapterWhere} 出现未知字段 "${key}"`);
+
+    if (typeof no !== "number" || !Number.isInteger(no) || no < 1)
+      errors.push(`${chapterWhere}.no 必须是正整数章号，实际是 ${describe(no)}`);
+    else if (seen.has(no))
+      errors.push(`${chapterWhere}.no ${no} 与前面的章重复（同一分册里章号必须唯一）`);
+    else seen.add(no);
+
+    checkString(title, `${chapterWhere}.title`);
+  });
+
+  if (seen.size === 0 || !Array.isArray(courses)) return;
+
+  for (const course of courses) {
+    if (!isRecord(course) || typeof course.chapter !== "string") continue;
+
+    const matched = /^§(?<no>\d+)/u.exec(course.chapter)?.groups?.no;
+    const no = matched ? Number(matched) : null;
+
+    if (no != null && !seen.has(no)) {
+      warnings.push(
+        `${where}.chapters 里没有第 ${no} 章，课件 ${JSON.stringify(course.slug)} 会归入首页的「其他」分组`,
+      );
+    }
+  }
+};
+
 // 校验一个分册，返回它登记了几门课件
 const checkTextbook = (
   textbook: unknown,
@@ -260,6 +326,8 @@ const checkTextbook = (
     courses.forEach((course, index) => {
       checkCourse(course, `${where}.courses[${index}]`, seenCourseSlugs);
     });
+
+    checkChapters(textbook.chapters, courses, where);
 
     return courses.length;
   }

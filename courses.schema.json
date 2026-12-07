@@ -45,6 +45,29 @@
           "type": "array",
           "description": "该分册下的课件列表。顺序即首页卡片顺序（选修册按各自登记顺序展示）。",
           "items": { "$ref": "#/$defs/course" }
+        },
+        "chapters": {
+          "type": "array",
+          "description": "该分册的章目录（章号 + 章名），供首页按章分组用。章的先后即首页分组顺序；课件里 chapter 以「§章号.」开头就归入对应章，匹配不上的（如「数学扩展」「第二章习题课」）归入「其他」。新增分册或补录章节时一起登记。",
+          "items": {
+            "type": "object",
+            "required": ["no", "title"],
+            "additionalProperties": false,
+            "properties": {
+              "no": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "教材章号，必须与 courses 里 chapter 的「§章号.」一致（必修三册全书连续 1–13，选择性必修各册从第 1 章起）。",
+                "examples": [1, 9]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "章名（取自教材目录，如「运动的描述」「静电场中的能量」）。",
+                "examples": ["运动的描述", "静电场中的能量"]
+              }
+            }
+          }
         }
       }
     },
@@ -71,6 +94,12 @@
           "minLength": 1,
           "description": "章节号，展示在首页卡片左上角。教材小节写成「§10.4」；跨节写成「§2.2·2.3」；非教材小节可写「数学扩展」「第二章习题课」这类文字。",
           "examples": ["§10.4", "§2.2·2.3", "数学扩展"]
+        },
+        "chapterNo": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "可选：分组用的章号。仅当 chapter 不是「§X.Y」这种可解析形式时才需要（如「数学扩展」写在第一章之后，就填 1）。首页据此把课件归到对应章节；省略时从 chapter 的章节号推断。",
+          "examples": [1]
         },
         "description": {
           "type": "string",
