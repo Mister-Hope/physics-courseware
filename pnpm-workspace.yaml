@@ -4,7 +4,7 @@ packages:
 
 catalog:
   "@iconify-json/mdi": 1.2.3
-  "@iconify/vue": 5.0.5
+  "@iconify/vue": 5.0.6
   "@slidev/cli": 53.1.0
   "@slidev/client": 53.1.0
   "@slidev/theme-default": 0.25.0
