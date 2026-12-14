@@ -354,19 +354,29 @@
 }
 
 .p9-conclusion {
-  margin-top: 0.7rem;
+  margin-top: 0.35rem;
 }
 
 .p9-conclusion-lead {
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.p9-conclusion-sub {
+  margin-top: 0.12rem;
 }
 
 .p9-question {
-  margin-top: 0.5rem;
+  margin-top: 0.3rem;
   color: var(--c-accent);
   font-weight: 600;
-  font-size: 1.35rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.p9-question-sub {
+  margin-top: 0.15rem;
+  font-size: 0.98rem;
 }
 
 /* P15 例2：解析内容多，字号略收一档，避免第三段贴到页底 */

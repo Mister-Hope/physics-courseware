@@ -128,7 +128,7 @@ title: 实验数据
 
 ---
 title: 从实验数据到电压比
-clicks: 2
+clicks: 3
 ---
 
 # 从实验数据到电压比
@@ -142,9 +142,11 @@ clicks: 2
 <div v-click="1" class="p9-table-wrap">
 <ExperimentDataTable mode="result" />
 </div>
-<div v-click="2" class="p9-conclusion">
-<div class="p9-conclusion-lead">各组数据的 <Latex tex="\dfrac{U_1}{U_2}" /> 都近似等于 <Latex tex="\dfrac{n_1}{n_2}" /></div>
-<div class="p9-question">为什么？</div>
+<div v-click="3" class="p9-conclusion">
+<div class="p9-conclusion-lead">各组数据的 <Latex tex="\tfrac{U_1}{U_2}" /> 都近似等于 <Latex tex="\tfrac{n_1}{n_2}" /></div>
+<div class="p9-conclusion-lead p9-conclusion-sub">且 <Latex tex="\tfrac{U_1}{U_2}" /> 都比 <Latex tex="\tfrac{n_1}{n_2}" /> 略大</div>
+<div class="p9-question">为什么两者近似相等？</div>
+<div class="p9-question p9-question-sub">为什么 <Latex tex="\tfrac{U_1}{U_2}" /> 总是略大？</div>
 </div>
 </div>
 </div>
