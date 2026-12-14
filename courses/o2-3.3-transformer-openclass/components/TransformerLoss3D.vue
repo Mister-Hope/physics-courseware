@@ -4,10 +4,10 @@
  *
  * 左侧同一台 3D 变压器，右侧三张损耗卡 + 理想化三条件：
  *
- * 1. C1 线圈发热：原、副线圈发红色微光（发热），铁芯不红。
+ * 1. C1 线圈电阻：原、副线圈发红色微光（发热），同时存在内阻分压，铁芯不红。
  * 2. C2 铁芯涡流：镜头拉近铁芯的一小段，展示变化磁场下的涡旋电场，铁芯内部泛红光。
  * 3. C3 漏磁：原线圈一侧与铁芯转角漏出磁感线，副线圈磁通量变化率变小。
- * 4. C4 收拢：三张卡收成「线圈发热 / 铁芯涡流 / 漏磁」六个字 + 一句总结，模型同时呈现三种现象。
+ * 4. C4 收拢：三张卡收成「线圈分压/发热、铁芯涡流、漏磁」短标签 + 一句总结，模型同时呈现三种现象。
  * 5. C5 理想化：只列三个条件（无漏磁 / 无损耗 / 无内阻）；电压比、电流比等公式留到下一页推导。
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
@@ -183,16 +183,20 @@ onBeforeUnmount(() => {
 
     <!-- 右栏：三张损耗卡（C1~C3 展开带公式，C4~C5 收拢只留 6 个字）+ C4 一句话总结 + C5 理想变压器三条件与三公式 -->
     <div class="tl-right">
-      <!-- 三张卡：C1..C3 完整展示；C4 起收拢成紧凑三小卡，只留“线圈发热 / 铁芯涡流 / 漏磁” -->
+      <!-- 三张卡：C1..C3 完整展示；C4 起收拢成紧凑三小卡，只留“线圈分压/发热、铁芯涡流、漏磁” -->
       <div class="tl-loss-cards" :class="{ 'is-compact': isCompact }">
         <div
           class="tl-card tl-copper"
           :class="[{ 'is-hidden': !showCopper }, { 'is-active': step === 1 }]"
         >
-          <div class="tl-kicker">线圈发热</div>
+          <div class="tl-kicker">
+            <span class="tl-kicker-full">线圈电阻：分压与发热</span>
+            <span class="tl-kicker-short">线圈分压/发热</span>
+          </div>
           <template v-if="!isCompact">
             <div class="tl-note">
-              线圈有电阻，通电发热（原、副线圈都有）；内阻分压使 <Latex tex="U_2" /> 比理想值低。
+              线圈有电阻，通电发热（原、副线圈都有）<br />内阻分压使
+              <Latex tex="U_2" /> 比理想值低。
             </div>
           </template>
         </div>
@@ -303,7 +307,7 @@ onBeforeUnmount(() => {
   gap: 0.48rem;
 }
 
-/* C4、C5 收拢状态：三张卡变小横排，去掉公式与说明，只留 线圈发热 / 铁芯涡流 / 漏磁 */
+/* C4、C5 收拢状态：三张卡变小横排，去掉公式与说明，只留短标签（线圈分压/发热、铁芯涡流、漏磁） */
 .tl-loss-cards.is-compact {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -358,6 +362,18 @@ onBeforeUnmount(() => {
   font-weight: 800;
   font-size: 0.92rem;
   line-height: 1.25;
+}
+
+.tl-kicker-short {
+  display: none;
+}
+
+.tl-loss-cards.is-compact .tl-kicker-full {
+  display: none;
+}
+
+.tl-loss-cards.is-compact .tl-kicker-short {
+  display: inline;
 }
 
 .tl-loss-cards.is-compact .tl-kicker {
