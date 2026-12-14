@@ -16,6 +16,8 @@
 - `logo.png` — 学校 logo（组件内自动引入）
 - `utils/lesson-params.ts` — 授课参数解析（`?teacher` / `?logo` 三态与本地存储 key 约定，顶栏与封面共用；**key 约定与主页端一致：`courseware.logo:<姓名>`**）
 - 校徽 favicon（`setup/main.ts` 运行时挂载）— 替换 Slidev 默认的 jsdelivr 图标，dev / build 与任意 `--base` 子路径都生效
+- `PhoneCam` 组件 — 公开课手机实拍：带 `#k=` 打开时显示「打开手机画面」按钮，点击后才挂 VDO.Ninja iframe；无 `#k=` 时组件完全不渲染。密码在 `setup/main.ts` 首屏阶段截获并擦除，经 `provide/inject` 下发，刷新由 `sessionStorage` 兜底
+- `utils/phone-cam.ts` — 手机实拍密码解析 / 地址擦除 / VDO.Ninja 拉流 URL 拼装（`PhoneCam` 与 setup 共用）
 
 > ⚠️ **命名注意**：组件刻意命名为 `CourseTopBar` / `CourseBottomBar` 而非 `GlobalTop` / `GlobalBottom`。后者是 Slidev 保留的全局层组件名，重名会导致循环引用栈溢出。
 
@@ -59,12 +61,27 @@ addons:
 
 `course-cover` 每页可传 `teacher` prop（默认张伯望），URL 参数优先。
 
+### 手机实拍 `PhoneCam`
+
+在需要手机画面的那一页写一行即可（组件自动全局注册，不用 import）：
+
+```md
+<PhoneCam />
+```
+
+打开课件时在地址后加 `#k=<密码>`；addon 会在首屏挂载前截获并擦除它，再通过 `provide/inject` 交给组件。没有 `#k=`（且当前标签页 sessionStorage 里也没有）时组件完全不渲染，普通访客无感知。
+
+可选 props：`stream-id`（默认 `courseware_cam`，与手机书签 `&push=` 一致）、`host`（默认 `https://cam.mister-hope.com`）、`wss` / `stun`（默认由 `host` 推导）、`turn-user`（默认 `teacher`）、`turn-host`（默认取 `host` 的 hostname）、`bare`（默认 `false`；只渲染画面、不渲染开关按钮与工具栏，供课件自己的弹窗内嵌，仍受 `#k=` 门控）。
+
+部署（宝塔 + 宿主机 Node 信令 + Coturn）、手机书签、128 套课件的接入与验收步骤见 [`deploy/phone-cam/README.md`](../../deploy/phone-cam/README.md)。
+
 ## 目录结构
 
 ```
 workspace/shared/
   package.json           # addon 声明（slidev-addon-courseware）
   components/
+    PhoneCam.vue         # 手机实拍（#k= 门控 + VDO.Ninja iframe）
     CourseTopBar.vue     # 顶栏组件
     CourseBottomBar.vue  # 底栏组件
     Latex.vue            # 组件内 KaTeX 公式渲染（依赖 katex，已在 addon 声明）
@@ -80,8 +97,9 @@ workspace/shared/
     base-flex.vue        # 通用页面外壳（layout: base-flex）
   utils/
     lesson-params.ts     # 授课参数解析（?teacher / ?logo 三态 + 本机 logo 存储 key 约定）
+    phone-cam.ts         # #k= 截获 / 地址擦除 / VDO.Ninja 拉流 URL 拼装
   setup/
-    main.ts              # 客户端 setup：统一挂载校徽 favicon（Slidev 自动加载，#slidev/setups/main）
+    main.ts              # 客户端 setup：校徽 favicon + 手机实拍密码截获（Slidev 自动加载）
     comp-block.ts        # `comp` 代码块解析
     transformers.ts      # `comp` 代码块 → 组件标签
   styles/

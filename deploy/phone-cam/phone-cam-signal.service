@@ -1,0 +1,23 @@
+# /etc/systemd/system/phone-cam-signal.service
+# 先把 __NODE_BIN__ 换成服务器上 `command -v node` 的绝对路径（宝塔 Node 26 也可）。
+#
+# 服务以 root 运行，因为宝塔证书目录里的 privkey.pem 通常只有 root 可读。
+# 若改成 User=www，请先确认 www 能读取下面两个证书文件。
+
+[Unit]
+Description=PhoneCam VDO.Ninja signaling server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/phone-cam/websocket_server
+Environment=PORT=8443
+Environment=KEY_PATH=/www/server/panel/vhost/cert/cam.mister-hope.com/privkey.pem
+Environment=CERT_PATH=/www/server/panel/vhost/cert/cam.mister-hope.com/fullchain.pem
+ExecStart=__NODE_BIN__ /opt/phone-cam/websocket_server/vdoninja.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
