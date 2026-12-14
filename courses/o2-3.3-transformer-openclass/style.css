@@ -1,0 +1,594 @@
+/* ═══════════════════════════════════════════════
+   变压器 — 课程特有样式
+   通用设计系统已提取到 workspace/shared/styles/common.css，
+   由共享 addon（../workspace/shared）自动注入，此处仅放本课特有样式
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --page-gap: 0.9rem;
+  --stack-gap: 0.8rem;
+}
+
+/* P7：J2423 实验说明与数据表 */
+.p7-split {
+  --cols: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+
+.p7-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+
+  color: var(--c-text);
+}
+
+.p7-table {
+  width: 100%;
+}
+
+/* P7：器材参数与实验步骤 */
+.p7-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.p7-param-title {
+  color: var(--c-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.p7-params {
+  display: grid;
+  gap: 0.15rem;
+
+  margin: 0;
+  padding-left: 1rem;
+
+  color: var(--c-text-dim);
+
+  font-size: 0.58rem;
+  line-height: 1.35;
+}
+
+.p7-params li::marker {
+  color: var(--c-accent);
+}
+
+.p7-params b {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.p7-step-title {
+  color: var(--c-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.p7-steps {
+  display: grid;
+  gap: 0.18rem;
+
+  margin: 0.1rem 0 0;
+  padding-left: 1.15rem;
+
+  color: var(--c-text-dim);
+
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.p7-steps li::marker {
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+/* P8：实验数据表与输入框 */
+.p8-table {
+  width: 100%;
+}
+
+.p8-table th,
+.p8-table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.p8-input {
+  width: 6.2rem;
+  padding: 0.15rem 0.3rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.3rem;
+
+  background: transparent;
+  color: var(--c-text);
+
+  font: inherit;
+  text-align: center;
+}
+
+/* 解析页：行首小标（题目解析、结论标签等处复用） */
+.qa-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+
+  width: 2.4rem;
+  height: 2.4rem;
+
+  color: var(--c-accent);
+}
+
+.qa-mark svg {
+  font-size: 2.4rem !important;
+}
+
+/* P5：两问一追问 —— 时间线式问答（无卡片、无发光，与全课细线 + 淡玻璃统一） */
+.tq-flow {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+
+  width: 100%;
+  padding-left: 2.1rem;
+}
+
+.tq-flow::before {
+  content: "";
+
+  position: absolute;
+  top: 0.8rem;
+  bottom: 1.2rem;
+  left: 0.43rem;
+
+  width: 2px;
+  border-radius: 2px;
+
+  background: color-mix(in srgb, var(--c-accent) 34%, transparent);
+}
+
+.tq-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.tq-q {
+  position: relative;
+
+  color: var(--c-text);
+
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1.34;
+}
+
+.tq-q::before {
+  content: "";
+
+  position: absolute;
+  top: 0.52em;
+  left: -1.97rem;
+
+  width: 0.56rem;
+  height: 0.56rem;
+  border-radius: 50%;
+
+  background: var(--c-accent);
+}
+
+.tq-a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-left: 0.1rem;
+}
+
+.tq-lead {
+  margin: 0;
+
+  color: var(--c-text);
+
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.tq-lead strong {
+  color: var(--c-accent);
+}
+
+.tq-note {
+  margin: 0;
+  color: var(--c-text-dim);
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+.tq-mech {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+
+  margin-top: 0.2rem;
+  padding: 0.4rem 0 0.4rem 0.85rem;
+  border-left: 3px solid var(--c-accent);
+
+  color: var(--c-text);
+
+  font-size: 1.04rem;
+  line-height: 1.55;
+}
+
+.tq-mech-tag {
+  flex: none;
+  color: var(--c-accent);
+  font-weight: 800;
+}
+
+/* P10：理想与实测对比框 */
+.p10-box {
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--c-accent-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+}
+
+.p10-lead {
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+/* P13：课堂小结（单独一页三句话） */
+.p13-summary {
+  gap: 0.65rem;
+}
+
+.p13-item {
+  align-items: center;
+
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+
+  background: var(--c-surface);
+}
+
+.p13-text {
+  color: var(--c-text);
+  line-height: 1.5;
+}
+
+/* P15：思考题与 3.4 电能的输送预告 */
+.p15-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.p15-main {
+  color: var(--c-text);
+  font-weight: 700;
+}
+
+.p15-sub {
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+.p15-preview {
+  margin-top: 0.6rem;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+
+  background: var(--c-surface);
+  color: var(--c-text-dim);
+
+  font-weight: 500;
+}
+
+/* P9 比值表与结论 */
+.p9-table-wrap {
+  margin-top: 0.35rem;
+}
+
+.p9-table {
+  width: 100%;
+}
+
+.p9-table th,
+.p9-table td {
+  padding: 0.42rem 0.28rem;
+}
+
+.p9-conclusion {
+  margin-top: 0.7rem;
+}
+
+.p9-conclusion-lead {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.p9-question {
+  margin-top: 0.5rem;
+  color: var(--c-accent);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+/* P15 例2：解析内容多，字号略收一档，避免第三段贴到页底 */
+.ex-analysis:has(> .ex-step-sm) {
+  gap: 0.5rem;
+}
+
+.ex-step-sm {
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.ex-step-sm > b {
+  display: inline-block;
+  margin-bottom: 0.1rem;
+}
+
+/* ===== 第二课时 ===== */
+.l2-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.l2-two-item {
+  min-width: 0;
+  text-align: center;
+}
+
+.l2-two-fig {
+  max-width: 404px;
+  margin: 0 auto;
+}
+
+.l2-two-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-two-cap {
+  margin-top: 0.2rem;
+  color: var(--c-text-dim);
+  font-size: 0.8rem;
+}
+
+/* P19 公式复习：左右分栏 —— 一个副线圈 / 多个副线圈
+   两侧共用一个 grid，行高由较宽的一侧决定，标题与三行公式才对齐 */
+.l2-fsum {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  row-gap: 1.7rem;
+  align-items: center;
+}
+
+.l2-fsum::after {
+  content: "";
+
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: 42.5%;
+
+  border-left: 1px solid var(--c-border);
+}
+
+.l2-fsum-head {
+  justify-self: center;
+  color: var(--c-accent);
+  font-size: 1.02rem;
+  letter-spacing: 0.06em;
+}
+
+.l2-fsum-line {
+  justify-self: center;
+  font-size: 1.5rem;
+}
+
+/* P22 一个线圈也能变压：甲（降压）/ 乙（升压）两张电路图并排，下面两条小字提示 */
+.l2-auto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.l2-auto-item {
+  min-width: 0;
+}
+
+.l2-auto-item svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-auto-cap {
+  margin-top: 0.2rem;
+
+  color: var(--c-text-dim);
+
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* 本页两条提示压小一号：内容四块，按默认 1.02rem 会把版面顶出画布 */
+.l2-hint-sm {
+  --hint-pad-y: 0.45rem;
+  --hint-pad-x: 0.95rem;
+
+  font-size: 0.82rem;
+}
+
+.l2-variac {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.l2-variac-fig {
+  min-width: 0;
+}
+
+.l2-variac-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-variac-body {
+  min-width: 0;
+}
+
+.l2-variac-body > div {
+  margin-bottom: 0.45rem;
+  line-height: 1.55;
+
+  /* 右栏变窄后让几行长度均衡，别出现末行只剩「上。」的孤字 */
+  text-wrap: balance;
+}
+
+/* 气泡里的长句用 pretty（balance 会把「连续变化」切成两半） */
+.l2-variac-body .tip-hint {
+  --hint-pad-y: 0.5rem;
+  --hint-pad-x: 0.9rem;
+
+  font-size: 0.94rem;
+  text-wrap: pretty;
+}
+
+.l2-freq {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.l2-ct {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.l2-ct-col {
+  min-width: 0;
+}
+
+.l2-ct-head {
+  margin-bottom: 0.2rem;
+
+  color: var(--c-accent);
+
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-align: center;
+}
+
+.l2-ct-fig {
+  max-width: 318px;
+  margin: 0 auto 0.25rem;
+}
+
+.l2-ct-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-ct-line {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.l2-ct-note {
+  grid-column: 1 / -1;
+
+  margin-top: -0.4rem;
+
+  color: var(--c-text-dim);
+
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.l2-mat {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.l2-mat th,
+.l2-mat td {
+  padding: 0.3rem 0.4rem;
+}
+
+.l2-lam {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.l2-lam-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-lam-body {
+  min-width: 0;
+}
+
+.l2-lam-body > div {
+  margin-bottom: 0.55rem;
+  line-height: 1.55;
+}
+
+.l2-eq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.l2-eq-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l2-eq-body {
+  min-width: 0;
+}
+
+.l2-eq-body > div {
+  margin-bottom: 0.55rem;
+  line-height: 1.55;
+}
+
+.l2-sum-text {
+  line-height: 1.55;
+}
