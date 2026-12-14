@@ -643,3 +643,8 @@
 .l2-sum-text {
   line-height: 1.55;
 }
+
+/* 第 7 页：摄像头入口定位在页面右下角 */
+.p7-page {
+  position: relative;
+}

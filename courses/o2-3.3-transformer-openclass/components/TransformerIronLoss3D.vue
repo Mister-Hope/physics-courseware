@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /**
- * 第 12 页（P12）：铁芯发热会让电压比变小吗？（3 击，静态 3D 铁芯涡流/微热机位 + 右侧思想引导文字）
+ * 第 12 页（P12）：线圈与铁芯发热会让电压比变小吗？（3 击，静态 3D 铁芯涡流/微热机位 + 右侧思想引导文字）
  *
  * 严格按第三轮《给Gemini的任务清单.md》 §3 实现：
  *
  * - 直接复用 TransformerCoreModel ("iron-static") 场景，镜头对着铁芯，落定后画面不动，无循环动画。
- * - 第 0 拍（常显）：铁芯里消耗的能量，会改变电压比吗？
- * - 第 1 击：变化的磁通量在铁芯中激起涡流，铁芯发热。
- * - 第 2 击：P₁ > P₂（P₁ = P₂ + P_铁）
+ * - 第 0 拍（常显）：线圈和铁芯里消耗的能量，会改变电压比吗？
+ * - 第 1 击：线圈有电阻，通电会发热；变化的磁通量在铁芯中激起涡流，铁芯也会发热。
+ * - 第 2 击：P₁ = P₂ + P_铁 + P_线圈
  * - 第 3 击：电压比仍是 U₁/U₂ = n₁/n₂，但 I₁ 变大：I₁/I₂ > n₂/n₁。
  */
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
@@ -151,15 +151,17 @@ onBeforeUnmount(() => {
 
     <!-- 右栏：第 0 拍提问 + 3 击思想引导（严格照抄文案，全部使用 div + is-hidden 占位） -->
     <div class="ti-loss-right">
-      <div class="ask ti-loss-ask">铁芯里消耗的能量，会改变电压比吗？</div>
+      <div class="ask ti-loss-ask">线圈和铁芯里消耗的能量，会改变电压比吗？</div>
 
       <div class="ti-loss-card" :class="{ 'is-hidden': !s1 }">
-        <div class="ti-loss-text">变化的磁通量在铁芯中激起涡流，铁芯发热。</div>
+        <div class="ti-loss-text">
+          线圈有电阻，通电会发热；变化的磁通量在铁芯中激起涡流，铁芯也会发热。
+        </div>
       </div>
 
       <div class="ti-loss-card" :class="{ 'is-hidden': !s2 }">
         <div class="ti-loss-eq">
-          <Latex tex="P_1 > P_2" />（<Latex tex="P_1 = P_2 + P_{\text{铁}}" />）
+          <Latex tex="P_1 = P_2 + P_{\text{铁}} + P_{\text{线圈}}" />
         </div>
       </div>
 

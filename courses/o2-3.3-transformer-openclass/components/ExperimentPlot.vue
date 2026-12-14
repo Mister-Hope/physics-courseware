@@ -7,10 +7,10 @@ const { step = 0 } = defineProps<{ step?: number }>();
 
 const CIRCLE_NUMBERS = ["①", "②", "③", "④", "⑤", "⑥"];
 const ANCHORS = [
-  "top-left",
-  "bottom-left",
-  "top-left",
-  "bottom-right",
+  "top-right",
+  "top-right",
+  "top-right",
+  "top-right",
   "top-right",
   "top-right",
 ] as const;
@@ -23,7 +23,14 @@ const plotPoints = computed(() =>
       const x = row.n1 / row.n2;
       const y = row.u1 / row.u2;
       if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-      return { x, y, label: CIRCLE_NUMBERS[index] ?? String(row.id), anchor: ANCHORS[index] };
+      return {
+        x,
+        y,
+        label: CIRCLE_NUMBERS[index] ?? String(row.id),
+        anchor: ANCHORS[index],
+        // ④ 与 ⑤ 的数据点几乎重合（n₁/n₂ 都是 2），把 ④ 的标号再向右让开一点
+        dx: index === 3 ? 20 : 0,
+      };
     })
     .filter((point): point is NonNullable<typeof point> => point != null),
 );
@@ -71,6 +78,7 @@ const labels = computed(() => [
     dot: 5.5,
     dotColor: "var(--c-physics)",
     anchor: point.anchor,
+    dx: point.dx,
     showAt: 1,
   })),
 ]);

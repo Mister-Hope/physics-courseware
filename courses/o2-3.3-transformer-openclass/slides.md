@@ -120,10 +120,11 @@ title: 实验数据
 
 # 实验数据
 
-<div class="page-grow page-grow-tight">
+<div class="page-grow page-grow-tight p7-page">
 <ExperimentDataTable />
 <div class="mini-note"><Latex tex="U_1" />、<Latex tex="U_2" /> 都用交流电压挡（多用电表 <Latex tex="\text{V}\sim" /> 挡）测，读数为有效值。</div>
 <div class="mini-note">相对误差 = <Latex tex="\left|\dfrac{U_1/U_2-n_1/n_2}{n_1/n_2}\right|\times 100\%" /></div>
+<PhoneCamModal />
 </div>
 
 ---
@@ -184,7 +185,7 @@ clickAnimation: none
 </div>
 
 ---
-title: 铁芯发热会让电压比变小吗？
+title: 线圈与铁芯发热会让电压比变小吗？
 clicks: 3
 clickAnimation: none
 ---
@@ -300,3 +301,12 @@ clickAnimation: none
 <CallbackWireless3D :step="$clicks" />
 </div>
 
+---
+layout: focus-question
+title: 思考
+---
+
+<div class="p15-stack">
+<div class="p15-main">为什么最终是交流电赢了直流电？</div>
+<div class="p15-sub text-2xl leading-normal">变压器在国家电网中起什么作用？为什么要用超高压输电？</div>
+</div>
