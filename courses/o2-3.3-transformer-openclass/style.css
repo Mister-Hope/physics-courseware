@@ -96,13 +96,21 @@
 
 .p8-table th,
 .p8-table td {
+  padding: 0.22rem 0.35rem;
   vertical-align: middle;
   text-align: center;
 }
 
+.p8-table th {
+  padding: 0.34rem 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.15;
+}
+
 .p8-input {
-  width: 6.2rem;
-  padding: 0.15rem 0.3rem;
+  width: 4.4rem;
+  padding: 0.06rem 0.2rem;
+  line-height: 1.2;
   border: 1px solid var(--c-border);
   border-radius: 0.3rem;
 
@@ -111,6 +119,39 @@
 
   font: inherit;
   text-align: center;
+}
+
+.exp-table-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.p8-preset-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.4rem;
+}
+
+.p8-preset-btn {
+  padding: 0.16rem 0.6rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--c-text-dim);
+
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.p8-preset-btn:hover {
+  border-color: var(--c-accent);
+  opacity: 1;
 }
 
 /* 解析页：行首小标（题目解析、结论标签等处复用） */

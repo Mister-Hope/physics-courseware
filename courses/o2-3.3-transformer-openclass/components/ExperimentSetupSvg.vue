@@ -1,10 +1,10 @@
 <!--
-  第 7 页（P7）：J2423 可拆变压器降压探究实验装置图（完整重绘版，13-Gemini4修改清单.md §5）。
+  第 7 页（P7）：J2423 可拆变压器降压探究实验装置图（原线圈 1400/800/200 抽头、副线圈 100/400 抽头）。
   完整包含：
   1. 12 V 交流电源（低压交流学生电源，带 12 V ~ 标注与交流正弦符号）
   2. 开关 S
   3. J2423 可拆变压器（U 形硅钢片铁芯底座 + 可拆上横轭 + 左右卡扣螺栓 + 胶木线圈骨架）
-  4. 原线圈 n1 = 1400 匝（0 / 1400 接线柱）
+  4. 原线圈 n1 = 1400 / 800 / 200 匝抽头（0 / 200 / 800 / 1400 接线柱）
   5. 副线圈 n2 = 100 / 400 匝抽头（0 / 100 / 400 三接线柱，实线接 100 匝，虚线示意改接 400 匝）
   6. 两只交流电压表（V~，分别并联在原线圈两端测 U1、副线圈两端测 U2）
 -->
@@ -99,8 +99,12 @@
     <circle cx="116" cy="101" r="3.2" fill="var(--c-text)" />
     <circle cx="116" cy="177" r="3.2" fill="var(--c-text)" />
     <circle cx="156" cy="101" r="3.6" fill="var(--c-accent-2)" stroke="#0f172a" stroke-width="1" />
+    <circle cx="156" cy="127" r="3" fill="var(--c-accent-2)" stroke="#0f172a" stroke-width="1" />
+    <circle cx="156" cy="152" r="3" fill="var(--c-accent-2)" stroke="#0f172a" stroke-width="1" />
     <circle cx="156" cy="177" r="3.6" fill="var(--c-accent-2)" stroke="#0f172a" stroke-width="1" />
     <text x="150" y="94" text-anchor="end" font-size="11" font-family="KaTeX_Main" fill="var(--c-accent-2)">1400</text>
+    <text x="150" y="120" text-anchor="end" font-size="10" font-family="KaTeX_Main" fill="var(--c-accent-2)">800</text>
+    <text x="150" y="145" text-anchor="end" font-size="10" font-family="KaTeX_Main" fill="var(--c-accent-2)">200</text>
     <text x="150" y="191" text-anchor="end" font-size="11" font-family="KaTeX_Main" fill="var(--c-accent-2)">0</text>
 
     <!-- 开关 S -->
@@ -154,20 +158,20 @@
     </text>
 
     <!-- ================= 4. 底部原、副线圈匝数铭牌 ================= -->
-    <rect x="112" y="242" width="122" height="26" rx="6" fill="var(--c-accent-2-soft)" stroke="var(--c-accent-2-border)" stroke-width="1" />
-    <text x="173" y="259" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--c-accent-2)">
+    <rect x="72" y="242" width="188" height="26" rx="6" fill="var(--c-accent-2-soft)" stroke="var(--c-accent-2-border)" stroke-width="1" />
+    <text x="166" y="259" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c-accent-2)">
       <tspan>原线圈 </tspan>
       <tspan font-family="KaTeX_Math" font-style="italic">n</tspan>
-      <tspan dy="3" font-size="10" font-family="KaTeX_Main">1</tspan>
-      <tspan dy="-3" font-family="KaTeX_Main"> = 1400 </tspan>
+      <tspan dy="3" font-size="9" font-family="KaTeX_Main">1</tspan>
+      <tspan dy="-3" font-family="KaTeX_Main"> = 1400 / 800 / 200 </tspan>
       <tspan>匝</tspan>
     </text>
 
-    <rect x="246" y="242" width="156" height="26" rx="6" fill="rgba(45, 212, 191, 0.1)" stroke="rgba(45, 212, 191, 0.38)" stroke-width="1" />
-    <text x="324" y="259" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--c-physics)">
+    <rect x="268" y="242" width="150" height="26" rx="6" fill="rgba(45, 212, 191, 0.1)" stroke="rgba(45, 212, 191, 0.38)" stroke-width="1" />
+    <text x="343" y="259" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c-physics)">
       <tspan>副线圈 </tspan>
       <tspan font-family="KaTeX_Math" font-style="italic">n</tspan>
-      <tspan dy="3" font-size="10" font-family="KaTeX_Main">2</tspan>
+      <tspan dy="3" font-size="9" font-family="KaTeX_Main">2</tspan>
       <tspan dy="-3" font-family="KaTeX_Main"> = 100 / 400 </tspan>
       <tspan>匝</tspan>
     </text>

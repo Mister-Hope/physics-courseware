@@ -1,4 +1,4 @@
-/* oxlint-disable max-lines -- 写实 3D 变压器组件建模（圆角铁芯+3D线框、12:4细绕组、输入端u~与输出端U2、闭合磁场环流、血管式管内微粒子、铜损发热/铁损涡流/漏磁弧线及3D世界坐标锚点投影）集中在单文件 */
+/* oxlint-disable max-lines -- 写实 3D 变压器组件建模（圆角铁芯+3D线框、12:4细绕组、输入端u~与输出端U2、闭合磁场环流、血管式管内微粒子、线圈发热发热/铁芯涡流涡流/漏磁弧线及3D世界坐标锚点投影）集中在单文件 */
 /**
  * 写实 3D 变压器模型（供 P4 结构页、P5 原理页、P10 损耗与理想变压器页、P11 核心推导页共用）
  *
@@ -12,10 +12,10 @@
  *    - 第 3 击：**闪烁右（副）线圈**，显示副线圈文字和 3D 锚点引线。
  * 3. P10 损耗与理想变压器合并页（`mode = "loss"`，5 击）：
  *
- *    - 第 1 击（铜损）：原、副线圈发红色微光（体现通电发热 `I²r`），铁芯不红；
- *    - 第 2 击（铁损）：镜头近距离拉近铁芯左/上支腿局部，展示变化磁场下的**涡旋电场/涡流闭合环**，铁芯内部泛红光；
+ *    - 第 1 击（线圈发热）：原、副线圈发红色微光（体现通电发热 `I²r`），铁芯不红；
+ *    - 第 2 击（铁芯涡流）：镜头近距离拉近铁芯左/上支腿局部，展示变化磁场下的**涡旋电场/涡流闭合环**，铁芯内部泛红光；
  *    - 第 3 击（漏磁）：原线圈一侧靠近电压端有漏磁感线，铁芯每个转角也有磁感线漏出；
- *    - 第 4 击（收拢）：左侧模型**同时呈现三种非理想现象**（铜损红光 + 铁芯涡流泛红 + 转角与原边漏磁）；
+ *    - 第 4 击（收拢）：左侧模型**同时呈现三种非理想现象**（线圈发热红光 + 铁芯涡流泛红 + 转角与原边漏磁）；
  *    - 第 5 击（理想变压器）：去掉一切非理想效应（不红、不涡流、不漏磁），呈现纯净闭合磁通量的理想变压器。
  */
 import type { BufferGeometry, Material } from "three";
@@ -580,7 +580,7 @@ const LOSS_POSES: TransformerPose[] = [
     eddyLoopAlpha: 0,
     leakFluxAlpha: 0,
   },
-  // C1 (step 1 - 铜损): 原、副线圈发红色呼吸光芒（体现发热 I²r），铁芯不红，不画引线上的方块电阻
+  // C1 (step 1 - 线圈发热): 原、副线圈发红色呼吸光芒（体现发热 I²r），铁芯不红，不画引线上的方块电阻
   {
     rigX: 0.48,
     rigY: 0,
@@ -601,7 +601,7 @@ const LOSS_POSES: TransformerPose[] = [
     eddyLoopAlpha: 0,
     leakFluxAlpha: 0,
   },
-  // C2 (step 2 - 铁损): 镜头推近铁芯上横轭一小段（避开线圈，克制干净）；铁芯表面保持亮银钢金属光泽，仅展示内部 3 个垂直于磁通方向的橙红闭合涡流环 + 铁芯内部很淡的红热辉光（不整块变红）
+  // C2 (step 2 - 铁芯涡流): 镜头推近铁芯上横轭一小段（避开线圈，克制干净）；铁芯表面保持亮银钢金属光泽，仅展示内部 3 个垂直于磁通方向的橙红闭合涡流环 + 铁芯内部很淡的红热辉光（不整块变红）
   {
     rigX: 0.45,
     rigY: -0.95,
@@ -643,7 +643,7 @@ const LOSS_POSES: TransformerPose[] = [
     eddyLoopAlpha: 0,
     leakFluxAlpha: 1,
   },
-  // C4 (step 4 - 收拢): 左侧模型同时呈现三种现象（铜损线圈发红呼吸光芒 + 铁损涡流泛红 + 漏磁感线）
+  // C4 (step 4 - 收拢): 左侧模型同时呈现三种现象（线圈发热线圈发红呼吸光芒 + 铁芯涡流涡流泛红 + 漏磁感线）
   {
     rigX: 0.48,
     rigY: 0,
@@ -942,7 +942,7 @@ const UE_POSES: TransformerPose[] = [
   },
 ];
 
-// P12 铁损专项页（镜头对着铁芯上横轭，铁芯内部 3 个闭合涡流环与微红热核持续柔和呼吸流动）
+// P12 铁芯涡流专项页（镜头对着铁芯上横轭，铁芯内部 3 个闭合涡流环与微红热核持续柔和呼吸流动）
 const IRON_STATIC_POSES: TransformerPose[] = [
   {
     rigX: 0.45,
@@ -1035,7 +1035,7 @@ export class TransformerCoreModel {
   // 5 条闭合圆角磁感线环流（线上只放箭头，不放球形粒子）
   private readonly fluxRings: FluxRingItem[] = [];
 
-  // P10 铁损：铁芯内部涡旋电场/涡流环 + 铁芯内部泛红光体
+  // P10 铁芯涡流：铁芯内部涡旋电场/涡流环 + 铁芯内部泛红光体
   private readonly eddyGroup = new Group();
   private readonly eddyLoops: EddyLoopItem[] = [];
   private ironGlowMat!: MeshBasicMaterial;
@@ -1447,7 +1447,7 @@ export class TransformerCoreModel {
     const powerGeo = new CylinderGeometry(0.14, 0.14, 2.8, 20).rotateZ(Math.PI / 2);
     this.rig.add(new Mesh(powerGeo, this.powerBridgeMaterial));
 
-    // 8. P10 铁损专项：铁芯左支腿与上横轭交界处的涡旋电场/涡流闭合环 + 铁芯内部泛红热核
+    // 8. P10 铁芯涡流专项：铁芯左支腿与上横轭交界处的涡旋电场/涡流闭合环 + 铁芯内部泛红热核
     this.buildEddyCurrentAssets();
 
     // 9. P10 漏磁专项：原线圈靠近电压端一侧 + 铁芯四个转角散出的漏磁感线
@@ -1763,7 +1763,7 @@ export class TransformerCoreModel {
     }
   };
 
-  // oxlint-disable-next-line max-statements -- 同步铁芯半透明+线框、5条箭头环流、铜损红光、铁损涡流与漏磁感线
+  // oxlint-disable-next-line max-statements -- 同步铁芯半透明+线框、5条箭头环流、线圈发热红光、铁芯涡流涡流与漏磁感线
   private applyPose(pose: TransformerPose, acPhase: number, flashElapsedMs: number): void {
     this.rig.position.set(pose.rigX, pose.rigY, 0);
     this.rig.rotation.y = pose.rigRotY;
@@ -1772,7 +1772,7 @@ export class TransformerCoreModel {
     this.coreMaterial.depthWrite = pose.coreOpacity > 0.72;
     this.wireframeMaterial.opacity = pose.wireframeOpacity;
 
-    // 铁芯表面始终保持亮银钢金属本色（绝不整块变红！铁损的红光只存在于铁芯内部的 ironGlowMat）
+    // 铁芯表面始终保持亮银钢金属本色（绝不整块变红！铁芯涡流的红光只存在于铁芯内部的 ironGlowMat）
     this.coreMaterial.emissive.set("#000000");
     this.coreMaterial.emissiveIntensity = 0;
 
@@ -1790,7 +1790,7 @@ export class TransformerCoreModel {
       else if (this.flashTarget === "secondary") secondaryFlashBoost = pulse * 1.15;
     }
 
-    // 铜损：原、副线圈发红色呼吸光芒（体现通电发热 I²r，随连续时间柔和明暗呼吸）
+    // 线圈发热：原、副线圈发红色呼吸光芒（体现通电发热 I²r，随连续时间柔和明暗呼吸）
     if (pose.copperHeatAlpha > 0.02) {
       const heatBreath = 0.5 + 0.5 * Math.sin(acPhase * 1.4);
       const heatIntensity = (0.35 + 0.85 * heatBreath) * pose.copperHeatAlpha;
@@ -1842,7 +1842,7 @@ export class TransformerCoreModel {
       }
     }
 
-    // P10 铁损：铁芯上横轭内部 3 个垂直于磁通方向的闭合涡流环 + 铁芯内部很淡的红热辉光（随交变电流柔和呼吸）
+    // P10 铁芯涡流：铁芯上横轭内部 3 个垂直于磁通方向的闭合涡流环 + 铁芯内部很淡的红热辉光（随交变电流柔和呼吸）
     this.eddyGroup.visible = pose.eddyLoopAlpha > 0.005 || pose.ironHeatAlpha > 0.005;
     if (this.eddyGroup.visible) {
       const heatPulse = 0.75 + 0.25 * Math.sin(acPhase * 1.4);

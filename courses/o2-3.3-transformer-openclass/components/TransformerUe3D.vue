@@ -8,7 +8,7 @@
  * - 0 击：提问「线圈有电阻，U = E 还成立吗？」
  * - C1（step >= 1）：推到原线圈 —— 电源侧，U₁ = E₁ + I₁r₁（U₁ 比 E₁ 大）
  * - C2（step >= 2）：推到副线圈 —— 输出侧，U₂ = E₂ − I₂r₂（U₂ 比 E₂ 小）
- * - C3（step >= 3）：拉远汇总 —— U₁/U₂ > n₁/n₂，实测偏低（铜损）
+ * - C3（step >= 3）：拉远汇总 —— U₁/U₂ > n₁/n₂，实测偏低（线圈发热）
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
@@ -195,7 +195,7 @@ onBeforeUnmount(() => {
 
     <div class="ue3-note ue3-note-right ue3-note-sum" :class="{ 'is-hidden': !s3 }">
       <div class="ue3-eq"><Latex tex="\dfrac{U_1}{U_2} > \dfrac{n_1}{n_2}" /></div>
-      <div class="ue3-key ue3-key-gold">实测偏低 · 铜损</div>
+      <div class="ue3-key ue3-key-gold">实测偏低 · 内阻分压</div>
     </div>
   </div>
 </template>

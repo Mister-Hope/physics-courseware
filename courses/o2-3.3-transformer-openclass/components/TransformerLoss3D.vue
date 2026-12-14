@@ -4,10 +4,10 @@
  *
  * 左侧同一台 3D 变压器，右侧三张损耗卡 + 理想化三条件：
  *
- * 1. C1 铜损：原、副线圈发红色微光（发热），铁芯不红。
- * 2. C2 铁损：镜头拉近铁芯的一小段，展示变化磁场下的涡旋电场，铁芯内部泛红光。
+ * 1. C1 线圈发热：原、副线圈发红色微光（发热），铁芯不红。
+ * 2. C2 铁芯涡流：镜头拉近铁芯的一小段，展示变化磁场下的涡旋电场，铁芯内部泛红光。
  * 3. C3 漏磁：原线圈一侧与铁芯转角漏出磁感线，副线圈磁通量变化率变小。
- * 4. C4 收拢：三张卡收成「铜损 / 铁损 / 漏磁」六个字 + 一句总结，模型同时呈现三种现象。
+ * 4. C4 收拢：三张卡收成「线圈发热 / 铁芯涡流 / 漏磁」六个字 + 一句总结，模型同时呈现三种现象。
  * 5. C5 理想化：只列三个条件（无漏磁 / 无损耗 / 无内阻）；电压比、电流比等公式留到下一页推导。
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
@@ -111,7 +111,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="tl-wrap">
-    <!-- 左栏：同一台 3D 变压器实时对应演示铜损、铁损、漏磁、三者并存、以及理想变压器 -->
+    <!-- 左栏：同一台 3D 变压器实时对应演示线圈发热、铁芯涡流、漏磁、三者并存、以及理想变压器 -->
     <div class="tl-stage-box">
       <div ref="stageEl" class="tl-stage">
         <svg
@@ -183,13 +183,13 @@ onBeforeUnmount(() => {
 
     <!-- 右栏：三张损耗卡（C1~C3 展开带公式，C4~C5 收拢只留 6 个字）+ C4 一句话总结 + C5 理想变压器三条件与三公式 -->
     <div class="tl-right">
-      <!-- 三张卡：C1..C3 完整展示；C4 起收拢成紧凑三小卡，只留“铜损 / 铁损 / 漏磁” 6 个字 -->
+      <!-- 三张卡：C1..C3 完整展示；C4 起收拢成紧凑三小卡，只留“线圈发热 / 铁芯涡流 / 漏磁” -->
       <div class="tl-loss-cards" :class="{ 'is-compact': isCompact }">
         <div
           class="tl-card tl-copper"
           :class="[{ 'is-hidden': !showCopper }, { 'is-active': step === 1 }]"
         >
-          <div class="tl-kicker">铜损</div>
+          <div class="tl-kicker">线圈发热</div>
           <template v-if="!isCompact">
             <div class="tl-note">
               线圈有电阻，通电发热（原、副线圈都有）；内阻分压使 <Latex tex="U_2" /> 比理想值低。
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
           class="tl-card tl-iron"
           :class="[{ 'is-hidden': !showIron }, { 'is-active': step === 2 }]"
         >
-          <div class="tl-kicker">铁损</div>
+          <div class="tl-kicker">铁芯涡流</div>
           <template v-if="!isCompact">
             <div class="tl-note">交变磁场在铁芯中产生涡流，铁芯发热，效率降低。</div>
           </template>
@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
 
       <!-- C4：收拢后的一句简短总结 -->
       <div v-if="showSummary" class="tl-summary-bar">
-        实际变压器同时存在以上三种损耗：输出功率小于输入功率，实测输出电压也略低于理想值。
+        实际变压器同时存在这几种情况：输出功率小于输入功率，实测输出电压也略低于理想值。
       </div>
 
       <!-- C5：理想变压器（合并原 P11 的三条件 + 三公式） -->
@@ -242,7 +242,7 @@ onBeforeUnmount(() => {
           </div>
           <div class="tl-cond-card">
             <div class="tl-cond-name">无损耗</div>
-            <div class="tl-cond-desc">无铜损、无铁损，没有能量损失</div>
+            <div class="tl-cond-desc">线圈和铁芯都不发热，没有能量损失</div>
           </div>
           <div class="tl-cond-card">
             <div class="tl-cond-name">无内阻</div>
@@ -303,7 +303,7 @@ onBeforeUnmount(() => {
   gap: 0.48rem;
 }
 
-/* C4、C5 收拢状态：三张卡变小横排，去掉公式与说明，只留 6 个字：铜损、铁损、漏磁 */
+/* C4、C5 收拢状态：三张卡变小横排，去掉公式与说明，只留 线圈发热 / 铁芯涡流 / 漏磁 */
 .tl-loss-cards.is-compact {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -358,6 +358,12 @@ onBeforeUnmount(() => {
   font-weight: 800;
   font-size: 0.92rem;
   line-height: 1.25;
+}
+
+.tl-loss-cards.is-compact .tl-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .tl-copper .tl-kicker {

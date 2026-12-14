@@ -98,16 +98,16 @@ title: 实验装置与步骤
 <div class="p7-param-title">J2423 可拆变压器参数</div>
 <ul class="p7-params">
 <li><b>输入：</b><Latex tex="12\ \text{V}" /> 交流（低压交流电源）</li>
-<li><b>原线圈：</b>1400 匝</li>
-<li><b>副线圈：</b>100 或 400 匝</li>
+<li><b>原线圈：</b>1400 / 800 / 200 匝</li>
+<li><b>副线圈：</b>100 / 400 匝</li>
 </ul>
 </div>
 <div class="stack stack-tight">
 <div class="p7-step-title">实验步骤</div>
 <ol class="p7-steps">
-<li>按图连接电路：原线圈接 <Latex tex="12\ \text{V}" /> 低压交流电源，副线圈接 100 匝抽头；两只交流电压表（多用电表用交流电压挡 <Latex tex="\text{V}\sim" />，量程先选 <Latex tex="20\ \text{V}" />）并联在原、副线圈两端。</li>
-<li>检查电路连接无误后，闭合开关，读出输入、输出电压，记入表格。</li>
-<li>断开开关，副线圈改接 400 匝抽头；闭合开关，读出输入、输出电压，记入表格。</li>
+<li>按图连接电路：原线圈接 <Latex tex="12\ \text{V}" /> 低压交流电源，副线圈接 100 匝抽头；两只交流电压表（多用电表用交流电压挡 <Latex tex="\text{V}\sim" />，量程先选最大挡）并联在原、副线圈两端。</li>
+<li>闭合开关，读出输入、输出电压，记入表格。</li>
+<li>断开开关再改接抽头：副线圈 100 <Latex tex="\leftrightarrow" /> 400，原线圈依次取 1400、800、200，每组读一次记一次，共六组。</li>
 <li>断开开关，整理器材；计算 <Latex tex="U_1/U_2" />、<Latex tex="n_1/n_2" /> 及相对误差，比较并得出结论。</li>
 </ol>
 </div>
@@ -136,79 +136,14 @@ clicks: 2
 <div class="page-grow">
 <div class="split-wide">
 <div class="figure">
-<CoordAxes
-  :x-range="[0, 0.36]"
-  :y-range="[0, 0.36]"
-  :ticks="{ x: [0.1, 0.2, 0.3], y: [0.1, 0.2, 0.3], grid: true }"
-  :curves="[
-    {
-      points: [
-        { x: 0, y: 0 },
-        { x: 0.33, y: 0.33 },
-      ],
-      color: 'var(--c-accent)',
-      width: 3.2,
-    },
-  ]"
-  :labels="[
-    {
-      x: 0.355,
-      y: 0,
-      tex: 'n_2 / n_1',
-      anchor: 'top-left',
-      dy: -4,
-    },
-    {
-      x: 0,
-      y: 0.355,
-      tex: 'U_2 / U_1',
-      anchor: 'bottom-right',
-      dx: 6,
-    },
-    {
-      x: 0.24,
-      y: 0.27,
-      tex: '\\text{理想：}\\dfrac{U_2}{U_1} = \\dfrac{n_2}{n_1}',
-      color: 'var(--c-accent)',
-      anchor: 'top-left',
-    },
-    {
-      x: 0.071,
-      y: 0.064,
-      text: '①',
-      color: 'var(--c-physics)',
-      dot: 5.5,
-      dotColor: 'var(--c-physics)',
-      anchor: 'bottom-right',
-      showAt: 1,
-    },
-    {
-      x: 0.286,
-      y: 0.264,
-      text: '②',
-      color: 'var(--c-physics)',
-      dot: 5.5,
-      dotColor: 'var(--c-physics)',
-      anchor: 'bottom-right',
-      showAt: 1,
-    },
-  ]"
-  :view="{ width: 520, height: 340 }"
-  :step="$clicks"
-/>
+<ExperimentPlot :step="$clicks" />
 </div>
 <div class="stack">
 <div v-click="1" class="p9-table-wrap">
-<table class="data-table p9-table">
-<thead><tr><th>组</th><th><Latex tex="n_1" /></th><th><Latex tex="n_2" /></th><th><Latex tex="\dfrac{n_1}{n_2}" /></th><th><Latex tex="\dfrac{U_1}{U_2}" /></th></tr></thead>
-<tbody>
-<tr><td>①</td><td>1400</td><td>100</td><td>14.00</td><td>15.6</td></tr>
-<tr><td>②</td><td>1400</td><td>400</td><td>3.50</td><td>3.79</td></tr>
-</tbody>
-</table>
+<ExperimentDataTable mode="result" />
 </div>
 <div v-click="2" class="p9-conclusion">
-<div class="p9-conclusion-lead">两组数据的 <Latex tex="\dfrac{U_1}{U_2}" /> 都近似等于 <Latex tex="\dfrac{n_1}{n_2}" /></div>
+<div class="p9-conclusion-lead">各组数据的 <Latex tex="\dfrac{U_1}{U_2}" /> 都近似等于 <Latex tex="\dfrac{n_1}{n_2}" /></div>
 <div class="p9-question">为什么？</div>
 </div>
 </div>
@@ -347,7 +282,7 @@ clickAnimation: none
 <div class="step-item p13-item" v-click="4">
 <span class="step-no">4</span>
 <div class="p13-text">
-<b>实际变压器不是理想模型</b>：铜损、铁损使效率低于 1；原、副线圈的内阻压降与漏磁使实测 <Latex tex="U_2" /> 偏低。
+<b>实际变压器不是理想模型</b>：线圈电阻发热、铁芯中的涡流发热使效率低于 1；原、副线圈的内阻压降与漏磁使实测 <Latex tex="U_2" /> 偏低。
 </div>
 </div>
 </div>
