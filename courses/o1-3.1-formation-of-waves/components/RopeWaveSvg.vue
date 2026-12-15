@@ -1,4 +1,4 @@
-<!-- 第 3 页：绳波的产生与传播。抖动一次形成凸起向右传；红标记只上下振动，不随波迁移 -->
+<!-- 第 6 页：绳波的产生与传播。抖动一次形成凸起向右传；红标记只上下振动，不随波迁移 -->
 <template>
   <svg viewBox="0 0 660 220" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="28" y1="128" x2="632" y2="128" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.4" />

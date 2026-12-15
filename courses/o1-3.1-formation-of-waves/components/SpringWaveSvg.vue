@@ -1,4 +1,4 @@
-<!-- 第 7 页：纵波。弹簧圈间距按正弦调制，形成疏密相间的波；密部、疏部标注 -->
+<!-- 第 9 页：纵波。弹簧圈间距按正弦调制，形成疏密相间的波；密部、疏部标注 -->
 <template>
   <svg viewBox="0 0 660 220" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line v-for="(b, i) in bars" :key="i" :x1="b.x" :x2="b.x" y1="86" y2="134" stroke="var(--c-accent)" stroke-width="3.2" stroke-linecap="round" />

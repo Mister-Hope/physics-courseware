@@ -1,4 +1,4 @@
-<!-- 第 8 页：声波是纵波。音叉振动使邻近空气时密时疏，疏密相间向外传播 -->
+<!-- 第 10 页：声波是纵波。音叉振动使邻近空气时密时疏，疏密相间向外传播 -->
 <template>
   <svg viewBox="0 0 660 196" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M 74 54 V 96 Q 74 112 90 112 Q 106 112 106 96 V 54" fill="none" stroke="var(--c-accent)" stroke-width="6" stroke-linecap="round" />

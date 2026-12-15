@@ -116,3 +116,149 @@
 .wv-table-compact td {
   padding: 0.42rem 0.75rem;
 }
+
+/* 知识条目：左术语、右内容，行间细线分隔 */
+.wv-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.wv-rule {
+  display: grid;
+  grid-template-columns: 8.4rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.wv-rule:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.wv-rule-k {
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 1.04rem;
+}
+
+.wv-rule-v {
+  color: var(--c-text);
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+/* 周期、频率关系：居中放大的等式 */
+.wv-rel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+
+  padding: 0.15rem 0;
+
+  color: var(--c-accent-light);
+
+  font-weight: 700;
+  font-size: 1.22rem;
+}
+
+/* 绳波三条结论 */
+.wv-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+
+  font-size: 1.14rem;
+  line-height: 1.68;
+}
+
+/* 传播特征：带动 / 重复 / 落后 */
+.wv-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.wv-trio-item {
+  min-width: 0;
+}
+
+.wv-trio-k {
+  margin-bottom: 0.25rem;
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+.wv-trio-v {
+  color: var(--c-text);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+/* 实例标签：跟在定义后面的一句话例子 */
+.wv-eg-pill {
+  display: inline-block;
+  vertical-align: 0.12em;
+
+  margin-left: 0.55rem;
+  padding: 0.05rem 0.6rem;
+  border: 1px solid rgb(226 168 70 / 45%);
+  border-radius: 999px;
+
+  color: var(--c-accent-light);
+
+  font-weight: 600;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 成对并列的说明：有空气/真空、纵波先到/横波后到 */
+.wv-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.6rem;
+}
+
+.wv-pair-item {
+  min-width: 0;
+}
+
+.wv-pair-k {
+  margin-bottom: 0.25rem;
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 1.14rem;
+}
+
+.wv-pair-v {
+  color: var(--c-text);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+/* 实例补充行：能量等页面的一句话例子 */
+.wv-eg-row {
+  color: var(--c-text);
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+.wv-eg-k {
+  display: inline-block;
+
+  margin-right: 0.55rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+
+  background: rgb(226 168 70 / 14%);
+  color: var(--c-accent);
+
+  font-weight: 700;
+  font-size: 0.86rem;
+}

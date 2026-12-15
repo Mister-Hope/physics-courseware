@@ -1,4 +1,4 @@
-<!-- 第 6 页：横波。质点上下振动、波向右传播，二者垂直；标出波峰与波谷 -->
+<!-- 第 8 页：横波。质点上下振动、波向右传播，二者垂直；标出波峰与波谷 -->
 <template>
   <svg viewBox="0 0 660 236" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="36" y1="120" x2="628" y2="120" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.4" />

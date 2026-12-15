@@ -1,5 +1,5 @@
 <!--
-  第 15 页：波形图（y-x）与振动图像（y-t）上下并排对比。
+  第 21 页：波形图（y-x）与振动图像（x-t）上下并排对比。
   两张曲线的形状相同，但横坐标一个是「各质点的平衡位置」、一个是「时间」。
 -->
 <template>
@@ -25,14 +25,14 @@
       <div class="wv-compare-cap">
         <div class="wv-compare-name">振动图像</div>
         <div class="wv-compare-note">
-          <Latex tex="t" /> 轴：时刻<br /><Latex tex="y" /> 轴：某一质点的位移
+          <Latex tex="t" /> 轴：时刻<br /><Latex tex="x" /> 轴：某一质点的位移
         </div>
       </div>
       <CoordAxes
         :x-range="[0, 8.4]"
         :y-range="[-1.4, 1.4]"
         :x-axis="{ quantity: 't' }"
-        :y-axis="{ quantity: 'y' }"
+        :y-axis="{ quantity: 'x' }"
         :curves="curves"
         :ticks="{ x: [], y: [], labels: false, origin: false }"
         :view="{ width: 720, height: 120 }"

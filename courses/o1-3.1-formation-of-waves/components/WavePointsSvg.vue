@@ -1,4 +1,4 @@
-<!-- 第 4 页/第 16 页：一列绳波在各时刻的形状。质点按 y = A·sin(2π(t − x/λ)) 真算，波长 λ 用「间隔数」表示 -->
+<!-- 第 13 页/第 23 页：一列绳波在各时刻的形状。质点按 y = A·sin(2π(t − x/λ)) 真算，波长 λ 用「间隔数」表示 -->
 <template>
   <svg :viewBox="`0 0 ${width} 168`" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="24" :y1="axisY" :x2="width - 16" :y2="axisY" stroke="var(--c-text-dim)" stroke-width="1.1" stroke-dasharray="5 5" opacity="0.35" />
