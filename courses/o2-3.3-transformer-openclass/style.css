@@ -11,7 +11,7 @@
 
 /* P7：J2423 实验说明与数据表 */
 .p7-split {
-  --cols: minmax(0, 1fr) minmax(0, 1.25fr);
+  --cols: minmax(0, 0.96fr) minmax(0, 1.34fr);
 }
 
 .p7-meta {
@@ -37,35 +37,9 @@
   min-width: 0;
 }
 
-.p7-param-title {
-  color: var(--c-text);
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.p7-params {
-  display: grid;
-  gap: 0.15rem;
-
-  margin: 0;
-  padding-left: 1rem;
-
-  color: var(--c-text-dim);
-
-  font-size: 0.58rem;
-  line-height: 1.35;
-}
-
-.p7-params li::marker {
-  color: var(--c-accent);
-}
-
-.p7-params b {
-  color: var(--c-text);
-  font-weight: 600;
-}
-
 .p7-step-title {
+  padding-left: 2.5rem;
+
   color: var(--c-text);
   font-weight: 600;
   font-size: 0.9rem;
@@ -73,15 +47,19 @@
 
 .p7-steps {
   display: grid;
-  gap: 0.18rem;
+  gap: 0.6rem;
 
   margin: 0.1rem 0 0;
   padding-left: 1.15rem;
 
-  color: var(--c-text-dim);
+  color: var(--c-text);
 
   font-size: 0.72rem;
-  line-height: 1.35;
+  line-height: 1.25;
+}
+
+.p7-steps li {
+  line-height: 1.5;
 }
 
 .p7-steps li::marker {

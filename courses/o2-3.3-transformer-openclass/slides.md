@@ -95,12 +95,6 @@ title: 实验装置与步骤
 <div class="split-wide p7-split">
 <div class="p7-left">
 <div class="figure"><ExperimentSetupSvg /></div>
-<div class="p7-param-title">J2423 可拆变压器参数</div>
-<ul class="p7-params">
-<li><b>输入：</b><Latex tex="12\ \text{V}" /> 交流（低压交流电源）</li>
-<li><b>原线圈：</b>1400 / 800 / 200 匝</li>
-<li><b>副线圈：</b>100 / 400 匝</li>
-</ul>
 </div>
 <div class="stack stack-tight">
 <div class="p7-step-title">实验步骤</div>
@@ -122,7 +116,6 @@ title: 实验数据
 
 <div class="page-grow page-grow-tight p7-page">
 <ExperimentDataTable />
-<div class="mini-note"><Latex tex="U_1" />、<Latex tex="U_2" /> 都用交流电压挡（多用电表 <Latex tex="\text{V}\sim" /> 挡）测，读数为有效值。</div>
 <div class="mini-note">相对误差 = <Latex tex="\left|\dfrac{U_1/U_2-n_1/n_2}{n_1/n_2}\right|\times 100\%" /></div>
 <PhoneCamModal />
 </div>
