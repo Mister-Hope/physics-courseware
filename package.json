@@ -33,7 +33,7 @@
     "@mr-hope/tsconfig": "0.0.4",
     "@playwright/test": "1.66.0",
     "oxc-config-hope": "0.3.15",
-    "oxfmt": "0.82.0",
+    "oxfmt": "0.83.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "playwright-chromium": "1.66.0",
