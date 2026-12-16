@@ -338,6 +338,91 @@ curves:
 
 ---
 clicks: 1
+title: 匀速圆周运动的投影
+---
+
+<div class="page-grow">
+<div class="ask">圆周上匀速转动的点，它在水平直径上的投影怎样运动？</div>
+<CircularProjectionLab />
+<div v-click="1" class="tip-hint">投影点的位移随时间按正弦规律变化，做的也是简谐运动；圆周半径 <Latex tex="A" /> 就是振幅。</div>
+</div>
+
+---
+clicks: 3
+title: 简谐运动的位移公式
+---
+
+<div class="page-grow">
+<div class="half-grid" style="grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); align-items: center">
+<div class="figure"><ReferenceCircleSvg mode="position" /></div>
+<div class="stack">
+<div class="ask">投影点的位移随时间怎样变化？</div>
+<div v-click="1" class="step-line">P 点从最低点开始沿逆时针方向匀速转动，<br />角速度 <Latex tex="\omega" />，半径 <Latex tex="A" />；转过的角度 <Latex tex="\theta = \omega t" />。</div>
+<div v-click="2" class="center"><Latex tex="x = A\sin\theta = A\sin\omega t" display /></div>
+<div v-click="3" class="tip-hint">投影点的位移按正弦规律变化，它做的运动就是简谐运动。</div>
+</div>
+</div>
+</div>
+
+---
+clicks: 4
+title: 简谐运动的速度公式
+---
+
+<div class="page-grow">
+<div class="half-grid" style="grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); align-items: center">
+<div class="figure"><ReferenceCircleSvg mode="velocity" /></div>
+<div class="stack">
+<div class="ask">投影点的速度随时间怎样变化？</div>
+<div v-click="1" class="step-line">P 点的线速度大小为 <Latex tex="\omega A" />，方向沿切线。</div>
+<div v-click="2" class="step-line">线速度与水平方向的夹角也是 <Latex tex="\omega t" />，<br />水平分速度为 <Latex tex="\omega A\cos\omega t" />。</div>
+<div v-click="3" class="step-line">水平分速度就是投影点的速度：</div>
+<div v-click="3" class="center"><Latex tex="v = \omega A\cos\omega t" display /></div>
+<div v-click="4" class="tip-hint">位移最大处速度为零；经过平衡位置时速度最大，为 <Latex tex="\omega A" />。</div>
+</div>
+</div>
+</div>
+
+---
+clicks: 4
+title: 简谐运动的加速度公式
+---
+
+<div class="page-grow">
+<div class="half-grid" style="grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); align-items: center">
+<div class="figure"><ReferenceCircleSvg mode="acceleration" /></div>
+<div class="stack">
+<div class="ask">投影点的加速度与位移有什么关系？</div>
+<div v-click="1" class="step-line">向心加速度大小 <Latex tex="a = \dfrac{v^2}{A} = \omega^2 A" />，<br />方向指向圆心 <Latex tex="O" />。</div>
+<div v-click="2" class="step-line">水平分量与位移方向相反：<br /><Latex tex="a_x = -a\sin\omega t = -\omega^2 A\sin\omega t" />。</div>
+<div v-click="3" class="step-line">又 <Latex tex="x = A\sin\omega t" />，所以：</div>
+<div v-click="3" class="center"><Latex tex="a = -\omega^2 x" display /></div>
+<div v-click="4" class="tip-hint">加速度大小与位移大小成正比，方向总与位移方向相反。</div>
+</div>
+</div>
+</div>
+
+---
+clicks: 4
+title: 圆频率由什么决定
+---
+
+<div class="page-grow page-around" style="--page-gap: 0.65rem">
+<div class="ask">简谐运动的圆频率由什么决定？</div>
+<div v-click="1" class="stack" style="gap: 0.25rem">
+<div class="step-line">弹簧振子的合力就是回复力，由 <Latex tex="F = -kx" /> 和 <Latex tex="F = ma" /> 得：</div>
+<div class="center"><Latex tex="a = -\dfrac{k}{m}x" display /></div>
+</div>
+<div v-click="2" class="stack" style="gap: 0.25rem">
+<div class="step-line">由圆周运动的投影，简谐运动的加速度满足：</div>
+<div class="center"><Latex tex="a = -\omega^2 x" display /></div>
+</div>
+<div v-click="3" class="center"><Latex tex="\omega^2 = \dfrac{k}{m}\quad\Longrightarrow\quad \omega = \sqrt{\dfrac{k}{m}}" display /></div>
+<div v-click="4" class="tip-hint">周期 <Latex tex="T = \dfrac{2\pi}{\omega} = 2\pi\sqrt{\dfrac{m}{k}}" />，只由劲度系数 <Latex tex="k" /> 和振子质量 <Latex tex="m" /> 决定，与振幅无关。</div>
+</div>
+
+---
+clicks: 1
 title: 改变振子的参数
 ---
 
@@ -460,6 +545,7 @@ title: 本节的规律
 <div class="summary-line"><strong>简谐运动</strong>　<Latex tex="x" />–<Latex tex="t" /> 图像是正弦曲线，它是最基本的振动。</div>
 <div class="summary-line"><strong>三个描述量</strong>　振幅 <Latex tex="A" />、周期 <Latex tex="T" />、频率 <Latex tex="f = \dfrac{1}{T}" />。</div>
 <div class="summary-line"><strong>回复力与能量</strong>　<Latex tex="F = -kx" />；动能与弹性势能相互转化。</div>
+<div class="summary-line"><strong>圆周运动的投影</strong>　<Latex tex="x = A\sin\omega t" />、<Latex tex="v = \omega A\cos\omega t" />、<Latex tex="a = -\omega^2 x" />，<Latex tex="\omega = \sqrt{\dfrac{k}{m}}" />。</div>
 </div>
 </div>
 
