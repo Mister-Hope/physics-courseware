@@ -1,0 +1,1 @@
+import{S as e,V as t,W as n}from"./modules/shiki-DZ8kG4DB.js";import{it as r}from"./index-D5AkJy7A.js";var i={class:`slidev-layout base-flex`},a={__name:`base-flex`,setup(a){let{$slidev:o,$nav:s,$clicksContext:c,$clicks:l,$page:u,$renderContext:d,$frontmatter:f}=r();return(r,a)=>(t(),e(`div`,i,[n(r.$slots,`default`)]))}};export{a as t};

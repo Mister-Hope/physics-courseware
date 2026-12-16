@@ -1,0 +1,1 @@
+import{G as e,H as t,S as n}from"/shared/assets/shiki-CeKaImh2.js";import{rt as r}from"./index-BLL0M2RG.js";var i={class:`slidev-layout base-flex`},a={__name:`base-flex`,setup(a){let{$slidev:o,$nav:s,$clicksContext:c,$clicks:l,$page:u,$renderContext:d,$frontmatter:f}=r();return(r,a)=>(t(),n(`div`,i,[e(r.$slots,`default`)]))}};export{a as t};
