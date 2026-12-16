@@ -73,6 +73,8 @@ addons:
 
 可选 props：`stream-id`（默认 `courseware_cam`，与手机书签 `&push=` 一致）、`host`（默认 `https://cam.mister-hope.com`）、`wss` / `stun`（默认由 `host` 推导）、`turn-user`（默认 `teacher`）、`turn-host`（默认取 `host` 的 hostname）、`bare`（默认 `false`；只渲染画面、不渲染开关按钮与工具栏，供课件自己的弹窗内嵌，仍受 `#k=` 门控）。
 
+尺寸由父容器决定：组件默认 `width: 100%; height: 100%` 撑满所在容器（父容器给半屏就占半屏，给全屏就全屏）；非 `bare` 模式下画面区在父容器未限定高度时保持 16:9。弹窗用法见本仓 `courses/o2-3.3-transformer-openclass/components/PhoneCamModal.vue`（近全屏圆角弹窗、留边距、带弹入/弹出动画；iframe 四边外扩 2px 裁掉拉流页的细白边）。
+
 部署（宝塔 + 宿主机 Node 信令 + Coturn）、手机书签、128 套课件的接入与验收步骤见 [`deploy/phone-cam/README.md`](../../deploy/phone-cam/README.md)。
 
 ## 目录结构

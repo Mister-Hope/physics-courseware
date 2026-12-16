@@ -95,11 +95,17 @@ const viewerUrl = computed(() =>
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  align-items: flex-start;
+  align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
 }
 
 .phone-cam-bar {
   display: flex;
+  flex: 0 0 auto;
   gap: 0.6rem;
   align-items: center;
 }
@@ -141,9 +147,15 @@ const viewerUrl = computed(() =>
 }
 
 .phone-cam-frame {
+  position: relative;
+
+  flex: 1 1 auto;
+
   overflow: hidden;
 
-  width: min(100%, 640px);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   aspect-ratio: 16 / 9;
   border: 1px solid rgb(148 163 184 / 20%);
   border-radius: 1rem;
