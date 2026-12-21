@@ -1,36 +1,120 @@
-<!-- 第 16 页：劈尖干涉——抽去一张纸片后，条纹变疏 -->
+<!-- 4.3 第 11 页：劈尖干涉——左为原来两张纸片，点击后并列显示抽去一张后的楔形与更疏的俯视条纹，原有图元不移动 -->
 <template>
-  <svg viewBox="0 0 660 250" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="60" y="120" width="470" height="18" rx="3" fill="var(--c-physics)" opacity="0.18" />
-    <line x1="60" y1="120" x2="530" y2="120" stroke="var(--c-physics)" stroke-width="2.2" />
-    <polygon points="60,120 530,120 530,72" fill="var(--c-physics)" opacity="0.1" />
-    <line x1="60" y1="120" x2="530" y2="72" stroke="var(--c-text-dim)" stroke-width="2.6" />
-    <rect x="516" y="74" width="26" height="46" fill="var(--c-accent)" opacity="0.55" />
-    <rect x="516" y="74" width="26" height="46" fill="none" stroke="var(--c-accent)" stroke-width="1.4" />
-    <text x="556" y="104" font-size="12" fill="var(--c-accent)">纸片</text>
-    <g stroke="var(--c-accent)" stroke-width="1.6" opacity="0.7">
-      <line v-for="x in rays" :key="x" :x1="x" y1="34" :x2="x + 12" y2="66" />
+  <svg viewBox="0 0 660 304" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g v-for="panel in panels" :key="panel.key">
+      <g :style="{ visibility: panel.apparatusVisible ? 'visible' : 'hidden' }">
+        <text :x="panel.cx" y="38" font-size="28" font-weight="700" fill="var(--c-text)" text-anchor="middle">{{ panel.title }}</text>
+        <polygon
+          :points="panel.topPlate"
+          fill="var(--c-physics-light)"
+          opacity="0.3"
+          stroke="var(--c-physics-light)"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+        <rect :x="panel.offset + 24" y="170" width="262" height="14" rx="3" fill="var(--c-physics)" opacity="0.42" />
+        <rect
+          v-for="(paper, index) in panel.papers"
+          :key="index"
+          :x="panel.offset + 252"
+          :y="paper.y"
+          width="26"
+          :height="paper.height"
+          rx="2"
+          :fill="paper.fill"
+          opacity="0.92"
+          stroke="var(--c-bg-soft)"
+          stroke-width="1.4"
+        />
+      </g>
+      <g :style="{ visibility: panel.fringeVisible ? 'visible' : 'hidden' }">
+        <text :x="panel.cx" y="221" font-size="27" :fill="panel.labelColor" text-anchor="middle">{{ panel.label }}</text>
+        <rect :x="panel.offset + 42" y="232" width="226" height="50" rx="11" fill="var(--c-surface-solid)" stroke="var(--c-border)" stroke-width="1.6" />
+        <rect
+          v-for="bar in panel.bars"
+          :key="bar.k"
+          :x="bar.x - bar.w / 2"
+          y="240"
+          :width="bar.w"
+          height="34"
+          rx="2.5"
+          fill="var(--c-accent-light)"
+          :opacity="bar.opacity"
+        />
+      </g>
     </g>
-    <text x="60" y="28" font-size="12" fill="var(--c-text-dim)">光</text>
-    <line x1="60" y1="176" x2="530" y2="176" stroke="var(--c-text-mute)" stroke-width="1.2" stroke-dasharray="6 6" />
-    <rect v-for="bar in bars" :key="bar.k" :x="bar.x - 3" y="184" width="6" height="44" rx="2" fill="var(--c-accent)" :opacity="bar.opacity" />
-    <text x="60" y="244" font-size="12" fill="var(--c-text-dim)">俯视看到的条纹</text>
   </svg>
 </template>
 
 <script setup lang="ts">
-interface BarItem {
+import { computed } from "vue";
+
+interface Paper {
+  y: number;
+  height: number;
+  fill: string;
+}
+
+interface Bar {
   k: number;
   x: number;
+  w: number;
   opacity: number;
+}
+
+interface Panel {
+  key: string;
+  offset: number;
+  cx: number;
+  title: string;
+  apparatusVisible: boolean;
+  topPlate: string;
+  papers: Paper[];
+  label: string;
+  labelColor: string;
+  fringeVisible: boolean;
+  bars: Bar[];
 }
 
 const { step = 0 } = defineProps<{ step?: number }>();
 
-const spacing = step >= 1 ? 56 : 32;
-const bars: BarItem[] = [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
-  .map((k) => ({ k, x: 300 + k * spacing, opacity: 0.9 - (0.4 * Math.abs(k)) / 8 }))
-  .filter((bar) => bar.x > 70 && bar.x < 520);
+const shift = (points: number[], offset: number): string => points.map((value, index) => (index % 2 === 0 ? value + offset : value)).join(" ");
 
-const rays = [110, 210, 310, 410, 500];
+const makeBars = (cx: number, spacing: number, width: number, maxK: number): Bar[] =>
+  Array.from({ length: 2 * maxK + 1 }, (_, index) => {
+    const k = index - maxK;
+    return { k, x: cx + k * spacing, w: width, opacity: 0.96 - 0.04 * Math.abs(k) };
+  });
+
+const panels = computed<Panel[]>(() => [
+  {
+    key: "before",
+    offset: 0,
+    cx: 155,
+    title: "原来：两张纸片",
+    apparatusVisible: true,
+    topPlate: shift([24, 156, 286, 94, 286, 106, 24, 168], 0),
+    papers: [
+      { y: 114, height: 28, fill: "var(--c-accent)" },
+      { y: 142, height: 28, fill: "var(--c-accent-light)" },
+    ],
+    label: "原来看到的条纹",
+    labelColor: "var(--c-text-dim)",
+    fringeVisible: true,
+    bars: makeBars(155, 16, 5, 6),
+  },
+  {
+    key: "after",
+    offset: 340,
+    cx: 495,
+    title: "抽去一张后",
+    apparatusVisible: step >= 1,
+    topPlate: shift([24, 156, 286, 126.08, 286, 138.08, 24, 168], 340),
+    papers: [{ y: 142, height: 28, fill: "var(--c-accent-light)" }],
+    label: "条纹变疏",
+    labelColor: "var(--c-accent-light)",
+    fringeVisible: step >= 3,
+    bars: makeBars(495, 32, 6, 3),
+  },
+]);
 </script>

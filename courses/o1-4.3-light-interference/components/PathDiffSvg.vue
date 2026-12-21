@@ -1,48 +1,95 @@
-<!-- 第 6 页：屏上三点 P0/P1/P2 的路程差与明暗（示意图，两缝间距已放大） -->
+<!-- 4.3 第 5 页：屏上 P0、P1、P2 三点；点的位置由几何路程差精确求解，路程差为 0、λ/2、λ -->
 <template>
-  <svg viewBox="160 6 500 292" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="180" y="26" width="6" height="240" rx="2" fill="var(--c-text-dim)" opacity="0.6" />
-    <rect x="180" y="106" width="6" height="14" fill="#0b1020" />
-    <rect x="180" y="150" width="6" height="14" fill="#0b1020" />
-    <rect x="586" y="16" width="6" height="262" rx="3" fill="var(--c-surface)" stroke="var(--c-text-dim)" stroke-width="1.2" />
-    <text x="168" y="99" font-size="16" fill="var(--c-text)" text-anchor="end" font-family="KaTeX_Math" font-style="italic">
-      <tspan>S</tspan><tspan dy="5" font-size="12">1</tspan>
-    </text>
-    <text x="168" y="179" font-size="16" fill="var(--c-text)" text-anchor="end" font-family="KaTeX_Math" font-style="italic">
-      <tspan>S</tspan><tspan dy="5" font-size="12">2</tspan>
-    </text>
-    <text x="600" y="292" font-size="15" fill="var(--c-text-dim)">屏</text>
-    <g v-for="p in points" :key="p.key">
-      <g v-if="step >= p.reveal">
-        <line :x1="186" :y1="113" :x2="586" :y2="p.y" stroke="var(--c-accent)" stroke-width="1.3" opacity="0.5" />
-        <line :x1="186" :y1="157" :x2="586" :y2="p.y" stroke="var(--c-accent)" stroke-width="1.3" opacity="0.32" />
-        <circle cx="586" :cy="p.y" r="4.5" :fill="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'" />
-        <text :x="596" :y="p.y - 10" font-size="16" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic">
-          <tspan>P</tspan><tspan dy="5" font-size="12">{{ p.sub }}</tspan>
-        </text>
-        <text :x="596" :y="p.y + 16" font-size="15" :fill="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'" font-family="KaTeX_Math">
-          {{ p.delta }}
-        </text>
-      </g>
+  <svg viewBox="0 0 740 350" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="206" y1="180" x2="520" y2="180" stroke="var(--c-text-mute)" stroke-width="1.8" stroke-dasharray="7 7" opacity="0.55" />
+    <g fill="var(--c-text-dim)" opacity="0.72">
+      <rect x="188" y="48" width="12" :height="S1.y - 48 - 5" rx="3" />
+      <rect x="188" :y="S1.y + 5" width="12" :height="S2.y - S1.y - 10" rx="0" />
+      <rect x="188" :y="S2.y + 5" width="12" :height="302 - S2.y" rx="3" />
     </g>
+    <rect x="518" y="48" width="12" height="254" rx="4" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="1.6" />
+    <text x="168" :y="S1.y + 10" font-size="31" fill="var(--c-text)" text-anchor="end" font-family="KaTeX_Math" font-style="italic">
+      S<tspan dy="7" font-size="22">1</tspan>
+    </text>
+    <text x="168" :y="S2.y + 10" font-size="31" fill="var(--c-text)" text-anchor="end" font-family="KaTeX_Math" font-style="italic">
+      S<tspan dy="7" font-size="22">2</tspan>
+    </text>
+    <g v-for="p in points" :key="p.id">
+      <g v-show="step >= p.reveal">
+        <line
+          :x1="slitX"
+          :y1="S1.y"
+          :x2="screenX"
+          :y2="p.y"
+          :stroke="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'"
+          stroke-width="3.1"
+          opacity="0.86"
+        />
+        <line
+          :x1="slitX"
+          :y1="S2.y"
+          :x2="screenX"
+          :y2="p.y"
+          :stroke="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'"
+          stroke-width="3.1"
+          opacity="0.68"
+        />
+      </g>
+      <circle :cx="screenX" :cy="p.y" r="6" :fill="step >= p.reveal ? (p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)') : 'var(--c-text-dim)'" />
+      <text x="542" :y="p.y - 4" font-size="31" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic">
+        P<tspan dy="7" font-size="22">{{ p.sub }}</tspan>
+      </text>
+    </g>
+    <text x="542" y="302" font-size="30" fill="var(--c-text-dim)">屏</text>
   </svg>
 </template>
 
 <script setup lang="ts">
-interface PointItem {
-  key: string;
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface ScreenPoint {
+  id: string;
   sub: string;
   y: number;
-  delta: string;
   bright: boolean;
   reveal: number;
 }
 
 const { step = 0 } = defineProps<{ step?: number }>();
 
-const points: PointItem[] = [
-  { key: "p0", sub: "0", y: 137, delta: "Δr = 0", bright: true, reveal: 0 },
-  { key: "p1", sub: "1", y: 76, delta: "Δr = λ/2", bright: false, reveal: 1 },
-  { key: "p2", sub: "2", y: 32, delta: "Δr = λ", bright: true, reveal: 2 },
+const cy = 180;
+const slitX = 200;
+const screenX = 520;
+const L = screenX - slitX;
+const d = 38;
+const wavelength = 12;
+const S1: Point = { x: slitX, y: cy - d / 2 };
+const S2: Point = { x: slitX, y: cy + d / 2 };
+
+// 坐标单位下的几何路程差（非真实尺度）：用于确定 P1、P2 三个位置，使 Δr 精确等于给定值
+const pathDifference = (offset: number): number => {
+  const r1 = Math.hypot(L, offset - d / 2);
+  const r2 = Math.hypot(L, offset + d / 2);
+  return r2 - r1;
+};
+
+const offsetFor = (target: number): number => {
+  let lo = 0;
+  let hi = L;
+  for (let i = 0; i < 60; i += 1) {
+    const mid = (lo + hi) / 2;
+    if (pathDifference(mid) < target) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+};
+
+const points: ScreenPoint[] = [
+  { id: "p0", sub: "0", y: cy - offsetFor(0), bright: true, reveal: 1 },
+  { id: "p1", sub: "1", y: cy - offsetFor(wavelength / 2), bright: false, reveal: 2 },
+  { id: "p2", sub: "2", y: cy - offsetFor(wavelength), bright: true, reveal: 3 },
 ];
 </script>

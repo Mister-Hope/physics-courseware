@@ -1,31 +1,34 @@
+<!-- 第 11 页（1）：木筷竖直浮在水中；showForces 时从木筷中心画 mg 与 F_浮 -->
 <script setup lang="ts">
 const { showForces = false } = defineProps<{ showForces?: boolean }>();
+const STICK_X = 214;
+const STICK_Y = 16;
+const STICK_W = 22;
+const STICK_H = 196;
+const CENTER = { x: STICK_X + STICK_W / 2, y: STICK_Y + STICK_H / 2 };
 </script>
 
 <template>
-  <svg class="em-qual-svg" viewBox="0 0 520 260" role="img" aria-label="木筷竖直浮在水中">
+  <svg class="em-qual-svg" viewBox="0 0 460 250" role="img" aria-label="木筷竖直浮在水中">
     <path
-      d="M 150 55 L 150 225 Q 150 245 170 245 L 350 245 Q 370 245 370 225 L 370 55"
+      d="M 115 30 L 115 208 Q 115 228 135 228 L 325 228 Q 345 228 345 208 L 345 30"
       fill="none"
       stroke="var(--c-text-dim)"
       stroke-width="3"
       stroke-linecap="round"
     />
-    <path d="M 158 138 L 158 224 Q 158 237 171 237 L 349 237 Q 362 237 362 224 L 362 138 Z" fill="var(--c-sky)" opacity="0.22" />
-    <path d="M 158 138 L 362 138" stroke="var(--c-sky)" stroke-width="2.5" opacity="0.9" />
-    <rect x="252" y="30" width="16" height="180" rx="5" fill="var(--c-accent-2)" opacity="0.9" />
-    <ellipse cx="260" cy="196" rx="15" ry="4.5" fill="none" stroke="var(--c-text)" stroke-width="2" opacity="0.55" />
-    <ellipse cx="260" cy="204" rx="15" ry="4.5" fill="none" stroke="var(--c-text)" stroke-width="2" opacity="0.55" />
-    <ellipse cx="260" cy="212" rx="15" ry="4.5" fill="none" stroke="var(--c-text)" stroke-width="2" opacity="0.55" />
-    <text x="292" y="46" font-family="KaTeX_Main" font-size="16" fill="var(--c-text-dim)">木筷</text>
-    <text x="372" y="132" font-family="KaTeX_Main" font-size="15" fill="var(--c-sky)">水面</text>
+    <path d="M 123 124 L 123 207 Q 123 220 136 220 L 324 220 Q 337 220 337 207 L 337 124 Z" fill="var(--c-sky)" opacity="0.22" />
+    <path d="M 123 124 L 337 124" stroke="var(--c-sky)" stroke-width="2.5" opacity="0.9" />
+    <rect :x="STICK_X" :y="STICK_Y" :width="STICK_W" :height="STICK_H" rx="6" fill="var(--c-accent-2)" opacity="0.9" />
+    <text x="250" y="44" font-family="KaTeX_Main" font-size="20" fill="var(--c-text-dim)">木筷</text>
+    <text x="348" y="120" font-family="KaTeX_Main" font-size="20" fill="var(--c-sky)">水面</text>
     <g v-if="showForces">
-      <line x1="260" y1="118" x2="302" y2="118" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7" />
-      <CourseArrow :from="[302, 118]" :to="[302, 180]" stroke="var(--c-danger)" :stroke-width="3" :head-size="9" />
-      <CourseArrow :from="[302, 118]" :to="[302, 82]" stroke="var(--c-sky)" :stroke-width="3" :head-size="9" />
-      <text x="312" y="192" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-danger)">mg</text>
-      <text x="312" y="78" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-sky)">F</text>
-      <text x="326" y="78" font-family="KaTeX_Main" font-size="15" fill="var(--c-sky)">浮</text>
+      <CourseArrow :from="CENTER" :to="{ x: CENTER.x, y: CENTER.y + 72 }" stroke="var(--c-danger)" stroke-width="3" />
+      <CourseArrow :from="CENTER" :to="{ x: CENTER.x, y: CENTER.y - 72 }" stroke="var(--c-sky)" stroke-width="3" />
+      <text :x="CENTER.x + 12" :y="CENTER.y + 78" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-danger)">mg</text>
+      <text :x="CENTER.x + 12" :y="CENTER.y - 66" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-sky)">
+        F<tspan font-family="KaTeX_Main" font-size="16" font-style="normal" dy="6">浮</tspan>
+      </text>
     </g>
   </svg>
 </template>

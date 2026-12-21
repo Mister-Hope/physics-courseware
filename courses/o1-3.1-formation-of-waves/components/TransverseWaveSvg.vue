@@ -1,34 +1,81 @@
-<!-- 第 8 页：横波。质点上下振动、波向右传播，二者垂直；标出波峰与波谷 -->
+<!-- 第 5 页：横波。绳上质点上下振动（蓝色竖直箭头），波向右传播（蓝色水平虚线箭头）；
+     二者方向相互垂直。step=1 显示两个方向，step=2 再标出波峰、波谷。 -->
 <template>
-  <svg viewBox="0 0 660 236" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <line x1="36" y1="120" x2="628" y2="120" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.4" />
-    <polyline :points="curve" fill="none" stroke="var(--c-accent)" stroke-width="3.2" stroke-linecap="round" />
-    <circle v-for="(p, i) in dots" :key="i" :cx="p.x" :cy="p.y" r="4.6" fill="var(--c-physics)" />
-    <circle cx="105" cy="74" r="7" fill="none" stroke="var(--c-accent-light)" stroke-width="1.6" opacity="0.9" />
-    <circle cx="195" cy="166" r="7" fill="none" stroke="var(--c-accent-light)" stroke-width="1.6" opacity="0.9" />
-    <text x="105" y="52" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="15" fill="var(--c-accent-light)">波峰</text>
-    <text x="195" y="202" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="15" fill="var(--c-accent-light)">波谷</text>
-    <CourseArrow :from="{ x: 420, y: 120 }" :to="{ x: 420, y: 70 }" stroke="var(--c-physics)" :stroke-width="2.2" :head-size="9" />
-    <CourseArrow :from="{ x: 420, y: 120 }" :to="{ x: 420, y: 170 }" stroke="var(--c-physics)" :stroke-width="2.2" :head-size="9" />
-    <text x="400" y="86" text-anchor="end" font-family="Nunito Sans, system-ui, sans-serif" font-size="14" fill="var(--c-physics)">振动方向</text>
-    <CourseArrow :from="{ x: 340, y: 214 }" :to="{ x: 560, y: 214 }" stroke="var(--c-velocity)" :stroke-width="2.2" :dasharray="'7 5'" :head-size="11" />
-    <text x="450" y="203" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="14" fill="var(--c-velocity)">传播方向</text>
+  <svg viewBox="0 0 860 268" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line :x1="x0 - 14" :y1="axisY" :x2="x1 + 14" :y2="axisY" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.4" />
+    <polyline :points="curve" fill="none" stroke="var(--c-accent)" stroke-width="3.6" stroke-linecap="round" />
+    <circle
+      v-for="(p, idx) in dots"
+      :key="idx"
+      :cx="p.x"
+      :cy="p.y"
+      :r="p.main ? 7 : 5"
+      :fill="p.main ? 'var(--c-velocity)' : 'var(--c-physics)'"
+      :stroke="p.main ? '#0f1425' : 'none'"
+      :stroke-width="p.main ? 1.6 : 0"
+    />
+
+    <!-- 点击 1：振动方向 与 传播方向 -->
+    <g v-show="step >= 1">
+      <CourseArrow :from="{ x: xMain, y: axisY - 10 }" :to="{ x: xMain, y: axisY - 66 }" stroke="var(--c-physics)" :stroke-width="2.8" :head-size="11" />
+      <CourseArrow :from="{ x: xMain, y: axisY + 10 }" :to="{ x: xMain, y: axisY + 66 }" stroke="var(--c-physics)" :stroke-width="2.8" :head-size="11" />
+      <text :x="xMain" y="46" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="21" font-weight="600" fill="var(--c-physics)">
+        振动方向
+      </text>
+      <CourseArrow :from="{ x: 560, y: 48 }" :to="{ x: 810, y: 48 }" stroke="var(--c-velocity)" :stroke-width="2.6" :dasharray="'9 6'" :head-size="12" />
+      <text x="562" y="34" font-family="Nunito Sans, system-ui, sans-serif" font-size="21" font-weight="600" fill="var(--c-velocity)">传播方向</text>
+    </g>
+
+    <!-- 点击 2：波峰、波谷 -->
+    <g v-show="step >= 2">
+      <text
+        :x="xCrest"
+        :y="axisY - amp - 22"
+        text-anchor="middle"
+        font-family="Nunito Sans, system-ui, sans-serif"
+        font-size="23"
+        font-weight="700"
+        fill="var(--c-accent-light)"
+      >
+        波峰
+      </text>
+      <text
+        :x="xTrough"
+        :y="axisY + amp + 38"
+        text-anchor="middle"
+        font-family="Nunito Sans, system-ui, sans-serif"
+        font-size="23"
+        font-weight="700"
+        fill="var(--c-accent-light)"
+      >
+        波谷
+      </text>
+    </g>
   </svg>
 </template>
 
 <script setup lang="ts">
-const x0 = 60;
-const x1 = 620;
-const axisY = 120;
-const amp = 46;
-const lambda = 180;
+const { step = 0 } = defineProps<{ step?: number }>();
 
-const waveY = (x: number): number => axisY - amp * Math.sin(((x - x0) / lambda) * Math.PI * 2);
+const axisY = 130;
+const amp = 42;
+const x0 = 62;
+const x1 = 800;
+const lambda = (x1 - x0) / 3;
+const xMain = x0 + lambda;
 
-const curve = Array.from({ length: 281 }, (_, i) => {
-  const x = x0 + ((x1 - x0) * i) / 280;
-  return `${x.toFixed(1)},${waveY(x).toFixed(1)}`;
+const waveY = (x: number): number => axisY - amp * Math.sin((2 * Math.PI * (x - x0)) / lambda);
+
+const curve = Array.from({ length: 321 }, (_, i) => {
+  const x = x0 + ((x1 - x0) * i) / 320;
+  return `${x.toFixed(1)},${waveY(x).toFixed(2)}`;
 }).join(" ");
 
-const dots = [60, 105, 195, 240, 285, 375, 420, 465, 555, 600].map((x) => ({ x, y: waveY(x) }));
+const dots = Array.from({ length: 25 }, (_, i) => {
+  const x = x0 + (i * (x1 - x0)) / 24;
+  return { x, y: waveY(x), main: i === 8 };
+});
+
+const xCrest = x0 + lambda / 4;
+const xTrough = x0 + (3 * lambda) / 4;
 </script>

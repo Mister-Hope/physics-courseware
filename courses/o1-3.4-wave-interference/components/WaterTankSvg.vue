@@ -1,6 +1,6 @@
 <!-- 第 5 页：水槽干涉实验（俯视）：两根细杆固定在同一个振动片上，发出同频率的圆形波前 -->
 <template>
-  <svg viewBox="30 6 600 206" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg viewBox="30 -2 600 214" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <clipPath id="wi-tank-clip">
         <rect x="40" y="70" width="580" height="132" rx="10" />

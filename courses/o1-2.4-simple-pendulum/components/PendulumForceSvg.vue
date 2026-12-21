@@ -1,45 +1,109 @@
+<script setup lang="ts">
+import { computed } from "vue";
+
+const { step = 0 } = defineProps<{ step?: number }>();
+
+// 第 4 页：单摆在 P 点的受力与分解。取 θ = 22°，所有分力长度都由 mg 与 θ 计算得到
+const PIVOT = { x: 250, y: 30 };
+const L = 250;
+const THETA = (22 * Math.PI) / 180;
+const SIN = Math.sin(THETA);
+const COS = Math.cos(THETA);
+const G_LEN = 78;
+
+const bob = computed(() => ({ x: PIVOT.x + L * SIN, y: PIVOT.y + L * COS }));
+const origin = { x: PIVOT.x, y: PIVOT.y + L };
+
+const gravity = computed(() => ({ x: bob.value.x, y: bob.value.y + G_LEN }));
+const tension = computed(() => ({ x: bob.value.x - 95 * SIN, y: bob.value.y - 95 * COS }));
+/** 切向分力：大小 mg sinθ，方向指向平衡位置 */
+const tangent = computed(() => ({
+  x: bob.value.x - G_LEN * SIN * COS,
+  y: bob.value.y + G_LEN * SIN * SIN,
+}));
+/** 沿摆线方向的分力：大小 mg cosθ，背离悬点 */
+const radial = computed(() => ({
+  x: bob.value.x + G_LEN * COS * SIN,
+  y: bob.value.y + G_LEN * COS * COS,
+}));
+</script>
+
 <template>
-  <!-- 单摆的回复力：重力沿切向的分力，指向平衡位置 -->
-  <svg viewBox="94 22 358 312" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单摆回复力示意图">
+  <!-- 第 4 页：单摆摆球在 P 点的受力（G、F_T）与重力沿切向、径向的分解；step 2 突出回复力 -->
+  <svg viewBox="0 0 500 390" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单摆回复力示意图">
     <path
-      d="M100 36 H360 M110 36 L101 27 M134 36 L125 27 M158 36 L149 27 M182 36 L173 27 M206 36 L197 27 M230 36 L221 27 M254 36 L245 27 M278 36 L269 27 M302 36 L293 27 M326 36 L317 27 M350 36 L341 27"
+      d="M110 30 H390 M118 30 L110 22 M138 30 L130 22 M158 30 L150 22 M178 30 L170 22 M198 30 L190 22 M218 30 L210 22 M238 30 L230 22 M258 30 L250 22 M278 30 L270 22 M298 30 L290 22 M318 30 L310 22 M338 30 L330 22 M358 30 L350 22 M378 30 L370 22"
       fill="none"
       stroke="var(--c-text-dim)"
       stroke-width="1.4"
       stroke-linecap="round"
       stroke-opacity=".4"
     />
-    <line x1="100" y1="36" x2="360" y2="36" stroke="var(--c-text-dim)" stroke-width="3" stroke-linecap="round" />
-    <circle cx="230" cy="36" r="4.5" fill="var(--c-text-dim)" />
-    <line x1="230" y1="36" x2="230" y2="310" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="5 7" stroke-opacity=".45" />
-    <line x1="230" y1="36" x2="333.3" y2="230.3" stroke="var(--c-accent)" stroke-width="2.2" stroke-linecap="round" />
-    <circle cx="333.3" cy="230.3" r="12" fill="var(--c-accent)" fill-opacity=".26" stroke="var(--c-accent)" stroke-width="2" />
-    <circle cx="230" cy="256" r="4" fill="var(--c-text-dim)" />
-    <text x="204" y="266" font-size="15" fill="var(--c-text-dim)" font-family="KaTeX_Math" font-style="italic">O</text>
-    <path d="M230 256 A220 220 0 0 1 333.3 230.3" fill="none" stroke="var(--c-text-dim)" stroke-width="1.6" stroke-dasharray="6 6" stroke-opacity=".55" />
-    <path d="M230 80 A44 44 0 0 1 250.7 74.8" fill="none" stroke="var(--c-accent)" stroke-width="1.8" />
-    <text x="256" y="92" font-size="16" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">θ</text>
-    <CourseArrow :from="{ x: 333.3, y: 230.3 }" :to="{ x: 333.3, y: 310.3 }" stroke="var(--c-danger)" :stroke-width="3" :head-size="12" />
-    <CourseArrow :from="{ x: 333.3, y: 230.3 }" :to="{ x: 293.4, y: 155.2 }" stroke="var(--c-velocity)" :stroke-width="3" :head-size="12" />
-    <text x="344" y="322" font-size="17" fill="var(--c-danger)" font-family="KaTeX_Math" font-style="italic">G</text>
-    <text x="272" y="151" font-size="17" fill="var(--c-velocity)">
-      <tspan font-family="KaTeX_Math" font-style="italic">F</tspan><tspan font-family="KaTeX_Main" font-size="11" dy="4">T</tspan>
-    </text>
+    <line x1="110" y1="30" x2="390" y2="30" stroke="var(--c-text-dim)" stroke-width="3" stroke-linecap="round" />
+    <circle :cx="PIVOT.x" :cy="PIVOT.y" r="5" fill="var(--c-text-dim)" />
+    <line :x1="PIVOT.x" :y1="PIVOT.y" :x2="origin.x" :y2="origin.y" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="5 7" stroke-opacity=".45" />
+    <line :x1="PIVOT.x" :y1="PIVOT.y" :x2="bob.x" :y2="bob.y" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" />
+    <circle :cx="bob.x" :cy="bob.y" r="14" fill="var(--c-accent)" fill-opacity=".26" stroke="var(--c-accent)" stroke-width="2.2" />
+    <circle :cx="origin.x" :cy="origin.y" r="4" fill="var(--c-text-dim)" />
+    <path
+      :d="`M${PIVOT.x} ${PIVOT.y + L} A${L} ${L} 0 0 1 ${bob.x} ${bob.y}`"
+      fill="none"
+      stroke="var(--c-text-dim)"
+      stroke-width="1.6"
+      stroke-dasharray="6 6"
+      stroke-opacity=".55"
+    />
+    <path :d="`M${PIVOT.x} ${PIVOT.y + 42} A42 42 0 0 1 ${PIVOT.x + 42 * SIN} ${PIVOT.y + 42 * COS}`" fill="none" stroke="var(--c-accent)" stroke-width="1.8" />
+    <text :x="PIVOT.x + 26" :y="PIVOT.y + 62" font-size="22" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">θ</text>
+    <text :x="origin.x - 28" :y="origin.y + 20" font-size="20" fill="var(--c-text-dim)" font-family="KaTeX_Math" font-style="italic">O</text>
+    <text :x="bob.x + 10" :y="bob.y - 18" font-size="20" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">P</text>
     <g v-if="step >= 1">
-      <line x1="366.4" y1="292.6" x2="333.3" y2="310.3" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity=".6" />
-      <line x1="300.1" y1="247.9" x2="333.3" y2="310.3" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity=".6" />
-      <CourseArrow :from="{ x: 333.3, y: 230.3 }" :to="{ x: 366.4, y: 292.6 }" stroke="var(--c-accent)" :stroke-width="2.6" :head-size="10" />
-      <CourseArrow :from="{ x: 333.3, y: 230.3 }" :to="{ x: 300.1, y: 247.9 }" stroke="var(--c-accent)" :stroke-width="2.6" :head-size="10" />
-      <text x="374" y="303" font-size="12" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">mg cosθ</text>
-      <text x="292" y="234" font-size="12" fill="var(--c-accent)" text-anchor="end" font-family="KaTeX_Math" font-style="italic">mg sinθ</text>
+      <CourseArrow :from="bob" :to="gravity" stroke="var(--c-danger)" :stroke-width="3.2" :head-size="12" />
+      <CourseArrow :from="bob" :to="tension" stroke="var(--c-velocity)" :stroke-width="3.2" :head-size="12" />
+      <text :x="bob.x + 8" :y="gravity.y + 22" font-size="22" fill="var(--c-danger)" font-family="KaTeX_Math" font-style="italic">G</text>
+      <text :x="tension.x - 8" :y="tension.y + 6" font-size="22" fill="var(--c-velocity)" text-anchor="end">
+        <tspan font-family="KaTeX_Math" font-style="italic">F</tspan><tspan font-family="KaTeX_Main" font-size="15" dy="5">T</tspan>
+      </text>
+    </g>
+    <g v-if="step >= 1">
+      <line
+        :x1="gravity.x"
+        :y1="gravity.y"
+        :x2="tangent.x"
+        :y2="tangent.y"
+        stroke="var(--c-text-dim)"
+        stroke-width="1.3"
+        stroke-dasharray="4 5"
+        stroke-opacity=".65"
+      />
+      <line
+        :x1="gravity.x"
+        :y1="gravity.y"
+        :x2="radial.x"
+        :y2="radial.y"
+        stroke="var(--c-text-dim)"
+        stroke-width="1.3"
+        stroke-dasharray="4 5"
+        stroke-opacity=".65"
+      />
+      <CourseArrow :from="bob" :to="tangent" stroke="var(--c-accent)" :stroke-width="2.8" :head-size="11" />
+      <CourseArrow :from="bob" :to="radial" stroke="var(--c-accent)" :stroke-width="2.8" :head-size="11" />
+      <text v-if="step < 2" :x="tangent.x - 8" :y="tangent.y - 6" font-size="19" fill="var(--c-accent)" text-anchor="end">
+        <tspan font-family="KaTeX_Math" font-style="italic">mg</tspan><tspan font-family="KaTeX_Main"> sin</tspan
+        ><tspan font-family="KaTeX_Math" font-style="italic">θ</tspan>
+      </text>
+      <text :x="radial.x + 10" :y="radial.y + 4" font-size="19" fill="var(--c-accent)">
+        <tspan font-family="KaTeX_Math" font-style="italic">mg</tspan><tspan font-family="KaTeX_Main"> cos</tspan
+        ><tspan font-family="KaTeX_Math" font-style="italic">θ</tspan>
+      </text>
     </g>
     <g v-if="step >= 2">
-      <CourseArrow :from="{ x: 333.3, y: 230.3 }" :to="{ x: 300.1, y: 247.9 }" stroke="var(--c-accent)" :stroke-width="5" :head-size="13" />
-      <text x="288" y="268" font-size="17" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">F</text>
+      <CourseArrow :from="bob" :to="tangent" stroke="var(--c-accent-light)" :stroke-width="5.2" :head-size="14" />
+      <text :x="tangent.x - 10" :y="tangent.y - 14" font-size="21" fill="var(--c-accent-light)" text-anchor="end">
+        <tspan font-family="KaTeX_Math" font-style="italic">F</tspan><tspan font-family="KaTeX_Main"> = </tspan
+        ><tspan font-family="KaTeX_Math" font-style="italic">mg</tspan><tspan font-family="KaTeX_Main"> sin</tspan
+        ><tspan font-family="KaTeX_Math" font-style="italic">θ</tspan>
+      </text>
     </g>
   </svg>
 </template>
-
-<script setup lang="ts">
-const { step = 0 } = defineProps<{ step?: number }>();
-</script>

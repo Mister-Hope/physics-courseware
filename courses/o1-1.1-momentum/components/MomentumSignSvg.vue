@@ -1,29 +1,31 @@
-<!-- 第 8 页：动量是矢量。上排球向东，下排球向西；v 常显，p 与正负号点击后出现。 -->
+<!-- 第 5 页：取东为正方向，m=2 kg 的物体分别以 3 m/s 向东、向西运动。
+     速度箭头常显（v 与 v' 的大小同为 3 m/s）；点击后才出现动量箭头与带符号的值。 -->
 <script setup>
 defineProps({
   showP: { type: Boolean, default: false },
-  showSign: { type: Boolean, default: false },
 });
 </script>
 
 <template>
-  <svg viewBox="0 0 480 280" width="480" height="280" class="course-fig" role="img" aria-label="向东和向西运动的两个物体，标出速度与动量的方向">
-    <line x1="50" y1="140" x2="430" y2="140" stroke="var(--c-line)" stroke-width="1.2" opacity="0.5" />
-    <text x="430" y="132" fill="var(--c-text-dim)" font-size="13">东</text>
-    <text x="50" y="132" fill="var(--c-text-dim)" font-size="13" text-anchor="end">西</text>
+  <svg viewBox="0 0 520 300" width="520" height="300" class="course-fig" role="img" aria-label="物体向东运动时动量为正，向西运动时动量为负">
+    <line x1="56" y1="150" x2="464" y2="150" stroke="var(--c-line)" stroke-width="1" opacity="0.4" />
 
-    <circle cx="120" cy="72" r="18" fill="#94a3b8" opacity="0.5" />
-    <CourseArrow :from="{ x: 148, y: 58 }" :to="{ x: 268, y: 58 }" stroke="var(--c-velocity)" :stroke-width="2.4" />
-    <text x="208" y="44" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="17">v</text>
-    <CourseArrow v-show="showP" :from="{ x: 148, y: 88 }" :to="{ x: 268, y: 88 }" stroke="var(--c-accent)" :stroke-width="2.4" />
-    <text v-show="showP" x="208" y="110" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="17">p</text>
-    <text v-show="showSign" x="286" y="92" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="17">+6</text>
+    <circle cx="112" cy="78" r="24" fill="#94a3b8" opacity="0.55" stroke="var(--c-text-dim)" stroke-width="1.4" />
+    <CourseArrow :from="{ x: 146, y: 62 }" :to="{ x: 356, y: 62 }" stroke="var(--c-velocity)" :stroke-width="3" />
+    <text x="251" y="46" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="21" text-anchor="middle">v</text>
 
-    <circle cx="360" cy="208" r="18" fill="#94a3b8" opacity="0.5" />
-    <CourseArrow :from="{ x: 332, y: 194 }" :to="{ x: 212, y: 194 }" stroke="var(--c-velocity)" :stroke-width="2.4" />
-    <text x="272" y="180" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="17">v</text>
-    <CourseArrow v-show="showP" :from="{ x: 332, y: 224 }" :to="{ x: 212, y: 224 }" stroke="var(--c-accent)" :stroke-width="2.4" />
-    <text v-show="showP" x="272" y="246" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="17">p</text>
-    <text v-show="showSign" x="194" y="228" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="17">-6</text>
+    <g v-show="showP">
+      <CourseArrow :from="{ x: 146, y: 102 }" :to="{ x: 356, y: 102 }" stroke="var(--c-accent)" :stroke-width="3" />
+      <text x="251" y="136" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="21" text-anchor="middle">p</text>
+    </g>
+
+    <circle cx="408" cy="222" r="24" fill="#94a3b8" opacity="0.55" stroke="var(--c-text-dim)" stroke-width="1.4" />
+    <CourseArrow :from="{ x: 374, y: 206 }" :to="{ x: 164, y: 206 }" stroke="var(--c-velocity)" :stroke-width="3" />
+    <text x="269" y="190" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="21" text-anchor="middle">v'</text>
+
+    <g v-show="showP">
+      <CourseArrow :from="{ x: 374, y: 246 }" :to="{ x: 164, y: 246 }" stroke="var(--c-accent)" :stroke-width="3" />
+      <text x="269" y="282" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="21" text-anchor="middle">p'</text>
+    </g>
   </svg>
 </template>

@@ -1,45 +1,52 @@
-<!-- 4.1 光的折射：空气—介质界面的入射光线、折射光线、法线与两个角 -->
+<!-- 4.1 光的折射：空气—介质界面的入射光线、折射光线、法线与两个角；所有几何由 Snell 定律实时计算 -->
 <template>
-  <svg viewBox="0 0 460 300" width="460" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="ray-medium" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.16" />
+      <linearGradient id="rr-medium" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.20" />
         <stop offset="1" stop-color="#3b82f6" stop-opacity="0.06" />
       </linearGradient>
     </defs>
-    <rect x="0" y="150" width="460" height="150" fill="url(#ray-medium)" />
-    <line x1="0" y1="150" x2="460" y2="150" stroke="var(--c-neutral-300)" stroke-width="1.5" opacity="0.65" />
-    <line x1="230" y1="18" x2="230" y2="282" stroke="var(--c-text-mute)" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.8" />
-    <text x="238" y="32" fill="var(--c-text-mute)" font-size="11">法线</text>
-    <text x="20" y="30" fill="var(--c-text-dim)" font-size="12">空气</text>
-    <text x="20" y="172" fill="var(--c-text-dim)" font-size="12">{{ mediumLabel }}</text>
-    <path :d="arcIncident" fill="none" stroke="var(--c-accent)" stroke-width="1.4" />
+    <rect x="0" y="160" width="480" height="160" fill="url(#rr-medium)" />
+    <line x1="0" y1="160" x2="480" y2="160" stroke="var(--c-neutral-300)" stroke-width="1.8" opacity="0.7" />
+    <line x1="240" y1="18" x2="240" y2="302" stroke="var(--c-text-mute)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.9" />
+    <text x="18" y="34" fill="var(--c-text-dim)" font-size="20">空气</text>
+    <text x="18" y="188" fill="var(--c-text-dim)" font-size="20">{{ mediumLabel }}</text>
+    <text v-if="showRayLabels" x="250" y="34" fill="var(--c-text-dim)" font-size="19">法线</text>
+    <path :d="arcIncident" fill="none" stroke="var(--c-accent)" stroke-width="2.2" />
+    <path v-if="showRefracted" :d="arcRefracted" fill="none" stroke="var(--c-accent-2)" stroke-width="2.2" />
     <g v-if="showRefracted">
-      <path :d="arcRefracted" fill="none" stroke="var(--c-accent-2)" stroke-width="1.4" />
-      <CourseArrow :from="{ x: 230, y: 150 }" :to="refractedEnd" stroke="var(--c-accent-2)" :stroke-width="2" />
+      <CourseArrow :from="O" :to="refractedEnd" stroke="var(--c-accent-2)" :stroke-width="3" />
+      <text v-if="showRayLabels" :x="refractedLabel.x" :y="refractedLabel.y" fill="var(--c-accent-2)" font-size="20">折射光线</text>
     </g>
-    <CourseArrow :from="incidentStart" :to="{ x: 230, y: 150 }" stroke="var(--c-accent)" :stroke-width="2" />
-    <circle cx="230" cy="150" r="3.4" fill="var(--c-text)" />
-    <text x="230" y="166" fill="var(--c-text)" font-size="11" text-anchor="middle">O</text>
-    <text :x="incidentLabel.x" :y="incidentLabel.y" fill="var(--c-accent)" font-size="12" text-anchor="end">{{ incidentLabelText }}</text>
-    <text v-if="showRefracted" :x="refractedLabel.x" :y="refractedLabel.y" fill="var(--c-accent-2)" font-size="12">{{ refractedLabelText }}</text>
-    <text :x="theta1Label.x" :y="theta1Label.y" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="15" text-anchor="middle">
-      θ₁
+    <CourseArrow :from="incidentStart" :to="O" stroke="var(--c-accent)" :stroke-width="3" />
+    <text v-if="showRayLabels" :x="incidentLabel.x" :y="incidentLabel.y" fill="var(--c-accent)" font-size="20" text-anchor="end">入射光线</text>
+    <circle cx="240" cy="160" r="4.2" fill="var(--c-text)" />
+    <text x="249" y="181" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="22">O</text>
+    <text
+      v-if="showAngle1"
+      :x="theta1Label.x"
+      :y="theta1Label.y"
+      fill="var(--c-accent)"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="26"
+      text-anchor="middle"
+    >
+      θ<tspan font-size="16" dy="4">1</tspan>
     </text>
     <text
-      v-if="showRefracted"
+      v-if="showRefracted && showAngle2"
       :x="theta2Label.x"
       :y="theta2Label.y"
       fill="var(--c-accent-2)"
       font-family="KaTeX_Math"
       font-style="italic"
-      font-size="15"
+      font-size="26"
       text-anchor="middle"
     >
-      θ₂
+      θ<tspan font-size="16" dy="4">2</tspan>
     </text>
-    <line x1="230" y1="150" x2="230" y2="190" stroke="var(--c-text)" stroke-width="2" opacity="0.7" />
-    <line x1="230" y1="150" x2="230" y2="110" stroke="var(--c-text)" stroke-width="2" opacity="0.7" />
   </svg>
 </template>
 
@@ -55,6 +62,9 @@ const {
   n2 = 1.33,
   mediumLabel = "水",
   showRefracted = true,
+  showAngle1 = true,
+  showAngle2 = true,
+  showRayLabels = true,
 } = defineProps<{
   direction?: Direction;
   theta1?: number;
@@ -62,84 +72,75 @@ const {
   n2?: number;
   mediumLabel?: string;
   showRefracted?: boolean;
+  showAngle1?: boolean;
+  showAngle2?: boolean;
+  showRayLabels?: boolean;
 }>();
 
+const O = { x: 240, y: 160 };
+const L = 132;
 const toRad = (deg: number): number => (deg * Math.PI) / 180;
 const toDeg = (rad: number): number => (rad * 180) / Math.PI;
+const clampSin = (v: number): number => Math.min(1, Math.max(-1, v));
 
-const theta2 = computed(() => {
-  const s = (n1 * Math.sin(toRad(theta1))) / n2;
-  return toDeg(Math.asin(Math.min(1, Math.max(-1, s))));
-});
-
+const theta2 = computed(() => toDeg(Math.asin(clampSin((n1 * Math.sin(toRad(theta1))) / n2))));
+const downward = computed(() => direction === "air-to-water");
 const incidentStart = computed(() => {
   const rad = toRad(theta1);
   return {
-    x: 230 - Math.sin(rad) * 132,
-    y: direction === "air-to-water" ? 150 - Math.cos(rad) * 132 : 150 + Math.cos(rad) * 132,
+    x: O.x - Math.sin(rad) * L,
+    y: O.y + (downward.value ? -Math.cos(rad) * L : Math.cos(rad) * L),
   };
 });
-
 const refractedEnd = computed(() => {
   const rad = toRad(theta2.value);
   return {
-    x: 230 + Math.sin(rad) * 132,
-    y: direction === "air-to-water" ? 150 + Math.cos(rad) * 132 : 150 - Math.cos(rad) * 132,
+    x: O.x + Math.sin(rad) * L,
+    y: O.y + (downward.value ? Math.cos(rad) * L : -Math.cos(rad) * L),
   };
 });
-
 const arcIncident = computed(() => {
-  const r = 42;
-  const rad = toRad(theta1);
-  const from = direction === "air-to-water" ? { x: 230, y: 150 - r } : { x: 230, y: 150 + r };
-  const to = {
-    x: 230 - Math.sin(rad) * r,
-    y: direction === "air-to-water" ? 150 - Math.cos(rad) * r : 150 + Math.cos(rad) * r,
-  };
-  const sweep = direction === "air-to-water" ? 0 : 1;
-  return `M ${from.x} ${from.y} A ${r} ${r} 0 0 ${sweep} ${to.x} ${to.y}`;
-});
-
-const arcRefracted = computed(() => {
   const r = 48;
-  const rad = toRad(theta2.value);
-  const from = direction === "air-to-water" ? { x: 230, y: 150 + r } : { x: 230, y: 150 - r };
+  const rad = toRad(theta1);
+  const from = { x: O.x, y: O.y + (downward.value ? -r : r) };
   const to = {
-    x: 230 + Math.sin(rad) * r,
-    y: direction === "air-to-water" ? 150 + Math.cos(rad) * r : 150 - Math.cos(rad) * r,
+    x: O.x - Math.sin(rad) * r,
+    y: O.y + (downward.value ? -Math.cos(rad) * r : Math.cos(rad) * r),
   };
-  const sweep = direction === "air-to-water" ? 1 : 0;
-  return `M ${from.x} ${from.y} A ${r} ${r} 0 0 ${sweep} ${to.x} ${to.y}`;
+  return `M ${from.x} ${from.y} A ${r} ${r} 0 0 ${downward.value ? 0 : 1} ${to.x} ${to.y}`;
 });
-
+const arcRefracted = computed(() => {
+  const r = 46;
+  const rad = toRad(theta2.value);
+  const from = { x: O.x, y: O.y + (downward.value ? r : -r) };
+  const to = {
+    x: O.x + Math.sin(rad) * r,
+    y: O.y + (downward.value ? Math.cos(rad) * r : -Math.cos(rad) * r),
+  };
+  return `M ${from.x} ${from.y} A ${r} ${r} 0 0 ${downward.value ? 0 : 1} ${to.x} ${to.y}`;
+});
 const incidentLabel = computed(() => {
   const p = incidentStart.value;
-  return { x: p.x - 4, y: p.y - 6 };
+  return { x: p.x - 10, y: p.y + (downward.value ? 6 : 28) };
 });
-
 const refractedLabel = computed(() => {
   const p = refractedEnd.value;
-  return { x: p.x + 8, y: p.y + (direction === "air-to-water" ? 14 : -6) };
+  return { x: p.x + 12, y: p.y + (downward.value ? 8 : -2) };
 });
-
-const incidentLabelText = computed(() => "入射光线");
-const refractedLabelText = computed(() => "折射光线");
-
 const theta1Label = computed(() => {
-  const r = 62;
-  const rad = toRad(theta1);
+  const half = toRad(theta1 / 2);
+  const r = 67;
   return {
-    x: 230 - Math.sin(rad) * r - 6,
-    y: direction === "air-to-water" ? 150 - Math.cos(rad) * r + 4 : 150 + Math.cos(rad) * r + 4,
+    x: O.x - Math.sin(half) * r,
+    y: O.y + (downward.value ? -Math.cos(half) * r : Math.cos(half) * r) + 5,
   };
 });
-
 const theta2Label = computed(() => {
-  const r = 68;
-  const rad = toRad(Math.max(theta2.value, 6));
+  const half = toRad(theta2.value / 2);
+  const r = 66;
   return {
-    x: 230 + Math.sin(rad) * r + 6,
-    y: direction === "air-to-water" ? 150 + Math.cos(rad) * r + 4 : 150 - Math.cos(rad) * r + 4,
+    x: O.x + Math.sin(half) * r,
+    y: O.y + (downward.value ? Math.cos(half) * r : -Math.cos(half) * r) + 5,
   };
 });
 </script>

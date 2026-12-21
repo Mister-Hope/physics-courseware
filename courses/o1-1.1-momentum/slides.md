@@ -27,104 +27,64 @@ subtitle: "第一课时"
 
 ---
 clicks: 1
+title: "碰撞后 B 摆多高"
 ---
 
-<div class="page-grow">
-<div class="ask ask-lead">把 A 拉起到某一高度后释放，A 与 B 碰撞后，B 能摆到多高？</div>
-<div class="half-grid items-center">
-<div><PendulumDemo :step="$clicks" /></div>
-<div class="stack-tight">
-<div class="tip-hint" v-click="1">A 停下，B 摆到与 A 释放时相同的高度。</div>
-</div>
-</div>
+<div class="page-grow page-grow-tight">
+<div class="ask ask-lead">把 A 释放，与静止的 B 碰撞，B 能摆到多高？换成更重的 C 呢？</div>
+<PendulumCollisionLab :step="$clicks" />
+<div class="tip-hint o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }">质量不等时，B 摆得更高，碰撞前后两球的速度之和也变了。碰撞中哪个量可能保持不变？</div>
 </div>
 
 ---
 clicks: 2
+title: "碰撞中的不变量"
 ---
 
-<div class="page-grow">
-<div class="ask ask-lead">换用质量更大的 C，仍从同一高度释放，B 能摆到多高？</div>
-<div class="half-grid items-center">
-<div><PendulumDemo heavy :step="$clicks >= 1 ? 1 : 0" /></div>
-<div class="stack-tight">
-<div class="tip-hint" v-click="1">B 摆得比 C 释放时更高：碰撞前后，速度之和并不相等。</div>
-<div class="tip-hint" v-click="2">碰撞前后什么量可能不变？动能之和？质量与速度的乘积之和？</div>
-</div>
-</div>
+<div class="page-grow page-grow-tight">
+<div class="ask">两辆小车碰后粘在一起。分别计算两个总量，哪个在碰撞前后基本不变？</div>
+<CollisionDataLab :step="$clicks" />
+<div class="tip-hint o11-reveal" :class="{ 'o11-hidden': $clicks < 2 }">动能之和明显减小；在实验误差范围内，保持不变的是 <Latex tex="mv" /> 之和。</div>
 </div>
 
 ---
 clicks: 1
----
-
-# 碰撞中的不变量
-
-<div class="page-grow">
-<div class="ask">运动的小车碰静止的小车，碰后粘在一起。碰撞前后，哪个量保持不变？</div>
-<div class="half-grid items-center">
-<div><CartCollisionSvg :step="$clicks" /></div>
-<div class="stack-tight"><CartDataTable mode="raw" /></div>
-</div>
-<div class="tip-hint" v-click="1">分别算一算：动能之和变了吗？质量与速度的乘积之和变了吗？</div>
-</div>
-
----
-clicks: 2
----
-
-# 碰撞中的不变量
-
-<div class="page-grow">
-<div class="ask">先算“质量与速度的乘积”之和。</div>
-<CartDataTable mode="mv" :step="$clicks" />
-<div class="tip-hint" v-click="2">在误差范围内，碰撞前后 <Latex tex="mv" /> 之和基本不变。</div>
-</div>
-
----
-clicks: 2
----
-
-# 碰撞中的不变量
-
-<div class="page-grow">
-<div class="ask">再算动能之和，和上一页比较。</div>
-<CartDataTable mode="ek" :step="$clicks" />
-<div class="tip-hint" v-click="2">动能之和明显减小；碰撞前后保持不变的，是 <Latex tex="mv" /> 之和。</div>
-</div>
-
----
-clicks: 2
+title: "动量"
 ---
 
 # 动量
 
-<div class="page-grow">
-<div class="ask">这个在碰撞中保持不变的 <Latex tex="mv" />，该怎样定义？</div>
-<div class="half-grid items-center">
-<div><MomentumVectorSvg :show-p="$clicks >= 1" /></div>
-<div class="stack">
-<DefinitionBox term="动量" v-click="1">
-物体的质量 <Latex tex="m" /> 与速度 <Latex tex="v" /> 的乘积，叫作物体的动量，用 <Latex tex="p" /> 表示：<Latex tex="p=mv" />。
+<div class="page-grow page-grow-tight">
+<div class="ask">在碰撞中保持不变的 <Latex tex="mv" />，物理学怎样定义它？</div>
+<div class="split-wide-left">
+<div class="stack-tight o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }">
+<DefinitionBox term="动量" tone="gold">
+<div>物体的质量 <Latex tex="m" /> 与速度 <Latex tex="v" /> 的乘积，叫作物体的<span class="def-term">动量</span>，用 <Latex tex="p" /> 表示：<Latex tex="p=mv" />。</div>
 </DefinitionBox>
-<div class="tip-hint" v-click="2">动量是矢量，方向与速度方向相同；单位是 <Latex tex="\text{kg·m/s}" />。</div>
+<div class="tip-hint">动量是矢量，方向与速度方向相同；单位是 <Latex tex="\text{kg·m/s}" />。</div>
 </div>
+<MomentumVectorSvg :show-p="$clicks >= 1" />
 </div>
 </div>
 
 ---
 clicks: 2
+title: "一维动量的正负号"
 ---
 
-# 动量
+# 一维动量
 
-<div class="page-grow">
-<div class="ask">一维运动中，怎样用正负号表示动量的方向？</div>
-<div class="half-grid items-center">
-<div><MomentumSignSvg :show-p="$clicks >= 1" :show-sign="$clicks >= 2" /></div>
+<div class="page-grow page-grow-tight">
+<div class="ask">取东为正方向。<Latex tex="m=2\ \text{kg}" /> 的物体以 <Latex tex="3\ \text{m/s}" /> 向东、向西运动，动量怎样表示？</div>
+<div class="split-wide-left">
+<MomentumSignSvg :show-p="$clicks >= 1" />
 <div class="stack-tight">
-<div class="tip-hint" v-click="1">动量的方向与速度方向相同。</div>
-<div class="tip-hint" v-click="2">先规定正方向，再用正负号表示方向。</div>
+<div class="o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }">取东为正方向。</div>
+<div class="o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }">向东：<Latex tex="v=3\ \text{m/s}" /></div>
+<div class="o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }"><Latex tex="p=mv=2\times3=+6\ \text{kg·m/s}" /></div>
+<div class="o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }">向西：<Latex tex="v=-3\ \text{m/s}" /></div>
+<div class="o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }"><Latex tex="p=mv=2\times(-3)=-6\ \text{kg·m/s}" /></div>
+<div class="tip-hint o11-reveal" :class="{ 'o11-hidden': $clicks < 2 }">一维运动中，先规定正方向，再用正负号表示动量的方向。</div>
 </div>
 </div>
 </div>
@@ -149,106 +109,16 @@ clicks: 3
 
 <div class="stack-tight">
 <div v-click="1">取水平向右为正方向。</div>
-<div v-click="1"><Latex tex="p=mv=0.6\ \text{kg·m/s}" /></div>
-<div v-click="2">碰后 <Latex tex="v'=-6\ \text{m/s}" />。</div>
-<div v-click="2"><Latex tex="p'=mv'=-0.6\ \text{kg·m/s}" /></div>
-<div v-click="3"><Latex tex="\Delta p=p'-p=-1.2\ \text{kg·m/s}" />。</div>
+<div v-click="1"><Latex tex="p=mv=0.1\times6=0.6\ \text{kg·m/s}" /></div>
+<div v-click="2">碰后 <Latex tex="v'=-6\ \text{m/s}" />，<Latex tex="p'=mv'=-0.6\ \text{kg·m/s}" /></div>
+<div v-click="2"><Latex tex="\Delta p=p'-p=-1.2\ \text{kg·m/s}" /></div>
 <div v-click="3">负号表示 <Latex tex="\Delta p" /> 的方向水平向左。</div>
 </div>
 
 ---
-clicks: 2
----
-
-# 动量的变化量
-
-<div class="page-grow">
-<div class="ask">求动量变化量，一般分几步？</div>
-<div class="half-grid">
-<div class="stack-tight">
-<div class="mini-title" v-click="1">① 规定正方向</div>
-<div class="mini-title" v-click="1">② 用带符号的数值表示 <Latex tex="p" /> 和 <Latex tex="p'" /></div>
-<div class="mini-title" v-click="1">③ 计算 <Latex tex="\Delta p=p'-p" /></div>
-<div class="mini-title" v-click="1">④ 负号表示方向与正方向相反</div>
-</div>
-<div class="stack-tight">
-<div class="tip-hint" v-click="2">同一直线上、方向不变：质量为 <Latex tex="2\ \text{kg}" /> 的物体速度由 <Latex tex="3\ \text{m/s}" /> 增大到 <Latex tex="6\ \text{m/s}" />，<Latex tex="\Delta p=+6\ \text{kg·m/s}" />。</div>
-</div>
-</div>
-</div>
-
----
-clicks: 1
----
-
-# 动量与动能
-
-<div class="page-grow">
-<div class="ask">动量 <Latex tex="p=mv" /> 与动能 <Latex tex="E_{\mathrm{k}}=\tfrac12 mv^2" /> 有什么不同？</div>
-<div class="half-grid">
-<div class="card">
-<div class="mini-title">动量 <Latex tex="p=mv" /></div>
-<div class="mini-note">矢量，方向与速度方向相同；单位 <Latex tex="\text{kg·m/s}" />。</div>
-</div>
-<div class="card">
-<div class="mini-title">动能 <Latex tex="E_{\mathrm{k}}=\tfrac12 mv^2" /></div>
-<div class="mini-note">标量，只有大小；单位 <Latex tex="\text{J}" />。</div>
-</div>
-</div>
-<div class="tip-hint" v-click="1">速度方向改变时，动量改变，动能不变；速度大小改变时，两者都改变。</div>
-</div>
-
----
-clicks: 2
----
-
-# 动量与动能
-
-<div class="page-grow">
-<div class="ask">已知动量 <Latex tex="p" />，能求动能 <Latex tex="E_{\mathrm{k}}" /> 吗？</div>
-<div class="stack">
-<div v-click="1" class="card">
-<div class="mini-note">由 <Latex tex="p=mv" /> 得 <Latex tex="v=\dfrac{p}{m}" />，代入 <Latex tex="E_{\mathrm{k}}=\tfrac12 mv^2" />：</div>
-<div class="mini-title"><Latex tex="E_{\mathrm{k}}=\dfrac{p^2}{2m}" /></div>
-</div>
-<div v-click="2" class="tip-hint">反过来，<Latex tex="p=\sqrt{2mE_{\mathrm{k}}}" />。质量不同的物体，动量相同时动能不一定相同。</div>
-</div>
-</div>
-
----
-clicks: 1
----
-
-# 动量与动能
-
-<div class="page-grow">
-<div class="ask">改变质量或速度，<Latex tex="p" /> 与 <Latex tex="E_{\mathrm{k}}" /> 各怎样变？</div>
-<MomentumSlider />
-<div class="tip-hint" v-click="1">速度加倍：<Latex tex="p" /> 加倍，<Latex tex="E_{\mathrm{k}}" /> 变为 4 倍；质量加倍：<Latex tex="p" /> 加倍，<Latex tex="E_{\mathrm{k}}" /> 也加倍。</div>
-</div>
-
----
 layout: exercise-split
-title: "练习：动量与动能"
+title: "练习：速度反向"
 clicks: 3
----
-
-<template v-slot:stem>
-
-质量为 <Latex tex="2\ \text{kg}" /> 的物体，速度由 <Latex tex="3\ \text{m/s}" /> 增大到 <Latex tex="6\ \text{m/s}" />。它的动量和动能各增大为原来的几倍？
-
-</template>
-
-<div class="stack">
-<div v-click="1"><Latex tex="p_1=mv_1=2\times3=6\ \text{kg·m/s}" />，<Latex tex="p_2=mv_2=2\times6=12\ \text{kg·m/s}" />，增大为 2 倍。</div>
-<div v-click="2"><Latex tex="E_{\mathrm{k}1}=\tfrac12mv_1^2=\tfrac12\times2\times3^2=9\ \text{J}" />，<Latex tex="E_{\mathrm{k}2}=\tfrac12\times2\times6^2=36\ \text{J}" />，增大为 4 倍。</div>
-<div v-click="3">速度变为原来的 2 倍：<Latex tex="p" /> 变为 2 倍，<Latex tex="E_{\mathrm{k}}" /> 变为 4 倍。</div>
-</div>
-
----
-layout: exercise-split
-title: "练习：动量变化"
-clicks: 4
 ---
 
 <template v-slot:stem>
@@ -264,12 +134,47 @@ clicks: 4
 </template>
 
 <div class="stack-tight">
-<div v-click="1">取向东为正方向。</div>
-<div v-click="1"><Latex tex="p=mv=+6\ \text{kg·m/s}" /></div>
-<div v-click="1"><Latex tex="p'=mv'=-6\ \text{kg·m/s}" /></div>
+<div v-click="1">取东为正方向：<Latex tex="p=mv=2\times3=+6\ \text{kg·m/s}" />，<Latex tex="p'=mv'=2\times(-3)=-6\ \text{kg·m/s}" /></div>
 <div v-click="2"><Latex tex="\Delta p=p'-p=-12\ \text{kg·m/s}" />，方向向西。</div>
 <div v-click="3"><Latex tex="E_{\mathrm{k}}=\tfrac12mv^2=9\ \text{J}" />，动能不变。</div>
-<div v-click="4">速度方向改变：动量改变，动能不变。</div>
+<div class="tip-hint" v-click="3">速度方向改变：动量改变，动能不变。</div>
+</div>
+
+---
+clicks: 2
+title: "动量与动能"
+---
+
+<div class="page-grow page-grow-tight">
+<div class="ask ask-lead">动量和动能，有哪些区别和联系？</div>
+<div class="half-grid">
+<div class="card">
+<div class="mini-title">动量 <Latex tex="p=mv" /></div>
+<div class="mini-note">矢量，方向与速度方向相同；单位 <Latex tex="\text{kg·m/s}" />。</div>
+</div>
+<div class="card">
+<div class="mini-title">动能 <Latex tex="E_{\mathrm{k}}=\tfrac12mv^2" /></div>
+<div class="mini-note">标量，只有大小；单位 <Latex tex="\text{J}" />。</div>
+</div>
+</div>
+<div class="card o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }">
+<div class="mini-note">由 <Latex tex="p=mv" /> 得 <Latex tex="v=\dfrac{p}{m}" />，代入 <Latex tex="E_{\mathrm{k}}=\tfrac12mv^2" />：</div>
+<div class="mini-title"><Latex tex="E_{\mathrm{k}}=\dfrac{p^2}{2m}" />，也可写成 <Latex tex="p=\sqrt{2mE_{\mathrm{k}}}" /></div>
+</div>
+<div class="tip-hint o11-reveal" :class="{ 'o11-hidden': $clicks < 2 }">动量相同时，质量不同的物体动能不一定相同；速度方向改变时，动量改变，动能不变。</div>
+</div>
+
+---
+clicks: 1
+title: "改变质量或速度"
+---
+
+# 改变质量或速度
+
+<div class="page-grow page-grow-tight">
+<div class="ask">质量或速度改变时，<Latex tex="p" /> 与 <Latex tex="E_{\mathrm{k}}" /> 怎样变化？</div>
+<MomentumSlider />
+<div class="tip-hint o11-reveal" :class="{ 'o11-hidden': $clicks < 1 }">速度变为原来的 2 倍：<Latex tex="p" /> 变为 2 倍，<Latex tex="E_{\mathrm{k}}" /> 变为 4 倍；质量变为原来的 2 倍：两者都变为 2 倍。</div>
 </div>
 
 ---
@@ -291,10 +196,11 @@ A 物体质量 <Latex tex="2\ \text{kg}" />，速度 <Latex tex="3\ \text{m/s}" 
 </template>
 
 <div class="stack-tight">
-<div v-click="1">取向东为正方向。</div>
-<div v-click="1"><Latex tex="p_A=+6\ \text{kg·m/s}" />，<Latex tex="p_B=-12\ \text{kg·m/s}" />。</div>
+<div v-click="1">取东为正方向：</div>
+<div v-click="1"><Latex tex="p_A=+6\ \text{kg·m/s}" /></div>
+<div v-click="1"><Latex tex="p_B=-12\ \text{kg·m/s}" /></div>
 <div v-click="2"><Latex tex="p_A+p_B=-6\ \text{kg·m/s}" />，方向向西。</div>
-<div v-click="3"><Latex tex="E_{\mathrm{k}}=E_{\mathrm{k}A}+E_{\mathrm{k}B}=9\ \text{J}+24\ \text{J}=33\ \text{J}" />。</div>
+<div v-click="3"><Latex tex="E_{\mathrm{k}}=E_{\mathrm{k}A}+E_{\mathrm{k}B}=9\ \text{J}+24\ \text{J}=33\ \text{J}" /></div>
 </div>
 
 ---
@@ -306,6 +212,7 @@ clicks: 2
 <template v-slot:icon>
 <mdi-balloon />
 </template>
+
 把充气到直径约 <Latex tex="1\ \text{m}" /> 的大气球，以某一速度水平投向你，请你接住；把气放掉后气球变得很小，再以相同的速度投给你。两次体验有什么不同？为什么？
 <template v-slot:hint>
 两次投来的速度相同，气球的质量不同。
@@ -315,12 +222,13 @@ clicks: 2
 </template>
 
 ---
-clicks: 1
+clicks: 0
+title: "课堂小结"
 ---
 
 # 课堂小结
 
-<div class="page-grow page-around">
+<div class="page-grow">
 <div class="three-col">
 <div class="card">
 <div class="mini-title">动量</div>
@@ -329,7 +237,7 @@ clicks: 1
 </div>
 <div class="card">
 <div class="mini-title">动量的变化量</div>
-<div class="summary-line"><Latex tex="\Delta p=p'-p" /></div>
+<div class="summary-line"><Latex tex="\Delta p=p'-p=m\Delta v" /></div>
 <div>先规定正方向，再代入带符号的 <Latex tex="p" />。</div>
 </div>
 <div class="card">
@@ -339,5 +247,5 @@ clicks: 1
 <div>动量变化时，动能不一定变化。</div>
 </div>
 </div>
-<div class="tip-hint" v-click="1"><Latex tex="\Delta p" /> 的方向与 <Latex tex="\Delta v" /> 的方向相同。</div>
+<div class="tip-hint"><Latex tex="\Delta p" /> 的方向与 <Latex tex="\Delta v" /> 的方向相同。</div>
 </div>

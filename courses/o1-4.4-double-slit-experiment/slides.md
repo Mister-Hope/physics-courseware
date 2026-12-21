@@ -14,7 +14,6 @@ fonts:
   sans: Nunito Sans
   mono: Fira Code
   provider: none
-# 页面外壳用共享 addon 的 base-flex 布局（flex 列；正文 .page-grow 靠它撑满）
 defaults:
   layout: base-flex
   transition: fade
@@ -25,31 +24,18 @@ chapter: "第四章 光"
 <CoverDecorationSvg />
 
 ---
-layout: base-flex
-title: 用双缝干涉测波长
-clicks: 1
----
-
-<div class="page-grow">
-<div class="ask-lead">上一节得到：<Latex tex="\Delta x = \dfrac{l}{d}\lambda" />。</div>
-<div class="ask-lead">反过来，测出 <Latex tex="\Delta x" />、<Latex tex="l" />，用已知的 <Latex tex="d" />，就能求出光的波长。</div>
-<div class="ask">光的波长只有几百纳米，怎样才能测准？</div>
-<div v-click="1" class="info-hint">这一节我们动手做实验：用双缝干涉测出光的波长。</div>
-</div>
-
----
 clicks: 2
+title: 反解波长
 ---
 
-# 实验思路
-
-<div class="page-grow">
-<div class="ask">上一节的关系式，能不能反过来用？</div>
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">①</span><span>双缝干涉相邻亮条纹的间距：<Latex tex="\Delta x = \dfrac{l}{d}\lambda" /></span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">②</span><span>反解出波长：<Latex tex="\lambda = \dfrac{d}{l}\Delta x" /></span></div>
+<div class="page-grow ds-reverse">
+<div class="ask-lead">上一节得到相邻亮纹间距 <Latex tex="\Delta x=\dfrac{l}{d}\lambda" />。光波波长只有几百纳米，怎样测出来？</div>
+<div class="ds-reverse-flow" :style="{ visibility: $clicks >= 1 ? 'visible' : 'hidden' }">
+  <div class="ds-reverse-eq"><span class="ds-reverse-tag">相邻亮纹间距</span><Latex tex="\Delta x=\dfrac{l}{d}\lambda" /></div>
+  <div class="ds-reverse-arrow">⇒</div>
+  <div class="ds-reverse-eq ds-reverse-target"><span class="ds-reverse-tag">反解波长</span><Latex tex="\lambda=\dfrac{d}{l}\Delta x" /></div>
 </div>
-<div v-click="2" class="tip-hint"><Latex tex="d" /> 已知，只要测出 <Latex tex="l" /> 和 <Latex tex="\Delta x" />，就能算出波长。</div>
+<div v-click="2" class="tip-hint">已知双缝间距 <Latex tex="d" />，只要测出双缝到屏的距离 <Latex tex="l" /> 和相邻亮纹间距 <Latex tex="\Delta x" />，就能算出波长。</div>
 </div>
 
 ---
@@ -58,26 +44,13 @@ clicks: 3
 
 # 装置与光路
 
-<div class="page-grow">
-<div class="figure ds-fig-setup"><DoubleSlitSetupSvg :step="$clicks" /></div>
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">1</span><span>滤光片让光成为单色光，照亮单缝；单缝相当于一个线光源，再把双缝照亮。</span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">2</span><span>来自双缝的两列光在右边空间发生干涉，遮光筒端的毛玻璃屏上出现干涉条纹。</span></div>
-<div class="ds-step" v-click="3"><span class="ds-step-no">3</span><span>透镜使射向单缝的光更集中。</span></div>
-</div>
-</div>
-
----
-clicks: 2
----
-
-# 测量头
-
-<div class="page-grow">
-<div class="figure ds-fig-head"><MeasuringHeadSvg :step="$clicks" /></div>
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">1</span><span>转动手轮，分划板左右移动。</span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">2</span><span>使分划板中心刻线与亮条纹中心对齐，记下手轮读数；移到另一条亮纹再读一次，两次读数之差就是 <Latex tex="\Delta x" />。</span></div>
+<div class="page-grow ds-bench-page">
+<div class="ask ds-prompt">各元件分别起什么作用？</div>
+<div class="ds-bench-figure"><DoubleSlitBench :active="$clicks" /></div>
+<div class="ds-bench-notes">
+  <div class="ds-bench-note" :style="{ visibility: $clicks >= 1 ? 'visible' : 'hidden' }"><span class="ds-note-dot"></span><span><strong>光源、滤光片、单缝</strong>：获得单色线光源，照亮双缝。</span></div>
+  <div class="ds-bench-note" :style="{ visibility: $clicks >= 2 ? 'visible' : 'hidden' }"><span class="ds-note-dot"></span><span><strong>双缝、遮光筒、毛玻璃屏</strong>：两列相干光在右侧空间干涉，屏上出现明暗条纹。</span></div>
+  <div class="ds-bench-note" :style="{ visibility: $clicks >= 3 ? 'visible' : 'hidden' }"><span class="ds-note-dot"></span><span><strong>透镜</strong>：使射向单缝的光更集中。</span></div>
 </div>
 </div>
 
@@ -85,185 +58,106 @@ clicks: 2
 clicks: 1
 ---
 
-# 双缝到屏的距离
+# 测量头怎样读数
 
-<div class="page-grow">
-<div class="figure ds-fig-l"><LMeasureSvg /></div>
-<div class="ask">双缝到毛玻璃屏的距离 <Latex tex="l" /> 怎么测？</div>
-<div class="ds-lead" v-click="1">用刻度尺直接量出双缝到屏的距离。</div>
-<div class="tip-hint" v-click="1">量的是双缝到屏的距离 <Latex tex="l" />，不是遮光筒的长度。</div>
+<div class="page-grow ds-head-page">
+<div class="ask ds-prompt">转动手轮，分划板怎样移动？刻线对准哪里时读数？</div>
+<div class="ds-head-wrap"><MeasuringHeadLab /></div>
+<div v-click="1" class="tip-hint">使分划板中心刻线与亮纹中心对齐，记下读数；移到另一条亮纹中心再读一次，两次读数之差就是这两条亮纹的间距。</div>
 </div>
 
 ---
 clicks: 3
 ---
 
-# 相邻亮条纹的间距
+# 测多条亮纹的间距
 
-<div class="page-grow">
-<div class="ask">条纹很密，单条间距怎么测才准？</div>
-<div class="figure ds-fig-reading"><FringeReadingSvg :step="$clicks" /></div>
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">①</span><span>把分划板中心刻线对准第 1 条亮纹，记下读数。</span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">②</span><span>再对准第 <Latex tex="n" /> 条亮纹，记下读数，两次读数之差为 <Latex tex="a" />。</span></div>
-<div class="ds-step" v-click="3"><span class="ds-step-no">③</span><span><Latex tex="\Delta x = \dfrac{a}{n - 1}" /></span></div>
-</div>
+<div class="page-grow ds-reading-page">
+<div class="ask ds-prompt">条纹太密，单条间距怎样测得更准？</div>
+<div class="ds-reading-figure"><FringeReadingSvg :step="$clicks" /></div>
+<div class="ds-reading-formula" :style="{ visibility: $clicks >= 3 ? 'visible' : 'hidden' }">测第 1 条到第 <Latex tex="n" /> 条的总间距 <Latex tex="a" />，相邻两条亮纹的间距：<Latex tex="\Delta x=\dfrac{a}{n-1}" /></div>
 </div>
 
 ---
-clicks: 2
+clicks: 3
 ---
 
-# 为什么要测几条条纹
+# 为什么总间距能减小误差？
 
-<div class="page-grow">
-<div class="ask">只测相邻两条，误差有多大？</div>
-<div class="ds-compare">
-<div class="ds-compare-row" v-click="1"><span class="ds-compare-tag">单条间距</span><span><Latex tex="\Delta x \approx 2.18\ \text{mm}" />，对准误差约 <Latex tex="0.01\ \text{mm}" /> → 约 <Latex tex="0.5\%" /></span><span class="ds-key">误差大</span></div>
-<div class="ds-compare-row" v-click="2"><span class="ds-compare-tag">6 条间距</span><span><Latex tex="a \approx 10.90\ \text{mm}" />，同样的对准误差 → 约 <Latex tex="0.1\%" /></span><span class="ds-key">误差小</span></div>
+<div class="page-grow ds-error-page">
+<div class="ask ds-prompt">一次对准总有偏差。测相邻两条与测 6 条，误差一样吗？</div>
+<div class="ds-error-grid">
+  <div class="ds-error-panel" :style="{ visibility: $clicks >= 1 ? 'visible' : 'hidden' }">
+    <div class="ds-panel-title">只测相邻两条</div>
+    <div class="ds-panel-line">一次对准偏差 <Latex tex="\delta" /> 全部落在一个间隔上</div>
+    <div class="ds-panel-eq"><Latex tex="\Delta x'=\Delta x\pm\delta" /></div>
+  </div>
+  <div class="ds-error-panel ds-error-good" :style="{ visibility: $clicks >= 2 ? 'visible' : 'hidden' }">
+    <div class="ds-panel-title">测 6 条亮纹</div>
+    <div class="ds-panel-line">首尾两次对准的偏差由 5 个间隔分摊</div>
+    <div class="ds-panel-eq"><Latex tex="\Delta x'=\dfrac{5\Delta x\pm\delta}{5}=\Delta x\pm\dfrac{\delta}{5}" /></div>
+  </div>
 </div>
-<div class="tip-hint" v-click="2">测 <Latex tex="n" /> 条亮纹的总间距 <Latex tex="a" />，再用 <Latex tex="\Delta x = a/(n-1)" />，误差被分摊到每个间隔上。</div>
+<div v-click="3" class="tip-hint">用 <Latex tex="\Delta x=a/(n-1)" />：测的条纹越多，每个间隔分摊的误差越小；多次测量取平均还能减小偶然误差。</div>
 </div>
 
 ---
 clicks: 4
 ---
 
-# 进行实验
-
-<div class="page-grow">
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">1</span><span>取下双缝，打开光源，调节光源的高度和角度，使光束沿遮光筒的轴线把屏照亮。</span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">2</span><span>放好单缝和双缝：两者相互平行，缝的中点尽量在遮光筒的轴线上。</span></div>
-<div class="ds-step" v-click="3"><span class="ds-step-no">3</span><span>在单缝与光源之间放上滤光片，屏上出现单色光的双缝干涉图样。</span></div>
-<div class="ds-step" v-click="4"><span class="ds-step-no">4</span><span>测出 <Latex tex="l" /> 和 <Latex tex="\Delta x" />；换滤光片、改变双缝间距，观察条纹的变化并求相应的波长。</span></div>
-</div>
-</div>
-
----
-clicks: 2
----
-
-# 注意事项
-
-<div class="page-grow">
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">1</span><span>单缝与双缝要平行、共轴，否则条纹模糊，甚至看不到。</span></div>
-<div class="ds-step" v-click="1"><span class="ds-step-no">2</span><span>不要直视光源；滤光片装在单缝前面。</span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">3</span><span>测 <Latex tex="l" /> 时从双缝量到屏；读手轮时刻度要与视线垂直。</span></div>
+<div class="page-grow ds-proc-page">
+<div class="ask">装好器材，屏上却没有清晰的干涉条纹。先检查什么？</div>
+<div class="ds-proc-list">
+  <div class="ds-proc-item" :style="{ visibility: $clicks >= 1 ? 'visible' : 'hidden' }"><span class="ds-proc-no">1</span><div><div class="ds-proc-title">先取下双缝，只开光源</div><div class="ds-proc-body">调节光源的高度和角度，使光束沿遮光筒的轴线把屏照亮。</div></div></div>
+  <div class="ds-proc-item" :style="{ visibility: $clicks >= 2 ? 'visible' : 'hidden' }"><span class="ds-proc-no">2</span><div><div class="ds-proc-title">放好单缝和双缝</div><div class="ds-proc-body">单缝与双缝相互平行，缝的中点尽量位于遮光筒的轴线上。</div></div></div>
+  <div class="ds-proc-item" :style="{ visibility: $clicks >= 3 ? 'visible' : 'hidden' }"><span class="ds-proc-no">3</span><div><div class="ds-proc-title">在单缝与光源之间放上滤光片</div><div class="ds-proc-body">屏上出现单色光的双缝干涉图样。</div></div></div>
+  <div class="ds-proc-item ds-proc-last" :style="{ visibility: $clicks >= 4 ? 'visible' : 'hidden' }"><span class="ds-proc-no">4</span><div><div class="ds-proc-title">再测 <Latex tex="l" /> 和 <Latex tex="\Delta x" /></div><div class="ds-proc-body">换不同颜色的滤光片、换不同缝距的双缝，观察条纹变化并分别求波长。</div></div></div>
 </div>
 </div>
 
 ---
 clicks: 3
+title: 实验数据算波长
 ---
 
-# 某次实验的数据
-
-<div class="page-grow">
-<div class="ask">已知 <Latex tex="d = 0.30\ \text{mm}" />、<Latex tex="l = 1.20\ \text{m}" />、<Latex tex="n = 6" />，怎样算出波长？</div>
+<div class="page-grow ds-data-page">
+<div class="ask">已知 <Latex tex="d=0.30\ \text{mm}" />、<Latex tex="l=1.20\ \text{m}" />，测了 <Latex tex="n=6" /> 条亮纹的三组数据。波长怎样算？</div>
 <FringeDataTable :step="$clicks" />
-<div class="tip-hint" v-click="3">三次结果很接近，取平均值：<Latex tex="\lambda \approx 5.5 \times 10^{-7}\ \text{m}" />，属于绿光。</div>
+<div v-click="3" class="tip-hint">三组数据算出的波长很接近，取平均值 <Latex tex="\lambda\approx545.5\ \text{nm}" />，这束光是绿光。</div>
 </div>
 
 ---
 clicks: 1
 ---
 
-# 算一算：反求波长
+# 改变条件，条纹怎样变
 
-<div class="page-grow">
-<div class="ask">测出 6 条亮纹的间距 <Latex tex="a" />，波长是多少？</div>
-<WavelengthExplorer />
-<div class="tip-hint" v-click="1"><Latex tex="a" /> 变大时条纹变宽、波长变长；<Latex tex="a = 10.90\ \text{mm}" /> 时 <Latex tex="\lambda \approx 545\ \text{nm}" />，是绿光。</div>
+<div class="page-grow ds-lab-page">
+<div class="ds-lab-wrap"><FringeSpacingLab /></div>
+<div v-click="1" class="tip-hint"><Latex tex="\Delta x=\dfrac{l\lambda}{d}" />：其他条件不变，波长越长、缝距越小、缝到屏越远，条纹越宽。</div>
 </div>
 
 ---
-clicks: 2
+clicks: 3
+title: 例题：由测量数据求波长
 ---
 
-# 换滤光片、改双缝
-
-<div class="page-grow">
-<div class="ask">同一装置，条纹间距为什么会变？</div>
-<div class="ds-compare">
-<div class="ds-compare-row" v-click="1"><span class="ds-compare-tag">绿光 545 nm</span><span><Latex tex="\Delta x = 2.18\ \text{mm}" /></span><span class="ds-key">基准</span></div>
-<div class="ds-compare-row" v-click="1"><span class="ds-compare-tag">红光 650 nm</span><span><Latex tex="\Delta x = 2.60\ \text{mm}" /></span><span class="ds-key">变宽</span></div>
-<div class="ds-compare-row" v-click="2"><span class="ds-compare-tag"><Latex tex="d = 0.20\ \text{mm}" /></span><span><Latex tex="\Delta x = 3.27\ \text{mm}" /></span><span class="ds-key">变宽</span></div>
-</div>
-<div class="info-hint" v-click="2"><Latex tex="\Delta x \propto \lambda" />，<Latex tex="\Delta x \propto \dfrac{1}{d}" />：波长越长、缝距越小，条纹越宽。</div>
+<div class="page-grow ds-example-page">
+<div class="ask ds-example-stem">某次实验：<Latex tex="d=0.20\ \text{mm}" />，<Latex tex="l=0.80\ \text{m}" />。第 1 条到第 6 条亮纹的总间距 <Latex tex="a=10.50\ \text{mm}" />。求这种光的波长；若只改用红色滤光片，<Latex tex="a" /> 将怎样变化？</div>
+<div class="ds-calc-step" :style="{ visibility: $clicks >= 1 ? 'visible' : 'hidden' }"><span class="ds-calc-no">①</span><span><Latex tex="\Delta x=\dfrac{a}{n-1}=\dfrac{10.50\ \text{mm}}{5}=2.10\ \text{mm}" /></span></div>
+<div class="ds-calc-step" :style="{ visibility: $clicks >= 2 ? 'visible' : 'hidden' }"><span class="ds-calc-no">②</span><span><Latex tex="\lambda=\dfrac{d}{l}\Delta x=\dfrac{0.20\times10^{-3}\times2.10\times10^{-3}}{0.80}\ \text{m}=5.25\times10^{-7}\ \text{m}=525\ \text{nm}" /></span></div>
+<div class="ds-calc-step" :style="{ visibility: $clicks >= 3 ? 'visible' : 'hidden' }"><span class="ds-calc-no">③</span><span>红光的波长大于绿光，<Latex tex="d" />、<Latex tex="l" /> 不变，由 <Latex tex="a=(n-1)\dfrac{l}{d}\lambda" /> 知 <Latex tex="a" /> 变大，条纹变疏。</span></div>
 </div>
 
 ---
 clicks: 3
 ---
 
-# 误差从哪里来
+# 从两条亮纹到光的波长
 
-<div class="page-grow">
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">①</span><span>对准误差：分划板刻线与人眼判断亮纹中心，本节约 <Latex tex="0.01\ \text{mm}" />。</span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">②</span><span>长度测量：<Latex tex="l" /> 用刻度尺，误差在毫米量级；<Latex tex="d" /> 由双缝规格给出，也有制造误差。</span></div>
-<div class="ds-step" v-click="3"><span class="ds-step-no">③</span><span>环境：振动、温度变化会让条纹轻微移动。</span></div>
-</div>
-<div class="tip-hint" v-click="3">多测几条条纹、多次测量取平均，可以减小偶然误差。</div>
-</div>
-
----
-clicks: 2
-title: 例题：测某种单色光的波长
----
-
-# 测某种单色光的波长
-
-<div class="page-grow">
-<div class="problem">某次实验：<Latex tex="d = 0.30\ \text{mm}" />，<Latex tex="l = 1.20\ \text{m}" />。第 1 条亮纹读数 <Latex tex="x_1 = 12.60\ \text{mm}" />，第 6 条亮纹读数 <Latex tex="x_2 = 23.50\ \text{mm}" />。求这种光的波长。</div>
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">①</span><span><Latex tex="a = x_2 - x_1 = 10.90\ \text{mm}" />，<Latex tex="\Delta x = \dfrac{a}{5} = 2.180\ \text{mm}" /></span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">②</span><span><Latex tex="\lambda = \dfrac{d}{l}\Delta x = \dfrac{0.30 \times 10^{-3} \times 2.180 \times 10^{-3}}{1.20}\ \text{m} \approx 5.45 \times 10^{-7}\ \text{m}" /></span></div>
-</div>
-<div class="tip-hint" v-click="2">约 545 nm，与绿光的波长相符。</div>
-</div>
-
----
-clicks: 3
-title: 例题：条件改变，条纹怎样变
----
-
-# 条件改变，条纹怎样变
-
-<div class="page-grow">
-<div class="problem">双缝间距 <Latex tex="d = 0.20\ \text{mm}" />，用绿色滤光片，屏上看到绿色干涉条纹。</div>
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">(1)</span><span>屏远离双缝：<Latex tex="l" /> 变大，由 <Latex tex="\Delta x = \dfrac{l}{d}\lambda" /> 知条纹变宽。</span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">(2)</span><span>换红色滤光片，条纹间距增大：<Latex tex="\Delta x \propto \lambda" />，红光的波长较长。</span></div>
-<div class="ds-step" v-click="3"><span class="ds-step-no">(3)</span><span>改用 <Latex tex="d = 0.30\ \text{mm}" /> 的双缝：<Latex tex="d" /> 变大，<Latex tex="\Delta x" /> 变小，条纹变密。</span></div>
-</div>
-</div>
-
----
-clicks: 2
-title: 为什么不直接测 Δx
-layout: base-flex
----
-
-<div class="page-grow">
-<div class="ask">为什么不直接测相邻两条亮纹的间距 <Latex tex="\Delta x" />？</div>
-<div class="ds-lead" v-click="1">条纹很密，<Latex tex="\Delta x" /> 只有 2 mm 左右；两条刻线各要对准一次，每次都有误差。</div>
-<div class="ds-lead" v-click="2">测 <Latex tex="n" /> 条条纹的总间距 <Latex tex="a" />，误差只出现在首尾两次对准上；再除以 <Latex tex="n - 1" />，单个间隔的误差就被摊小了。</div>
-</div>
-
----
-clicks: 3
----
-
-# 小结
-
-<div class="page-grow">
-<div class="ds-steps">
-<div class="ds-step" v-click="1"><span class="ds-step-no">1</span><span>原理：<Latex tex="\lambda = \dfrac{d}{l}\Delta x" />。</span></div>
-<div class="ds-step" v-click="2"><span class="ds-step-no">2</span><span>要测：<Latex tex="l" />（刻度尺）、<Latex tex="a" />（测量头），再算 <Latex tex="\Delta x = a/(n-1)" />；<Latex tex="d" /> 已知。</span></div>
-<div class="ds-step" v-click="3"><span class="ds-step-no">3</span><span>关键：单缝双缝平行共轴、刻线对准亮纹中心；多测几条、多次测量取平均。</span></div>
-<div class="ds-step" v-click="3"><span class="ds-step-no">4</span><span>本实验测得的光波长约 <Latex tex="5.5 \times 10^{-7}\ \text{m}" />。</span></div>
-</div>
+<div class="page-grow ds-summary-page">
+<div class="ds-summary-row" v-click="1"><span class="ds-summary-key">原理</span><span><Latex tex="\Delta x=\dfrac{l}{d}\lambda\quad\Longrightarrow\quad\lambda=\dfrac{d}{l}\Delta x" /></span></div>
+<div class="ds-summary-row" v-click="2"><span class="ds-summary-key">测量</span><span>刻度尺测双缝到屏的距离 <Latex tex="l" />；测量头测总间距 <Latex tex="a" />，再算 <Latex tex="\Delta x=\dfrac{a}{n-1}" />。</span></div>
+<div class="ds-summary-row" v-click="3"><span class="ds-summary-key">关键</span><span>单缝与双缝平行共轴；刻线对准亮纹中心；测多条、多次取平均。</span></div>
+<div v-click="3" class="tip-hint">换滤光片或双缝，重复测量并计算，就能比较不同色光的波长。</div>
 </div>

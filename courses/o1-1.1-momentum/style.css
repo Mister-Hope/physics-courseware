@@ -10,7 +10,29 @@
   height: auto;
 }
 
-/* P17「做一做：接气球」（layout: focus-question）：问题较长，块间距收一档，避免顶出画布 */
-.slidev-layout.focus-question .fq-center {
-  gap: 1rem;
+/* 图 | 读数 两栏：左栏略宽，示意图文字不缩水 */
+.split-wide-left {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.split-wide-left > * {
+  min-width: 0;
+}
+
+/* 点击揭示时保留占位：只改 visibility，不重新排布已可见元素 */
+.o11-hidden {
+  visibility: hidden !important;
+}
+
+/* 第 2 页演示：图按可用高度定高，水平居中，避免被压扁成小图 */
+.pendulum-page .pc-svg {
+  width: auto;
+  max-width: 100%;
+  height: 268px;
+  margin: 0 auto;
 }

@@ -1,29 +1,38 @@
-<!-- 2.1 练习：铅笔振动 + 白纸匀速拖动，纸上留下位移—时间图像 -->
+<!--
+  第 4 页右栏：铅笔随振子上下振动、白纸被匀速拖动，纸上留下正弦曲线（“用白纸记录振动”）。
+-->
+<script setup lang="ts">
+const CURVE_START = 68;
+const CURVE_END = 366;
+const CENTER_Y = 88;
+const AMP = 36;
+/** 纸带长度内画两个周期；位置由正弦函数算出 */
+const periodPx = (CURVE_END - CURVE_START) / 2;
+
+const trace = ((): string => {
+  const pts: string[] = [];
+
+  for (let i = 0; i <= 160; i += 1) {
+    const px = CURVE_START + ((CURVE_END - CURVE_START) * i) / 160;
+    const py = CENTER_Y - AMP * Math.sin((2 * Math.PI * (px - CURVE_START)) / periodPx);
+    pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+  }
+
+  return pts.join(" ");
+})();
+</script>
+
 <template>
-  <svg viewBox="0 0 440 200" width="100%" xmlns="http://www.w3.org/2000/svg">
-    <rect x="60" y="52" width="300" height="112" rx="6" fill="rgba(241,245,249,.04)" stroke="var(--c-neutral-500)" stroke-width="1.6" />
-    <path
-      d="M 74 108 Q 98 62 122 108 T 170 108 T 218 108 T 266 108 T 314 108 T 350 108"
-      fill="none"
-      stroke="var(--c-accent)"
-      stroke-width="2.4"
-      stroke-linecap="round"
-    />
-    <line x1="70" y1="108" x2="352" y2="108" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.8" />
-    <text x="362" y="112" font-family="KaTeX_Math" font-style="italic" font-size="14" fill="var(--c-text-dim)">t</text>
-    <text x="66" y="44" font-family="KaTeX_Main" font-size="12" fill="var(--c-text-dim)">纸带</text>
-    <g stroke="var(--c-text)" stroke-width="2.4" stroke-linecap="round" fill="none">
-      <line x1="366" y1="86" x2="366" y2="122" />
-      <path d="M 366 122 L 361 133 L 371 133 Z" fill="var(--c-accent)" stroke="none" />
-    </g>
-    <circle cx="366" cy="120" r="4" fill="var(--c-accent)" />
-    <text x="378" y="132" font-family="KaTeX_Main" font-size="12" fill="var(--c-text-dim)">铅笔</text>
-    <line x1="60" y1="182" x2="30" y2="182" stroke="var(--c-velocity)" stroke-width="2" marker-end="url(#drag-arrow)" />
-    <text x="94" y="186" font-family="KaTeX_Main" font-size="12" fill="var(--c-velocity)">匀速拖动白纸</text>
-    <defs>
-      <marker id="drag-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--c-velocity)" />
-      </marker>
-    </defs>
+  <svg viewBox="0 0 500 190" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- 匀速拖动的白纸 -->
+    <rect x="36" y="22" width="372" height="132" rx="8" fill="rgba(255, 255, 255, 0.035)" stroke="var(--c-line)" stroke-width="1.5" />
+    <!-- 纸上的振动图像 -->
+    <polyline :points="trace" fill="none" stroke="var(--c-accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    <!-- 铅笔（笔尖落在图线上） -->
+    <rect x="358" y="6" width="16" height="52" rx="3" fill="var(--c-accent)" opacity="0.85" />
+    <path d="M 358 58 L 374 58 L 366 80 Z" fill="var(--c-accent)" />
+    <path d="M 362 72 L 370 72 L 366 84 Z" fill="var(--c-text)" opacity="0.85" />
+    <!-- 白纸被匀速拖动 -->
+    <CourseArrow :from="{ x: 330, y: 174 }" :to="{ x: 78, y: 174 }" stroke="var(--c-accent-2)" stroke-width="3" />
   </svg>
 </template>

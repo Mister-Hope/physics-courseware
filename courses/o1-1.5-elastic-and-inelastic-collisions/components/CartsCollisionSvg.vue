@@ -1,47 +1,75 @@
 <script setup lang="ts">
-/** 第 4 页（怎样减少动能损失）：两辆小车在气垫导轨上相撞。 上排「碰前」：左车带速度撞向静止的右车，两车都装了弹性碰撞架（弹簧缓冲）； 下排「碰后」：两车被弹开，各自反向运动。 */
-const railTicks = Array.from({ length: 17 }, (_, i) => 36 + i * 30);
+/** 第 3 页（弹性碰撞架）：两辆小车相撞的三帧。 before：A 以速度 v 撞向静止的 B；compress：两车之间带弹簧的碰撞架被压缩； after：弹性势能恢复，两车分离。 */
+import { computed } from "vue";
+
+const { stage = "before" } = defineProps<{ stage?: "before" | "compress" | "after" }>();
+
+const AX = computed(() => (stage === "compress" ? 324 : 158));
+const BX = computed(() => (stage === "compress" ? 492 : 572));
+const CART_W = 124;
+const CART_H = 56;
+const BODY_Y = 104;
+const WHEEL_Y = 170;
+const RAIL_Y = 188;
+const stageLabel = computed(() => ({ before: "碰前", compress: "碰撞时", after: "碰后" })[stage]);
+
+/** 水平弹簧折线，x0 < x1，围绕 y 上下摆动。 */
+const springPath = (x0: number, x1: number, y: number): string => {
+  const n = 4;
+  const points = [`${x0},${y}`];
+  for (let i = 0; i < n * 2; i += 1) {
+    const x = x0 + ((i + 0.5) / (n * 2)) * (x1 - x0);
+    points.push(`${x.toFixed(1)},${(y + (i % 2 === 0 ? -9 : 9)).toFixed(1)}`);
+  }
+  points.push(`${x1},${y}`);
+  return `M${points.join(" L")}`;
+};
+
+const springA = computed(() => {
+  const start = AX.value + CART_W;
+  return springPath(start, start + (stage === "compress" ? 22 : 42), BODY_Y + CART_H / 2);
+});
+const springB = computed(() => {
+  const end = BX.value;
+  return springPath(end - (stage === "compress" ? 22 : 42), end, BODY_Y + CART_H / 2);
+});
+const carts = computed(() => [
+  { key: "A", x: AX.value, color: "var(--c-accent)", label: "A" },
+  { key: "B", x: BX.value, color: "var(--c-physics)", label: "B" },
+]);
+const railTicks = Array.from({ length: 26 }, (_, i) => 46 + i * 32);
 </script>
 
 <template>
-  <svg viewBox="0 0 560 200" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <text x="20" y="66" font-size="13" fill="var(--c-text-dim)">碰前</text>
-    <line x1="20" y1="88" x2="540" y2="88" stroke="var(--c-text-mute)" stroke-width="2.5" />
-    <line v-for="x in railTicks" :key="`t1-${x}`" :x1="x" y1="88" :x2="x - 8" y2="97" stroke="var(--c-text-mute)" stroke-width="1.4" opacity="0.6" />
-    <rect x="60" y="52" width="88" height="26" rx="5" fill="var(--c-surface)" stroke="var(--c-text-mute)" stroke-width="1.6" />
-    <circle cx="80" cy="84" r="6" fill="var(--c-text-dim)" />
-    <circle cx="128" cy="84" r="6" fill="var(--c-text-dim)" />
-    <path d="M148 65 l4.5 -7 l4.5 14 l4.5 -14 l4.5 14 l4.5 -7" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linejoin="round" />
-    <CourseArrow :from="{ x: 62, y: 32 }" :to="{ x: 138, y: 32 }" stroke="var(--c-accent)" :stroke-width="2.4" :head-size="9" />
-    <text x="100" y="20" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-accent)" text-anchor="middle">
-      v<tspan font-size="10" dy="4">1</tspan>
-    </text>
-    <line x1="182" y1="58" x2="170" y2="64" stroke="var(--c-text-dim)" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="186" y="55" font-size="13" fill="var(--c-text-dim)">弹性碰撞架</text>
-    <rect x="336" y="52" width="88" height="26" rx="5" fill="var(--c-surface)" stroke="var(--c-text-mute)" stroke-width="1.6" />
-    <circle cx="356" cy="84" r="6" fill="var(--c-text-dim)" />
-    <circle cx="404" cy="84" r="6" fill="var(--c-text-dim)" />
-    <path d="M336 65 l-4.5 -7 l-4.5 14 l-4.5 -14 l-4.5 14 l-4.5 -7" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linejoin="round" />
-    <text x="380" y="32" font-size="13" fill="var(--c-text-dim)" text-anchor="middle">静止</text>
+  <svg viewBox="0 0 900 236" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <text x="22" y="32" font-size="24" fill="var(--c-text-dim)">{{ stageLabel }}</text>
 
-    <text x="20" y="164" font-size="13" fill="var(--c-text-dim)">碰后</text>
-    <line x1="20" y1="186" x2="540" y2="186" stroke="var(--c-text-mute)" stroke-width="2.5" />
-    <line v-for="x in railTicks" :key="`t2-${x}`" :x1="x" y1="186" :x2="x - 8" y2="195" stroke="var(--c-text-mute)" stroke-width="1.4" opacity="0.6" />
-    <rect x="58" y="150" width="88" height="26" rx="5" fill="var(--c-surface)" stroke="var(--c-text-mute)" stroke-width="1.6" />
-    <circle cx="78" cy="182" r="6" fill="var(--c-text-dim)" />
-    <circle cx="126" cy="182" r="6" fill="var(--c-text-dim)" />
-    <path d="M146 163 l4.5 -7 l4.5 14 l4.5 -14 l4.5 14 l4.5 -7" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linejoin="round" />
-    <CourseArrow :from="{ x: 96, y: 136 }" :to="{ x: 28, y: 136 }" stroke="var(--c-accent)" :stroke-width="2.4" :head-size="9" />
-    <text x="92" y="126" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-accent)" text-anchor="middle">
-      v′<tspan font-size="10" dy="4">1</tspan>
-    </text>
-    <rect x="360" y="150" width="88" height="26" rx="5" fill="var(--c-surface)" stroke="var(--c-text-mute)" stroke-width="1.6" />
-    <circle cx="380" cy="182" r="6" fill="var(--c-text-dim)" />
-    <circle cx="428" cy="182" r="6" fill="var(--c-text-dim)" />
-    <path d="M360 163 l-4.5 -7 l-4.5 14 l-4.5 -14 l-4.5 14 l-4.5 -7" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linejoin="round" />
-    <CourseArrow :from="{ x: 452, y: 136 }" :to="{ x: 520, y: 136 }" stroke="var(--c-physics)" :stroke-width="2.4" :head-size="9" />
-    <text x="486" y="126" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-physics)" text-anchor="middle">
-      v′<tspan font-size="10" dy="4">2</tspan>
-    </text>
+    <line :x1="36" :y1="RAIL_Y" :x2="864" :y2="RAIL_Y" stroke="var(--c-text-mute)" stroke-width="2.6" />
+    <line v-for="x in railTicks" :key="x" :x1="x" :y1="RAIL_Y" :x2="x - 9" :y2="RAIL_Y + 10" stroke="var(--c-text-mute)" stroke-width="1.5" opacity="0.55" />
+
+    <g v-for="cart in carts" :key="cart.key">
+      <rect :x="cart.x" :y="BODY_Y" :width="CART_W" :height="CART_H" rx="8" fill="var(--c-surface)" :stroke="cart.color" stroke-width="2.4" />
+      <circle :cx="cart.x + 30" :cy="WHEEL_Y" r="11" fill="var(--c-text-dim)" />
+      <circle :cx="cart.x + 94" :cy="WHEEL_Y" r="11" fill="var(--c-text-dim)" />
+      <text :x="cart.x + CART_W / 2" :y="BODY_Y + 36" font-family="KaTeX_Math" font-style="italic" font-size="28" :fill="cart.color" text-anchor="middle">
+        {{ cart.label }}
+      </text>
+    </g>
+
+    <path :d="springA" fill="none" stroke="var(--c-accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path :d="springB" fill="none" stroke="var(--c-physics)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <g v-if="stage === 'before'">
+      <CourseArrow :from="{ x: AX + 42, y: 76 }" :to="{ x: AX + 132, y: 76 }" stroke="var(--c-accent)" :stroke-width="3.2" :head-size="12" />
+      <text :x="AX + 68" y="62" font-family="KaTeX_Math" font-style="italic" font-size="25" fill="var(--c-accent)">v</text>
+      <text :x="BX + CART_W / 2" y="78" font-size="24" fill="var(--c-text-dim)" text-anchor="middle">静止</text>
+    </g>
+
+    <g v-if="stage === 'after'">
+      <CourseArrow :from="{ x: AX + 46, y: 76 }" :to="{ x: AX - 44, y: 76 }" stroke="var(--c-accent)" :stroke-width="3.2" :head-size="12" />
+      <text :x="AX - 54" y="62" font-family="KaTeX_Math" font-style="italic" font-size="25" fill="var(--c-accent)" text-anchor="end">v′</text>
+      <CourseArrow :from="{ x: BX + 46, y: 76 }" :to="{ x: BX + 136, y: 76 }" stroke="var(--c-physics)" :stroke-width="3.2" :head-size="12" />
+      <text :x="BX + 72" y="62" font-family="KaTeX_Math" font-style="italic" font-size="25" fill="var(--c-physics)">v′</text>
+    </g>
   </svg>
 </template>

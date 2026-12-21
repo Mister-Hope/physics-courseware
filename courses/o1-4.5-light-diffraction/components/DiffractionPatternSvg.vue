@@ -1,41 +1,83 @@
-<!-- 4.5 光的衍射：屏上条纹示意（单缝/双缝/白光） -->
+<!-- 4.5 光的衍射：屏上条纹示意（单缝衍射 / 双缝干涉 / 白光单缝衍射） -->
 <template>
-  <svg viewBox="0 0 620 180" width="620" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="white-fringe" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#f87171" />
-        <stop offset="0.35" stop-color="#fbbf24" />
-        <stop offset="0.6" stop-color="#e2a846" />
-        <stop offset="1" stop-color="#60a5fa" />
+  <svg class="dps-svg" viewBox="0 0 840 224" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="屏上条纹示意">
+    <defs v-if="mode === 'white'">
+      <linearGradient id="df-white-center" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f8fafc" />
+        <stop offset="0.5" stop-color="#ffffff" />
+        <stop offset="1" stop-color="#f1f5f9" />
+      </linearGradient>
+      <linearGradient id="df-spectrum-right" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8b5cf6" />
+        <stop offset="0.17" stop-color="#3b82f6" />
+        <stop offset="0.33" stop-color="#22d3ee" />
+        <stop offset="0.49" stop-color="#4ade80" />
+        <stop offset="0.63" stop-color="#fde047" />
+        <stop offset="0.79" stop-color="#fb923c" />
+        <stop offset="1" stop-color="#ef4444" />
+      </linearGradient>
+      <linearGradient id="df-spectrum-left" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stop-color="#8b5cf6" />
+        <stop offset="0.17" stop-color="#3b82f6" />
+        <stop offset="0.33" stop-color="#22d3ee" />
+        <stop offset="0.49" stop-color="#4ade80" />
+        <stop offset="0.63" stop-color="#fde047" />
+        <stop offset="0.79" stop-color="#fb923c" />
+        <stop offset="1" stop-color="#ef4444" />
       </linearGradient>
     </defs>
-    <rect x="1" y="1" width="618" height="178" rx="10" fill="var(--c-neutral-900)" stroke="var(--c-border)" stroke-width="1" />
-    <g v-if="mode === 'double'">
-      <rect v-for="x in doubleX" :key="x" :x="x" y="42" width="26" height="96" rx="2" fill="var(--c-accent)" opacity="0.9" />
+    <rect x="1" y="1" width="838" height="222" rx="12" fill="var(--c-neutral-900)" stroke="var(--c-border)" stroke-width="1.4" />
+    <g v-if="mode === 'white'">
+      <rect x="683" y="54" width="108" height="116" rx="4" fill="url(#df-spectrum-right)" opacity="0.55" />
+      <rect x="49" y="54" width="108" height="116" rx="4" fill="url(#df-spectrum-left)" opacity="0.55" />
+      <rect x="519" y="36" width="154" height="152" rx="4" fill="url(#df-spectrum-right)" opacity="0.9" />
+      <rect x="167" y="36" width="154" height="152" rx="4" fill="url(#df-spectrum-left)" opacity="0.9" />
+      <rect x="345" y="22" width="150" height="180" rx="4" fill="url(#df-white-center)" opacity="0.98" />
     </g>
-    <g v-else-if="mode === 'white'">
-      <rect x="276" y="34" width="68" height="112" rx="2" fill="var(--c-text)" opacity="0.96" />
-      <rect x="236" y="48" width="28" height="84" rx="2" fill="url(#white-fringe)" opacity="0.85" />
-      <rect x="356" y="48" width="28" height="84" rx="2" fill="url(#white-fringe)" opacity="0.85" />
-      <rect x="202" y="60" width="22" height="60" rx="2" fill="#60a5fa" opacity="0.5" />
-      <rect x="396" y="60" width="22" height="60" rx="2" fill="#f87171" opacity="0.5" />
-      <rect x="174" y="70" width="16" height="40" rx="2" fill="#fbbf24" opacity="0.35" />
-      <rect x="430" y="70" width="16" height="40" rx="2" fill="#60a5fa" opacity="0.35" />
-    </g>
-    <g v-else>
-      <rect x="244" y="30" width="132" height="120" rx="2" fill="var(--c-accent)" opacity="0.95" />
-      <rect x="184" y="48" width="38" height="84" rx="2" fill="var(--c-accent)" opacity="0.55" />
-      <rect x="398" y="48" width="38" height="84" rx="2" fill="var(--c-accent)" opacity="0.55" />
-      <rect x="148" y="60" width="24" height="60" rx="2" fill="var(--c-accent)" opacity="0.35" />
-      <rect x="448" y="60" width="24" height="60" rx="2" fill="var(--c-accent)" opacity="0.35" />
-      <rect x="120" y="70" width="16" height="40" rx="2" fill="var(--c-accent)" opacity="0.22" />
-      <rect x="484" y="70" width="16" height="40" rx="2" fill="var(--c-accent)" opacity="0.22" />
-    </g>
-    <text x="24" y="164" fill="var(--c-text-mute)" font-size="10">屏上条纹</text>
+    <rect v-for="(b, i) in bars" v-else :key="i" :x="b.x" :y="b.y" :width="b.w" :height="b.h" :rx="b.rx" fill="var(--c-accent)" :opacity="b.o" />
   </svg>
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
+
 const { mode = "single" } = defineProps<{ mode?: "single" | "double" | "white" }>();
-const doubleX = [160, 210, 260, 310, 360, 410, 460];
+
+interface Bar {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rx: number;
+  o: number;
+}
+
+const bars = computed<Bar[]>(() => {
+  if (mode === "double") {
+    return Array.from({ length: 9 }, (_, i) => {
+      const center = 420 + (i - 4) * 72;
+      return { x: center - 16, y: 36, w: 32, h: 152, rx: 3, o: 0.94 };
+    });
+  }
+  if (mode === "single") {
+    return [
+      { x: 342, y: 22, w: 156, h: 180, rx: 4, o: 0.96 },
+      { x: 248, y: 38, w: 68, h: 148, rx: 4, o: 0.42 },
+      { x: 524, y: 38, w: 68, h: 148, rx: 4, o: 0.42 },
+      { x: 170, y: 50, w: 56, h: 124, rx: 4, o: 0.25 },
+      { x: 614, y: 50, w: 56, h: 124, rx: 4, o: 0.25 },
+      { x: 106, y: 61, w: 46, h: 102, rx: 4, o: 0.16 },
+      { x: 688, y: 61, w: 46, h: 102, rx: 4, o: 0.16 },
+    ];
+  }
+  return [];
+});
 </script>
+
+<style scoped>
+.dps-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>

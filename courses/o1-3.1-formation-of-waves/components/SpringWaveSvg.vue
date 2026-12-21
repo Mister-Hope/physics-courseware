@@ -1,27 +1,65 @@
-<!-- 第 9 页：纵波。弹簧圈间距按正弦调制，形成疏密相间的波；密部、疏部标注 -->
+<!-- 第 6 页：纵波。弹簧圈按 x_k = x0 + k·d + A·sin(2πk/10) 排布，间距被调制成疏密相间；
+     质点沿弹簧轴线左右振动，波向右传播 —— 两个方向在同一直线上。
+     step=1 显示振动/传播方向，step=2 标出密部、疏部。 -->
 <template>
-  <svg viewBox="0 0 660 220" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <line v-for="(b, i) in bars" :key="i" :x1="b.x" :x2="b.x" y1="86" y2="134" stroke="var(--c-accent)" stroke-width="3.2" stroke-linecap="round" />
-    <line x1="180" y1="142" x2="180" y2="152" stroke="var(--c-accent-light)" stroke-width="1.2" opacity="0.7" />
-    <line x1="290" y1="142" x2="290" y2="152" stroke="var(--c-accent-light)" stroke-width="1.2" opacity="0.7" />
-    <text x="180" y="172" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="14" fill="var(--c-accent-light)">密部</text>
-    <text x="290" y="172" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="14" fill="var(--c-accent-light)">疏部</text>
-    <CourseArrow :from="{ x: 66, y: 110 }" :to="{ x: 30, y: 110 }" stroke="var(--c-physics)" :stroke-width="2.2" :head-size="9" />
-    <CourseArrow :from="{ x: 30, y: 110 }" :to="{ x: 66, y: 110 }" stroke="var(--c-physics)" :stroke-width="2.2" :head-size="9" />
-    <text x="48" y="78" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="14" fill="var(--c-physics)">振动方向</text>
-    <CourseArrow :from="{ x: 320, y: 44 }" :to="{ x: 560, y: 44 }" stroke="var(--c-velocity)" :stroke-width="2.2" :dasharray="'7 5'" :head-size="11" />
-    <text x="440" y="32" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="14" fill="var(--c-velocity)">传播方向</text>
+  <svg viewBox="0 18 860 226" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="46" :y1="axisY" x2="820" :y2="axisY" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="6 7" opacity="0.32" />
+    <ellipse v-for="(c, idx) in coils" :key="idx" :cx="c.x" :cy="axisY" rx="4.4" ry="33" fill="none" stroke="var(--c-accent)" stroke-width="2.8" />
+
+    <!-- 点击 1：振动方向 与 传播方向 -->
+    <g v-show="step >= 1">
+      <CourseArrow :from="{ x: 82, y: 54 }" :to="{ x: 62, y: 54 }" stroke="var(--c-physics)" :stroke-width="2.8" :head-size="11" />
+      <CourseArrow :from="{ x: 82, y: 54 }" :to="{ x: 200, y: 54 }" stroke="var(--c-physics)" :stroke-width="2.8" :head-size="11" />
+      <text x="62" y="36" font-family="Nunito Sans, system-ui, sans-serif" font-size="21" font-weight="600" fill="var(--c-physics)">振动方向</text>
+      <CourseArrow :from="{ x: 590, y: 54 }" :to="{ x: 812, y: 54 }" stroke="var(--c-velocity)" :stroke-width="2.6" :dasharray="'9 6'" :head-size="12" />
+      <text x="590" y="36" font-family="Nunito Sans, system-ui, sans-serif" font-size="21" font-weight="600" fill="var(--c-velocity)">传播方向</text>
+    </g>
+
+    <!-- 点击 2：密部、疏部 -->
+    <g v-show="step >= 2">
+      <text
+        :x="denseX"
+        y="234"
+        text-anchor="middle"
+        font-family="Nunito Sans, system-ui, sans-serif"
+        font-size="23"
+        font-weight="700"
+        fill="var(--c-accent-light)"
+      >
+        密部
+      </text>
+      <text
+        :x="sparseX"
+        y="234"
+        text-anchor="middle"
+        font-family="Nunito Sans, system-ui, sans-serif"
+        font-size="23"
+        font-weight="700"
+        fill="var(--c-accent-light)"
+      >
+        疏部
+      </text>
+      <line :x1="denseX" y1="190" :x2="denseX" y2="206" stroke="var(--c-accent-light)" stroke-width="1.4" opacity="0.6" />
+      <line :x1="sparseX" y1="190" :x2="sparseX" y2="206" stroke="var(--c-accent-light)" stroke-width="1.4" opacity="0.6" />
+    </g>
   </svg>
 </template>
 
 <script setup lang="ts">
-const x0 = 70;
-const spacing = 22;
-const count = 25;
-const perWave = 10; // 每个波长包含的「间隔数」
-const amp = (0.8 * spacing) / ((2 * Math.PI) / perWave);
+const { step = 0 } = defineProps<{ step?: number }>();
 
-const bars = Array.from({ length: count }, (_, k) => ({
-  x: Number((x0 + k * spacing + amp * Math.sin((k * 2 * Math.PI) / perWave)).toFixed(2)),
-}));
+const axisY = 148;
+const x0 = 78;
+const d = 28;
+const amp = 28;
+const perWave = 10;
+const count = 25;
+
+const coilX = (k: number): number => x0 + k * d + amp * Math.sin((2 * Math.PI * k) / perWave);
+
+const coils = Array.from({ length: count }, (_, k) => ({ x: coilX(k) }));
+
+/** 最密处取 k≈5 附近（相邻间距最小）；最疏处取 k≈0–1 附近 */
+const denseX = Math.round((coilX(5) + coilX(6)) / 2);
+const sparseX = Math.round((coilX(0) + coilX(1)) / 2);
 </script>

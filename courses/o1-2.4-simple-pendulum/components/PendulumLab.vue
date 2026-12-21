@@ -1,17 +1,63 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+
+// 第 10 页：摆长与重力加速度可调，T = 2π√(l/g) 真实计算；摆动由 rAF 驱动，θ = 5° cos(2πt/T)
+const length = ref<number>(1);
+const g = ref<number>(9.8);
+
+const planets = [
+  { name: "地球", value: 9.8 },
+  { name: "月球", value: 1.6 },
+  { name: "火星", value: 3.7 },
+];
+
+const period = computed<number>(() => 2 * Math.PI * Math.sqrt(length.value / g.value));
+const periodText = computed<string>(() => period.value.toFixed(2));
+/** 图上的摆线长度与真实摆长成正比：1 m 对应 170 个 viewBox 单位 */
+const stringLength = computed<number>(() => length.value * 170);
+
+const THETA0 = (5 * Math.PI) / 180;
+const angle = ref(THETA0);
+const root = ref<HTMLElement | null>(null);
+let raf = 0;
+let last = 0;
+let phase = 0;
+
+const tick = (now: number): void => {
+  if (!last) last = now;
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (root.value && root.value.getClientRects().length > 0 && !document.hidden) {
+    phase += (2 * Math.PI * dt) / period.value;
+    angle.value = THETA0 * Math.cos(phase);
+  }
+  raf = requestAnimationFrame(tick);
+};
+
+onMounted(() => {
+  raf = requestAnimationFrame(tick);
+});
+onBeforeUnmount(() => cancelAnimationFrame(raf));
+
+const bob = computed(() => ({
+  x: 150 + stringLength.value * Math.sin(angle.value),
+  y: 26 + stringLength.value * Math.cos(angle.value),
+}));
+</script>
+
 <template>
-  <!-- 摆长、重力加速度可调的单摆：周期由 T=2π√(l/g) 真实计算，摆的动画周期与读数一致 -->
-  <div class="sp-lab">
+  <!-- 第 10 页：摆长、g 可调的单摆周期演示；周期读数由 T=2π√(l/g) 计算，摆动周期与读数一致 -->
+  <div ref="root" class="sp-lab">
     <div class="sp-lab-fig">
       <svg
-        viewBox="0 0 300 300"
-        width="300"
-        height="300"
+        viewBox="0 0 300 310"
+        width="100%"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-label="单摆周期演示"
       >
         <path
-          d="M70 26 H230 M78 26 L71 19 M102 26 L95 19 M126 26 L119 19 M150 26 L143 19 M174 26 L167 19 M198 26 L191 19 M222 26 L215 19"
+          d="M70 26 H230 M78 26 L70 18 M98 26 L90 18 M118 26 L110 18 M138 26 L130 18 M158 26 L150 18 M178 26 L170 18 M198 26 L190 18 M218 26 L210 18"
           fill="none"
           stroke="var(--c-text-dim)"
           stroke-width="1.3"
@@ -31,35 +77,42 @@
           x1="150"
           y1="26"
           x2="150"
-          y2="294"
+          y2="290"
           stroke="var(--c-text-dim)"
-          stroke-width="1.3"
+          stroke-width="1.2"
           stroke-dasharray="5 7"
-          stroke-opacity=".35"
+          stroke-opacity=".32"
         />
-        <g class="sp-swing" :style="{ animationDuration: `${period}s` }">
-          <line
-            x1="150"
-            y1="26"
-            x2="150"
-            :y2="26 + stringLength"
-            stroke="var(--c-accent)"
-            stroke-width="2.2"
-            stroke-linecap="round"
-          />
-          <circle
-            cx="150"
-            :cy="26 + stringLength"
-            r="11"
-            fill="var(--c-accent)"
-            fill-opacity=".26"
-            stroke="var(--c-accent)"
-            stroke-width="2"
-          />
-        </g>
-        <circle cx="150" cy="26" r="4.5" fill="var(--c-text-dim)" />
+        <line
+          x1="150"
+          y1="26"
+          :x2="bob.x"
+          :y2="bob.y"
+          stroke="var(--c-accent)"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+        <circle
+          :cx="bob.x"
+          :cy="bob.y"
+          r="12"
+          fill="var(--c-accent)"
+          fill-opacity=".26"
+          stroke="var(--c-accent)"
+          stroke-width="2.2"
+        />
+        <circle cx="150" cy="26" r="5" fill="var(--c-text-dim)" />
+        <text
+          x="160"
+          y="304"
+          font-size="18"
+          fill="var(--c-text-dim)"
+          font-family="KaTeX_Math"
+          font-style="italic"
+        >
+          O
+        </text>
       </svg>
-      <div class="sp-lab-cap">摆角 <Latex tex="\pm 5^{\circ}" />（小角度）</div>
     </div>
     <div class="sp-lab-panel">
       <CourseSlider
@@ -82,7 +135,7 @@
           type="button"
           class="sp-g-btn"
           :class="{ 'is-active': g === item.value }"
-          @click="g = item.value"
+          @click.stop="g = item.value"
         >
           {{ item.name }}
         </button>
@@ -100,67 +153,24 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed, ref } from "vue";
-
-const length = ref<number>(1);
-const g = ref<number>(9.8);
-
-const planets = [
-  { name: "地球", value: 9.8 },
-  { name: "月球", value: 1.6 },
-  { name: "火星", value: 3.7 },
-];
-
-const period = computed<number>(() => 2 * Math.PI * Math.sqrt(length.value / g.value));
-const periodText = computed<string>(() => period.value.toFixed(2));
-/** 摆线的示意长度：只随摆长做视觉映射，不参与公式计算 */
-const stringLength = computed<number>(() => 80 + ((length.value - 0.2) / 1.3) * 140);
-</script>
-
 <style scoped>
 .sp-lab {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
-  gap: 2.2rem;
+  gap: 2rem;
   align-items: center;
+
+  min-width: 0;
 }
 
 .sp-lab-fig {
   width: 300px;
 }
 
-.sp-lab-cap {
-  margin-top: 0.25rem;
-  color: var(--c-text-dim);
-  font-size: 0.75rem;
-  text-align: center;
-}
-
-.sp-swing {
-  transform-origin: 150px 26px;
-  transform-box: view-box;
-  animation: sp-swing 2s ease-in-out infinite;
-}
-
-@keyframes sp-swing {
-  0% {
-    transform: rotate(-5deg);
-  }
-
-  50% {
-    transform: rotate(5deg);
-  }
-
-  100% {
-    transform: rotate(-5deg);
-  }
-}
-
 .sp-lab-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.85rem;
   min-width: 0;
 }
 

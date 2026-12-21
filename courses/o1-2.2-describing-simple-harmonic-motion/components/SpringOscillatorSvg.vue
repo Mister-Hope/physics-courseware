@@ -1,96 +1,76 @@
+<!--
+  水平弹簧振子（第 2、3 页共用）。
+  M′、O、M 依次是左端最大位移处、平衡位置、右端最大位移处；showAmplitude 时画出两段 A。
+-->
 <script setup lang="ts">
 import { computed } from "vue";
 
-const {
-  blockAt = "o",
-  leftLabel = "M′",
-  rightLabel = "M",
-  showAmplitude = false,
-  showLabels = true,
-} = defineProps<{
-  blockAt?: "o" | "left" | "right";
-  leftLabel?: string;
-  rightLabel?: string;
-  showAmplitude?: boolean;
-  showLabels?: boolean;
-}>();
+const { showAmplitude = false } = defineProps<{ showAmplitude?: boolean }>();
 
-const O = 320;
-const LEFT = 230;
-const RIGHT = 410;
-const BLOCK_W = 54;
-const BLOCK_H = 46;
-const BASE = 132;
-const SPRING_Y = 109;
-const WALL_X = 40;
+const EQ = 400;
+const SCALE = 190;
+const AXIS_Y = 218;
+const ballX = EQ;
+const ballY = 112;
+const RADIUS = 27;
+const LEFT = EQ - SCALE;
+const RIGHT = EQ + SCALE;
 
-const center = computed(() => (blockAt === "left" ? LEFT : blockAt === "right" ? RIGHT : O));
-const blockLeft = computed(() => center.value - BLOCK_W / 2);
-const blockTop = computed(() => BASE - BLOCK_H);
+/** 弹簧圈数固定，长度随小球位置变化；形状完全由几何推出，不随页面写死 */
+const coils = computed(() => {
+  const start = 46;
+  const end = ballX - RADIUS;
+  const n = 14;
+  const step = (end - start) / n;
+  const pts: string[] = [`${start},${ballY}`];
 
-const springPath = computed(() => {
-  const start = { x: WALL_X, y: SPRING_Y };
-  const end = { x: blockLeft.value, y: SPRING_Y };
-  const segments = 18;
-  const step = (end.x - start.x) / segments;
-  const points: string[] = [`M ${start.x} ${start.y}`];
-  for (let i = 1; i < segments; i += 1) {
-    const x = start.x + step * i;
-    const y = SPRING_Y + (i % 2 === 1 ? -8 : 8);
-    points.push(`L ${x.toFixed(1)} ${y}`);
+  for (let i = 0; i < n; i += 1) {
+    const px = start + step * (i + 0.5);
+    const py = i % 2 === 0 ? ballY - 22 : ballY + 22;
+    pts.push(`${px.toFixed(1)},${py}`);
   }
-  points.push(`L ${end.x.toFixed(1)} ${end.y}`);
-  return points.join(" ");
+
+  pts.push(`${end.toFixed(1)},${ballY}`);
+  return pts.join(" ");
 });
 </script>
 
 <template>
-  <svg viewBox="0 0 620 170" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <SurfaceHatch
-      :from="{ x: 30, y: BASE }"
-      :to="{ x: 590, y: BASE }"
-      side="below"
-      :thickness="10"
-      :gap="24"
-      color="var(--c-text-dim)"
-      :line-width="2.2"
-      :hatch-width="1.1"
-    />
-    <SurfaceHatch
-      :from="{ x: WALL_X, y: 58 }"
-      :to="{ x: WALL_X, y: BASE }"
-      side="left"
-      :thickness="9"
-      :gap="14"
-      color="var(--c-text-dim)"
-      :line-width="2.2"
-      :hatch-width="1.1"
-    />
-    <line
-      v-if="showLabels"
-      v-for="x in [LEFT, O, RIGHT]"
-      :key="x"
-      :x1="x"
-      y1="54"
-      :x2="x"
-      :y2="BASE"
-      stroke="var(--c-line)"
-      stroke-width="1"
-      stroke-dasharray="4 5"
-    />
-    <path :d="springPath" fill="none" stroke="var(--c-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-    <rect :x="blockLeft" :y="blockTop" :width="BLOCK_W" :height="BLOCK_H" rx="6" fill="var(--c-surface-solid)" stroke="var(--c-accent-2)" stroke-width="2" />
-    <line :x1="center" :y1="blockTop" :x2="center" :y2="BASE" stroke="var(--c-accent-2)" stroke-width="1" opacity="0.35" />
-    <g v-if="showLabels">
-      <text :x="LEFT" y="38" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-text)">{{ leftLabel }}</text>
-      <text :x="O" y="38" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-text)">O</text>
-      <text :x="RIGHT" y="38" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-text)">{{ rightLabel }}</text>
+  <svg viewBox="0 0 900 250" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- 固定端与光滑杆 -->
+    <rect x="24" y="40" width="18" height="144" rx="2" fill="var(--c-text-dim)" opacity="0.35" />
+    <g stroke="var(--c-text-dim)" stroke-width="1.6" opacity="0.4">
+      <line x1="24" y1="50" x2="10" y2="62" />
+      <line x1="24" y1="82" x2="10" y2="94" />
+      <line x1="24" y1="114" x2="10" y2="126" />
+      <line x1="24" y1="146" x2="10" y2="158" />
+      <line x1="24" y1="178" x2="10" y2="190" />
     </g>
+    <line x1="42" y1="112" x2="862" y2="112" stroke="var(--c-text-dim)" stroke-width="3" opacity="0.25" />
+    <!-- M′、O、M 三处位置的竖直虚线（平衡位置处避开小球） -->
+    <g stroke="var(--c-text-dim)" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.65">
+      <line :x1="LEFT" y1="40" :x2="LEFT" y2="200" />
+      <line :x1="RIGHT" y1="40" :x2="RIGHT" y2="200" />
+      <line :x1="EQ" y1="40" :x2="EQ" y2="82" />
+      <line :x1="EQ" y1="142" :x2="EQ" y2="200" />
+    </g>
+    <text :x="LEFT" y="30" text-anchor="middle" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="24">M′</text>
+    <text :x="EQ" y="30" text-anchor="middle" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="24">O</text>
+    <text :x="RIGHT" y="30" text-anchor="middle" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="24">M</text>
+    <!-- 弹簧 -->
+    <polyline :points="coils" fill="none" stroke="var(--c-text-dim)" stroke-width="2.6" stroke-linejoin="round" />
+    <!-- 小球 -->
+    <circle :cx="ballX" :cy="ballY" :r="RADIUS" fill="rgba(226, 168, 70, 0.2)" stroke="var(--c-accent)" stroke-width="2.6" />
+    <circle :cx="ballX - 8" :cy="ballY - 9" r="5" fill="var(--c-accent)" opacity="0.5" />
+    <!-- 振幅：O 到 M′、O 到 M 的两段距离都是 A -->
     <g v-if="showAmplitude">
-      <CourseArrow :from="{ x: O, y: 70 }" :to="{ x: LEFT, y: 70 }" stroke="var(--c-accent)" :stroke-width="2.2" :head-size="8" />
-      <CourseArrow :from="{ x: O, y: 70 }" :to="{ x: RIGHT, y: 70 }" stroke="var(--c-accent)" :stroke-width="2.2" :head-size="8" />
-      <text x="274" y="63" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-accent)">A</text>
-      <text x="366" y="63" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-accent)">A</text>
+      <CourseArrow :from="{ x: EQ, y: 66 }" :to="{ x: LEFT, y: 66 }" stroke="var(--c-accent)" :stroke-width="2.2" :head-size="8" />
+      <CourseArrow :from="{ x: EQ, y: 66 }" :to="{ x: RIGHT, y: 66 }" stroke="var(--c-accent)" :stroke-width="2.2" :head-size="8" />
+      <text :x="(EQ + LEFT) / 2" y="58" text-anchor="middle" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="22">A</text>
+      <text :x="(EQ + RIGHT) / 2" y="58" text-anchor="middle" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="22">A</text>
     </g>
+    <!-- 坐标轴 -->
+    <CourseArrow :from="{ x: EQ, y: AXIS_Y }" :to="{ x: 854, y: AXIS_Y }" stroke="var(--c-text-dim)" :stroke-width="1.8" />
+    <text x="862" y="226" fill="var(--c-text-dim)" font-family="KaTeX_Math" font-style="italic" font-size="24">x</text>
   </svg>
 </template>

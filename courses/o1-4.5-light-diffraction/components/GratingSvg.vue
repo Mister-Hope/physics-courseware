@@ -1,21 +1,66 @@
-<!-- 4.5 光的衍射：衍射光栅（多缝使条纹变窄、变亮） -->
+<!-- 4.5 光的衍射：衍射光栅——许多等宽等距的狭缝使屏上条纹更窄、更亮 -->
 <template>
-  <svg viewBox="0 0 560 200" width="560" xmlns="http://www.w3.org/2000/svg">
-    <line v-for="y in waveY" :key="y" x1="20" :y1="y" x2="150" :y2="y" stroke="var(--c-accent-2)" stroke-width="1" opacity="0.35" />
-    <rect x="178" y="18" width="96" height="164" rx="5" fill="var(--c-neutral-700)" stroke="var(--c-neutral-300)" stroke-width="1" />
-    <line v-for="x in slitX" :key="x" :x1="x" y1="30" :x2="x" y2="170" stroke="var(--c-accent)" stroke-width="1.4" opacity="0.85" />
-    <rect x="430" y="18" width="94" height="164" rx="5" fill="var(--c-neutral-900)" stroke="var(--c-border)" stroke-width="1" />
-    <line v-for="x in brightX" :key="x" :x1="x" y1="34" :x2="x" y2="166" stroke="var(--c-accent)" stroke-width="3" opacity="0.9" />
-    <line v-for="x in faintX" :key="'f' + x" :x1="x" y1="48" :x2="x" y2="152" stroke="var(--c-accent-2)" stroke-width="1.4" opacity="0.45" />
-    <text x="226" y="198" fill="var(--c-text-dim)" font-size="11" text-anchor="middle">光栅</text>
-    <text x="477" y="198" fill="var(--c-text-dim)" font-size="11" text-anchor="middle">屏</text>
-    <text x="24" y="26" fill="var(--c-text-mute)" font-size="11">平行光</text>
+  <svg
+    class="grating-svg"
+    viewBox="0 0 880 288"
+    width="100%"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="平行光通过有许多等宽等距狭缝的光栅，在屏上形成窄而亮的条纹"
+  >
+    <g fill="none" stroke-linecap="round">
+      <line v-for="y in waveY" :key="'w' + y" x1="22" :y1="y" x2="174" :y2="y" stroke="var(--c-accent-2)" stroke-width="1.8" opacity="0.36" />
+      <rect x="190" y="28" width="88" height="220" rx="6" fill="var(--c-neutral-700)" stroke="var(--c-neutral-300)" stroke-width="1.5" />
+      <rect v-for="x in slitX" :key="'s' + x" :x="x" y="40" width="4.5" height="196" rx="2" fill="var(--c-accent)" opacity="0.95" />
+      <polygon points="278,60 730,52 730,226 278,216" fill="var(--c-accent)" opacity="0.07" />
+      <line x1="278" y1="60" x2="730" y2="52" stroke="var(--c-accent)" stroke-width="1.5" opacity="0.38" />
+      <line x1="278" y1="216" x2="730" y2="226" stroke="var(--c-accent)" stroke-width="1.5" opacity="0.38" />
+      <rect x="730" y="28" width="124" height="220" rx="6" fill="var(--c-neutral-900)" stroke="var(--c-border)" stroke-width="1.4" />
+      <rect v-for="b in brightX" :key="'b' + b.x" :x="b.x" y="58" width="8" height="160" rx="3" fill="var(--c-accent)" :opacity="b.o" />
+      <line x1="20" y1="266" x2="860" y2="266" stroke="var(--c-border)" stroke-width="1" opacity="0.28" />
+      <text
+        x="234"
+        y="282"
+        fill="var(--c-text-dim)"
+        font-family="'Noto Sans SC', 'PingFang SC', sans-serif"
+        font-size="22"
+        font-weight="600"
+        text-anchor="middle"
+      >
+        光栅
+      </text>
+      <text
+        x="792"
+        y="282"
+        fill="var(--c-text-dim)"
+        font-family="'Noto Sans SC', 'PingFang SC', sans-serif"
+        font-size="22"
+        font-weight="600"
+        text-anchor="middle"
+      >
+        屏
+      </text>
+      <text x="22" y="20" fill="var(--c-text-mute)" font-family="'Noto Sans SC', 'PingFang SC', sans-serif" font-size="21">平行光</text>
+    </g>
   </svg>
 </template>
 
 <script setup lang="ts">
-const waveY = [38, 62, 86, 110, 134, 158, 182];
-const slitX = [190, 202, 214, 226, 238, 250, 262];
-const brightX = [452, 477, 502];
-const faintX = [440, 464, 489, 514];
+const waveY = [52, 80, 108, 136, 164, 192, 220];
+const slitX = [202, 210, 218, 226, 234, 242, 250, 258, 266];
+const brightX = [
+  { x: 748, o: 0.62 },
+  { x: 770, o: 0.84 },
+  { x: 792, o: 1 },
+  { x: 814, o: 0.84 },
+  { x: 836, o: 0.62 },
+];
 </script>
+
+<style scoped>
+.grating-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>

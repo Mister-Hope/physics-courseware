@@ -1,32 +1,79 @@
-<!-- 潜水员看到的水面范围：水面景物在倒立圆锥内，圆锥顶角 2C -->
-<script setup lang="ts">
-const { step = 0 } = defineProps<{ step?: number }>();
-</script>
-
+<!-- 4.2 第 7 页：潜水员看到的范围；按 sin C = 1/n 由入射角 C 算出倒立圆锥顶角 2C -->
 <template>
-  <svg viewBox="0 0 500 340" class="diver-svg" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 760 470" width="760" height="470" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="coneFill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3b82f6" stop-opacity=".2" />
-        <stop offset="1" stop-color="#3b82f6" stop-opacity=".05" />
+      <linearGradient id="diver-water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0c4a6e" stop-opacity="0.55" />
+        <stop offset="1" stop-color="#082f49" stop-opacity="0.25" />
+      </linearGradient>
+      <linearGradient id="diver-cone" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.22" />
+        <stop offset="1" stop-color="#38bdf8" stop-opacity="0.10" />
       </linearGradient>
     </defs>
-    <rect x="0" y="0" width="500" height="90" fill="#0b1220" opacity=".5" />
-    <rect x="0" y="90" width="500" height="250" fill="#0c1a2e" opacity=".55" />
-    <polygon points="250,300 11,90 489,90" fill="url(#coneFill)" stroke="#60a5fa" stroke-width="1.6" />
-    <line x1="0" y1="90" x2="500" y2="90" stroke="#cbd5e1" stroke-width="2" opacity=".8" />
-    <line x1="250" y1="90" x2="250" y2="300" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 5" opacity=".55" />
-    <circle cx="250" cy="300" r="13" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5" />
-    <circle cx="250" cy="300" r="4" fill="#e2e8f0" />
-    <g :opacity="step >= 1 ? 1 : 0">
-      <path d="M 250 240 A 60 60 0 0 1 293 258" fill="none" stroke="#e2a846" stroke-width="1.4" />
-      <path d="M 250 240 A 60 60 0 0 0 207 258" fill="none" stroke="#e2a846" stroke-width="1.4" />
-      <text x="286" y="234" fill="#e2a846" font-size="17" font-family="KaTeX_Math" font-style="italic">C</text>
-      <text x="196" y="234" fill="#e2a846" font-size="17" font-family="KaTeX_Math" font-style="italic">C</text>
+    <rect x="0" y="150" width="760" height="320" fill="url(#diver-water)" />
+    <text x="30" y="112" fill="var(--c-text-dim)" font-size="36">空气</text>
+    <text x="30" y="204" fill="#93c5fd" font-size="36">水</text>
+    <polygon v-if="showAngle" :points="`${eL.x},${eL.y} ${diver.x},${diver.y} ${eR.x},${eR.y}`" fill="url(#diver-cone)" />
+    <line x1="0" y1="150" x2="760" y2="150" stroke="#93c5fd" stroke-width="3" />
+    <line :x1="eL.x" y1="76" :x2="eL.x" y2="230" stroke="var(--c-text-dim)" stroke-width="2" stroke-dasharray="7 7" />
+    <line :x1="eR.x" y1="76" :x2="eR.x" y2="230" stroke="var(--c-text-dim)" stroke-width="2" stroke-dasharray="7 7" />
+    <CourseArrow :from="sourceL" :to="eL" stroke="var(--c-accent)" :stroke-width="4" :head-size="12" />
+    <CourseArrow :from="sourceR" :to="eR" stroke="var(--c-accent)" :stroke-width="4" :head-size="12" />
+    <CourseArrow :from="eL" :to="diver" stroke="var(--c-physics)" :stroke-width="4" :head-size="12" />
+    <CourseArrow :from="eR" :to="diver" stroke="var(--c-physics)" :stroke-width="4" :head-size="12" />
+    <circle :cx="diver.x" :cy="diver.y" r="7" fill="#0f172a" stroke="#93c5fd" stroke-width="3" />
+    <text :x="diver.x + 22" :y="diver.y + 40" fill="var(--c-text-dim)" font-size="36">潜水员</text>
+    <g v-if="showAngle">
+      <path :d="arcC" fill="none" stroke="var(--c-accent)" stroke-width="2.6" />
+      <text :x="labelC.x" :y="labelC.y" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="36" text-anchor="middle">C</text>
+      <path :d="arcApex" fill="none" stroke="var(--c-accent)" stroke-width="2.6" />
+      <text :x="diver.x" :y="diver.y - 112" fill="var(--c-accent)" font-family="KaTeX_Main" font-size="36" text-anchor="middle">
+        2<tspan font-family="KaTeX_Math" font-style="italic">C</tspan> ≈ {{ apexDeg }}°
+      </text>
     </g>
-    <text x="250" y="332" fill="#e2e8f0" font-size="15" text-anchor="middle">潜水员</text>
-    <text x="18" y="76" fill="#94a3b8" font-size="16">空气</text>
-    <text x="18" y="316" fill="#94a3b8" font-size="16">水</text>
-    <text x="236" y="112" fill="#cbd5e1" font-size="16">水面</text>
   </svg>
 </template>
+
+<script setup lang="ts">
+defineProps<{ showAngle?: boolean }>();
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+const n = 1.33;
+const diver = { x: 380, y: 372 };
+const surfaceY = 150;
+const criticalRad = Math.asin(1 / n);
+const criticalDeg = (criticalRad * 180) / Math.PI;
+const criticalRounded = Number(criticalDeg.toFixed(1));
+const apexDeg = (2 * criticalRounded).toFixed(1);
+const depth = diver.y - surfaceY;
+const halfBase = depth * Math.tan(criticalRad);
+const eL = { x: diver.x - halfBase, y: surfaceY };
+const eR = { x: diver.x + halfBase, y: surfaceY };
+const shallow = (6 * Math.PI) / 180;
+const rayStart = 110;
+const sourceL = { x: eL.x - rayStart * Math.cos(shallow), y: eL.y - rayStart * Math.sin(shallow) };
+const sourceR = { x: eR.x + rayStart * Math.cos(shallow), y: eR.y - rayStart * Math.sin(shallow) };
+const pointAt = (origin: Point, radius: number, angle: number): Point => ({
+  x: origin.x + radius * Math.cos(angle),
+  y: origin.y + radius * Math.sin(angle),
+});
+const arcC = ((): string => {
+  const rayAngle = Math.atan2(diver.y - eL.y, diver.x - eL.x);
+  const p1 = pointAt(eL, 52, rayAngle);
+  const p2 = pointAt(eL, 52, Math.PI / 2);
+  return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A 52 52 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+})();
+const labelC = pointAt(eL, 74, (Math.atan2(diver.y - eL.y, diver.x - eL.x) + Math.PI / 2) / 2);
+const arcApex = ((): string => {
+  const angleL = Math.atan2(eL.y - diver.y, eL.x - diver.x);
+  const angleR = Math.atan2(eR.y - diver.y, eR.x - diver.x);
+  const p1 = pointAt(diver, 82, angleL);
+  const p2 = pointAt(diver, 82, angleR);
+  return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A 82 82 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+})();
+</script>

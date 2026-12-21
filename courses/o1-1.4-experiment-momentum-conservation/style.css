@@ -1,4 +1,4 @@
-/* 本课样式：只放共享原子没有的；颜色/间距 token 一律走 var() */
+/* 1.4 实验：验证动量守恒定律。只写本课专用版式，通用原子沿用 workspace/shared/styles。 */
 
 /* 封面：课题名 12 字，3.5rem 会折行 → 压到 2.7rem */
 .cover-title {
@@ -6,64 +6,117 @@
   letter-spacing: 0.02em !important;
 }
 
-/* 图的三档宽度 */
-.fig-fit {
+.o14-reasons {
+  --stack-gap: 0.68rem;
+
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.o14-reasons .step-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.o14-answer {
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+.o14-measure-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.o14-measure {
+  min-width: 0;
+  padding: 0.25rem 0 0.25rem 0.85rem;
+  border-left: 2px solid var(--c-accent);
+}
+
+.o14-measure:nth-child(2) {
+  border-left-color: var(--c-accent-2);
+}
+
+.o14-measure-title {
+  color: var(--c-accent);
+  font-weight: 800;
+  font-size: 1.04rem;
+  line-height: 1.35;
+}
+
+.o14-measure:nth-child(2) .o14-measure-title {
+  color: var(--c-accent-2);
+}
+
+.o14-measure-eq {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 1.13rem;
+  line-height: 1.4;
+}
+
+.o14-measure-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.o14-warn {
+  color: var(--c-danger);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.o14-data-row {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.o14-calc {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.o14-given {
+  color: var(--c-text-dim);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.o14-compare {
+  width: 100%;
+}
+
+.o14-compare th,
+.o14-compare td {
+  padding: 0.32rem 0.75rem;
+}
+
+.o14-compare td {
+  font-size: 0.92rem;
+}
+
+.o14-compare td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.o14-deviate {
+  gap: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.o14-deviate > * {
+  min-width: 0;
+}
+
+.o14-deviate-body {
+  margin-top: 0.55rem;
+  overflow-wrap: anywhere;
+}
+
+.o14-incline-fig {
   width: 94%;
   margin-inline: auto;
-}
-
-.fig-mid {
-  width: 84%;
-  margin-inline: auto;
-}
-
-.fig-sm {
-  width: 74%;
-  margin-inline: auto;
-}
-
-/* 居中公式行 */
-.eq-line {
-  font-size: 1.16rem;
-  line-height: 1.65;
-  text-align: center;
-}
-
-/* 分步说明行：每行常驻、只切换可见性，点击时不顶跑 */
-.flow-line {
-  display: flex;
-  gap: 0.55rem;
-  align-items: flex-start;
-
-  min-height: 1.65rem;
-
-  font-size: 0.98rem;
-  line-height: 1.55;
-}
-
-.flow-line strong {
-  color: var(--c-accent-light);
-  font-weight: 700;
-}
-
-.flow-dot {
-  flex: none;
-
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-top: 0.55rem;
-  border-radius: 50%;
-
-  background: var(--c-accent);
-}
-
-.flow-dot.is-blue {
-  background: var(--c-accent-2);
-}
-
-/* 表下注释 */
-.table-note {
-  margin-top: 0.4rem;
-  color: var(--c-text-dim);
-  font-size: 0.86rem;
 }

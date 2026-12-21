@@ -1,12 +1,10 @@
-<!-- 第 9 页：红、黄、蓝三种单色光的干涉条纹间距（间距与波长成正比） -->
+<!-- 4.3 第 8 页：红、黄、蓝三色光在相同双缝装置中的条纹间距（按 Δx=lλ/d 的真实比例计算） -->
 <template>
-  <svg viewBox="0 0 660 236" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg viewBox="0 0 920 264" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <g v-for="row in rows" :key="row.name">
-      <text :x="16" :y="row.y + 5" font-size="15" :fill="row.color" font-family="KaTeX_Math" font-style="italic">{{ row.name }}</text>
-      <rect x="56" :y="row.y - 20" width="560" height="40" rx="6" fill="var(--c-surface)" />
-      <g v-for="bar in row.bars" :key="bar.k">
-        <rect :x="bar.x - 4" :y="row.y - 18" width="8" height="36" rx="3" :fill="row.color" :opacity="bar.opacity" />
-      </g>
+      <text x="22" :y="row.y + 10" font-size="29" font-weight="700" :fill="row.color">{{ row.name }}</text>
+      <rect x="112" :y="row.y - 29" width="760" height="58" rx="14" fill="var(--c-surface-solid)" stroke="var(--c-border)" stroke-width="1.5" />
+      <rect v-for="bar in row.bars" :key="bar.k" :x="bar.x - 3.5" :y="row.y - 23" width="7" height="46" rx="3.5" :fill="row.color" :opacity="bar.opacity" />
     </g>
   </svg>
 </template>
@@ -25,25 +23,32 @@ interface Row {
   bars: Bar[];
 }
 
-const CX = 336;
-
-interface RowSpec {
+interface LightSpec {
   name: string;
+  wavelengthNm: number;
   color: string;
   y: number;
-  spacing: number;
-  count: number;
 }
 
-const makeRow = ({ name, color, y, spacing, count }: RowSpec): Row => {
-  const bars: Bar[] = [];
-  for (let k = -count; k <= count; k += 1) bars.push({ k, x: CX + k * spacing, opacity: 0.95 - (0.5 * Math.abs(k)) / (count + 1) });
-  return { name, color, y, bars };
-};
-
-const rows: Row[] = [
-  makeRow({ name: "红", color: "#f87171", y: 56, spacing: 44, count: 5 }),
-  makeRow({ name: "黄", color: "#fbbf24", y: 118, spacing: 36, count: 6 }),
-  makeRow({ name: "蓝", color: "#60a5fa", y: 180, spacing: 28, count: 7 }),
+const L = 1;
+const d = 0.2;
+const pxPerMm = 16;
+const cx = 492;
+const specs: LightSpec[] = [
+  { name: "红光", wavelengthNm: 650, color: "#f87171", y: 56 },
+  { name: "黄光", wavelengthNm: 580, color: "#fbbf24", y: 139 },
+  { name: "蓝光", wavelengthNm: 450, color: "#60a5fa", y: 222 },
 ];
+
+const rows: Row[] = specs.map((spec) => {
+  const spacingMm = ((L * spec.wavelengthNm * 1e-9) / (d * 1e-3)) * 1000;
+  const spacingPx = spacingMm * pxPerMm;
+  const bars: Bar[] = [];
+  for (let k = -22; k <= 22; k += 1) {
+    const x = cx + k * spacingPx;
+    if (x < 130 || x > 854) continue;
+    bars.push({ k, x, opacity: 0.98 - 0.028 * Math.abs(k) });
+  }
+  return { name: spec.name, color: spec.color, y: spec.y, bars };
+});
 </script>

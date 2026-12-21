@@ -1,264 +1,116 @@
-/* ═══════════════════════════════════════════════
-   波的形成 — 课程特有样式
-   通用设计系统已提取到 workspace/shared/styles/common.css，
-   由共享 addon（../workspace/shared）自动注入，此处仅放本课特有样式
-   ═══════════════════════════════════════════════ */
+/* 3.1 波的形成 — 本课特有布局与节奏 */
 
-/* 第 2 页：达·芬奇引语 */
-.wv-quote {
-  max-width: 46rem;
-  padding-left: 1.1rem;
-  border-left: 3px solid var(--c-accent);
-
-  color: var(--c-text);
-
-  font-size: 1.24rem;
-  line-height: 1.75;
+/* 内容偏多的页：在共享 tight 间距上略收一点 */
+.w31-tight {
+  gap: 0.42rem;
 }
 
-.wv-quote-src {
-  display: block;
-
-  margin-top: 0.4rem;
-
-  color: var(--c-text-dim);
-
-  font-size: 0.95rem;
-  text-align: right;
+.w31-question {
+  text-align: center;
 }
 
-/* 强调术语 */
-.wv-key {
-  color: var(--c-accent);
-  font-weight: 700;
-}
-
-/* 第 9 页：横波与纵波对比表 */
-.wv-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 1.06rem;
-}
-
-.wv-table th,
-.wv-table td {
-  padding: 0.62rem 1.1rem;
-  border-bottom: 1px solid var(--c-border);
-  text-align: left;
-}
-
-:where(.wv-table thead th) {
-  border-bottom-width: 2px;
-  color: var(--c-accent);
-  font-weight: 700;
-  font-size: 1.16rem;
-}
-
-:where(.wv-table tbody td:first-child) {
-  color: var(--c-text-dim);
-  white-space: nowrap;
-}
-
-/* 正文强调句：比一般正文大一档，用于「一句话结论」型的页面 */
-.wv-lead {
-  font-weight: 700;
-  font-size: 1.12rem;
-  line-height: 1.62;
-}
-
-/* 小结等编号列表的序号 */
-.wv-num {
-  display: inline-block;
-  margin-right: 0.6rem;
-  color: var(--c-accent);
-  font-weight: 700;
-}
-
-/* 波形图 vs 振动图像：左边固定宽度的说明栏 + 右边坐标图 */
-.wv-compare {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.wv-compare-row {
-  display: grid;
-  grid-template-columns: 9.6rem minmax(0, 1fr);
-  gap: 1.1rem;
-  align-items: center;
-}
-
-.wv-compare-cap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.wv-compare-name {
-  color: var(--c-accent);
-  font-weight: 700;
-  font-size: 1.16rem;
-}
-
-.wv-compare-note {
-  color: var(--c-text-dim);
+.w31-hint {
   font-size: 0.92rem;
-  line-height: 1.45;
 }
 
-/* 先占位、点击后再出现答案表：占位保证点击时已有元素不被顶跑 */
-.wv-answer {
-  min-height: 11.5rem;
-}
-
-/* 对比表：行距收紧，四列内容能在画布内放下 */
-.wv-table-compact th,
-.wv-table-compact td {
-  padding: 0.42rem 0.75rem;
-}
-
-/* 知识条目：左术语、右内容，行间细线分隔 */
-.wv-rules {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.wv-rule {
-  display: grid;
-  grid-template-columns: 8.4rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: baseline;
-
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--c-border);
-}
-
-.wv-rule:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.wv-rule-k {
+.w31-key {
   color: var(--c-accent);
   font-weight: 700;
-  font-size: 1.04rem;
 }
 
-.wv-rule-v {
-  color: var(--c-text);
-  font-size: 1rem;
-  line-height: 1.58;
-}
-
-/* 周期、频率关系：居中放大的等式 */
-.wv-rel {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  align-items: center;
-
-  padding: 0.15rem 0;
-
-  color: var(--c-accent-light);
-
-  font-weight: 700;
-  font-size: 1.22rem;
-}
-
-/* 绳波三条结论 */
-.wv-points {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-
-  font-size: 1.14rem;
-  line-height: 1.68;
-}
-
-/* 传播特征：带动 / 重复 / 落后 */
-.wv-trio {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.wv-trio-item {
-  min-width: 0;
-}
-
-.wv-trio-k {
-  margin-bottom: 0.25rem;
-  color: var(--c-accent);
-  font-weight: 700;
-  font-size: 1.35rem;
-}
-
-.wv-trio-v {
-  color: var(--c-text);
-  font-size: 1.02rem;
+.w31-lead {
+  font-size: 1.06rem;
   line-height: 1.65;
 }
 
-/* 实例标签：跟在定义后面的一句话例子 */
-.wv-eg-pill {
-  display: inline-block;
-  vertical-align: 0.12em;
-
-  margin-left: 0.55rem;
-  padding: 0.05rem 0.6rem;
-  border: 1px solid rgb(226 168 70 / 45%);
-  border-radius: 999px;
-
-  color: var(--c-accent-light);
-
-  font-weight: 600;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-/* 成对并列的说明：有空气/真空、纵波先到/横波后到 */
-.wv-pair {
+/* 第 3 页：波的形成三要素 */
+.w31-trio {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.6rem;
-}
-
-.wv-pair-item {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
   min-width: 0;
 }
 
-.wv-pair-k {
-  margin-bottom: 0.25rem;
-  color: var(--c-accent);
-  font-weight: 700;
-  font-size: 1.14rem;
+.w31-trio-item {
+  min-width: 0;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--c-border-glow);
 }
 
-.wv-pair-v {
+.w31-trio-k {
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.w31-trio-v {
   color: var(--c-text);
-  font-size: 1.02rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* 第 8、9 页：两栏对比卡（波的类型 / 抽气实验） */
+.w31-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem;
+  align-items: stretch;
+
+  min-width: 0;
+}
+
+.w31-pair-card {
+  min-width: 0;
+  padding: 1rem 1.3rem;
+  border: 1px solid var(--c-border);
+  border-radius: 1.2rem;
+
+  background: var(--c-surface);
+
+  backdrop-filter: blur(16px);
+}
+
+.w31-pair-name {
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 1.16rem;
+  line-height: 1.4;
+}
+
+.w31-pair-card--blue .w31-pair-name {
+  color: var(--c-accent-2);
+}
+
+.w31-pair-desc {
+  margin-top: 0.2rem;
+  color: var(--c-text);
+  font-size: 1rem;
   line-height: 1.6;
 }
 
-/* 实例补充行：能量等页面的一句话例子 */
-.wv-eg-row {
-  color: var(--c-text);
-  font-size: 1rem;
-  line-height: 1.58;
+/* 第 10、11 页：带序号的三行要点 */
+.w31-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
-.wv-eg-k {
-  display: inline-block;
+.w31-list-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
 
-  margin-right: 0.55rem;
-  padding: 0.05rem 0.55rem;
-  border-radius: 999px;
+  min-width: 0;
+  padding: 0.55rem 1rem;
+  border-left: 2px solid var(--c-border-glow);
 
-  background: rgb(226 168 70 / 14%);
-  color: var(--c-accent);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
 
-  font-weight: 700;
-  font-size: 0.86rem;
+.w31-list-item .step-no {
+  margin-top: 0.08rem;
+  font-size: 0.95rem;
 }

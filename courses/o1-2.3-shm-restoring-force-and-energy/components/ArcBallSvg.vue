@@ -1,38 +1,55 @@
+<!-- 第 11 页（2）：小球在光滑圆弧面上振动；showForces 时画 mg、F_N 与切向的 mg sinθ -->
 <script setup lang="ts">
 const { showForces = false } = defineProps<{ showForces?: boolean }>();
-const CX = 260;
-const CY = 50;
-const R = 190;
+const CX = 230;
+const CY = 36;
+const R = 170;
+const BALL_R = 16;
 const theta = (20 * Math.PI) / 180;
-const arcX = CX + R * Math.sin(theta);
-const arcY = CY + R * Math.cos(theta);
-const ballX = arcX - 14 * Math.sin(theta);
-const ballY = arcY - 14 * Math.cos(theta);
-const normalX = ballX - 0.342 * 48;
-const normalY = ballY - 0.94 * 48;
-const tangentX = ballX - 0.94 * 24;
-const tangentY = ballY + 0.342 * 24;
+const sinT = Math.sin(theta);
+const cosT = Math.cos(theta);
+const arcLeft = { x: CX - R * sinT, y: CY + R * cosT };
+const arcRight = { x: CX + R * sinT, y: CY + R * cosT };
+const ball = { x: CX + (R - BALL_R) * sinT, y: CY + (R - BALL_R) * cosT };
+const normalTo = { x: ball.x + 58 * sinT, y: ball.y + 58 * cosT };
+const tangentTo = { x: ball.x - 50 * cosT, y: ball.y + 50 * sinT };
+const mgTo = { x: ball.x, y: ball.y + 64 };
 </script>
 
 <template>
-  <svg class="em-qual-svg" viewBox="0 0 520 280" role="img" aria-label="小球在光滑圆弧面上振动">
-    <path d="M 125.6 184.4 A 190 190 0 0 0 394.4 184.4" fill="none" stroke="var(--c-text-dim)" stroke-width="3.5" stroke-linecap="round" />
-    <text x="244" y="258" font-family="KaTeX_Math" font-style="italic" font-size="19" fill="var(--c-text-dim)">O</text>
-    <circle :cx="ballX" :cy="ballY" r="14" fill="var(--c-accent-2)" />
-    <circle :cx="ballX - 4" :cy="ballY - 4" r="4" fill="var(--c-text)" opacity="0.28" />
+  <svg class="em-qual-svg" viewBox="0 0 460 280" role="img" aria-label="小球在光滑圆弧面上振动">
+    <path
+      :d="`M ${arcLeft.x.toFixed(1)} ${arcLeft.y.toFixed(1)} A ${R} ${R} 0 0 0 ${arcRight.x.toFixed(1)} ${arcRight.y.toFixed(1)}`"
+      fill="none"
+      stroke="var(--c-text-dim)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    />
+    <text x="230" y="254" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-text-dim)">O</text>
+    <circle :cx="ball.x" :cy="ball.y" :r="BALL_R" fill="var(--c-accent-2)" />
+    <circle :cx="ball.x - 5" :cy="ball.y - 5" r="4.5" fill="var(--c-text)" opacity="0.28" />
     <g v-if="showForces">
-      <circle cx="260" cy="50" r="3" fill="var(--c-text-dim)" />
-      <line x1="260" y1="50" x2="260" y2="240" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.65" />
-      <line x1="260" y1="50" :x2="ballX" :y2="ballY" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.65" />
-      <path d="M 260 90 A 40 40 0 0 1 273.7 87.6" fill="none" stroke="var(--c-accent)" stroke-width="2" />
-      <text x="277" y="81" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-accent)">θ</text>
-      <text x="294" y="128" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="var(--c-text-dim)">R</text>
-      <CourseArrow :from="[ballX, ballY]" :to="[ballX, ballY + 54]" stroke="var(--c-danger)" :stroke-width="3" :head-size="9" />
-      <CourseArrow :from="[ballX, ballY]" :to="[normalX, normalY]" stroke="var(--c-sky)" :stroke-width="3" :head-size="9" />
-      <CourseArrow :from="[ballX, ballY]" :to="[tangentX, tangentY]" stroke="var(--c-accent)" :stroke-width="3" :head-size="8" />
-      <text x="328" y="272" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-danger)">mg</text>
-      <text x="282" y="164" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-sky)">N</text>
-      <text x="334" y="256" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-accent)">mg sinθ</text>
+      <circle :cx="CX" :cy="CY" r="4" fill="var(--c-text-dim)" />
+      <line :x1="CX" :y1="CY" :x2="CX" :y2="CY + R" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.65" />
+      <line :x1="CX" :y1="CY" :x2="ball.x" :y2="ball.y" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.65" />
+      <path
+        :d="`M ${CX} ${CY + 46} A 46 46 0 0 1 ${(CX + 46 * sinT).toFixed(1)} ${(CY + 46 * cosT).toFixed(1)}`"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="2"
+      />
+      <text :x="CX + 24" :y="CY + 40" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-accent)">θ</text>
+      <text :x="CX + 30" :y="CY + 78" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-text-dim)">R</text>
+      <CourseArrow :from="ball" :to="mgTo" stroke="var(--c-danger)" stroke-width="3" />
+      <CourseArrow :from="ball" :to="normalTo" stroke="var(--c-sky)" stroke-width="3" />
+      <CourseArrow :from="ball" :to="tangentTo" stroke="var(--c-accent)" stroke-width="3" />
+      <text :x="mgTo.x + 10" :y="mgTo.y + 16" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-danger)">mg</text>
+      <text :x="normalTo.x + 8" :y="normalTo.y + 8" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-sky)">
+        F<tspan font-family="KaTeX_Main" font-size="16" font-style="normal" dy="6">N</tspan>
+      </text>
+      <text :x="tangentTo.x - 6" :y="tangentTo.y + 32" text-anchor="end" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-accent)">
+        mg<tspan font-family="KaTeX_Main" font-style="normal" font-size="18">sin</tspan><tspan font-family="KaTeX_Math" font-style="italic">θ</tspan>
+      </text>
     </g>
   </svg>
 </template>

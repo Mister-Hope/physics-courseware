@@ -1,233 +1,326 @@
-<!-- 全反射主交互：改变入射角和介质，实时看折射/全反射 -->
-<script setup lang="ts">
-import { computed, ref } from "vue";
-
-const rad = (d: number): number => (d * Math.PI) / 180;
-const deg = (r: number): number => (r * 180) / Math.PI;
-
-const media = [
-  { id: "water", name: "水", n: 1.33 },
-  { id: "glass", name: "玻璃", n: 1.5 },
-  { id: "diamond", name: "金刚石", n: 2.42 },
-];
-const nId = ref("water");
-const theta = ref(45);
-
-const n = computed(() => media.find((m) => m.id === nId.value)?.n ?? 1.33);
-const mediumName = computed(() => media.find((m) => m.id === nId.value)?.name ?? "水");
-const C = computed(() => deg(Math.asin(1 / n.value)));
-const theta2 = computed(() => {
-  const s = n.value * Math.sin(rad(theta.value));
-  return s <= 1 ? deg(Math.asin(s)) : null;
-});
-const isTotal = computed(() => theta.value >= C.value);
-
-const origin = { x: 210, y: 200 };
-const L = 150;
-const incStart = computed(() => ({
-  x: origin.x - L * Math.sin(rad(theta.value)),
-  y: origin.y + L * Math.cos(rad(theta.value)),
-}));
-const refEnd = computed(() => ({
-  x: origin.x + L * Math.sin(rad(theta.value)),
-  y: origin.y + L * Math.cos(rad(theta.value)),
-}));
-const refrEnd = computed(() =>
-  theta2.value == null
-    ? null
-    : {
-        x: origin.x + L * Math.sin(rad(theta2.value)),
-        y: origin.y - L * Math.cos(rad(theta2.value)),
-      },
-);
-const critEnd = computed(() => ({
-  x: origin.x + 118 * Math.sin(rad(C.value)),
-  y: origin.y - 118 * Math.cos(rad(C.value)),
-}));
-const label1 = computed(() => {
-  const phi = rad(90 + theta.value / 2);
-  return { x: origin.x + 55 * Math.cos(phi), y: origin.y + 55 * Math.sin(phi) };
-});
-const label2 = computed(() => {
-  const phi = rad(-90 + (theta2.value ?? 60) / 2);
-  return { x: origin.x + 55 * Math.cos(phi), y: origin.y + 55 * Math.sin(phi) };
-});
-const arc1 = computed(() => {
-  const a = rad(theta.value);
-  return `M ${origin.x} ${origin.y + 44} A 44 44 0 0 1 ${origin.x - 44 * Math.sin(a)} ${origin.y + 44 * Math.cos(a)}`;
-});
-const arc2 = computed(() => {
-  const t = rad(theta2.value ?? 0);
-  return `M ${origin.x} ${origin.y - 44} A 44 44 0 0 1 ${origin.x + 44 * Math.sin(t)} ${origin.y - 44 * Math.cos(t)}`;
-});
-
-const btnStyle = (id: string): Record<string, string> =>
-  id === nId.value
-    ? {
-        background: "rgba(226, 168, 70, .18)",
-        borderColor: "var(--c-accent)",
-        color: "var(--c-accent)",
-      }
-    : {};
-</script>
-
+<!-- 4.2 第 3 页：全反射探究滑块；由 Snell 定律实时计算临界角、折射角和两束光的相对强弱 -->
 <template>
-  <div class="tir-demo">
-    <div class="tir-figure">
-      <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
-        <rect
-          x="10"
-          y="10"
-          width="440"
-          height="190"
-          fill="#0b1a33"
-          stroke="#1e3a5f"
-          stroke-width="1.2"
-        />
-        <rect
-          x="10"
-          y="200"
-          width="440"
-          height="110"
-          fill="#0f2a4a"
-          stroke="#1e3a5f"
-          stroke-width="1.2"
-        />
-        <line x1="10" y1="200" x2="450" y2="200" stroke="#93c5fd" stroke-width="1.6" />
+  <div class="tir-lab">
+    <div class="lab-figure">
+      <svg viewBox="0 0 520 420" width="520" height="420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tir-medium-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3b82f6" stop-opacity="0.22" />
+            <stop offset="1" stop-color="#1d4ed8" stop-opacity="0.07" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="225" width="520" height="195" fill="url(#tir-medium-bg)" />
         <line
-          x1="210"
-          y1="28"
-          x2="210"
-          y2="300"
-          stroke="#cbd5e1"
-          stroke-width="1"
-          stroke-dasharray="5 6"
-          opacity=".55"
+          x1="20"
+          y1="225"
+          x2="500"
+          y2="225"
+          stroke="var(--c-neutral-300)"
+          stroke-width="2"
+          opacity="0.72"
         />
         <line
-          :x1="origin.x"
-          :y1="origin.y"
-          :x2="critEnd.x"
-          :y2="critEnd.y"
-          stroke="#f87171"
-          stroke-width="1.4"
-          stroke-dasharray="6 5"
+          x1="260"
+          y1="20"
+          x2="260"
+          y2="406"
+          stroke="var(--c-text-mute)"
+          stroke-width="1.8"
+          stroke-dasharray="8 8"
+          opacity="0.9"
         />
-        <CourseArrow
-          :from="incStart"
-          :to="origin"
-          stroke="#60a5fa"
-          :stroke-width="2.2"
-          :head-size="9"
-        />
-        <CourseArrow
-          :from="origin"
-          :to="refEnd"
-          stroke="#93c5fd"
-          :stroke-width="2"
-          :head-size="8"
-        />
-        <CourseArrow
-          v-if="!isTotal && refrEnd"
-          :from="origin"
-          :to="refrEnd"
-          stroke="#e2a846"
-          :stroke-width="2.2"
-          :head-size="9"
-        />
-        <path :d="arc1" fill="none" stroke="#60a5fa" stroke-width="1.3" opacity=".8" />
-        <path
-          v-if="!isTotal"
-          :d="arc2"
-          fill="none"
-          stroke="#e2a846"
-          stroke-width="1.3"
-          opacity=".8"
-        />
+        <text x="22" y="41" fill="var(--c-text-dim)" font-size="26">空气</text>
+        <text x="22" y="401" fill="var(--c-text-dim)" font-size="26">{{ medium.label }}</text>
+        <path :d="incidentArc" fill="none" stroke="var(--c-accent)" stroke-width="2.3" />
         <text
-          :x="label1.x"
-          :y="label1.y"
-          fill="#60a5fa"
+          :x="incidentLabel.x"
+          :y="incidentLabel.y"
+          fill="var(--c-accent)"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="18"
+          font-size="26"
           text-anchor="middle"
         >
-          θ<tspan baseline-shift="sub" font-size="12">1</tspan>
+          θ<tspan font-size="17" dy="5">1</tspan>
         </text>
+        <g :opacity="reflectedOpacity">
+          <CourseArrow
+            :from="O"
+            :to="reflectedEnd"
+            stroke="var(--c-velocity)"
+            :stroke-width="3.2"
+          />
+        </g>
+        <g v-if="theta2Deg !== null" :opacity="refractedOpacity">
+          <path :d="refractedArc" fill="none" stroke="var(--c-physics)" stroke-width="2.3" />
+          <CourseArrow :from="O" :to="refractedEnd" stroke="var(--c-physics)" :stroke-width="3.2" />
+          <text
+            :x="refractedLabel.x"
+            :y="refractedLabel.y"
+            fill="var(--c-physics)"
+            font-family="KaTeX_Math"
+            font-style="italic"
+            font-size="26"
+            text-anchor="middle"
+          >
+            θ<tspan font-size="17" dy="5">2</tspan>
+          </text>
+        </g>
+        <CourseArrow :from="incidentStart" :to="O" stroke="var(--c-accent)" :stroke-width="3.4" />
+        <circle :cx="O.x" :cy="O.y" r="4.5" fill="var(--c-text)" />
         <text
-          v-if="!isTotal && theta2 !== null"
-          :x="label2.x"
-          :y="label2.y"
-          fill="#e2a846"
+          x="270"
+          y="247"
+          fill="var(--c-text)"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="18"
-          text-anchor="middle"
+          font-size="24"
         >
-          θ<tspan baseline-shift="sub" font-size="12">2</tspan>
+          O
         </text>
-        <text
-          :x="critEnd.x + 7"
-          :y="critEnd.y + 4"
-          fill="#f87171"
-          font-family="KaTeX_Math"
-          font-style="italic"
-          font-size="17"
-        >
-          C
-        </text>
-        <text x="34" y="52" fill="#94a3b8" font-size="16">空气</text>
-        <text x="34" y="292" fill="#93c5fd" font-size="16">{{ mediumName }}</text>
-        <text x="218" y="302" fill="#64748b" font-size="15">O</text>
-        <text x="218" y="50" fill="#64748b" font-size="15">法线</text>
-        <text x="58" y="226" fill="#60a5fa" font-size="16">入射光</text>
-        <text x="330" y="286" fill="#93c5fd" font-size="16">反射光</text>
-        <text v-if="!isTotal" x="330" y="150" fill="#e2a846" font-size="16">折射光</text>
-        <text v-if="isTotal" x="278" y="92" fill="#f87171" font-size="17">全反射</text>
       </svg>
     </div>
-    <div class="tir-panel">
-      <div class="tir-controls">
-        <div class="tir-medium">
-          <span class="tir-label">介质</span>
-          <button
-            v-for="m in media"
-            :key="m.id"
-            class="tir-btn"
-            :style="btnStyle(m.id)"
-            @click.stop="nId = m.id"
-          >
-            {{ m.name }}
-          </button>
-        </div>
-        <CourseSlider
-          v-model="theta"
-          :min="0"
-          :max="89"
-          :step="1"
-          label="入射角"
-          label-tex="\theta_1"
-          accent="gold"
-        />
+    <div class="lab-side">
+      <div class="medium-picker" role="group" aria-label="选择光密介质">
+        <button
+          v-for="item in media"
+          :key="item.label"
+          type="button"
+          class="medium-btn"
+          :class="{ active: item.label === selected }"
+          @click="selected = item.label"
+        >
+          {{ item.label }}
+        </button>
       </div>
-      <div class="tir-readouts">
-        <div class="tir-readout">
-          <span class="tir-k">临界角 C</span>
-          <span class="tir-v">{{ C.toFixed(1) }}°</span>
+      <CourseSlider
+        v-model="theta1"
+        :min="5"
+        :max="85"
+        :step="1"
+        label="入射角"
+        label-tex="\theta_1"
+        accent="gold"
+      />
+      <div class="lab-readouts">
+        <div class="readout-row">
+          <span class="readout-name">介质折射率 <Latex tex="n" /></span>
+          <span class="readout-value">{{ medium.n.toFixed(2) }}</span>
         </div>
-        <div class="tir-readout">
-          <span class="tir-k">折射角 θ₂</span>
-          <span class="tir-v">{{ theta2 === null ? "—" : theta2.toFixed(1) + "°" }}</span>
+        <div class="readout-row">
+          <span class="readout-name">临界角 <Latex tex="C" /></span>
+          <span class="readout-value">{{ criticalDeg.toFixed(1) }}°</span>
+        </div>
+        <div class="readout-row">
+          <span class="readout-name">折射角 <Latex tex="\theta_2" /></span>
+          <span class="readout-value">{{
+            theta2Deg === null ? "不存在" : theta2Deg.toFixed(1) + "°"
+          }}</span>
         </div>
       </div>
-      <div class="tir-status" :class="{ 'is-total': isTotal }">
-        {{
-          isTotal
-            ? "入射角大于临界角，折射光消失，只剩反射光。"
-            : "入射角小于临界角，折射光和反射光同时存在。"
-        }}
+      <div class="lab-status" :class="{ total: isTotal }">
+        {{ isTotal ? "折射光消失，只剩反射光" : "折射光和反射光同时存在" }}
+      </div>
+      <div
+        class="tip-hint lab-conclusion"
+        :style="{ visibility: showConclusion ? 'visible' : 'hidden' }"
+      >
+        <Latex tex="\theta_1" /> 增大时，<Latex tex="\theta_2" />
+        增大，折射光变弱、反射光变强；<Latex tex="\theta_1\ge C" /> 时折射光消失，只发生全反射。
       </div>
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { computed, ref } from "vue";
+
+const { showConclusion = false } = defineProps<{ showConclusion?: boolean }>();
+
+const O = { x: 260, y: 225 };
+const L = 150;
+const toRad = (deg: number): number => (deg * Math.PI) / 180;
+const toDeg = (rad: number): number => (rad * 180) / Math.PI;
+const polar = (radius: number, angleDeg: number): { x: number; y: number } => ({
+  x: O.x + radius * Math.cos(toRad(angleDeg)),
+  y: O.y + radius * Math.sin(toRad(angleDeg)),
+});
+const arcPath = (radius: number, fromDeg: number, toDegrees: number): string => {
+  const a = polar(radius, fromDeg);
+  const b = polar(radius, toDegrees);
+  return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${radius} ${radius} 0 0 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
+};
+
+const theta1 = ref(40);
+const media = [
+  { label: "水", n: 1.33 },
+  { label: "玻璃", n: 1.5 },
+  { label: "金刚石", n: 2.42 },
+];
+const selected = ref("水");
+const medium = computed(() => media.find((item) => item.label === selected.value) ?? media[0]);
+const criticalDeg = computed(() => toDeg(Math.asin(1 / medium.value.n)));
+const isTotal = computed(() => theta1.value >= criticalDeg.value);
+const theta2Deg = computed<number | null>(() => {
+  if (isTotal.value) return null;
+  const value = medium.value.n * Math.sin(toRad(theta1.value));
+  return toDeg(Math.asin(Math.min(1, Math.max(-1, value))));
+});
+const progress = computed(() => Math.min(1, theta1.value / criticalDeg.value));
+const refractedOpacity = computed(() => Math.max(0.24, 0.96 - 0.72 * progress.value ** 2.2));
+const reflectedOpacity = computed(() => Math.min(1, 0.5 + 0.5 * progress.value));
+
+const incidentStart = computed(() => {
+  const rad = toRad(theta1.value);
+  return { x: O.x - L * Math.sin(rad), y: O.y + L * Math.cos(rad) };
+});
+const reflectedEnd = computed(() => {
+  const rad = toRad(theta1.value);
+  return { x: O.x + L * Math.sin(rad), y: O.y + L * Math.cos(rad) };
+});
+const refractedEnd = computed(() => {
+  const deg = theta2Deg.value ?? 0;
+  const rad = toRad(deg);
+  return { x: O.x + L * Math.sin(rad), y: O.y - L * Math.cos(rad) };
+});
+const incidentArc = computed(() => arcPath(44, 90, 90 + theta1.value));
+const refractedArc = computed(() => arcPath(44, -90, -90 + (theta2Deg.value ?? 0)));
+const incidentLabel = computed(() => {
+  const p = polar(69, 90 + theta1.value / 2);
+  return { x: p.x, y: p.y + 7 };
+});
+const refractedLabel = computed(() => {
+  const p = polar(69, -90 + (theta2Deg.value ?? 0) / 2);
+  return { x: p.x, y: p.y + 7 };
+});
+</script>
+
+<style scoped>
+.tir-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.45rem;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.lab-figure {
+  justify-self: center;
+  min-width: 0;
+  max-width: 490px;
+}
+
+.lab-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lab-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.medium-picker {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.medium-btn {
+  flex: 1;
+
+  padding: 0.32rem 0.4rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.75rem;
+
+  background: rgb(15 23 42 / 48%);
+  color: var(--c-text-dim);
+
+  font-size: 0.76rem;
+  font-family: inherit;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.medium-btn.active {
+  border-color: rgb(226 168 70 / 55%);
+  background: rgb(226 168 70 / 10%);
+  color: var(--c-accent);
+}
+
+.lab-readouts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  padding: 0.48rem 0.72rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.85rem;
+
+  background: rgb(15 23 42 / 42%);
+}
+
+.readout-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.6rem;
+  gap: 0.35rem;
+  align-items: center;
+
+  font-size: 0.8rem;
+  line-height: 1.52;
+}
+
+.readout-name {
+  color: var(--c-text-dim);
+}
+
+.readout-value {
+  color: var(--c-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.lab-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 2.45rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.75rem;
+
+  background: rgb(15 23 42 / 38%);
+  color: var(--c-text);
+
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.lab-status.total {
+  border-color: rgb(226 168 70 / 38%);
+  background: rgb(226 168 70 / 8%);
+  color: var(--c-accent);
+}
+
+.lab-conclusion {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.58;
+}
+
+.lab-conclusion :deep(.katex) {
+  font-size: 1em;
+}
+</style>

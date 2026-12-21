@@ -1,11 +1,10 @@
-<!-- 第 12 页交互：垒球动量变化固定，拖动作用时间 Δt，按 F=Δp/Δt 真实计算平均力。 -->
+<!-- 第 7 页交互：动量变化固定，调节作用时间 Δt，按 F̄=Δp/Δt 实时计算平均力。 -->
 <template>
   <div class="bfd">
-    <div class="bfd-meta">
-      <span>垒球</span>
-      <Latex tex="m=0.18\ \text{kg}" />
-      <Latex tex="v=25\to -45\ \text{m/s}" />
-      <Latex tex="\Delta p=12.6\ \text{kg}\cdot\text{m/s}" />
+    <div class="bfd-given">
+      <span class="bfd-tag">上题垒球</span>
+      <Latex tex="\Delta p" /> = <span class="bfd-given-num">{{ dpText }}</span>
+      <Latex tex="\ \text{kg·m/s}" />
     </div>
     <CourseSlider
       v-model="dtMs"
@@ -14,80 +13,131 @@
       :step="1"
       label="作用时间"
       label-tex="\Delta t"
+      label-width="8.6rem"
       accent="gold"
     >
-      <template #value>{{ dtMs }} <Latex tex="\text{ms}" /></template>
+      <template #value>
+        <span class="bfd-time">
+          <span class="bfd-time-num">{{ dtMs }}</span>
+          <Latex tex="\ \text{ms}" />
+        </span>
+      </template>
     </CourseSlider>
-    <div class="bfd-readout">
-      <span class="bfd-label">平均力</span>
-      <span class="bfd-value">{{ forceText }} <Latex tex="\text{N}" /></span>
+    <div class="bfd-result">
+      <span class="bfd-result-label">平均力 <Latex tex="\bar F" /></span>
+      <span class="bfd-value">
+        <span class="bfd-num">{{ forceText }}</span>
+        <Latex tex="\ \text{N}" />
+      </span>
     </div>
-    <div class="bfd-meter"><div class="bfd-fill" :style="{ width: barWidth }"></div></div>
-    <div class="bfd-scale">
-      <span>0</span><span><Latex tex="1.26\times10^4\ \text{N}" /></span>
+    <div class="bfd-meter" aria-hidden="true">
+      <div class="bfd-fill" :style="{ width: barWidth }" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+const MASS = 0.18;
+const V_IN = 25;
+const V_OUT = -45;
+
+/** 与上题相同的动量变化大小：|m(v' - v)| = 12.6 kg·m/s */
+const dp = Math.abs(MASS * (V_OUT - V_IN));
+const dpText = dp.toFixed(1);
+
 const dtMs = ref(2);
-const DP = 12.6;
-const force = computed(() => DP / (dtMs.value / 1000));
-const forceText = computed(() => Math.round(force.value).toLocaleString("zh-CN"));
-const barWidth = computed(() => `${Math.min(100, (force.value / 12600) * 100)}%`);
+const force = computed(() => dp / (dtMs.value / 1000));
+const forceText = computed(() => Math.round(force.value).toLocaleString("en-US"));
+const barWidth = computed(() => `${(force.value / (dp / 0.001)) * 100}%`);
 </script>
 <style scoped>
 .bfd {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+
+  width: 100%;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--c-border);
+  border-radius: 1.1rem;
+
+  background: var(--c-surface);
 }
 
-.bfd-meta {
+.bfd-given {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.1rem;
+  gap: 0.35rem;
   align-items: baseline;
 
   color: var(--c-text-dim);
 
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
-.bfd-meta > span:first-child {
+.bfd-tag {
+  margin-right: 0.35rem;
   color: var(--c-accent);
   font-weight: 700;
 }
 
-.bfd-readout {
+.bfd-given-num {
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bfd-time {
+  display: inline-flex;
+  gap: 0.15rem;
+  align-items: baseline;
+  justify-content: flex-end;
+
+  width: 4.6rem;
+}
+
+.bfd-time-num {
+  display: inline-block;
+  width: 2ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.bfd-result {
   display: flex;
   gap: 1rem;
   align-items: baseline;
   justify-content: space-between;
 
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--c-border);
-  border-radius: 0.9rem;
-
-  background: var(--c-surface);
+  padding-top: 0.2rem;
 }
 
-.bfd-label {
+.bfd-result-label {
   color: var(--c-text-dim);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .bfd-value {
+  display: inline-flex;
+  align-items: baseline;
+
   color: var(--c-accent);
+
   font-weight: 700;
-  font-size: 1.55rem;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.bfd-num {
+  display: inline-block;
+  min-width: 6.2ch;
   font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .bfd-meter {
   overflow: hidden;
-  height: 0.55rem;
+  height: 0.5rem;
   border-radius: 999px;
   background: var(--c-neutral-700);
 }
@@ -95,14 +145,7 @@ const barWidth = computed(() => `${Math.min(100, (force.value / 12600) * 100)}%`
 .bfd-fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--c-accent-2), var(--c-accent));
-  transition: width 0.18s ease;
-}
-
-.bfd-scale {
-  display: flex;
-  justify-content: space-between;
-  color: var(--c-text-mute);
-  font-size: 0.72rem;
+  background: var(--c-accent);
+  transition: width 0.16s ease;
 }
 </style>

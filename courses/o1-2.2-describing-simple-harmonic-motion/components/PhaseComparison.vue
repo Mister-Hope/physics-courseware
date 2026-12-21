@@ -19,17 +19,9 @@ const curves = computed(() => [
 ]);
 
 const status = computed(() => {
-  const d = ((delta.value % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-  if (d < 0.01) return "同相";
-  if (Math.abs(d - Math.PI) < 0.01) return "反相";
-  if (d < Math.PI) return "乙的相位比甲超前";
-  return "乙的相位比甲落后";
-});
-
-const relation = computed(() => {
-  const d = ((delta.value % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-  const forward = d < Math.PI ? d : 2 * Math.PI - d;
-  return forward / Math.PI;
+  if (Math.abs(delta.value) < 0.01) return "同相";
+  if (Math.abs(Math.abs(delta.value) - Math.PI) < 0.01) return "反相";
+  return delta.value > 0 ? "乙的相位比甲超前" : "乙的相位比甲落后";
 });
 </script>
 
@@ -47,19 +39,23 @@ const relation = computed(() => {
       />
     </div>
     <div class="shm-phase-controls">
+      <div class="shm-legend">
+        <span><i class="shm-dot" style="background: var(--c-accent)"></i>甲</span>
+        <span><i class="shm-dot" style="background: var(--c-sky)"></i>乙</span>
+      </div>
       <CourseSlider
         v-model="delta"
-        :min="0"
-        :max="6.28"
-        :step="0.26"
+        :min="-Math.PI"
+        :max="Math.PI"
+        :step="0.01"
         label="相位差"
         accent="blue"
         layout="tight"
       />
       <div class="shm-phase-status">{{ status }}</div>
       <div class="shm-phase-readout">
-        相位差 <Latex tex="\Delta\varphi" /> = {{ delta.toFixed(2) }} <Latex tex="\text{rad}" />（{{
-          relation.toFixed(2)
+        <Latex tex="\Delta\varphi" /> = {{ delta.toFixed(2) }} <Latex tex="\text{rad}" />（{{
+          (delta / Math.PI).toFixed(2)
         }}<Latex tex="\pi" />）
       </div>
       <div class="shm-formula"><Latex tex="\Delta\varphi=\varphi_2-\varphi_1" /></div>

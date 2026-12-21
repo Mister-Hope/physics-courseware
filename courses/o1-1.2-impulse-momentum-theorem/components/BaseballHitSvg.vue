@@ -1,13 +1,22 @@
-<!-- 第 10 页：垒球飞来、被球棒击后反向飞出；只画两个速度方向。 -->
+<!-- 第 6 页：垒球飞向球棒；题干图只给球棒与垒球，点击后才出现 v 与 v' 的方向。 -->
 <template>
-  <svg viewBox="0 0 400 170" width="400" xmlns="http://www.w3.org/2000/svg">
-    <g transform="rotate(-18 350 95)">
-      <rect x="338" y="30" width="16" height="132" rx="8" fill="var(--c-neutral-500)" stroke="var(--c-border)" stroke-width="1.4" />
-      <rect x="332" y="150" width="28" height="8" rx="4" fill="var(--c-neutral-700)" />
+  <svg viewBox="0 0 480 240" width="480" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="垒球飞向球棒，击打后反向飞回">
+    <g transform="rotate(-20 390 120)">
+      <rect x="378" y="38" width="26" height="96" rx="13" fill="var(--c-neutral-500)" stroke="var(--c-border-glow)" stroke-width="2" />
+      <rect x="388" y="128" width="10" height="64" rx="5" fill="var(--c-neutral-700)" />
+      <rect x="383" y="188" width="20" height="10" rx="5" fill="var(--c-neutral-600)" />
     </g>
-    <circle cx="250" cy="88" r="16" fill="var(--c-accent-2)" stroke="var(--c-border-glow)" stroke-width="1.5" />
-    <CourseArrow :from="{ x: 108, y: 60 }" :to="{ x: 212, y: 60 }" stroke="var(--c-physics)" :stroke-width="2.4" label="v" :label-dy="-10" />
-    <CourseArrow :from="{ x: 232, y: 118 }" :to="{ x: 138, y: 118 }" stroke="var(--c-accent)" :stroke-width="2.4" label="v'" :label-dy="16" />
-    <path d="M 216 60 C 236 54 244 64 252 74" fill="none" stroke="var(--c-physics)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.5" />
+    <circle cx="216" cy="108" r="27" fill="var(--c-accent-2)" stroke="var(--c-border-glow)" stroke-width="2" />
+    <path d="M 200 94 Q 214 104 204 122" fill="none" stroke="var(--c-surface-solid)" stroke-width="2" opacity="0.6" />
+    <path d="M 226 92 Q 238 104 231 122" fill="none" stroke="var(--c-surface-solid)" stroke-width="2" opacity="0.6" />
+    <g v-if="showVelocity">
+      <CourseArrow :from="{ x: 62, y: 66 }" :to="{ x: 178, y: 66 }" stroke="var(--c-velocity)" :stroke-width="3.2" />
+      <text x="120" y="48" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="30" text-anchor="middle">v</text>
+      <CourseArrow :from="{ x: 182, y: 182 }" :to="{ x: 48, y: 182 }" stroke="var(--c-velocity)" :stroke-width="3.2" />
+      <text x="115" y="217" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="30" text-anchor="middle">v'</text>
+    </g>
   </svg>
 </template>
+<script setup lang="ts">
+const { showVelocity = false } = defineProps<{ showVelocity?: boolean }>();
+</script>

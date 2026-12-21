@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 第 3 页（实验数据里的动能）：第一章第 1 节两小车碰撞的三组数据， 直接由测量值计算碰撞前后的总动能，看动能是否守恒。 */
+/** 第 2 页（碰撞前后总动能）：第一章第 1 节两小车碰撞的三组数据。 由测量值直接计算碰前、碰后总动能及减少量。 */
 import { computed } from "vue";
 
 const rows = [
@@ -29,25 +29,17 @@ const fd = (value: number): string => value.toFixed(3);
 </script>
 
 <template>
-  <table class="col-table">
+  <table class="o15-data">
     <thead>
       <tr>
         <th>次数</th>
-        <th><Latex tex="m_1" /><span class="col-unit">/kg</span></th>
-        <th><Latex tex="m_2" /><span class="col-unit">/kg</span></th>
-        <th>
-          <Latex tex="v" /><span class="col-unit"
-            >/(<Latex tex="\text{m}\cdot\text{s}^{-1}" />)</span
-          >
-        </th>
-        <th>
-          <Latex tex="v'" /><span class="col-unit"
-            >/(<Latex tex="\text{m}\cdot\text{s}^{-1}" />)</span
-          >
-        </th>
-        <th><Latex tex="E_{\text{k}}" /><span class="col-unit">/J</span></th>
-        <th><Latex tex="E_{\text{k}}'" /><span class="col-unit">/J</span></th>
-        <th><Latex tex="\Delta E_{\text{k}}" /><span class="col-unit">/J</span></th>
+        <th><Latex tex="m_1\,/\,\text{kg}" /></th>
+        <th><Latex tex="m_2\,/\,\text{kg}" /></th>
+        <th><Latex tex="v\,/\,(\text{m}\cdot\text{s}^{-1})" /></th>
+        <th><Latex tex="v'\,/\,(\text{m}\cdot\text{s}^{-1})" /></th>
+        <th><Latex tex="E_{\text{k}}\,/\,\text{J}" /></th>
+        <th><Latex tex="E_{\text{k}}'\,/\,\text{J}" /></th>
+        <th><Latex tex="\Delta E_{\text{k}}\,/\,\text{J}" /></th>
       </tr>
     </thead>
     <tbody>
@@ -59,7 +51,7 @@ const fd = (value: number): string => value.toFixed(3);
         <td>{{ row.vp.toFixed(3) }}</td>
         <td>{{ fd(row.before) }}</td>
         <td>{{ fd(row.after) }}</td>
-        <td class="col-accent">{{ fd(row.loss) }}</td>
+        <td class="o15-loss">{{ fd(row.loss) }}</td>
       </tr>
     </tbody>
   </table>

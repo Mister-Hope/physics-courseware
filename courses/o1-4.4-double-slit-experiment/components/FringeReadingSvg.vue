@@ -1,23 +1,48 @@
-<!-- 第 7 页：屏上的干涉条纹与测量方法（step 1 第 1 条；2 第 6 条与 a；3 相邻间距 Δx） -->
+<!-- 第 5 页：屏上干涉条纹与多间隔测量；step 1 标第 1 条，2 标第 6 条与 a，3 标相邻 Δx -->
 <template>
-  <svg viewBox="0 0 660 214" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="40" y="34" width="580" height="92" rx="6" fill="#0b1020" stroke="#c8d3ea" stroke-opacity="0.28" stroke-width="1.2" />
-    <rect v-for="bar in bars" :key="bar.x" :x="bar.x" y="38" width="12" height="84" fill="#fbbf24" :opacity="bar.opacity" />
-    <g v-if="step >= 1">
-      <line x1="138" y1="20" x2="138" y2="140" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="7 5" />
-      <text x="138" y="16" text-anchor="middle" font-family="KaTeX_Main" font-size="14" fill="#60a5fa">第 1 条</text>
+  <svg class="fr-svg" viewBox="0 0 760 260" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="fr-glass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#17243d" />
+        <stop offset="1" stop-color="#0d1628" />
+      </linearGradient>
+      <linearGradient id="fr-rule" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.28" />
+        <stop offset="0.5" stop-color="#60a5fa" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0.28" />
+      </linearGradient>
+    </defs>
+
+    <rect x="34" y="44" width="692" height="112" rx="12" fill="url(#fr-glass)" stroke="var(--c-border)" stroke-width="1.8" />
+    <g v-for="bar in bars" :key="bar.k">
+      <rect :x="bar.x - 8" y="54" width="16" height="92" rx="4" fill="var(--c-accent)" :opacity="bar.edge ? 0.48 : 0.95" />
+      <rect :x="bar.x - 2" y="54" width="4" height="92" rx="2" fill="var(--c-accent-light)" :opacity="bar.edge ? 0.26 : 0.64" />
     </g>
-    <g v-if="step >= 2">
-      <line x1="358" y1="20" x2="358" y2="140" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="7 5" />
-      <text x="358" y="16" text-anchor="middle" font-family="KaTeX_Main" font-size="14" fill="#60a5fa">第 6 条</text>
-      <path d="M 138 158 L 358 158" stroke="#2dd4bf" stroke-width="1.6" />
-      <path d="M 138 150 L 138 166 M 358 150 L 358 166" stroke="#2dd4bf" stroke-width="1.6" />
-      <text x="248" y="184" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="#2dd4bf">a</text>
+
+    <!-- 第 1 条标记与第 6 条标记常驻占位，点击只显隐 -->
+    <g class="fr-mark" :style="{ visibility: step >= 1 ? 'visible' : 'hidden' }">
+      <line x1="78" y1="28" x2="78" y2="174" stroke="var(--c-text)" stroke-width="2" stroke-dasharray="7 6" />
+      <rect x="37" y="12" width="82" height="27" rx="13" fill="var(--c-surface-solid)" stroke="var(--c-border)" stroke-width="1.3" />
+      <text x="78" y="31" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', sans-serif" font-size="21" font-weight="600" fill="var(--c-text)">
+        第 1 条
+      </text>
     </g>
-    <g v-if="step >= 3">
-      <path d="M 138 196 L 182 196" stroke="#fbbf24" stroke-width="1.6" />
-      <path d="M 138 190 L 138 202 M 182 190 L 182 202" stroke="#fbbf24" stroke-width="1.6" />
-      <text x="160" y="212" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="#fbbf24">Δx</text>
+    <g class="fr-mark" :style="{ visibility: step >= 2 ? 'visible' : 'hidden' }">
+      <line x1="398" y1="28" x2="398" y2="174" stroke="var(--c-text)" stroke-width="2" stroke-dasharray="7 6" />
+      <rect x="357" y="12" width="82" height="27" rx="13" fill="var(--c-surface-solid)" stroke="var(--c-border)" stroke-width="1.3" />
+      <text x="398" y="31" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', sans-serif" font-size="21" font-weight="600" fill="var(--c-text)">
+        第 6 条
+      </text>
+      <line x1="78" y1="188" x2="398" y2="188" stroke="var(--c-accent)" stroke-width="2.4" />
+      <line x1="78" y1="178" x2="78" y2="198" stroke="var(--c-accent)" stroke-width="2.4" />
+      <line x1="398" y1="178" x2="398" y2="198" stroke="var(--c-accent)" stroke-width="2.4" />
+      <text x="238" y="223" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="34" fill="var(--c-accent-light)">a</text>
+    </g>
+    <g class="fr-mark" :style="{ visibility: step >= 3 ? 'visible' : 'hidden' }">
+      <line x1="78" y1="236" x2="142" y2="236" stroke="var(--c-physics-light)" stroke-width="2.4" />
+      <line x1="78" y1="227" x2="78" y2="245" stroke="var(--c-physics-light)" stroke-width="2.4" />
+      <line x1="142" y1="227" x2="142" y2="245" stroke="var(--c-physics-light)" stroke-width="2.4" />
+      <text x="110" y="256" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="28" fill="var(--c-physics-light)">Δx</text>
     </g>
   </svg>
 </template>
@@ -29,8 +54,16 @@ interface Props {
 
 const { step = 0 } = defineProps<Props>();
 
-const bars = Array.from({ length: 12 }, (_, index) => ({
-  x: 88 + index * 44,
-  opacity: 0.16 + 0.8 * Math.max(0, 1 - Math.abs(index - 5) / 6.4),
-}));
+const bars = Array.from({ length: 11 }, (_, index) => {
+  const k = index - 5;
+  return { k, x: 78 + index * 64, edge: Math.abs(k) >= 4 };
+});
 </script>
+
+<style scoped>
+.fr-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>

@@ -1,102 +1,432 @@
-/* 4.6 光的偏振 激光 —— 本课特有样式 */
-
-.pz-cover {
-  width: 430px;
+/* 4.6 光的偏振 激光：本课专用的图栏尺寸、读数行与总结版式 */
+:root {
+  --page-gap: 0.52rem;
+  --stack-gap: 0.52rem;
 }
 
-.pz-cover svg {
+.page-grow {
+  min-width: 0;
+}
+
+.ds-prompt {
+  margin: 0;
+  color: var(--c-text);
+  font-size: 1.04rem;
+  line-height: 1.5;
+}
+
+.ds-prompt :deep(.katex),
+.ds-hook-page .ask-lead :deep(.katex) {
+  font-size: 1em;
+}
+
+/* 引课：立体电影 */
+.ds-hook-page {
+  gap: 0.7rem;
+}
+
+.ds-hook-page .ask-lead {
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.ds-hook-figure {
+  width: 100%;
+  min-width: 0;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.ds-hook-figure > :deep(svg) {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.pz-intro {
-  gap: 1.8rem;
-  justify-content: center;
+/* 机械波类比 */
+.ds-mech-figure {
+  width: 100%;
+  min-width: 0;
+  max-width: 860px;
+  margin: 0 auto;
 }
 
-.pz-intro .ask-lead {
-  font-size: 1.62rem;
-  line-height: 1.62;
+.ds-mech-figure > :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.pz-lead {
-  font-size: 1.16rem;
-  line-height: 1.62;
-}
-
-.pz-fig-slit {
-  max-width: 640px;
-  margin-inline: auto;
-}
-
-.pz-fig-polar {
-  max-width: 600px;
-  margin-inline: auto;
-}
-
-.pz-fig-pair {
-  max-width: 640px;
-  margin-inline: auto;
-}
-
-.pz-fig-reflect {
-  max-width: 660px;
-  margin-inline: auto;
-}
-
-.pz-apps {
-  gap: 1.5rem;
-  justify-content: center;
-}
-
-.pz-feats {
-  gap: 1.15rem;
-  justify-content: center;
-}
-
-.pz-feat {
-  display: flex;
-  gap: 0.85rem;
-  align-items: baseline;
-
-  font-size: 1.1rem;
-  line-height: 1.55;
-}
-
-.pz-feat-no {
-  flex: none;
-
-  width: 1.55rem;
-  height: 1.55rem;
-  border-radius: 50%;
-
-  background: color-mix(in srgb, var(--c-accent) 22%, transparent);
+.ds-mech-note {
   color: var(--c-accent);
 
   font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1.55rem;
+  font-size: 1.02rem;
+  line-height: 1.45;
   text-align: center;
 }
 
-.pz-stem {
-  padding: 0.9rem 1.1rem;
-  border-left: 3px solid var(--c-physics);
-  border-radius: 0.6rem;
-
-  background: color-mix(in srgb, var(--c-physics) 8%, transparent);
-
-  font-size: 1.08rem;
-  line-height: 1.62;
+/* 自然光与偏振片 P */
+.ds-pol-figure {
+  width: 100%;
+  min-width: 0;
+  max-width: 680px;
+  margin: 0 auto;
 }
 
-.pz-summary {
-  gap: 1.3rem;
+.ds-pol-figure > :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ds-pol-defs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.ds-def-chip {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+
+  min-width: 0;
+  padding: 0.3rem 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--c-neutral-300) 24%, transparent);
+  border-radius: 0.72rem;
+
+  background: color-mix(in srgb, var(--c-surface) 46%, transparent);
+  color: var(--c-text-dim);
+
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.ds-def-chip strong {
+  flex: none;
+  color: var(--c-neutral-200);
+  font-size: 0.96rem;
+}
+
+.ds-def-polar {
+  border-color: color-mix(in srgb, var(--c-accent) 34%, transparent);
+}
+
+.ds-def-polar strong {
+  color: var(--c-accent);
+}
+
+/* 联动滑块：夹角与光强 */
+.ds-pair-question {
+  margin: 0;
+
+  color: var(--c-text);
+
+  font-weight: 700;
+  font-size: 1.04rem;
+  line-height: 1.5;
+}
+
+.ds-pair-question :deep(.katex) {
+  font-size: 1em;
+}
+
+.ds-pair-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+/* 马吕斯定律推导 */
+.ds-malus-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 1.1rem;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.ds-malus-figure {
+  min-width: 0;
+}
+
+.ds-malus-figure > :deep(svg) {
+  display: block;
+
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.ds-malus-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  min-width: 0;
+}
+
+.ds-malus-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.56rem;
+  align-items: start;
+
+  min-width: 0;
+  padding: 0.38rem 0.62rem;
+  border-left: 3px solid color-mix(in srgb, var(--c-neutral-300) 34%, transparent);
+  border-radius: 0 0.55rem 0.55rem 0;
+
+  background: color-mix(in srgb, var(--c-surface) 42%, transparent);
+  color: var(--c-text);
+
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.ds-malus-step :deep(.katex) {
+  font-size: 1em;
+}
+
+.ds-malus-tag {
+  color: var(--c-accent);
+
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 1.66;
+  white-space: nowrap;
+}
+
+.ds-malus-result {
+  border-left-color: var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 10%, transparent);
+}
+
+.ds-malus-result :deep(.katex) {
+  font-size: 1.02em;
+}
+
+/* 白屏反射与检偏 */
+.ds-reflect-figure {
+  width: 100%;
+  min-width: 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.ds-reflect-figure > :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 应用清单 */
+.ds-app-list,
+.ds-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.46rem;
+  min-width: 0;
+}
+
+.ds-app-row,
+.ds-feature-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.72rem;
+  align-items: start;
+
+  min-width: 0;
+  padding: 0.44rem 0.82rem;
+  border: 1px solid color-mix(in srgb, var(--c-neutral-300) 19%, transparent);
+  border-radius: 0.9rem;
+
+  background: color-mix(in srgb, var(--c-surface) 34%, transparent);
+}
+
+.ds-app-icon,
+.ds-feature-icon {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+
+  width: 3rem;
+  height: 2.65rem;
+
+  color: var(--c-accent);
 }
 
-.pz-sum-item {
-  font-size: 1.1rem;
-  line-height: 1.6;
+.ds-app-title,
+.ds-feature-title {
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 1.04rem;
+  line-height: 1.4;
+}
+
+.ds-app-text,
+.ds-feature-text {
+  margin-top: 0.12rem;
+  color: var(--c-text);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* 普通光与激光比较 */
+.ds-coherent-figure {
+  width: 100%;
+  min-width: 0;
+  max-width: 790px;
+  margin: 0 auto;
+}
+
+.ds-coherent-figure > :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 激光特点 */
+.ds-feature-row {
+  border-left: 3px solid color-mix(in srgb, var(--c-accent) 58%, transparent);
+}
+
+.ds-feature-icon {
+  color: var(--c-physics);
+}
+
+/* 例题计算 */
+.ds-stem {
+  padding: 0.15rem 0 0.15rem 0.82rem;
+  border-left: 3px solid var(--c-accent);
+
+  color: var(--c-text);
+
+  font-weight: 500;
+  font-size: 1.06rem;
+  line-height: 1.68;
+}
+
+.ds-stem :deep(.katex) {
+  font-size: 1em;
+}
+
+.ds-calc-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.32rem;
+  align-items: baseline;
+
+  min-width: 0;
+  padding: 0.16rem 0;
+
+  color: var(--c-text);
+
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.ds-calc-step :deep(.katex) {
+  font-size: 1em;
+}
+
+.ds-calc-no {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+/* 课堂总结 */
+.ds-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 0.9rem;
+  align-items: stretch;
+
+  min-width: 0;
+}
+
+.ds-summary-col {
+  min-width: 0;
+  padding: 0.72rem 0.9rem 0.78rem;
+  border: 1px solid color-mix(in srgb, var(--c-neutral-300) 22%, transparent);
+  border-radius: 1rem;
+
+  background: color-mix(in srgb, var(--c-surface) 48%, transparent);
+}
+
+.ds-summary-pol {
+  border-top: 3px solid var(--c-accent);
+}
+
+.ds-summary-laser {
+  border-top: 3px solid var(--c-physics);
+}
+
+.ds-summary-head {
+  display: flex;
+  gap: 0.46rem;
+  align-items: center;
+
+  margin-bottom: 0.42rem;
+
+  color: var(--c-text);
+
+  font-weight: 800;
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.ds-summary-pol .ds-summary-head :deep(svg) {
+  color: var(--c-accent);
+}
+
+.ds-summary-laser .ds-summary-head :deep(svg) {
+  color: var(--c-physics);
+}
+
+.ds-summary-item {
+  position: relative;
+
+  padding-left: 0.78rem;
+
+  color: var(--c-text);
+
+  font-size: 0.91rem;
+  line-height: 1.56;
+}
+
+.ds-summary-item + .ds-summary-item {
+  margin-top: 0.38rem;
+}
+
+.ds-summary-item::before {
+  content: "";
+
+  position: absolute;
+  top: 0.58em;
+  left: 0.05rem;
+
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+
+  background: var(--c-accent);
+}
+
+.ds-summary-laser .ds-summary-item::before {
+  background: var(--c-physics);
+}
+
+.ds-summary-item strong {
+  color: var(--c-accent-light);
+  font-weight: 700;
+}
+
+.ds-summary-item :deep(.katex) {
+  font-size: 1em;
 }

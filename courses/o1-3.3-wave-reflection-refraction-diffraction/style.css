@@ -1,551 +1,654 @@
 /* ═══════════════════════════════════════════════
-   波的反射、折射和衍射 — 课程特有样式
-   通用设计系统已提取到 workspace/shared/styles/common.css，
-   由共享 addon（../workspace/shared）自动注入，此处仅放本课特有样式
+   3.3 波的反射、折射和衍射 — 本课版式与实验面板样式
    ═══════════════════════════════════════════════ */
 
 :root {
-  --page-gap: 0.9rem;
-  --stack-gap: 0.8rem;
+  --page-gap: 0.8rem;
+  --stack-gap: 0.72rem;
 }
 
-/* 第 2 页：回声与水波 */
-.pt2 {
-  gap: 0.5rem;
+/* ── 图与读数面板的显隐：用 visibility 保留占位，点击不顶跑已有元素 ── */
+.reflect-card,
+.reflect-law,
+.refract-card,
+.refract-law,
+.speed-prop,
+.diff-lab-status {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease;
 }
 
-.p2-ask {
-  font-size: 1.35rem;
-  line-height: 1.55;
+.is-revealed {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
-.p2-ask > div + div {
-  margin-top: 0.15rem;
-}
-
-.p2-cases {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6rem;
-  margin-top: 0.2rem;
-}
-
-.p2-case {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  align-items: center;
-
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--c-border);
-  border-radius: 1.1rem;
-
-  background: color-mix(in srgb, var(--c-surface) 55%, transparent);
-}
-
-.p2-icon {
-  color: var(--c-accent);
-}
-
-.p2-case-title {
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.p2-case-text {
-  color: var(--c-text-dim);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  text-align: center;
-}
-
-/* 第 3 页：波的反射 */
-.pt3 {
-  gap: 0.28rem;
-}
-
-.p3-fig {
-  display: flex;
-  justify-content: center;
-}
-
-.p3-fig svg {
-  width: 100%;
-  max-width: 460px;
-  height: auto;
-}
-
-.p3-laws {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem;
-}
-
-.p3-law {
-  display: flex;
-  gap: 0.45rem;
-  align-items: flex-start;
-
-  padding: 0.4rem 0.55rem;
-  border: 1px solid var(--c-border);
-  border-radius: 0.7rem;
-
-  background: color-mix(in srgb, var(--c-surface) 55%, transparent);
-
-  font-size: 0.84rem;
-  line-height: 1.45;
-}
-
-.p3-no,
-.p5-no,
-.p7-no,
-.p8-no {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-top: 0.1rem;
-  border-radius: 50%;
-
-  background: var(--c-accent);
-  color: #0b1020;
-
-  font-weight: 800;
-  font-size: 0.7rem;
-}
-
-.pt3 .tip-hint {
-  font-size: 0.8rem;
-}
-
-/* 第 4 页：回声与反射应用 */
-.pt4 {
-  gap: 0.5rem;
-}
-
-.p4-grid {
-  gap: 1.5rem;
-}
-
-.p4-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  align-items: center;
-
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--c-border);
-  border-radius: 1.2rem;
-
-  background: color-mix(in srgb, var(--c-surface) 55%, transparent);
-}
-
-.p4-icon {
-  color: var(--c-accent-2);
-}
-
-.p4-title {
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-.p4-text {
-  color: var(--c-text-dim);
-  font-size: 0.84rem;
-  line-height: 1.55;
-  text-align: center;
-}
-
-.pt4 .tip-hint {
-  font-size: 0.88rem;
-}
-
-/* 第 5 页：波的折射 */
-.pt5 {
-  gap: 0.3rem;
-}
-
-.p5-fig {
-  display: flex;
-  justify-content: center;
-}
-
-.p5-fig svg {
-  display: block;
-  width: 100%;
-  max-width: 520px;
-  height: auto;
-}
-
-.p5-notes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.p5-item {
-  display: flex;
-  gap: 0.5rem;
-  align-items: flex-start;
-
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.pt5 .info-hint {
-  font-size: 0.8rem;
-}
-
-/* 第 6 页：折射中什么变、什么不变 */
-.pt6 {
-  gap: 0.5rem;
-}
-
-.p6-cards {
-  margin-top: 0.1rem;
-}
-
-.p6-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-
-  min-height: 9.2rem;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--c-border);
-  border-radius: 1rem;
-
-  background: color-mix(in srgb, var(--c-surface) 55%, transparent);
-}
-
-.p6-tag {
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-.p6-prompt {
-  color: var(--c-text-mute);
-  font-size: 0.78rem;
-}
-
-.p6-value {
-  min-height: 1.8rem;
-  color: var(--c-accent);
-  font-weight: 800;
-  font-size: 1.45rem;
-}
-
-.p6-text {
-  min-height: 3.4rem;
-  color: var(--c-text-dim);
-  font-size: 0.8rem;
-  line-height: 1.55;
-}
-
-.p6-text .katex {
+.ask .katex {
   font-size: 1em;
 }
 
-.pt6 .summary-line {
-  font-size: 0.9rem;
+/* ── 反射实验 ── */
+.refl-page {
+  gap: 0.6rem;
 }
 
-/* 第 7 页：折射的定性规律 */
-.pt7 {
-  gap: 0.2rem;
-}
-
-.p7-fig {
-  display: flex;
-  justify-content: center;
-}
-
-.p7-fig svg {
-  width: 100%;
-  max-width: 470px;
-  height: auto;
-}
-
-.p7-rules {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.p7-rule {
-  display: flex;
-  gap: 0.45rem;
-  align-items: flex-start;
-
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.pt7 .tip-hint {
-  font-size: 0.78rem;
-}
-
-/* 第 8 页：波的衍射 */
-.pt8 {
-  gap: 0.3rem;
-}
-
-.p8-fig {
-  display: flex;
-  justify-content: center;
-}
-
-.p8-fig svg {
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-}
-
-.p8-notes {
+.reflect-lab {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.p8-note {
-  display: flex;
-  gap: 0.45rem;
-  align-items: flex-start;
-
-  padding: 0.35rem 0.55rem;
-  border: 1px solid var(--c-border);
-  border-radius: 0.7rem;
-
-  background: color-mix(in srgb, var(--c-surface) 55%, transparent);
-
-  font-size: 0.86rem;
-  line-height: 1.5;
-}
-
-.pt8 .info-hint {
-  font-size: 0.8rem;
-}
-
-/* 第 9 页：明显衍射的条件 */
-.pt9 {
-  gap: 0.3rem;
-}
-
-.p9-fig {
-  display: flex;
-  justify-content: center;
-}
-
-.p9-fig svg {
-  width: 100%;
-  max-width: 620px;
-  height: auto;
-}
-
-.p9-notes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.p9-item {
-  display: flex;
-  gap: 0.45rem;
-  align-items: flex-start;
-
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-
-.p9-no {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-top: 0.1rem;
-  border-radius: 50%;
-
-  background: var(--c-accent);
-  color: #0b1020;
-
-  font-weight: 800;
-  font-size: 0.7rem;
-}
-
-.pt9 .tip-hint {
-  font-size: 0.82rem;
-}
-
-/* 第 10 页：缝宽与波长 */
-.pt10 {
-  gap: 0.45rem;
-}
-
-.pt10 .dd {
-  width: 100%;
-}
-
-.pt10 .tip-hint {
-  font-size: 0.86rem;
-}
-
-/* 第 11 页：声波的衍射 */
-.pt11 {
-  gap: 0.5rem;
-}
-
-.p11-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem;
-}
-
-.p11-card {
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--c-border);
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--c-surface) 60%, transparent);
-}
-
-.p11-sound {
-  border-color: color-mix(in srgb, var(--c-accent-2) 35%, var(--c-border));
-}
-
-.p11-light {
-  border-color: color-mix(in srgb, var(--c-accent) 35%, var(--c-border));
-}
-
-.p11-title {
-  display: flex;
-  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.72fr);
+  gap: 1.1rem;
   align-items: center;
 
-  margin-bottom: 0.35rem;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.reflect-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 306;
+}
+
+.reflect-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem 0.9rem 0 0;
+}
+
+.reflect-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.reflect-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.reflect-card,
+.refract-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: baseline;
+
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.85rem;
+
+  background: color-mix(in srgb, var(--c-surface) 62%, transparent);
+}
+
+.reflect-card-name,
+.refract-card-name {
+  color: var(--c-text-dim);
+  font-size: 0.88rem;
+}
+
+.reflect-card-value,
+.refract-card-value {
+  color: var(--c-accent);
+
+  font-weight: 800;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reflect-card-value .katex,
+.refract-card-value .katex {
+  font-size: 1em;
+}
+
+.reflect-card--blue .reflect-card-value {
+  color: #93ddff;
+}
+
+.refract-card--gold .refract-card-value {
+  color: #f6c26a;
+}
+
+.reflect-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.15rem 0.05rem;
+}
+
+.reflect-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--c-text-mute);
+  font-size: 0.66rem;
+}
+
+.reflect-law,
+.refract-law {
+  color: var(--c-accent);
 
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  text-align: center;
 }
 
-.p11-sound .p11-title {
-  color: var(--c-accent-2);
-}
-
-.p11-light .p11-title {
-  color: var(--c-accent);
-}
-
-.p11-text {
-  color: var(--c-text-dim);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
-.pt11 .tip-hint {
+.refl-hint,
+.refr-hint,
+.prop-hint,
+.cond-hint,
+.diff-hints .tip-hint,
+.diff-hints .info-hint {
   font-size: 0.86rem;
+  line-height: 1.5;
 }
 
-/* 第 12 页：三种现象对比 */
-.pt12 {
+.refl-hint .katex,
+.refr-hint .katex,
+.prop-hint .katex {
+  font-size: 1em;
+}
+
+/* ── 折射实验 ── */
+.refr-page {
+  gap: 0.6rem;
+}
+
+.refract-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.72fr);
+  gap: 1.1rem;
+  align-items: center;
+
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.refract-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 280;
+}
+
+.refract-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+}
+
+.refract-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.refract-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+/* ── 折射中频率、波速、波长的变化 ── */
+.prop-page {
+  gap: 0.65rem;
+}
+
+.speed-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  gap: 1.05rem;
+  align-items: center;
+
+  width: 100%;
+  max-width: 870px;
+  margin: 0 auto;
+}
+
+.speed-stage {
+  width: 100%;
+}
+
+.speed-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+.speed-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.26rem;
+  min-width: 0;
+}
+
+.speed-prop {
+  padding: 0.24rem 0.58rem 0.28rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.72rem;
+  background: color-mix(in srgb, var(--c-surface) 55%, transparent);
+}
+
+.speed-prop-head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+
+  font-weight: 700;
+  font-size: 0.84rem;
+  line-height: 1.28;
+}
+
+.speed-tag {
+  flex: 0 0 auto;
+
+  padding: 0.02rem 0.42rem;
+  border-radius: 999px;
+
+  background: color-mix(in srgb, var(--c-accent) 18%, transparent);
+  color: var(--c-accent);
+
+  font-weight: 700;
+  font-size: 0.66rem;
+}
+
+.speed-prop--blue .speed-tag {
+  background: color-mix(in srgb, var(--c-velocity) 18%, transparent);
+  color: var(--c-velocity-light);
+}
+
+.speed-prop--gold .speed-tag {
+  background: color-mix(in srgb, var(--c-accent) 18%, transparent);
+  color: var(--c-accent-light);
+}
+
+.speed-desc {
+  margin-top: 0;
+  color: var(--c-text-dim);
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.speed-desc .katex {
+  font-size: 1em;
+}
+
+.speed-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0.02rem 0.08rem 0;
+}
+
+.speed-slider-label {
+  color: var(--c-text-dim);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.speed-slider-label .katex {
+  font-size: 1em;
+}
+
+.speed-slider-value {
+  color: var(--c-accent-light);
+
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.speed-slider-value .katex {
+  font-size: 1em;
+}
+
+/* ── 波的衍射：宽缝 / 窄缝对比 ── */
+.diff-page {
   gap: 0.55rem;
 }
 
-.p12-table {
+.diff-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.diff-stage {
+  position: relative;
+
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 280 / 190;
+  border: 1px solid var(--c-border);
+  border-radius: 1rem;
+
+  background: rgb(11 18 34);
+}
+
+.diff-canvas,
+.diff-wall {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.diff-badge {
+  position: absolute;
+  top: 0.42rem;
+  left: 0.55rem;
+
+  padding: 0.06rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--c-velocity-light) 45%, transparent);
+  border-radius: 999px;
+
+  background: rgb(11 18 34 / 72%);
+  color: #bfe4ff;
+
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+.diff-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* ── 明显衍射的条件：可调缝宽 ── */
+.cond-page {
+  gap: 0.7rem;
+}
+
+.diff-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+
+  width: 100%;
+  max-width: 870px;
+  margin: 0 auto;
+}
+
+.diff-lab-stage {
+  position: relative;
+
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 440 / 240;
+  border: 1px solid var(--c-border);
+  border-radius: 1.05rem;
+
+  background: rgb(11 18 34);
+}
+
+.diff-lab-canvas,
+.diff-lab-wall {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.diff-lab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.diff-lab-read {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.diff-lab-read-label {
+  color: var(--c-text-dim);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.diff-lab-ratio {
+  color: var(--c-accent);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.diff-lab-ratio .katex {
+  font-size: 1em;
+}
+
+.diff-lab-ends {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 0 0.1rem;
+
+  color: var(--c-text-mute);
+
+  font-size: 0.68rem;
+}
+
+.diff-lab-status {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+
+  min-height: 4.4rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.82rem;
+
+  background: color-mix(in srgb, var(--c-surface) 55%, transparent);
+}
+
+.diff-lab-dot {
+  flex: 0 0 auto;
+
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.32rem;
+  border-radius: 50%;
+
+  background: var(--c-accent);
+}
+
+.diff-lab-status strong {
+  display: block;
+  color: var(--c-accent);
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.diff-lab-status small {
+  display: block;
+
+  margin-top: 0.08rem;
+
+  color: var(--c-text-dim);
+
+  font-size: 0.76rem;
+  line-height: 1.42;
+}
+
+.diff-lab-status.is-weak strong {
+  color: var(--c-velocity-light);
+}
+
+.diff-lab-status.is-weak .diff-lab-dot {
+  background: var(--c-velocity);
+}
+
+/* ── 生活里的衍射：声波与光波 ── */
+.life-page {
+  gap: 0.5rem;
+}
+
+.sl-figure {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.sl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.life-card {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-left: 3px solid var(--c-velocity);
+  border-radius: 0.65rem;
+
+  background: color-mix(in srgb, var(--c-surface) 50%, transparent);
+
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- 实验状态条与生活卡片是互不嵌套的语义块 */
+.life-card strong {
+  flex: 0 0 auto;
+  color: var(--c-velocity-light);
+  font-size: 0.84rem;
+}
+
+.life-card span {
+  color: var(--c-text-dim);
+}
+
+.life-card .katex {
+  font-size: 1em;
+}
+
+.life-card--light {
+  border-left-color: var(--c-accent);
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- 实验状态条与生活卡片是互不嵌套的语义块 */
+.life-card--light strong {
+  color: var(--c-accent-light);
+}
+
+/* ── 例题 / 练习解析 ── */
+.ana {
+  display: flex;
+  flex-direction: column;
+  gap: 0.46rem;
+}
+
+.ana-line {
+  font-size: 0.93rem;
+  line-height: 1.58;
+}
+
+.ana-line .katex {
+  font-size: 1em;
+}
+
+.baffle-fig {
+  display: block;
+
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ── 三种现象对比 ── */
+.compare-page {
+  gap: 0.7rem;
+}
+
+.compare-table {
   overflow: hidden;
   border: 1px solid var(--c-border);
   border-radius: 1rem;
   background: color-mix(in srgb, var(--c-surface) 55%, transparent);
 }
 
-.p12-row {
+.compare-row {
   display: grid;
-  grid-template-columns: 1.1fr 1.5fr 0.8fr 1.7fr 1.5fr;
-  gap: 0.5rem;
+  grid-template-columns: 0.72fr 1.45fr 0.62fr 1.65fr 1.45fr;
+  gap: 0.55rem;
   align-items: center;
 
-  padding: 0.5rem 0.7rem;
+  min-height: 3.2rem;
+  padding: 0.46rem 0.75rem;
   border-top: 1px solid var(--c-border);
 
   font-size: 0.82rem;
   line-height: 1.45;
 }
 
-.p12-row:first-child {
+.compare-head {
+  min-height: 2.2rem;
   border-top: 0;
-}
 
-.p12-head {
   background: color-mix(in srgb, var(--c-accent) 12%, transparent);
   color: var(--c-accent);
+
   font-weight: 700;
+  font-size: 0.8rem;
 }
 
-.p12-row > span:first-child {
+.compare-row > span:first-child {
   color: var(--c-text);
   font-weight: 700;
 }
 
-.pt12 .mini-note {
-  text-align: center;
-}
-
-/* 第 13–18 页：练习解析 */
-.p13-analysis,
-.p14-analysis,
-.p15-analysis,
-.p16-analysis,
-.p18-analysis {
-  display: flex;
-  flex-direction: column;
-  gap: 0.38rem;
-}
-
-.p13-line,
-.p14-line,
-.p15-line,
-.p16-line,
-.p18-line {
-  font-size: 0.94rem;
-  line-height: 1.55;
-}
-
-.p15-line {
-  font-size: 0.9rem;
-}
-
-.p15-fig {
-  display: block;
-  width: 100%;
-  max-width: 380px;
-  height: auto;
-}
-
-.p18-tag {
-  display: inline-block;
-
-  margin-right: 0.55rem;
-  padding: 0.05rem 0.45rem;
-  border-radius: 0.4rem;
-
-  background: color-mix(in srgb, var(--c-accent) 16%, transparent);
+.compare-head > span:first-child {
   color: var(--c-accent);
-
-  font-weight: 700;
 }
 
-/* 第 17 页：课堂小结 */
-.pt17 {
-  gap: 0.4rem;
-}
-
-.p17-list {
-  gap: 0.55rem;
-}
-
-.p17-list .step-item {
-  font-size: 0.95rem;
+.compare-page .compare-hint {
+  font-size: 0.88rem;
   line-height: 1.5;
 }

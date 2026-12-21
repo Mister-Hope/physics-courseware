@@ -1,45 +1,44 @@
-<!-- 第 5 页：杨氏双缝干涉装置（激光器 → 单缝 → 双缝 → 屏上明暗条纹） -->
+<!-- 4.3 第 4 页：杨氏双缝实验装置；屏上的等间距明暗条纹在第一步点击后出现 -->
 <template>
-  <svg viewBox="0 0 660 232" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="16" y="96" width="62" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="1.6" />
-    <text x="47" y="121" font-size="12" fill="var(--c-text)" text-anchor="middle">激光</text>
-    <line x1="78" y1="116" x2="132" y2="116" stroke="var(--c-accent)" stroke-width="1.8" opacity="0.85" />
-    <rect x="132" y="42" width="6" height="148" rx="2" fill="var(--c-text-dim)" opacity="0.6" />
-    <rect x="132" y="106" width="6" height="20" fill="var(--c-bg, #0b1020)" />
-    <rect x="240" y="42" width="6" height="148" rx="2" fill="var(--c-text-dim)" opacity="0.6" />
-    <rect x="240" y="86" width="6" height="12" fill="var(--c-bg, #0b1020)" />
-    <rect x="240" y="130" width="6" height="12" fill="var(--c-bg, #0b1020)" />
-    <g stroke="var(--c-accent)" stroke-width="1.1" opacity="0.55">
-      <line x1="138" y1="116" x2="240" y2="92" />
-      <line x1="138" y1="116" x2="240" y2="136" />
-      <line x1="246" y1="92" x2="600" y2="60" />
-      <line x1="246" y1="92" x2="600" y2="116" />
-      <line x1="246" y1="136" x2="600" y2="116" />
-      <line x1="246" y1="136" x2="600" y2="172" />
+  <svg viewBox="0 0 880 322" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="18" y="133" width="96" height="52" rx="13" fill="var(--c-surface-solid)" stroke="var(--c-accent)" stroke-width="2.4" />
+    <text x="66" y="168" font-size="27" fill="var(--c-text)" text-anchor="middle">激光器</text>
+    <line x1="114" y1="159" x2="184" y2="159" stroke="var(--c-accent-light)" stroke-width="4" stroke-linecap="round" />
+    <g fill="var(--c-text-dim)" opacity="0.72">
+      <rect x="188" y="44" width="12" height="104" rx="3" />
+      <rect x="188" y="170" width="12" height="106" rx="3" />
+      <rect x="342" y="44" width="12" height="80" rx="3" />
+      <rect x="342" y="136" width="12" height="31" rx="2" />
+      <rect x="342" y="179" width="12" height="97" rx="3" />
     </g>
-    <rect x="600" y="26" width="8" height="180" rx="3" fill="var(--c-surface)" stroke="var(--c-text-dim)" stroke-width="1.2" />
-    <g v-for="bar in bars" :key="bar.i">
-      <rect :x="608 + 0" :y="34 + bar.i * 17" width="34" height="8" rx="3" :fill="bar.color" :opacity="bar.opacity" />
+    <polygon points="194,150 348,120 696,62 696,256 348,182 194,168" fill="var(--c-accent)" opacity="0.095" />
+    <line x1="200" y1="159" x2="342" y2="130" stroke="var(--c-accent-light)" stroke-width="2.5" opacity="0.72" />
+    <line x1="200" y1="159" x2="342" y2="173" stroke="var(--c-accent-light)" stroke-width="2.5" opacity="0.72" />
+    <line x1="354" y1="130" x2="696" y2="62" stroke="var(--c-accent-light)" stroke-width="2.3" opacity="0.55" />
+    <line x1="354" y1="130" x2="696" y2="256" stroke="var(--c-accent-light)" stroke-width="2.3" opacity="0.55" />
+    <line x1="354" y1="173" x2="696" y2="62" stroke="var(--c-accent-light)" stroke-width="2.3" opacity="0.55" />
+    <line x1="354" y1="173" x2="696" y2="256" stroke="var(--c-accent-light)" stroke-width="2.3" opacity="0.55" />
+    <rect x="696" y="32" width="18" height="244" rx="5" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="2" />
+    <g v-if="showPattern">
+      <rect v-for="bar in bars" :key="bar.k" x="714" :y="bar.y" width="72" height="6.5" rx="3.2" fill="var(--c-accent-light)" :opacity="bar.opacity" />
     </g>
-    <text x="167" y="212" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">单缝</text>
-    <text x="243" y="212" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">双缝</text>
-    <text x="612" y="212" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">屏</text>
+    <text x="245" y="304" font-size="28" fill="var(--c-text-dim)" text-anchor="middle">单缝</text>
+    <text x="348" y="304" font-size="28" fill="var(--c-text-dim)" text-anchor="middle">双缝</text>
+    <text x="746" y="304" font-size="28" fill="var(--c-text-dim)" text-anchor="middle">屏</text>
   </svg>
 </template>
 
 <script setup lang="ts">
 interface Bar {
-  i: number;
-  color: string;
+  k: number;
+  y: number;
   opacity: number;
 }
 
-const bars: Bar[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
-  const d = Math.abs(i - 4.5);
-  return {
-    i,
-    color: d < 1 ? "var(--c-accent-light)" : "var(--c-accent)",
-    opacity: 0.2 + 0.7 * Math.max(0, 1 - d / 5),
-  };
+defineProps<{ showPattern?: boolean }>();
+
+const bars: Bar[] = Array.from({ length: 13 }, (_, index) => {
+  const k = index - 6;
+  return { k, y: 154 - k * 18 - 3, opacity: 0.98 - 0.1 * Math.abs(k) };
 });
 </script>

@@ -1,117 +1,114 @@
 <script setup lang="ts">
-// 第 16 页：打点计时器纸带上的五个计数点（碰前点距均匀、碰撞段突变、碰后均匀）
-// step：1 = 标出碰前可用段 B→C，2 = 标出碰后可用段 D→E，3 = 标出不能用的碰撞段 C→D
+// 第 11 页：教材图 1.4-6 的纸带数据；step 1 = 选 BC，2 = CD 碰撞段，3 = 选 DE
 const { step = 0 } = defineProps<{ step?: number }>();
+const pxPerCm = 13;
+const x = [
+  60,
+  60 + 11 * pxPerCm,
+  60 + (11 + 17.12) * pxPerCm,
+  60 + (11 + 17.12 + 13.75) * pxPerCm,
+  60 + (11 + 17.12 + 13.75 + 11.4) * pxPerCm,
+];
+const d = ["11.00 cm", "17.12 cm", "13.75 cm", "11.40 cm"];
+const centers = x.slice(0, 4).map((v, i) => (v + x[i + 1]) / 2);
 </script>
 
 <template>
-  <svg viewBox="0 0 900 200" class="ts-svg" role="img" aria-label="打点计时器纸带">
+  <svg viewBox="0 0 900 218" role="img" aria-label="打点计时器纸带及各计数点之间的距离">
     <rect
-      x="56"
-      y="74"
-      width="788"
-      height="46"
-      rx="6"
+      x="36"
+      y="66"
+      width="830"
+      height="50"
+      rx="7"
       fill="var(--c-surface)"
       stroke="var(--c-border)"
       stroke-width="1.4"
     />
     <g fill="var(--c-text)">
-      <circle cx="110" cy="97" r="4.6" />
-      <circle cx="270" cy="97" r="4.6" />
-      <circle cx="430" cy="97" r="4.6" />
-      <circle cx="564" cy="97" r="4.6" />
-      <circle cx="671" cy="97" r="4.6" />
+      <circle v-for="(v, i) in x" :key="i" :cx="v" cy="91" r="5" />
     </g>
     <g
-      font-size="14"
+      font-size="25"
       font-family="KaTeX_Math"
       font-style="italic"
       fill="var(--c-text-dim)"
       text-anchor="middle"
     >
-      <text x="110" y="62">A</text>
-      <text x="270" y="62">B</text>
-      <text x="430" y="62">C</text>
-      <text x="564" y="62">D</text>
-      <text x="671" y="62">E</text>
+      <text v-for="(l, i) in ['A', 'B', 'C', 'D', 'E']" :key="i" :x="x[i]" y="52">{{ l }}</text>
     </g>
-    <g stroke="var(--c-text-mute)" stroke-width="1.1">
-      <path d="M 110 122 V 132 M 270 122 V 132 M 430 122 V 132 M 564 122 V 132 M 671 122 V 132" />
-      <path d="M 110 128 H 270 M 270 128 H 430 M 430 128 H 564 M 564 128 H 671" />
+    <g stroke="var(--c-text-mute)" stroke-width="1.2">
+      <path v-for="(v, i) in x" :key="i" :d="`M ${v} 119 V 134`" />
+      <line v-for="(v, i) in x.slice(0, 4)" :key="i" :x1="v" y1="131" :x2="x[i + 1]" y2="131" />
     </g>
-    <g font-size="13" font-family="KaTeX_Main" fill="var(--c-text-dim)" text-anchor="middle">
-      <text x="190" y="150">5.00 cm</text>
-      <text x="350" y="150">5.00 cm</text>
-      <text x="497" y="150">4.2 cm</text>
-      <text x="617" y="150">3.35 cm</text>
+    <g font-size="25" font-family="KaTeX_Main" fill="var(--c-text-dim)" text-anchor="middle">
+      <text v-for="(l, i) in d" :key="i" :x="centers[i]" y="164">{{ l }}</text>
     </g>
-    <text
-      x="450"
-      y="184"
-      text-anchor="middle"
-      font-size="13"
-      font-family="KaTeX_Main"
-      fill="var(--c-text-dim)"
-    >
-      相邻计数点时间间隔 <tspan font-family="KaTeX_Math" font-style="italic">T</tspan> = 0.1 s（50
-      Hz，每 5 个间隔取一点）
-    </text>
     <g v-if="step >= 1">
       <rect
-        x="256"
-        y="64"
-        width="188"
-        height="52"
-        rx="9"
+        :x="x[1] - 2"
+        y="115"
+        :width="x[2] - x[1] + 4"
+        height="64"
+        rx="8"
+        fill="var(--c-accent-2)"
+        opacity="0.08"
+      />
+      <rect
+        :x="x[1] - 2"
+        y="115"
+        :width="x[2] - x[1] + 4"
+        height="64"
+        rx="8"
         fill="none"
         stroke="var(--c-accent-2)"
         stroke-width="1.8"
         stroke-dasharray="6 5"
       />
-      <text x="350" y="42" text-anchor="middle" font-size="14" fill="var(--c-accent-2)">
-        碰前可用：v = 0.50 m/s
+      <text :x="centers[1]" y="204" text-anchor="middle" font-size="21" fill="var(--c-accent-2)">
+        碰前：BC
       </text>
     </g>
     <g v-if="step >= 2">
       <rect
-        x="550"
-        y="64"
-        width="135"
-        height="52"
-        rx="9"
-        fill="none"
-        stroke="var(--c-accent)"
-        stroke-width="1.8"
-        stroke-dasharray="6 5"
-      />
-      <text x="671" y="42" text-anchor="middle" font-size="14" fill="var(--c-accent)">
-        碰后可用：v = 0.335 m/s
-      </text>
-    </g>
-    <g v-if="step >= 3">
-      <rect
-        x="442"
-        y="64"
-        width="110"
-        height="52"
-        rx="9"
+        :x="x[2] - 2"
+        y="115"
+        :width="x[3] - x[2] + 4"
+        height="64"
+        rx="8"
         fill="none"
         stroke="var(--c-danger)"
         stroke-width="1.8"
         stroke-dasharray="6 5"
       />
-      <text x="497" y="42" text-anchor="middle" font-size="14" fill="var(--c-danger)">
-        碰撞中，不能用
+      <text :x="centers[2]" y="204" text-anchor="middle" font-size="21" fill="var(--c-danger)">
+        碰撞中，不能选
+      </text>
+    </g>
+    <g v-if="step >= 3">
+      <rect
+        :x="x[3] - 2"
+        y="115"
+        :width="x[4] - x[3] + 4"
+        height="64"
+        rx="8"
+        fill="var(--c-accent)"
+        opacity="0.08"
+      />
+      <rect
+        :x="x[3] - 2"
+        y="115"
+        :width="x[4] - x[3] + 4"
+        height="64"
+        rx="8"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="1.8"
+        stroke-dasharray="6 5"
+      />
+      <text :x="centers[3]" y="204" text-anchor="middle" font-size="21" fill="var(--c-accent)">
+        碰后：DE
       </text>
     </g>
   </svg>
 </template>
-
-<style scoped>
-.ts-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-</style>

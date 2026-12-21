@@ -1,59 +1,58 @@
-<!-- 封面装饰：自然光经过偏振片，只留下沿透振方向振动的偏振光 -->
+<!-- 封面装饰：迎着光看横向平面，自然光各方向振动等强，经过偏振片后只留下沿透振方向的振动 -->
 <template>
-  <svg viewBox="0 0 320 190" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="28" cy="95" r="9" fill="#e2a846" opacity="0.85" />
-    <g stroke="#8b98b8" stroke-width="1.7" opacity="0.65" fill="none">
-      <g v-for="(item, index) in natural" :key="`n-${index}`">
-        <path :d="item.shaft" />
-        <path :d="item.headA" />
-        <path :d="item.headB" />
-      </g>
+  <svg viewBox="0 0 340 190" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="pz-cover-natural" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e2a846" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#e2a846" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="pz-cover-polar" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e2a846" stop-opacity="0.42" />
+        <stop offset="100%" stop-color="#e2a846" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle cx="68" cy="91" r="55" fill="url(#pz-cover-natural)" />
+    <g>
+      <template v-for="(item, index) in naturalArrows" :key="`n-${index}`">
+        <CourseArrow :from="item.from" :to="item.to" stroke="var(--c-neutral-300)" :stroke-width="1.8" opacity="0.72" />
+      </template>
     </g>
-    <rect x="128" y="34" width="13" height="122" rx="2" fill="#2dd4bf" fill-opacity="0.14" stroke="#2dd4bf" stroke-width="1.4" />
-    <g stroke="#2dd4bf" stroke-width="1.6" opacity="0.85">
-      <line x1="131" y1="46" x2="131" y2="144" />
-      <line x1="134.5" y1="46" x2="134.5" y2="144" />
-      <line x1="138" y1="46" x2="138" y2="144" />
+    <g transform="translate(175 91)">
+      <ellipse cx="0" cy="0" rx="45" ry="45" fill="var(--c-physics)" fill-opacity="0.10" stroke="var(--c-physics)" stroke-width="2.3" />
+      <line
+        v-for="x in filterLines"
+        :key="x"
+        :x1="x"
+        :y1="-halfChord(x)"
+        :x2="x"
+        :y2="halfChord(x)"
+        stroke="var(--c-physics)"
+        stroke-width="1.25"
+        opacity="0.5"
+      />
+      <CourseArrow :from="{ x: 0, y: 0 }" :to="{ x: 0, y: -34 }" stroke="var(--c-physics)" :stroke-width="2.8" />
+      <CourseArrow :from="{ x: 0, y: 0 }" :to="{ x: 0, y: 34 }" stroke="var(--c-physics)" :stroke-width="2.8" />
     </g>
-    <g stroke="#fbbf24" stroke-width="2" fill="none">
-      <g v-for="(item, index) in polarized" :key="`p-${index}`">
-        <path :d="item.shaft" />
-        <path :d="item.headA" />
-        <path :d="item.headB" />
-      </g>
-    </g>
-    <text x="134" y="176" text-anchor="middle" font-family="KaTeX_Main" font-size="12" fill="#2dd4bf">偏振片</text>
-    <text x="226" y="176" text-anchor="middle" font-family="KaTeX_Main" font-size="12" fill="#fbbf24">偏振光</text>
+    <circle cx="284" cy="91" r="46" fill="url(#pz-cover-polar)" />
+    <CourseArrow :from="{ x: 284, y: 91 }" :to="{ x: 284, y: 48 }" stroke="var(--c-accent)" :stroke-width="4" />
+    <CourseArrow :from="{ x: 284, y: 91 }" :to="{ x: 284, y: 134 }" stroke="var(--c-accent)" :stroke-width="4" />
+    <text x="68" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="var(--c-text-dim)">自然光</text>
+    <text x="175" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="var(--c-physics)">偏振片</text>
+    <text x="284" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="var(--c-accent)">偏振光</text>
   </svg>
 </template>
 
 <script setup lang="ts">
-interface Osc {
-  shaft: string;
-  headA: string;
-  headB: string;
-}
-
-const oscillate = ({ cx, cy, dx, dy, half }: { cx: number; cy: number; dx: number; dy: number; half: number }): Osc => {
-  const length = Math.hypot(dx, dy);
-  const ux = dx / length;
-  const uy = dy / length;
-  const x1 = cx - ux * half;
-  const y1 = cy - uy * half;
-  const x2 = cx + ux * half;
-  const y2 = cy + uy * half;
-  const nx = -uy;
-  const ny = ux;
-  const head = 5;
-  const headA = `M ${x1} ${y1} L ${x1 + ux * head + nx * head * 0.6} ${y1 + uy * head + ny * head * 0.6} M ${x1} ${y1} L ${x1 + ux * head - nx * head * 0.6} ${y1 + uy * head - ny * head * 0.6}`;
-  const headB = `M ${x2} ${y2} L ${x2 - ux * head + nx * head * 0.6} ${y2 - uy * head + ny * head * 0.6} M ${x2} ${y2} L ${x2 - ux * head - nx * head * 0.6} ${y2 - uy * head - ny * head * 0.6}`;
-  return { shaft: `M ${x1} ${y1} L ${x2} ${y2}`, headA, headB };
-};
-
-const natural: Osc[] = [0, 45, 90, 135].map((angle) => {
-  const rad = (angle * Math.PI) / 180;
-  return oscillate({ cx: 78, cy: 95, dx: Math.cos(rad), dy: Math.sin(rad), half: 20 });
+const naturalArrows = [0, 30, 60, 90, 120, 150].flatMap((degree) => {
+  const rad = (degree * Math.PI) / 180;
+  const ux = Math.cos(rad);
+  const uy = Math.sin(rad);
+  return [1, -1].map((sign) => ({
+    from: { x: 68 + sign * ux * 8, y: 91 + sign * uy * 8 },
+    to: { x: 68 + sign * ux * 43, y: 91 + sign * uy * 43 },
+  }));
 });
 
-const polarized: Osc[] = [180, 214, 248].map((cx) => oscillate({ cx, cy: 95, dx: 0, dy: 1, half: 30 }));
+const filterLines = [-32, -21, -10, 10, 21, 32];
+const halfChord = (x: number): number => Math.sqrt(45 ** 2 - x ** 2);
 </script>

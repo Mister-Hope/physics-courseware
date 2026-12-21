@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// 第 12 页：某次气垫导轨实验的数据记录表（计算列逐击显示，用 visibility 占位不顶跑版面）
-// 数据为教学示意：m1=0.200 kg、m2=0.300 kg、v1=0.400 m/s、v2=0、v1′=−0.082 m/s、v2′=0.320 m/s
+// 第 9 页：某次气垫导轨实验的数据表；step 1 显示碰前动量，step 2 显示碰后动量
 const { step = 0 } = defineProps<{ step?: number }>();
 </script>
 
@@ -18,35 +17,19 @@ const { step = 0 } = defineProps<{ step?: number }>();
     </thead>
     <tbody>
       <tr>
-        <td>碰前 A</td>
+        <td>A</td>
         <td>0.200</td>
         <td>0.400</td>
-        <td>—</td>
+        <td class="neg">-0.082</td>
         <td :class="{ 'is-hidden': step < 1 }">0.0800</td>
-        <td>—</td>
+        <td :class="{ 'is-hidden': step < 2 }">-0.0164</td>
       </tr>
       <tr>
-        <td>碰前 B</td>
+        <td>B</td>
         <td>0.300</td>
         <td>0</td>
-        <td>—</td>
-        <td :class="{ 'is-hidden': step < 1 }">0</td>
-        <td>—</td>
-      </tr>
-      <tr class="mdt-sum">
-        <td>碰后 A</td>
-        <td>0.200</td>
-        <td>—</td>
-        <td>−0.082</td>
-        <td>—</td>
-        <td :class="{ 'is-hidden': step < 2 }">−0.0164</td>
-      </tr>
-      <tr>
-        <td>碰后 B</td>
-        <td>0.300</td>
-        <td>—</td>
         <td>0.320</td>
-        <td>—</td>
+        <td :class="{ 'is-hidden': step < 1 }">0</td>
         <td :class="{ 'is-hidden': step < 2 }">0.0960</td>
       </tr>
       <tr class="mdt-sum">
@@ -65,19 +48,29 @@ const { step = 0 } = defineProps<{ step?: number }>();
 .mdt {
   width: 100%;
   margin-inline: auto;
+  font-size: 0.95rem;
 }
 
 .mdt th,
 .mdt td {
-  padding-block: 0.22rem;
+  padding: 0.22rem 0.55rem;
+  text-align: center;
+  white-space: nowrap;
 }
 
-.mdt td {
-  font-variant-numeric: tabular-nums;
+.mdt th:first-child,
+.mdt td:first-child {
+  text-align: left;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- 合计行要覆盖首列的对齐与正文色 */
 .mdt-sum td {
   color: var(--c-text);
+  font-weight: 700;
+}
+
+.neg {
+  color: var(--c-accent);
   font-weight: 700;
 }
 

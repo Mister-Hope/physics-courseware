@@ -545,3 +545,64 @@
   font-size: 0.92rem;
   line-height: 1.4;
 }
+
+/* ── 3.2 翻新页的少量版式补充 ── */
+.w32-tight {
+  min-width: 0;
+}
+
+.w32-ask-center {
+  width: 100%;
+  text-align: center;
+}
+
+.w32-key {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.w32-lead {
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.w32-hint {
+  width: 100%;
+}
+
+.w32-snapshot {
+  width: 100%;
+  min-width: 0;
+}
+
+/* v、λ、T 各由谁决定：点击后出现的三条结论 */
+.w32-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.w32-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  min-width: 0;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--c-border, var(--c-line));
+  border-radius: 0.65rem;
+
+  background: var(--c-surface);
+
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.w32-rule-k {
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 0.88rem;
+}

@@ -36,7 +36,7 @@ const mediumStyle = (m: "A" | "B"): Record<string, string> => ({
       :y-axis="yAxis"
       :curves="curves"
       :ticks="{ x: [2, 4, 6, 8], y: [-1, 1] }"
-      :view="{ width: 900, height: 260 }"
+      :view="{ width: 900, height: 220 }"
       :font-scale="1.05"
     >
       <template #overlay="{ x, y, px2user }">
@@ -79,28 +79,24 @@ const mediumStyle = (m: "A" | "B"): Record<string, string> => ({
           accent="gold"
         />
       </div>
-      <div class="wr-readouts">
-        <div class="wr-readout">
-          <span class="wr-k">波速 <Latex tex="v" /></span
-          ><span class="wr-v">{{ v.toFixed(1) }} <Latex tex="\text{m/s}" /></span>
-        </div>
-        <div class="wr-readout">
-          <span class="wr-k">频率 <Latex tex="f" /></span
-          ><span class="wr-v">{{ f.toFixed(1) }} <Latex tex="\text{Hz}" /></span>
-        </div>
-        <div class="wr-readout">
-          <span class="wr-k">波长 <Latex tex="\lambda" /></span
-          ><span class="wr-v">{{ lambda.toFixed(2) }} <Latex tex="\text{m}" /></span>
-        </div>
-        <div class="wr-readout">
-          <span class="wr-k">周期 <Latex tex="T" /></span
-          ><span class="wr-v">{{ period.toFixed(2) }} <Latex tex="\text{s}" /></span>
-        </div>
-      </div>
     </div>
-    <div class="tip-hint">
-      同一介质中波速 <Latex tex="v" /> 不变；频率 <Latex tex="f" /> 由波源决定，波长
-      <Latex tex="\lambda = v/f" /> 随频率改变。
+    <div class="wr-readouts">
+      <div class="wr-readout">
+        <span class="wr-k">波速 <Latex tex="v" /></span
+        ><span class="wr-v">{{ v.toFixed(1) }} <Latex tex="\text{m/s}" /></span>
+      </div>
+      <div class="wr-readout">
+        <span class="wr-k">频率 <Latex tex="f" /></span
+        ><span class="wr-v">{{ f.toFixed(1) }} <Latex tex="\text{Hz}" /></span>
+      </div>
+      <div class="wr-readout">
+        <span class="wr-k">波长 <Latex tex="\lambda" /></span
+        ><span class="wr-v">{{ lambda.toFixed(2) }} <Latex tex="\text{m}" /></span>
+      </div>
+      <div class="wr-readout">
+        <span class="wr-k">周期 <Latex tex="T" /></span
+        ><span class="wr-v">{{ period.toFixed(2) }} <Latex tex="\text{s}" /></span>
+      </div>
     </div>
   </div>
 </template>

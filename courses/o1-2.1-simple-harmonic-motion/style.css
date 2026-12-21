@@ -1,34 +1,94 @@
-/* ═══════════════════════════════════════════════
-   简谐运动 — 课程特有样式
-   通用设计系统已提取到 workspace/shared/styles/common.css，
-   由共享 addon（../workspace/shared）自动注入，此处仅放本课特有样式
-   ═══════════════════════════════════════════════ */
+/* 2.1 简谐运动：只写本课独有的版式，通用原子（page-grow / stack-tight / half-grid / tip-hint 等）来自共享 addon */
 
-/* 图例：虚线色块（机械能等守恒量） */
-.legend-swatch.dash {
-  background: repeating-linear-gradient(90deg, var(--c-text-dim) 0 7px, transparent 7px 12px);
+/* 自定义分步出现：始终占位（visibility），点击只显示、不顶跑已有内容 */
+.shm-reveal {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
-/* 曲线图例（与 4.1 课件同款原子） */
-.curve-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.1rem;
-
-  color: var(--c-text-dim);
-
-  font-size: 0.9rem;
+.shm-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 
-.legend-item {
-  display: inline-flex;
-  gap: 0.45rem;
+/* 左图右文的两栏：图占满左栏，右栏放问题与分步结论 */
+.shm-wide-left {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: 1.75rem;
   align-items: center;
 }
 
-.legend-swatch {
-  display: inline-block;
-  width: 1.5rem;
-  height: 3px;
-  border-radius: 2px;
+.shm-wide-left > * {
+  min-width: 0;
+}
+
+/* 题目的答案行：左侧一道强调线，正文大小，避免答案与问题抢字号 */
+.shm-ans {
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--c-accent);
+
+  color: var(--c-text);
+
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* 检验正弦曲线用的数据表 */
+.shm-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.shm-table th,
+.shm-table td {
+  padding: 0.18rem 0.4rem;
+  border-bottom: 1px solid var(--c-border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.shm-table th {
+  color: var(--c-text-dim);
+  font-weight: 600;
+}
+
+.shm-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 先亮出名称，再给定义 */
+.shm-answer-name {
+  color: var(--c-accent);
+
+  font-weight: 800;
+  font-size: 2.3rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+/* 课堂小结：四张无边框小卡，靠左侧强调线分组 */
+.shm-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.8rem;
+}
+
+.shm-summary-item {
+  padding-left: 0.95rem;
+  border-left: 3px solid var(--c-accent);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.shm-summary-item .mini-title {
+  margin-bottom: 0.15rem;
+  color: var(--c-accent-light);
+  font-size: 1.15rem;
 }

@@ -1,5 +1,206 @@
-/* ═══════════════════════════════════════════════
-   动量守恒定律 — 课程特有样式
-   通用设计系统已提取到 workspace/shared/styles/common.css，
-   由共享 addon（../workspace/shared）自动注入，此处仅放本课特有样式
-   ═══════════════════════════════════════════════ */
+/* 1.3 动量守恒定律：只写本课专用版式，通用原子沿用 workspace/shared/styles。 */
+
+.o13-derive-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.o13-derive-grid > * {
+  min-width: 0;
+}
+
+.o13-eq-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 0.4rem 0;
+}
+
+.o13-eq-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.o13-eq-tag {
+  display: inline-block;
+
+  padding: 0.08rem 0.55rem;
+  border-radius: 0.6rem;
+
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+
+  font-weight: 800;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.o13-eq {
+  font-size: 1.14rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.o13-eq .katex {
+  font-size: 1.06em;
+}
+
+.o13-chain {
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.o13-chain > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.o13-result {
+  padding: 0.45rem 0.75rem;
+  border-left: 3px solid var(--c-accent);
+  border-radius: 0.5rem;
+
+  background: var(--c-accent-soft);
+
+  font-weight: 700;
+  font-size: 1.06rem;
+}
+
+.o13-result .katex {
+  font-size: 1.06em;
+}
+
+.o13-sys-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.o13-sys-grid > * {
+  min-width: 0;
+}
+
+.o13-sys-fig {
+  min-width: 0;
+}
+
+.o13-sys-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.o13-sys-defs {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.o13-def {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.o13-def-term {
+  margin-right: 0.2rem;
+  color: var(--c-accent);
+  font-weight: 800;
+}
+
+.o13-law {
+  --def-pad-y: 0.72rem;
+  --def-pad-x: 1rem;
+
+  margin-top: 0.55rem;
+}
+
+.o13-law .def-body {
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.o13-law-eq {
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+}
+
+.o13-cond-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.65rem 0.9rem;
+}
+
+.o13-cond {
+  padding: 0.55rem 0.85rem 0.6rem 0.9rem;
+  border-left: 3px solid var(--c-accent);
+  border-radius: 0.5rem 0.9rem 0.9rem 0.5rem;
+  background: rgb(255 255 255 / 6%);
+}
+
+.o13-cond:nth-child(even) {
+  border-left-color: var(--c-accent-2);
+}
+
+.o13-cond-title {
+  margin-bottom: 0.15rem;
+
+  color: var(--c-accent);
+
+  font-weight: 800;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.o13-cond:nth-child(even) .o13-cond-title {
+  color: var(--c-accent-2);
+}
+
+.o13-cond-body {
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.o13-wedge-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.o13-wedge-grid > * {
+  min-width: 0;
+}
+
+.o13-wedge-fig {
+  min-width: 0;
+}
+
+.o13-wedge-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.o13-wedge-text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.o13-wedge-text > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.o13-solve {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.o13-solve .katex {
+  font-size: 0.97em;
+}

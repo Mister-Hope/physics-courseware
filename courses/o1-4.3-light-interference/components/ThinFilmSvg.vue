@@ -1,21 +1,23 @@
-<!-- 第 13 页：薄膜干涉——液膜前、后两个表面的反射光叠加 -->
+<!-- 4.3 第 9 页：薄膜干涉光路——同一束光在前、后表面反射成两束相干光 -->
 <template>
-  <svg viewBox="0 0 620 250" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="150" y="146" width="360" height="34" rx="3" fill="var(--c-physics)" opacity="0.18" />
-    <line x1="150" y1="146" x2="510" y2="146" stroke="var(--c-physics)" stroke-width="2.4" />
-    <line x1="150" y1="180" x2="510" y2="180" stroke="var(--c-physics)" stroke-width="2.4" />
-    <text x="516" y="168" font-size="13" fill="var(--c-physics)">液膜</text>
-    <line x1="352" y1="46" x2="300" y2="144" stroke="var(--c-accent)" stroke-width="2" />
-    <text x="360" y="40" font-size="12" fill="var(--c-text-dim)">入射光</text>
-    <line x1="300" y1="144" x2="248" y2="50" stroke="var(--c-accent)" stroke-width="2.2" opacity="0.9" />
-    <line x1="300" y1="144" x2="326" y2="180" stroke="var(--c-accent)" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.55" />
-    <line x1="326" y1="180" x2="274" y2="50" stroke="var(--c-accent)" stroke-width="2.2" opacity="0.7" />
-    <text x="196" y="86" font-size="12" fill="var(--c-accent)">① 前表面反射</text>
-    <text x="286" y="70" font-size="12" fill="var(--c-accent)" opacity="0.8">② 后表面反射</text>
-    <line x1="140" y1="146" x2="140" y2="180" stroke="var(--c-text)" stroke-width="1.2" />
-    <line x1="136" y1="146" x2="144" y2="146" stroke="var(--c-text)" stroke-width="1.2" />
-    <line x1="136" y1="180" x2="144" y2="180" stroke="var(--c-text)" stroke-width="1.2" />
-    <text x="128" y="168" font-size="14" fill="var(--c-text)" text-anchor="end" font-family="KaTeX_Math" font-style="italic">d</text>
-    <text x="150" y="222" font-size="12" fill="var(--c-text-dim)">厚度不同的位置，两束反射光的路程差不同</text>
+  <svg viewBox="0 0 760 312" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="70" y="200" width="630" height="54" rx="4" fill="var(--c-physics)" opacity="0.16" />
+    <line x1="70" y1="200" x2="700" y2="200" stroke="var(--c-physics-light)" stroke-width="3.2" />
+    <line x1="70" y1="254" x2="700" y2="254" stroke="var(--c-physics)" stroke-width="3.2" opacity="0.85" />
+    <text x="658" y="236" font-size="34" fill="var(--c-text)" text-anchor="middle">薄膜</text>
+    <CourseArrow :from="{ x: 325, y: 48 }" :to="{ x: 370, y: 200 }" stroke="var(--c-text-dim)" :stroke-width="3.4" />
+    <CourseArrow :from="{ x: 370, y: 200 }" :to="{ x: 415, y: 48 }" stroke="var(--c-accent-light)" :stroke-width="3.4" />
+    <CourseArrow :from="{ x: 370, y: 200 }" :to="{ x: 384, y: 254 }" stroke="var(--c-accent)" :stroke-width="3.2" />
+    <CourseArrow :from="{ x: 384, y: 254 }" :to="{ x: 398, y: 200 }" stroke="var(--c-accent)" :stroke-width="3.2" />
+    <CourseArrow :from="{ x: 398, y: 200 }" :to="{ x: 443, y: 48 }" stroke="var(--c-accent-light)" :stroke-width="3.4" />
+    <text x="304" y="42" font-size="34" fill="var(--c-text-dim)" text-anchor="middle">入射光</text>
+    <text x="462" y="95" font-size="34" fill="var(--c-text)" font-weight="600">① 前表面反射</text>
+    <text x="498" y="157" font-size="34" fill="var(--c-text)" font-weight="600">② 后表面反射</text>
+    <g stroke="var(--c-text)" stroke-width="2" opacity="0.85">
+      <line x1="52" y1="200" x2="52" y2="254" />
+      <line x1="43" y1="200" x2="61" y2="200" />
+      <line x1="43" y1="254" x2="61" y2="254" />
+    </g>
+    <text x="38" y="237" font-size="34" fill="var(--c-text)" text-anchor="end" font-family="KaTeX_Math" font-style="italic">d</text>
   </svg>
 </template>

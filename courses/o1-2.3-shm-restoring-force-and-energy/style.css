@@ -1,50 +1,6 @@
-/* ═══════════════════════════════════════════════
-   简谐运动的回复力和能量 — 课程特有样式
-   通用设计系统已提取到 workspace/shared/styles/common.css，
-   由共享 addon（../workspace/shared）自动注入，此处仅放本课特有样式
-   ═══════════════════════════════════════════════ */
+/* 2.3 简谐运动的回复力和能量：只写本课独有的版式，通用原子（page-grow / tip-hint / ask 等）来自共享 addon */
 
-.em-intro {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  justify-content: center;
-}
-
-.em-intro-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.em-intro-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: center;
-
-  padding: 1.1rem 1rem;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg);
-
-  background: var(--c-surface);
-}
-
-.em-intro-icon {
-  color: var(--c-accent);
-}
-
-.em-intro-label {
-  color: var(--c-text-dim);
-  font-size: 1.05rem;
-}
-
-.em-intro-ask {
-  margin: 0.4rem 0 0.2rem;
-  text-align: center;
-}
-
+/* 结论气泡的常驻占位：点击出现时不顶跑已有元素 */
 .em-reserve {
   display: flex;
   align-items: center;
@@ -52,6 +8,7 @@
   min-height: 3.6rem;
 }
 
+/* 第 2 页：回复力的定义 */
 .em-definition {
   display: flex;
   flex-direction: column;
@@ -59,17 +16,11 @@
   height: 100%;
 }
 
-.em-def-slot {
-  min-height: 6.2rem;
-}
-
 .em-def-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 1.2rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: center;
-
-  min-height: 330px;
 }
 
 .em-def-copy,
@@ -77,10 +28,17 @@
   min-width: 0;
 }
 
-.em-def-figure .em-spring-svg {
-  width: 100%;
+.em-def-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
+.em-def-slot {
+  min-height: 5.6rem;
+}
+
+/* 第 3 页：P、Q 两点的回复力 */
 .em-force-page {
   display: flex;
   flex-direction: column;
@@ -95,18 +53,11 @@
 
 .em-osc-cell {
   min-width: 0;
-  padding: 0.5rem 0.7rem 0.3rem;
+  padding: 0.4rem 0.7rem 0.2rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
 
   background: var(--c-surface);
-}
-
-.em-osc-cap {
-  padding: 0.1rem 0 0.2rem;
-  color: var(--c-text-dim);
-  font-size: 0.85rem;
-  text-align: center;
 }
 
 .em-force-result {
@@ -117,19 +68,19 @@
 
 .em-formula {
   flex: 0 0 auto;
-  padding: 0.1rem 0.8rem 0.1rem 0;
+  padding-right: 0.8rem;
 }
 
 .em-force-hint {
   flex: 1;
-  justify-content: flex-start;
   min-width: 0;
 }
 
+/* 第 4 页：由 F=-kx 到 a=-ω²x 的推导 */
 .em-derive-page {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.7rem;
   justify-content: center;
 
   height: 100%;
@@ -137,7 +88,7 @@
 
 .em-derive {
   display: flex;
-  gap: 0.7rem;
+  gap: 0.8rem;
   align-items: stretch;
 }
 
@@ -148,7 +99,7 @@
   justify-content: center;
 
   min-width: 0;
-  padding: 0.45rem 0.8rem;
+  padding: 0.6rem 0.9rem;
   border-top: 3px solid var(--c-accent-2);
   border-radius: 0.6rem;
 
@@ -162,51 +113,23 @@
 }
 
 .em-derive-label {
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.2rem;
   color: var(--c-text-mute);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
 }
 
-.em-lab-page {
+.em-derive-step .katex-display {
+  margin: 0.15rem 0;
+}
+
+/* 第 5、6、7、8 页：状态表、能量表、定量式、能量条 */
+.em-state-page,
+.em-energy-page,
+.em-energy-eq-page,
+.em-energy-lab-page {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  justify-content: center;
-
-  height: 100%;
-}
-
-.em-state-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  justify-content: center;
-
-  height: 100%;
-}
-
-.em-xt-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  justify-content: center;
-
-  height: 100%;
-}
-
-.em-energy-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  justify-content: center;
-
-  height: 100%;
-}
-
-.em-energy-eq-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
   justify-content: center;
 
   height: 100%;
@@ -220,7 +143,7 @@
 
 .em-eq-card {
   min-width: 0;
-  padding: 0.6rem 0.8rem;
+  padding: 0.7rem 0.8rem;
   border-top: 3px solid var(--c-accent-2);
   border-radius: 0.7rem;
 
@@ -234,9 +157,9 @@
 }
 
 .em-eq-label {
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
   color: var(--c-text-dim);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 }
 
 .em-eq-derive {
@@ -249,23 +172,12 @@
 }
 
 .em-eq-derive span {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 
-.em-energy-lab-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  justify-content: center;
-
-  height: 100%;
-}
-
-.em-derive-step .katex-display {
-  margin: 0.1rem 0;
-}
-
-.em-incline-page {
+/* 第 9、10 页：例题（题干与解析在左、图在右） */
+.em-incline-page,
+.em-ab-page {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: 1.2rem;
@@ -275,7 +187,7 @@
 .em-incline-left {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.8rem;
   min-width: 0;
 }
 
@@ -292,7 +204,7 @@
 .em-proof {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .em-proof-step {
@@ -327,18 +239,7 @@
   font-size: 1em;
 }
 
-.em-incline-figure {
-  width: 100%;
-  min-width: 0;
-}
-
-.em-ab-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 1.2rem;
-  align-items: center;
-}
-
+.em-incline-figure,
 .em-ab-figure {
   width: 100%;
   min-width: 0;
@@ -348,6 +249,69 @@
   white-space: nowrap;
 }
 
+/* 第 11 页：浮筷与圆弧的定性判断 */
+.em-qual-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.em-qual-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem;
+
+  min-height: 0;
+}
+
+.em-qual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.em-qual-col + .em-qual-col {
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--c-border);
+}
+
+.em-qual-head {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+
+  color: var(--c-text);
+
+  font-size: 1.02rem;
+}
+
+.em-qual-no {
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+.em-qual-figure {
+  width: 100%;
+}
+
+.em-qual-figure svg {
+  max-height: 205px;
+}
+
+.em-qual-analysis {
+  min-height: 8.6rem;
+  color: var(--c-text-dim);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.em-qual-analysis > div + div {
+  margin-top: 0.3rem;
+}
+
+/* 第 12 页：能量计算例题 */
 .em-example-page {
   display: flex;
   flex-direction: column;
@@ -409,204 +373,29 @@
   font-weight: 600;
 }
 
-.em-qual-page {
+/* 第 13 页：课堂小结（四条线索合为四块） */
+.em-summary-page {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-}
-
-.em-qual-grid {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.2rem;
-
-  min-height: 0;
-}
-
-.em-qual-col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-.em-qual-col + .em-qual-col {
-  padding-left: 1.2rem;
-  border-left: 1px solid var(--c-border);
-}
-
-.em-qual-head {
-  display: flex;
-  gap: 0.4rem;
-  align-items: baseline;
-
-  color: var(--c-text);
-
-  font-size: 1.02rem;
-}
-
-.em-qual-no {
-  color: var(--c-accent);
-  font-weight: 600;
-}
-
-.em-qual-figure {
-  width: 100%;
-}
-
-.em-qual-analysis {
-  min-height: 8.6rem;
-  color: var(--c-text-dim);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
-.em-qual-analysis > div + div {
-  margin-top: 0.25rem;
-}
-
-.em-dir-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.em-dir-wrap {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  min-height: 0;
-}
-
-.em-dir-hint {
-  display: flex;
-  align-items: center;
-  min-height: 3.2rem;
-}
-
-.em-amp-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.em-amp-list {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.7rem;
   justify-content: center;
-
-  min-height: 0;
+  height: 100%;
 }
 
-.em-amp-row {
+.em-summary-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1.5fr 0.25fr 0.8fr;
-  gap: 0.6rem;
-  align-items: center;
-
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--c-border);
-  border-radius: 0.7rem;
-
-  background: color-mix(in srgb, var(--c-surface) 62%, transparent);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem 1.4rem;
 }
 
-.em-amp-label {
-  color: var(--c-text);
-  font-size: 1.05rem;
-}
-
-.em-amp-formula {
-  font-size: 1.15rem;
-}
-
-.em-amp-arrow {
-  color: var(--c-text-dim);
-  font-size: 1.4rem;
-  text-align: center;
-}
-
-.em-amp-value {
-  color: var(--c-accent);
-  font-weight: 600;
-  font-size: 1.3rem;
-  text-align: center;
-}
-
-.em-amp-hint {
-  display: flex;
-  align-items: center;
-  min-height: 3.2rem;
-}
-
-.em-structure-page {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
-
-.em-structure-banner {
-  align-self: center;
-
-  padding: 0.2rem 1.6rem;
-  border: 1px solid var(--c-border-glow);
-  border-radius: 999px;
-
-  background: color-mix(in srgb, var(--c-accent) 8%, transparent);
-  color: var(--c-accent);
-
-  font-weight: 600;
-  font-size: 1.3rem;
-  letter-spacing: 0.08em;
-}
-
-.em-structure-grid {
-  display: grid;
-  flex: 1;
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0.7rem;
-
-  min-height: 0;
-}
-
-.em-structure-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  justify-content: center;
-
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--c-border);
-  border-radius: 0.8rem;
-
-  background: color-mix(in srgb, var(--c-surface) 62%, transparent);
-}
-
-.em-structure-head {
-  color: var(--c-text-dim);
+.em-summary-item {
+  padding-left: 0.95rem;
+  border-left: 3px solid var(--c-accent);
   font-size: 1rem;
-}
-
-.em-structure-formula {
-  font-size: 1.3rem;
-}
-
-.em-structure-note {
-  color: var(--c-text-dim);
-  font-size: 0.82rem;
   line-height: 1.55;
 }
 
-.em-summary .step-item {
-  align-items: flex-start;
-}
-
-.em-summary-text {
-  color: var(--c-text);
-  font-size: 1rem;
-  line-height: 1.6;
+.em-summary-item .mini-title {
+  margin-bottom: 0.15rem;
+  color: var(--c-accent-light);
+  font-size: 1.15rem;
 }

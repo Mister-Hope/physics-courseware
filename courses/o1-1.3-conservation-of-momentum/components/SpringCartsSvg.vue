@@ -1,45 +1,36 @@
-<!--
-  静止的两辆小车，中间夹着压缩的轻弹簧（教材图 1.3-2，第 8 页）。
-  expanded：细线烧断后两车向两侧分开，画出各自的速度方向。
--->
-<script setup lang="ts">
-const { expanded = false } = defineProps<{
-  /** 细线是否已烧断（两车分开） */
-  expanded?: boolean;
-}>();
-</script>
-
+<!-- 第 7 页：静止的两车夹着压缩弹簧；烧断细线后两车反向弹开。左右两幅为同一时刻的对照。 -->
 <template>
-  <svg viewBox="0 0 460 180" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <SurfaceHatch :from="{ x: 20, y: 152 }" :to="{ x: 440, y: 152 }" side="below" :thickness="12" :gap="22" :line-width="2" />
-    <!-- 两辆小车 -->
-    <rect x="70" y="102" width="112" height="50" rx="8" fill="rgba(226, 168, 70, 0.14)" stroke="var(--c-accent)" stroke-width="2" />
-    <text x="126" y="134" text-anchor="middle" fill="var(--c-accent)" font-family="KaTeX_Main" font-size="19">甲</text>
-    <rect x="278" y="102" width="112" height="50" rx="8" fill="rgba(96, 165, 250, 0.14)" stroke="var(--c-velocity)" stroke-width="2" />
-    <text x="334" y="134" text-anchor="middle" fill="var(--c-velocity)" font-family="KaTeX_Main" font-size="19">乙</text>
-    <!-- 中间被压缩的轻弹簧 -->
-    <polyline
-      points="182,127 192,112 204,142 216,112 228,142 240,112 250,127 278,127"
+  <svg viewBox="0 0 920 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烧断细线前两车夹着压缩弹簧，烧断细线后两车向相反方向运动">
+    <text x="20" y="32" fill="var(--c-text-dim)" font-family="sans-serif" font-size="26">烧断细线前</text>
+    <SurfaceHatch :from="{ x: 10, y: 190 }" :to="{ x: 365, y: 190 }" side="below" />
+    <rect x="20" y="114" width="130" height="74" rx="14" fill="var(--c-accent-2-soft)" stroke="var(--c-accent-2)" stroke-width="2.4" />
+    <rect x="230" y="114" width="130" height="74" rx="14" fill="var(--c-accent-soft)" stroke="var(--c-accent)" stroke-width="2.4" />
+    <path
+      d="M 150 151 L 160 136 L 170 168 L 180 136 L 190 168 L 200 136 L 210 168 L 220 136 L 230 151"
       fill="none"
       stroke="var(--c-text-dim)"
-      stroke-width="2.2"
+      stroke-width="3"
       stroke-linejoin="round"
     />
-    <!-- 细线 -->
-    <g v-if="!expanded">
-      <line x1="182" y1="94" x2="278" y2="94" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="5 4" />
-      <text x="230" y="86" text-anchor="middle" fill="var(--c-text-dim)" font-family="KaTeX_Main" font-size="14">细线</text>
-    </g>
-    <!-- 烧断后：两车向两侧分开 -->
-    <g v-else>
-      <CourseArrow :from="{ x: 74, y: 74 }" :to="{ x: 22, y: 74 }" stroke="var(--c-accent)" stroke-width="2.4" />
-      <CourseArrow :from="{ x: 386, y: 74 }" :to="{ x: 438, y: 74 }" stroke="var(--c-velocity)" stroke-width="2.4" />
-      <text x="44" y="64" text-anchor="middle" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="17">
-        v<tspan dy="4" font-size="11">甲</tspan>
-      </text>
-      <text x="416" y="64" text-anchor="middle" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="17">
-        v<tspan dy="4" font-size="11">乙</tspan>
-      </text>
-    </g>
+    <text x="85" y="167" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="34" text-anchor="middle">B</text>
+    <text x="295" y="167" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="34" text-anchor="middle">A</text>
+
+    <text x="374" y="153" fill="var(--c-text-dim)" font-family="sans-serif" font-size="26">烧断细线</text>
+
+    <text x="500" y="32" fill="var(--c-text-dim)" font-family="sans-serif" font-size="26">烧断细线后</text>
+    <SurfaceHatch :from="{ x: 400, y: 190 }" :to="{ x: 910, y: 190 }" side="below" />
+    <rect x="500" y="114" width="130" height="74" rx="14" fill="var(--c-accent-2-soft)" stroke="var(--c-accent-2)" stroke-width="2.4" />
+    <rect x="720" y="114" width="130" height="74" rx="14" fill="var(--c-accent-soft)" stroke="var(--c-accent)" stroke-width="2.4" />
+    <text x="565" y="167" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="34" text-anchor="middle">B</text>
+    <text x="785" y="167" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="34" text-anchor="middle">A</text>
+
+    <CourseArrow :from="{ x: 490, y: 66 }" :to="{ x: 398, y: 66 }" stroke="var(--c-velocity)" :stroke-width="3.4" />
+    <text x="444" y="46" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="32" text-anchor="middle">
+      v<tspan dy="6" font-size="23">B</tspan>
+    </text>
+    <CourseArrow :from="{ x: 860, y: 66 }" :to="{ x: 914, y: 66 }" stroke="var(--c-velocity)" :stroke-width="3.4" />
+    <text x="884" y="46" fill="var(--c-velocity)" font-family="KaTeX_Math" font-style="italic" font-size="32" text-anchor="middle">
+      v<tspan dy="6" font-size="23">A</tspan>
+    </text>
   </svg>
 </template>

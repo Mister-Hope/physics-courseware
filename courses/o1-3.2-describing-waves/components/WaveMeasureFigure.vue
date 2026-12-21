@@ -1,35 +1,78 @@
 <script setup lang="ts">
-/** 3.2 波的描述 · 波长与周期：同一列正弦波，用括号标出「相邻两个同相点」的间距 */
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+
+/**
+ * 3.2 波的描述 · 波长 / 周期两页动画： kind="lambda"：绳波 y=sin π(x − t) 向右传播，x=0.5 m 与 2.5 m 处两质点始终同高、同向；
+ * kind="period"：固定质点 P 的 y-t 振动图像，亮点沿正弦曲线移动，相邻两峰间隔为一个周期 T。 坐标范围、刻度与旧版一致；t 以 4 s 为循环（λ=2 m，T=2 s，v=1
+ * m/s）。
+ */
 const { kind = "lambda" } = defineProps<{ kind?: "lambda" | "period" }>();
 
-const xAxis = kind === "lambda" ? { quantity: "x", unit: "m" } : { quantity: "t", unit: "s" };
-const yAxis = { quantity: "y", unit: "cm" };
-const curves = [
+const root = ref<HTMLElement | null>(null);
+const elapsed = ref(0);
+let raf = 0;
+let last = 0;
+
+const tick = (now: number): void => {
+  if (!last) last = now;
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (root.value && root.value.getClientRects().length > 0)
+    elapsed.value = (elapsed.value + dt) % 4;
+  raf = requestAnimationFrame(tick);
+};
+
+onMounted(() => {
+  raf = requestAnimationFrame(tick);
+});
+onBeforeUnmount(() => cancelAnimationFrame(raf));
+
+const xAxis = computed(() =>
+  kind === "lambda" ? { quantity: "x", unit: "m" } : { quantity: "t", unit: "s" },
+);
+const curves = computed(() => [
   {
-    formula: (u: number): number => Math.sin(Math.PI * u),
-    samples: 240,
+    formula: (u: number): number =>
+      kind === "lambda" ? Math.sin(Math.PI * (u - elapsed.value)) : Math.sin(Math.PI * u),
+    samples: 300,
     color: "var(--c-accent)",
     width: 3,
   },
-];
-const labels = [
-  { x: 0.5, y: 1, dot: 4, color: "var(--c-accent)" },
-  { x: 2.5, y: 1, dot: 4, color: "var(--c-accent)" },
-];
-const mark = kind === "lambda" ? "λ" : "T";
+]);
+const labels = computed(() => {
+  if (kind === "lambda") {
+    const y1 = Math.sin(Math.PI * (0.5 - elapsed.value));
+    const y2 = Math.sin(Math.PI * (2.5 - elapsed.value));
+    return [
+      { x: 0.5, y: y1, dot: 4.5, color: "var(--c-accent)" },
+      { x: 2.5, y: y2, dot: 4.5, color: "var(--c-accent)" },
+    ];
+  }
+  return [
+    { x: 0.5, y: 1, dot: 4, color: "var(--c-accent)" },
+    { x: 2.5, y: 1, dot: 4, color: "var(--c-accent)" },
+    {
+      x: elapsed.value,
+      y: Math.sin(Math.PI * elapsed.value),
+      dot: 5,
+      color: "var(--c-accent-2)",
+    },
+  ];
+});
+const mark = computed(() => (kind === "lambda" ? "λ" : "T"));
 </script>
 
 <template>
-  <div class="wm-figure">
+  <div ref="root" class="wm-figure">
     <CoordAxes
       :x-range="[0, 4.4]"
       :y-range="[-1.6, 1.35]"
       :x-axis="xAxis"
-      :y-axis="yAxis"
+      :y-axis="{ quantity: 'y', unit: 'cm' }"
       :curves="curves"
       :labels="labels"
       :ticks="{ x: [1, 2, 3, 4], y: [-1, 1] }"
-      :view="{ width: 640, height: 360 }"
+      :view="{ width: 640, height: 350 }"
       :font-scale="1.35"
     >
       <template #overlay="{ x, y, px2user }">

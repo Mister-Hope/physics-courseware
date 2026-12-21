@@ -1,10 +1,59 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
-/** 3.2 波的描述 · 判断质点振动方向：波沿 +x 传播，把波形微移后 P 到达 P′，P 向下运动 */
+/**
+ * 3.2 波的描述 · 第 9 页「微移法」： 点击 1：把同一列波沿传播方向平滑右移 λ/8（0.25 m，历时 0.8 s）， 原来在 P 的质点落到 P′——P 向下运动；点击 2：叠出 P
+ * 的速度方向箭头。
+ */
 const { step = 0 } = defineProps<{ step?: number }>();
 
-const curves = [
+const shift = ref(0);
+let raf = 0;
+let start = 0;
+let done = false;
+
+const ease = (u: number): number => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+
+const stop = (): void => {
+  if (raf) cancelAnimationFrame(raf);
+  raf = 0;
+};
+
+const play = (): void => {
+  stop();
+  done = false;
+  start = performance.now();
+  const tick = (now: number): void => {
+    const p = Math.min(1, (now - start) / 800);
+    shift.value = 0.25 * ease(p);
+    if (p < 1) {
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = 0;
+      done = true;
+    }
+  };
+  raf = requestAnimationFrame(tick);
+};
+
+onMounted(() => {
+  if (step >= 1) play();
+});
+watch(
+  () => step,
+  (s) => {
+    if (s >= 1) {
+      if (!done && raf === 0) play();
+    } else {
+      stop();
+      shift.value = 0;
+      done = false;
+    }
+  },
+);
+onBeforeUnmount(stop);
+
+const curves = computed(() => [
   {
     formula: (x: number): number => Math.sin(Math.PI * x),
     samples: 300,
@@ -12,16 +61,23 @@ const curves = [
     width: 3,
   },
   {
-    formula: (x: number): number => Math.sin(Math.PI * (x - 0.25)),
+    formula: (x: number): number => Math.sin(Math.PI * (x - shift.value)),
     samples: 300,
     color: "var(--c-accent-2)",
     width: 2.6,
     dashed: true,
     showAt: 1,
   },
-];
+]);
 const labels = computed(() => [
-  { x: 0.25, y: Math.SQRT1_2, tex: "P", anchor: "top-right", dot: 5, color: "var(--c-accent)" },
+  {
+    x: 0.25,
+    y: Math.SQRT1_2,
+    tex: "P",
+    anchor: "top-right",
+    dot: 5,
+    color: "var(--c-accent)",
+  },
   { x: 3.1, y: 1.32, text: "传播方向", anchor: "bottom", size: 14, color: "var(--c-text-dim)" },
   ...(step >= 1
     ? [{ x: 0.25, y: 0, tex: "P'", anchor: "bottom-right", dot: 5, color: "var(--c-accent-2)" }]
@@ -56,7 +112,7 @@ const labels = computed(() => [
       <CourseArrow
         v-if="step >= 2"
         :from="{ x: x(0.25), y: y(Math.SQRT1_2) }"
-        :to="{ x: x(0.25), y: y(0.26) }"
+        :to="{ x: x(0.25), y: y(0.18) }"
         stroke="var(--c-accent-2)"
         :stroke-width="2.2"
         :head-size="7"
