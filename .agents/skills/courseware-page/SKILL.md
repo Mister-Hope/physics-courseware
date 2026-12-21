@@ -46,7 +46,7 @@ E2E_COURSE=<slug> pnpm exec playwright test e2e/layout-overflow.spec.ts
 - **高一不引入微积分**：面积/累积结论走**微元法**（分小段 → 每段不变 → 求和 → 取极限），⛔ 屏幕上不出现 $\mathrm{d}x$、积分号。
 - **受力从几何中心出发**；速度/加速度画**旁侧**、略小一号不与力重叠；力只用 $F$ + 角标（⛔ 裸写 `N`/`f`/`T`）。
 - 例题推导顺序：**先看运动 → 该方向合力为零 → 得 $F_N=mg\cos\theta$ 这类关系 → 再对运动方向列 $F=ma$**。
-- 一切物理内容以 `resources/textbooks/` 教材为准；拿不准查教材，**禁止凭记忆编造**。
+- 一切物理内容以 `resources/textbooks-content/` 教材为准；拿不准查教材，**禁止凭记忆编造**。
 
 ## 汇报口径
 

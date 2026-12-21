@@ -9,7 +9,7 @@
 按分册分子目录（目录名即册名），每册内 `N-text.md`（正文）+ `N-question.md`（习题）：
 
 ```text
-resources/textbooks/
+resources/textbooks-content/
   必修第一册/          1-text.md ~ 4-question.md     教材第 1–4 章
   必修第二册/          5-text.md ~ 8-question.md     教材第 5–8 章
   必修第三册/          9-text.md ~ 13-question.md    教材第 9–13 章

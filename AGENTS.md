@@ -50,7 +50,7 @@ workspace/                 ← 工程代码
 courses.json                   ← **课件注册表正本**（按分册组织，公开课等专题课件单独成组；带 $schema，编辑器可自动补全）
   ↳ 写 chapters 的分组＝教材分册（首页按章分组）；不写 chapters 的分组＝专题（如公开课分类），首页直接平铺卡片
 courses.schema.json            ← 注册表的 JSON Schema（字段说明 / 必填 / 分册 slug 枚举）
-resources/textbooks/           ← 人教版教材 Markdown（必修 1–13 章齐全；选必待录入）
+resources/textbooks-content/   ← 人教版教材 Markdown（六册齐全）；resources/textbooks-pdf/ 为原始 PDF
   init-slidev-courseware/      ← 给"不懂代码的老教师"的独立课件生成工具（平行工具，不读本仓库资源）
 courses/<slug>/                ← 一课一目录、一节课（40 分钟）
   slides.md                    ← 主课件；headmatter 里 addons: [../workspace/shared]
@@ -77,7 +77,7 @@ e2e/                           ← 端到端检查（见笔记 e2e-checks）
 
 > **先问后答、教材先行**贯穿始终。顺序记牢：**思路 → 课件 → 改到教师点头 → 最后一次性写课件 README 页目 / 教案 / 逐字稿**。
 
-1. **教材先行**：读 `resources/textbooks/` 对应章节正文 + 习题，确认知识点顺序、公式写法、术语。**一切物理内容以教材为准，禁止凭记忆编造**；缺章节先补录。
+1. **教材先行**：读 `resources/textbooks-content/` 对应章节正文 + 习题，确认知识点顺序、公式写法、术语。**一切物理内容以教材为准，禁止凭记忆编造**；缺章节先补录。
 2. **整理思路**：把教师的语音转写稿整理成 `content/思路.md`（引入 → 环节 → 实验 → 总结，保留实物传看、类比等细节）。**整理后向教师复述确认**再动手。
 3. **设计课件结构**：按"先问后答"排页序（每页先抛问题、点击出答案），规划交互组件。
 4. **创建骨架**：
@@ -281,7 +281,7 @@ pnpm shots 1.x-vectors 4 --clicks=each --after=400 # 点击后再等 400ms 才�
   **不要**再写通用段落——开发命令、设计系统、技术栈、项目文件清单、共享 addon 说明、许可声明、
   以及"基于 Slidev + Vue 3 构建的交互式公开课课件……课题《…》"这种与文件标题重复的句子，一律不写
   （`scripts/course-templates.ts` 里的 `renderReadme` 已按此生成骨架，新课件不会再带这些段落）。
-- **教材补录**：写入 `resources/textbooks/`，并更新其 `README.md` 索引
+- **教材补录**：写入 `resources/textbooks-content/`，并更新其 `README.md` 索引
 - **AI 技能**（`.agents/skills/`）分两种，规则不同：**上游技能 ⛔ 不入库**（只提交 `skills-lock.json`——上游是 MIT、
   CLI 不会把许可声明一起拉下来，入库会与主协议冲突；CI 没有技能也照常跑）；**本仓自研技能 ✅ 入库**
   （现 4 个：`physics-figure` / `courseware-page` / `courseware-qa` / `exam-image-to-slide`，`.gitignore` 里逐个开例外）。
@@ -290,7 +290,7 @@ pnpm shots 1.x-vectors 4 --clicks=each --after=400 # 点击后再等 400ms 才�
   安装/更新/恢复用 `pnpm skills:restore` / `pnpm skills:update`。
 - **协议**：整个项目（含全部课件）采用 **CC BY-NC-SA 4.0**（署名—非商业性使用—相同方式共享，全文见根 `LICENSE`）：
   必须保留「张伯望（东北育才学校）」署名与本协议、**不得商用**、修改后必须以同一协议公开完整源文件。
-  新增文件**不要**再写别的许可声明；第三方内容（`resources/textbooks/` 教材、`.agents/skills/` 上游技能）的版权与许可见根 `LICENSE` 的「第三方内容」一节。
+  新增文件**不要**再写别的许可声明；第三方内容（`resources/textbooks-content/` 教材、`.agents/skills/` 上游技能）的版权与许可见根 `LICENSE` 的「第三方内容」一节。
 - **git 提交**：中文信息，按逻辑阶段（`创建课程骨架：xxx`、`完善课件：第 X 页调整`）；格式化用 `oxfmt`
 
 ---

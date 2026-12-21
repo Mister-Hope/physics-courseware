@@ -23,5 +23,5 @@ SPDX 标识符：`CC-BY-NC-SA-4.0`
 
 ## 第三方内容（不属于上述授权范围，版权归各自权利人）
 
-- `resources/textbooks/` —— 人教版高中物理教材的 Markdown 录入，版权归人民教育出版社，
+- `resources/textbooks-content/` —— 人教版高中物理教材的 Markdown 录入，版权归人民教育出版社，
   仅供备课时参考比对，不随本项目授权。
