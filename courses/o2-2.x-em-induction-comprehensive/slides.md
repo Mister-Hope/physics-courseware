@@ -254,7 +254,7 @@ clicks: 3
 title: 综合演算：先定状态，再算能量
 ---
 
-<div class="ask">光滑导轨间距 <Latex tex="l=0.4\,\text{m}" />，磁感应强度 <Latex tex="B=0.5\,\text{T}" />，回路总电阻 <Latex tex="R+r=1\,\Omega" />，棒质量 <Latex tex="m=0.2\,\text{kg}" />，受恒力 <Latex tex="F=0.1\,\text{N}" /> 从静止启动。当 <Latex tex="v=2\,\text{m/s}" /> 时位移为 <Latex tex="x=12\,\text{m}" />。求稳定速度、总热量及外电阻 <Latex tex="R=0.8\,\Omega" /> 上产生的热量。</div>
+<div class="ask">光滑导轨间距 <Latex tex="l=0.4\,\text{m}" />，磁感应强度 <Latex tex="B=0.5\,\text{T}" />，回路总电阻 <Latex tex="R+r=1\,\Omega" />，棒质量 <Latex tex="m=0.2\,\text{kg}" />，受恒力 <Latex tex="F=0.1\,\text{N}" /> 从静止启动。当 <Latex tex="v=2\,\text{m/s}" /> 时，棒已移动约 <Latex tex="x\approx10.1\,\text{m}" />。求稳定速度、此过程总热量及外电阻 <Latex tex="R=0.8\,\Omega" /> 上产生的热量。</div>
 
 <div class="page-grow">
 
@@ -262,9 +262,36 @@ title: 综合演算：先定状态，再算能量
 
 <div v-click="1">稳定时 <Latex tex="F_A=F" />：<Latex tex="v_m=\dfrac{F(R+r)}{B^2l^2}=\dfrac{0.1\times1}{0.5^2\times0.4^2}=2.5\,\text{m/s}" />。</div>
 
-<div v-click="2">由能量守恒：<Latex tex="Q_{\text{总}}=Fx-\dfrac12mv^2=0.1\times12-\dfrac12\times0.2\times2^2=1.2-0.4=0.8\,\text{J}" />。</div>
+<div v-click="2">由能量守恒：<Latex tex="Q_{\text{总}}=Fx-\dfrac12mv^2\approx0.1\times10.1-\dfrac12\times0.2\times2^2=1.01-0.4=0.61\,\text{J}" />。</div>
 
-<div v-click="3">串联分配：<Latex tex="Q_R=\dfrac{R}{R+r}Q_{\text{总}}=\dfrac{0.8}{1}\times0.8=0.64\,\text{J}" />。</div>
+<div v-click="3">串联分配：<Latex tex="Q_R=\dfrac{R}{R+r}Q_{\text{总}}\approx\dfrac{0.8}{1}\times0.61\approx0.49\,\text{J}" />。</div>
+
+</div>
+
+</div>
+
+---
+clicks: 5
+title: 动量：安培力的冲量
+---
+
+<div class="ask">光滑水平导轨间距 <Latex tex="l" />，处垂直导轨面的匀强磁场 <Latex tex="B" /> 中，回路总电阻 <Latex tex="R+r" />。质量 <Latex tex="m" /> 的导体棒以初速度 <Latex tex="v_0" /> 向右滑行，撤去其他外力后逐渐减速。它滑行多远才停下？</div>
+
+<div class="page-grow">
+
+<div class="stack fl-text fl-steps edge-ask">
+
+<div v-click="1">安培力向左：<Latex tex="F_A=BIl=\dfrac{B^2l^2v}{R+r}" />，随速度减小而减小，是变力。</div>
+
+<div v-click="2">把过程分成许多小段，对全过程用动量定理（取向右为正）：<Latex tex="-\sum F_A\Delta t=m(v-v_0)" />。</div>
+
+<div v-click="3">安培力的总冲量等于 <Latex tex="Blq" />：<Latex tex="\sum F_A\Delta t=Bl\sum i\Delta t=Blq" />。</div>
+
+<div v-click="3">通过的电荷量 <Latex tex="q=\dfrac{\Delta\Phi}{R+r}=\dfrac{Blx}{R+r}" />，所以 <Latex tex="Blq=m(v_0-v)" />。</div>
+
+<div v-click="4" class="c-result">消去 <Latex tex="q" />：<Latex tex="x=\dfrac{m(v_0-v)(R+r)}{B^2l^2}" />；停下时 <Latex tex="x=\dfrac{mv_0(R+r)}{B^2l^2}" />。</div>
+
+<div v-click="5">取 <Latex tex="m=0.2\,\text{kg}" />、<Latex tex="v_0=4\,\text{m/s}" />、<Latex tex="B=0.5\,\text{T}" />、<Latex tex="l=0.4\,\text{m}" />、<Latex tex="R+r=1\,\Omega" />：<Latex tex="q=4\,\text{C}" />，<Latex tex="x=20\,\text{m}" />。</div>
 
 </div>
 

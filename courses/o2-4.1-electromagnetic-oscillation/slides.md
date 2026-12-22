@@ -88,12 +88,14 @@ curves:
     color: var(--c-accent)
     width: 2.8
 ```
+
+<div class="mini-note" style="text-align: center">实际 LC 电路中的 <Latex tex="u" />–<Latex tex="t" /> 图像</div>
 </div>
 <div class="stack">
 <div class="ask">示波器记录到的 <Latex tex="u" />–<Latex tex="t" /> 图像<br />说明了什么？</div>
 <div v-click="1" class="step-line">电压时正时负：极板电荷的极性在反复改变。</div>
 <div v-click="2" class="step-line">电压大小不断变化：电路中的电流也在不断变化。</div>
-<div v-click="3" class="step-line">振幅逐渐减小：能量在不断损耗。</div>
+<div v-click="3" class="step-line">振幅逐渐减小：实际电路有电阻与电磁辐射，能量不断损耗。</div>
 </div>
 </div>
 </div>
@@ -204,6 +206,8 @@ curves:
     color: var(--c-accent-2)
     width: 2.8
 ```
+
+<div class="mini-note" style="text-align: center">理想 LC 电路（不计能量损耗）</div>
 </div>
 <div class="stack">
 <div class="curve-legend">

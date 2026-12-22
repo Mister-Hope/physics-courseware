@@ -235,6 +235,28 @@ clicks: 4
 
 ---
 layout: base-flex
+clicks: 3
+---
+
+# 正弦式交变电流的公式与图像
+
+<div class="page-grow page-grow-tight">
+<div class="ask">已知周期 <Latex tex="T" /> 和有效值 <Latex tex="U" />，怎样写出瞬时值？</div>
+<div class="split-wide" style="--cols: 1fr 1.05fr; align-items: center">
+<div class="stack">
+<div class="summary-line">由上一节：<Latex tex="u=U_m\sin\omega t" />。</div>
+<div class="step-list">
+<div class="step-item" v-click="1"><span class="step-no">1</span><div>峰值 <Latex tex="U_m=\sqrt{2}U" />，角速度 <Latex tex="\omega=\frac{2\pi}{T}" />。</div></div>
+<div class="step-item" v-click="2"><span class="step-no">2</span><div>代入 <Latex tex="u=U_m\sin\omega t" />，得 <Latex tex="u=\sqrt{2}U\sin\frac{2\pi}{T}t" />。</div></div>
+<div class="step-item" v-click="3"><span class="step-no">3</span><div>我国民用交流：<Latex tex="U=220\ \text{V}" />，<Latex tex="T=0.02\ \text{s}" />，<Latex tex="u=220\sqrt{2}\sin 100\pi t\ \text{V}" />。</div></div>
+</div>
+</div>
+<div class="figure"><FormulaGraph /></div>
+</div>
+</div>
+
+---
+layout: base-flex
 clicks: 4
 ---
 

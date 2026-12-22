@@ -271,6 +271,7 @@ layout: exercise-split
 title: 例 1：手机充电器中的降压变压器
 clicks: 3
 hideQaMark: true
+class: ex-snug
 ---
 
 <template v-slot:stem>
@@ -545,6 +546,7 @@ layout: exercise-split
 title: 例 3：滑片移动时，谁在变？
 clicks: 3
 hideQaMark: true
+class: ex-tight
 ---
 
 <template v-slot:stem>
@@ -588,6 +590,7 @@ layout: exercise-split
 title: 例 4：原线圈也串了电阻
 clicks: 3
 hideQaMark: true
+class: ex-tight
 ---
 
 <template v-slot:stem>

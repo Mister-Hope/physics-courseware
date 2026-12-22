@@ -645,3 +645,21 @@ title: 练习与应用
 </div>
 
 <div class="tip-hint p20-note" v-click="3">这里的 <Latex tex="U" />、<Latex tex="I" /> 是交流电的有效值；纯电阻电路中 <Latex tex="U=IR" />、<Latex tex="P=UI" /> 仍成立。电压降为 <Latex tex="\tfrac{1}{1000}" />，电流变为 1 000 倍。</div>
+
+---
+layout: exercise-split
+clicks: 3
+title: 当堂检测
+---
+
+<template v-slot:stem>
+
+<div><b class="ex-no">检测</b>　用 <Latex tex="220\ \text{V}" /> 和 <Latex tex="11\ \text{kV}" /> 两种电压输电。设输送的电功率、输电线上损失的功率、导线的长度和电阻率都相同，求两种情况下导线横截面积之比。</div>
+
+</template>
+
+<div class="ex-sol">
+  <div v-click="1">输送功率 <Latex tex="P" />、损失功率 <Latex tex="P_{\text{损}}" /> 相同：<Latex tex="P_{\text{损}}=\left(\dfrac{P}{U}\right)^2\dfrac{\rho L}{S}" />，所以 <Latex tex="S\propto\dfrac{1}{U^2}" />。</div>
+  <div v-click="2"><Latex tex="\dfrac{S_1}{S_2}=\left(\dfrac{U_2}{U_1}\right)^2=\left(\dfrac{11\,000}{220}\right)^2=2500" />。</div>
+  <div v-click="3">即 <Latex tex="S_1:S_2=2500:1" />。输电电压升为 <Latex tex="50" /> 倍，导线横截面积只需原来的 <Latex tex="\dfrac{1}{2500}" />。</div>
+</div>

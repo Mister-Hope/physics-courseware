@@ -1,18 +1,21 @@
 <!--
   第 11 页交互：调谐选台。
   L 固定为 200 μH，滑块改变调谐电容 C；用真实公式 f = 1/(2π√(LC)) 计算
-  调谐电路的固有频率。谐振曲线随固有频率左右移动，峰值对准哪个电台，
-  哪个电台在天线中激起的感应电流就最强（电谐振）。
+  调谐电路的固有频率。把回路等效为 R、L、C 串联，取等效损耗电阻 R = 100 Ω，
+  相对电流 I/I0 = 1/√(1 + Q²(ω/ω0 - ω0/ω)²)，Q = ω0L/R。
+  响应峰值随固有频率左右移动，峰值对准哪个电台，哪个电台的频率响应最强。
 -->
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
 const L = 200e-6; // H
-const K = 0.045; // 谐振曲线的相对半宽（只用于示意，不引入 Q 值）
+const R = 100; // Ω，调谐回路的等效损耗电阻
 const C = ref(200); // pF
 
+const angularFreq0 = computed(() => 1 / Math.sqrt(L * C.value * 1e-12));
+
 /** 调谐电路的固有频率，单位 kHz */
-const f0 = computed(() => 1 / (2 * Math.PI * Math.sqrt(L * C.value * 1e-12)) / 1000);
+const f0 = computed(() => angularFreq0.value / (2 * Math.PI) / 1000);
 
 const stations = [
   { name: "甲台", freq: 640, color: "var(--c-sky)" },
@@ -20,14 +23,19 @@ const stations = [
   { name: "丙台", freq: 1215, color: "var(--c-physics)" },
 ];
 
-/** 频率为 f 的电磁波在调谐电路中激起的相对电流（峰值 1，半宽随 f0 变化） */
-const responseAt = (f: number): number => 1 / (1 + ((f - f0.value) / (K * f0.value)) ** 2);
+/** 串联 RLC 回路的相对电流幅值 I/I0；固有角频率处响应为 1 */
+const responseAt = (f: number): number => {
+  const omega = 2 * Math.PI * f * 1000;
+  const q = (angularFreq0.value * L) / R;
+  const detuning = omega / angularFreq0.value - angularFreq0.value / omega;
+  return 1 / Math.sqrt(1 + (q * detuning) ** 2);
+};
 
 const rows = computed(() =>
   stations.map((station) => {
     const response = responseAt(station.freq);
 
-    return { ...station, response, tuned: response >= 0.5 };
+    return { ...station, response, tuned: response >= 0.8 };
   }),
 );
 
@@ -35,7 +43,7 @@ const tunedStation = computed(() => rows.value.find((row) => row.tuned) ?? null)
 
 const curve = computed(() => [
   {
-    formula: (f: number): number => 1 / (1 + ((f - f0.value) / (K * f0.value)) ** 2),
+    formula: (f: number): number => responseAt(f),
     samples: 600,
     color: "var(--c-accent)",
     width: 2.4,

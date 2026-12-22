@@ -73,7 +73,7 @@
 
 .p7-steps {
   display: grid;
-  gap: 0.18rem;
+  gap: 0.06rem;
 
   margin: 0.1rem 0 0;
   padding-left: 1.15rem;
@@ -591,4 +591,14 @@
 
 .l2-sum-text {
   line-height: 1.55;
+}
+
+/* ── 三道例题（例 1 / 例 3 / 例 4）：解析栏内容略多，收紧块间距即可回到 .page-grow 内。
+   只改 --page-gap（原 0.9rem），字号、题干与解析的相对字号不动。 ── */
+.slidev-layout.exercise-split.ex-snug {
+  --page-gap: 0.7rem;
+}
+
+.slidev-layout.exercise-split.ex-tight {
+  --page-gap: 0.3rem;
 }

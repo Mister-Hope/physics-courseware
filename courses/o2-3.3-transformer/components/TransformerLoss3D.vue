@@ -223,30 +223,32 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <!-- C4：收拢后的一句简短总结 -->
-      <div v-if="showSummary" class="tl-summary-bar">
-        实际变压器同时存在以上三种损耗：输出功率小于输入功率，实测输出电压也略低于理想值。
-      </div>
-
-      <!-- C5：理想变压器（合并原 P11 的三条件 + 三公式） -->
-      <div v-if="showIdeal" class="tl-ideal-panel">
-        <div class="tl-ideal-header">
-          <span class="tl-ideal-badge">理想化模型</span>
-          <span class="tl-ideal-title">忽略次要因素 → <b>理想变压器</b></span>
+      <!-- C4 / C5：同一格叠放（visibility 切换），步进时高度不变，不会把上面的三张卡顶跑 -->
+      <div v-if="step >= 4" class="tl-lower">
+        <div class="tl-summary-bar" :class="{ 'is-hidden': !showSummary }">
+          实际变压器同时存在以上三种损耗：输出功率小于输入功率，实测输出电压也略低于理想值。
         </div>
 
-        <div class="tl-cond-grid">
-          <div class="tl-cond-card">
-            <div class="tl-cond-name">无漏磁</div>
-            <div class="tl-cond-desc">磁通量全部集中在铁芯内穿过两线圈</div>
+        <!-- C5：理想变压器（合并原 P11 的三条件 + 三公式） -->
+        <div class="tl-ideal-panel" :class="{ 'is-hidden': !showIdeal }">
+          <div class="tl-ideal-header">
+            <span class="tl-ideal-badge">理想化模型</span>
+            <span class="tl-ideal-title">忽略次要因素 → <b>理想变压器</b></span>
           </div>
-          <div class="tl-cond-card">
-            <div class="tl-cond-name">无损耗</div>
-            <div class="tl-cond-desc">无铜损、无铁损，没有能量损失</div>
-          </div>
-          <div class="tl-cond-card">
-            <div class="tl-cond-name">无内阻</div>
-            <div class="tl-cond-desc">原、副线圈的电阻视为零</div>
+
+          <div class="tl-cond-grid">
+            <div class="tl-cond-card">
+              <div class="tl-cond-name">无漏磁</div>
+              <div class="tl-cond-desc">磁通量全部集中在铁芯内穿过两线圈</div>
+            </div>
+            <div class="tl-cond-card">
+              <div class="tl-cond-name">无损耗</div>
+              <div class="tl-cond-desc">无铜损、无铁损，没有能量损失</div>
+            </div>
+            <div class="tl-cond-card">
+              <div class="tl-cond-name">无内阻</div>
+              <div class="tl-cond-desc">原、副线圈的电阻视为零</div>
+            </div>
           </div>
         </div>
       </div>
@@ -376,6 +378,17 @@ onBeforeUnmount(() => {
   color: var(--c-text-dim);
   font-size: 0.75rem;
   line-height: 1.42;
+}
+
+/* C4 的总结条与 C5 的理想化面板叠在同一格里：格子高度取两者较高者，
+   步进 4 → 5 时右栏总高不变，上面三张卡的位置一动不动。 */
+.tl-lower {
+  display: grid;
+}
+
+.tl-lower > * {
+  grid-area: 1 / 1;
+  align-self: center;
 }
 
 .tl-summary-bar {

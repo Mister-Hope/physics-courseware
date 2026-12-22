@@ -37,7 +37,7 @@ clicks: 2
 </div>
 
 ---
-title: 变化的磁场产生电场
+title: 感应电流的成因
 clicks: 3
 ---
 
@@ -54,7 +54,7 @@ clicks: 3
 </div>
 
 ---
-title: 变化的电场产生磁场
+title: 极板间的变化电场
 clicks: 3
 ---
 
@@ -100,13 +100,12 @@ clicks: 3
 </div>
 
 ---
-title: 电磁波是横波
+title: 电磁波的振动方向
 clicks: 1
 ---
 
-# 电磁波是横波
-
 <div class="page-grow">
+<div class="ask">图中电场 <Latex tex="E" />、磁场 <Latex tex="B" /> 沿哪个方向振动？它们与传播方向有什么关系？</div>
 <div class="em-fig-fill"><EmWaveTransverseSvg /></div>
 <div class="info-hint" v-click="1">真空中传播时，电场 <Latex tex="E" /> 与磁场 <Latex tex="B" /> 互相垂直，而且二者均与传播方向垂直。</div>
 </div>

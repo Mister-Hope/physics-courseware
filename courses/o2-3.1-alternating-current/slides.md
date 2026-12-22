@@ -266,6 +266,32 @@ clicks: 2
 </div>
 
 ---
+layout: base-flex
+clicks: 1
+---
+
+# 交流发电机
+
+<div class="page-grow page-grow-tight">
+<div class="ask">大型发电机的转子，为什么不是线圈？</div>
+<div class="split-wide" style="--cols: 1fr 1fr">
+<div class="stack">
+<div class="mini-title">旋转电枢式</div>
+<div class="summary-line">线圈（电枢）转动，磁极不动。</div>
+<div class="summary-line">经滑环、电刷引出，电压高时易打火。</div>
+<div class="summary-line">电枢做不大，输出电压不超过 <Latex tex="500\ \text{V}" />。</div>
+</div>
+<div class="divider-l stack">
+<div class="mini-title">旋转磁极式</div>
+<div class="summary-line">磁极转动，电枢不动。</div>
+<div class="summary-line">能产生几千伏到几万伏的电压。</div>
+<div class="summary-line">输出功率可达几百兆瓦，大多数发电机采用。</div>
+</div>
+</div>
+<div class="tip-hint" v-click="1">转动的部分叫转子，不动的部分叫定子。</div>
+</div>
+
+---
 layout: exercise-split
 title: "例题"
 clicks: 3

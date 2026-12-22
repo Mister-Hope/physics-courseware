@@ -43,7 +43,9 @@ let observer: IntersectionObserver | null = null;
 // step = 2: 出左侧后半链路标签（充电盘 → 送电线圈 → 受电线圈 → 手表）；
 // step = 3: 镜头推近手表与双线圈空气磁路局部，出底部答案！
 const showRightChainLabels = computed(() => step >= 1 && step <= 2);
-const showLeftCoilLabels = computed(() => step >= 2);
+// 第 3 击镜头推近时标签与引线一起淡出（否则标签跟着镜头改位，会把已可见元素顶跑）；
+// 推近后的画面只看双线圈与磁感线，结论由底部答案条给出。
+const showLeftCoilLabels = computed(() => step === 2);
 const isZoomedIn = computed(() => step >= 3);
 const showAnswer = computed(() => step >= 3);
 

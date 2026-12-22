@@ -56,7 +56,7 @@ const colors = [
 .em-narrow {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.7rem;
 
   width: 100%;
   min-width: 0;
@@ -150,7 +150,7 @@ const colors = [
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  margin-top: 2rem;
+  margin-top: 1.4rem;
 }
 
 .em-narrow-zoom-head {
@@ -162,7 +162,7 @@ const colors = [
 .em-narrow-zoom-track {
   display: flex;
   overflow: hidden;
-  height: 3.6rem;
+  height: 3.4rem;
   border-radius: var(--radius-md);
 }
 
