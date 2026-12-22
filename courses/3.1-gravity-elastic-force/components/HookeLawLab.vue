@@ -266,7 +266,7 @@ const plotLabels = computed(() => [
 
 .ef-hooke-left {
   display: flex;
-  flex: 0 0 21%;
+  flex: 0 0 28%;
   flex-direction: column;
   gap: 0.45rem;
 
@@ -295,7 +295,7 @@ const plotLabels = computed(() => [
 
 .ef-hooke-fig {
   display: flex;
-  flex: 0 0 26%;
+  flex: 0 0 24%;
   align-items: center;
   justify-content: center;
 }
@@ -308,7 +308,7 @@ const plotLabels = computed(() => [
 }
 
 .ef-hooke-plot {
-  flex: 0 1 16rem;
+  flex: 1 1 16rem;
   min-width: 0;
 }
 

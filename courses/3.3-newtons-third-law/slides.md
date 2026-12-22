@@ -61,7 +61,7 @@ clicks: 4
 <div class="fig-cap"><mdi-earth class="text-lg text-accent-2 inline-block align-middle mr-1" />地球吸引物体，物体也吸引地球</div>
 </div>
 </div>
-<div class="tip-hint" v-click="4">两个物体之间的作用总是相互的：一个物体对另一个物体施加了力，后一个物体一定同时对它施加力——施力物体同时也是受力物体。</div>
+<div class="tip-hint" v-click="4">两个物体之间的作用总是相互的：一个物体对另一个物体施加了力，后一个物体一定同时对它施加力——施力物体同时也是<span class="whitespace-nowrap">受力物体</span>。</div>
 </div>
 
 ---
@@ -157,7 +157,7 @@ clicks: 3
 <div class="stack">
 <div class="trait" v-click="1">秤的示数来自<span class="text-accent">物体对秤面的压力</span>。</div>
 <div class="trait" v-click="2">压力与秤面对物体的支持力是一对作用力与反作用力，所以两者大小相等。</div>
-<div class="warn-hint" v-click="3">物体静止，支持力与重力二力平衡，于是示数等于重力；但<span class="text-accent">压力不是重力</span>——性质不同（弹力 / 重力），受力物体也不同（秤面 / 物体）。</div>
+<div class="warn-hint" v-click="3">物体静止，支持力与重力<span class="whitespace-nowrap">二力平衡</span>，于是示数等于重力；但<span class="text-accent whitespace-nowrap">压力不是重力</span>——性质不同<span class="whitespace-nowrap">（弹力 / 重力）</span>，<span class="whitespace-nowrap">受力物体</span>也不同<span class="whitespace-nowrap">（秤面 / 物体）</span>。</div>
 </div>
 </div>
 </div>
@@ -268,8 +268,8 @@ title: 课堂小结
 <div class="half-grid">
 <div class="stack">
 <div class="mini-title"><mdi-swap-horizontal class="text-xl" />相互作用</div>
-<div class="trait">力的作用是相互的，施力物体同时也是受力物体</div>
-<div class="trait">作用力与反作用力：同种性质、同时存在、分别作用在两个物体上</div>
+<div class="trait">力的作用是相互的，施力物体同时也是<span class="whitespace-nowrap">受力物体</span></div>
+<div class="trait">作用力与反作用力：同种性质、<span class="whitespace-nowrap">同时存在</span>、分别作用在两个物体上</div>
 <div class="mini-title"><mdi-equal class="text-xl" />定量关系</div>
 <div class="trait"><Latex tex="F' = -F" />：大小相等、方向相反、作用在同一条直线上</div>
 </div>

@@ -311,9 +311,9 @@ clicks: 3
 
 <div class="half-grid">
 <div class="stack">
-<div v-click="2">沙发水平方向不动 → 初中就学过的<b class="text-accent-2">二力平衡</b>：水平方向一定有一个力与推力大小相等、方向相反</div>
+<div v-click="2">沙发水平方向不动 → 初中就学过的<b class="text-accent-2 whitespace-nowrap">二力平衡</b>：水平方向一定有一个力与推力大小相等、方向相反</div>
 
-<div v-click="3" class="tip-hint">两个物体相对静止时，接触面上也可能有摩擦力——这就是<b>静摩擦力</b>。</div>
+<div v-click="3" class="tip-hint">两个物体相对静止时，接触面上也可能有摩擦力——这就是<b class="whitespace-nowrap">静摩擦力</b>。</div>
 </div>
 
 <div v-click="1" class="divider-l">

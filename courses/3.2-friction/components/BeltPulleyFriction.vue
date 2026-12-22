@@ -182,6 +182,10 @@ const step = computed(() => Math.max(0, Math.min($clicks.value, 3)));
   display: block;
 }
 
+.bpf-line b {
+  white-space: nowrap;
+}
+
 .bpf-hidden {
   visibility: hidden;
 }

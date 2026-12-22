@@ -523,13 +523,13 @@ clicks: 3
 <div style="max-width:9rem;margin-inline:auto">
 <SpringsParallelSvg />
 </div>
-<div v-click="1"><Latex tex="F = F_1 + F_2" />，<Latex tex="x = x_1 = x_2" /> → <Latex tex="k = k_1 + k_2" /></div>
+<div v-click="1"><Latex tex="F = F_1 + F_2" />，<Latex tex="x = x_1 = x_2" /><br>→ <Latex tex="k = k_1 + k_2" /></div>
 </div>
 <div class="stack divider-l">
 <div style="max-width:9rem;margin-inline:auto">
 <SpringsSeriesSvg />
 </div>
-<div v-click="2"><Latex tex="F = F_1 = F_2" />，<Latex tex="x = x_1 + x_2" /> → <Latex tex="\dfrac{1}{k} = \dfrac{1}{k_1} + \dfrac{1}{k_2}" /></div>
+<div v-click="2"><Latex tex="F = F_1 = F_2" />，<Latex tex="x = x_1 + x_2" /><br>→ <Latex tex="\dfrac{1}{k} = \dfrac{1}{k_1} + \dfrac{1}{k_2}" /></div>
 </div>
 </div>
 

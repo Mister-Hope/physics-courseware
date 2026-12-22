@@ -57,8 +57,8 @@ const items = ref<JudgeItem[]>([
 /**
  * 记录学生的选择（每个场景只判定一次）
  *
- * @param item 场景
- * @param index 选项下标
+ * @param item - 场景
+ * @param index - 选项下标
  */
 const choose = (item: JudgeItem, index: number): void => {
   if (item.chosen == null) item.chosen = index;
@@ -277,11 +277,13 @@ const choose = (item: JudgeItem, index: number): void => {
 
 .ef-judge-ops {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
 }
 
 .ef-judge-btn {
-  padding: 0.16rem 0.7rem;
+  padding: 0.16rem 0.55rem;
+  white-space: nowrap;
   border: 1px solid color-mix(in srgb, var(--c-ok) 45%, transparent);
   border-radius: 2rem;
 
