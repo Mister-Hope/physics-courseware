@@ -262,9 +262,9 @@ watch(
 
       <!-- ══════════════ 1. 顶部学术标题与状态指示 ══════════════ -->
       <g>
-        <text x="230" y="42" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--c-text)" :style="HALO">
-          <tspan v-if="!isElectricFieldActive" fill="var(--c-text-dim)">自由电子的无规则热运动（各方向机会均等 · 无定向移动）</tspan>
-          <tspan v-else fill="var(--c-accent)">外加电场作用 · 自由电子定向漂移形成电流</tspan>
+        <text x="230" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="var(--c-text)" :style="HALO">
+          <tspan v-if="!isElectricFieldActive" fill="var(--c-text-dim)">自由电子做无规则热运动</tspan>
+          <tspan v-else fill="var(--c-accent)">自由电子定向漂移</tspan>
         </text>
 
         <!-- 电场 E 标识（仅在 step >= 3 出现，标明电场向左） -->

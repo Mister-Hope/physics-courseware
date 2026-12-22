@@ -202,7 +202,7 @@ title: 电势的零点与正负
 
 ---
 layout: base-flex
-clicks: 2
+clicks: 3
 title: 电势与电势能
 ---
 
@@ -217,11 +217,11 @@ title: 电势与电势能
 </div>
 <div class="stack-tight divider-l">
 <div class="mini-title">电势能 <Latex tex="E_p" /></div>
-<div v-click="1">描述电荷与电场共有的能量，随试探电荷的电荷量而变。</div>
-<div v-click="1">单位 <Latex tex="\text{J}" />；标量，有正负，零点可规定。</div>
+<div v-click="2">描述电荷与电场共有的能量，随试探电荷的电荷量而变。</div>
+<div v-click="2">单位 <Latex tex="\text{J}" />；标量，有正负，零点可规定。</div>
 </div>
 </div>
-<div class="tip-hint" v-click="2">两者的联系：<Latex tex="E_p=q\varphi" />，<Latex tex="\varphi=\frac{E_p}{q}" />。</div>
+<div class="tip-hint" v-click="3">两者的联系：<Latex tex="E_p=q\varphi" />，<Latex tex="\varphi=\frac{E_p}{q}" />。</div>
 </div>
 </div>
 

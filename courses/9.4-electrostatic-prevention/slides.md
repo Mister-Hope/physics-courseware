@@ -84,7 +84,7 @@ title: "自由电子什么时候停下来"
 
 <ConductorEquilibriumDemo :step="$clicks" />
 
-<div class="stack">
+<div class="stack" style="--stack-gap: .55rem; --hint-pad-y: .46rem">
 
 <div class="ask">自由电子什么时候停止定向移动？</div>
 
@@ -234,6 +234,26 @@ title: "空腔导体"
 
 </div>
 
+</div>
+
+</div>
+
+---
+clicks: 3
+title: "空腔内的电荷也会影响外部吗"
+---
+
+<div class="page-grow stack-tight">
+
+<div class="ask">把带正电的绝缘小球放入空腔导体内部但不接触壳壁，会怎样？若再把外壳接地呢？</div>
+
+<div class="half-grid">
+<CavityInnerChargeSvg :step="$clicks" />
+<div class="stack-tight">
+<div class="info-hint" style="font-size: 0.95rem; line-height: 1.5" v-click="1">静电平衡时，内表面感应出等量的负电荷；腔内的电场由 <Latex tex="+q" /> 指向内表面，导体壳壁内 <Latex tex="E=0" />。</div>
+<div class="tip-hint" style="font-size: 0.95rem; line-height: 1.5" v-click="2">外壳不接地：外表面感应出等量正电荷，导体整体仍不带电；壳外有电场，外部也能受到腔内电荷的影响。</div>
+<div class="info-hint" style="font-size: 0.95rem; line-height: 1.5" v-click="3">外壳接地：外表面的正电荷被大地中和，壳外电场消失；内表面的负电荷仍受 <Latex tex="+q" /> 吸引。电场被限制在腔内，对外部没有影响。</div>
+</div>
 </div>
 
 </div>

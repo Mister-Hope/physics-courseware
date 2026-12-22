@@ -99,8 +99,8 @@ class: title-ask
 </div>
 
 <div>
-  <div class="mini-title"><mdi-earth />地球 与 火星</div>
-  <div class="mini-note mt-1">真空绝缘，彼此靠近</div>
+  <div class="mini-title"><mdi-cards-outline />两块 金属板</div>
+  <div class="mini-note mt-1">平行放置，彼此绝缘</div>
 </div>
 
 <div>
@@ -258,7 +258,7 @@ layout: base-flex
 
   <div class="text-sm">两极板间<span class="text-danger">电势差逐渐增大</span></div>
   <div class="text-sm">两极板间<span class="text-danger">场强逐渐增大</span></div>
-  <div class="text-sm">电流正向流经电源</div>
+  <div class="text-sm">电容器所带电荷量逐渐增加</div>
   <div class="mt-1 text-center font-semibold text-danger">电容器吸收电能</div>
 
   </v-clicks>
@@ -270,7 +270,7 @@ layout: base-flex
 
   <div class="text-sm">两极板间<span class="text-velocity">电势差逐渐减小</span></div>
   <div class="text-sm">两极板间<span class="text-velocity">场强逐渐减小</span></div>
-  <div class="text-sm">电流流经用电器</div>
+  <div class="text-sm">电容器所带电荷量逐渐减少</div>
   <div class="mt-1 text-center font-semibold text-velocity">电容器释放电能</div>
 
   </v-clicks>
@@ -281,7 +281,7 @@ layout: base-flex
 <v-click>
 
 <div class="tip-hint">
-  电容器，在储存<span class="text-accent">电荷</span>的同时，还存储了<span class="text-accent">能量</span>
+  电容器储存<span class="text-accent">电荷</span>的同时也储存了<span class="text-accent">电场能</span>：<Latex tex="E_{\text{电}}=\tfrac12 QU" />，其中 <Latex tex="Q" /> 是一个极板所带电荷量的绝对值。
 </div>
 
 </v-click>
@@ -538,7 +538,7 @@ clicks: 4
 <div class="page-grow">
   <div class="ask">
     <mdi-head-question-outline class="text-2xl" />
-    <span>电容器始终接电源，保持 <Latex tex="S" /> 不变，增大 <Latex tex="d" />。判断 <Latex tex="C" />、<Latex tex="Q" />、<Latex tex="E" />、<Latex tex="E_p" />（储存的电场能）的变化。</span>
+    <span>电容器始终接电源，保持 <Latex tex="S" /> 不变，增大 <Latex tex="d" />。判断 <Latex tex="C" />、<Latex tex="Q" />、<Latex tex="E" />、<Latex tex="E_{\text{电}}" />（储存的电场能）的变化。</span>
   </div>
   <CapacitorDynamicReasoning mode="U" :step="$clicks" />
 </div>
@@ -550,7 +550,7 @@ clicks: 4
 <div class="page-grow">
   <div class="ask">
     <mdi-head-question-outline class="text-2xl" />
-    <span>电容器充电后断开电源，保持 <Latex tex="S" /> 不变，增大 <Latex tex="d" />。判断 <Latex tex="C" />、<Latex tex="U" />、<Latex tex="E" />、<Latex tex="E_p" />（储存的电场能）的变化。</span>
+    <span>电容器充电后断开电源，保持 <Latex tex="S" /> 不变，增大 <Latex tex="d" />。判断 <Latex tex="C" />、<Latex tex="U" />、<Latex tex="E" />、<Latex tex="E_{\text{电}}" />（储存的电场能）的变化。</span>
   </div>
   <CapacitorDynamicReasoning mode="q" :step="$clicks" />
 </div>

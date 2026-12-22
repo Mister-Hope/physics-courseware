@@ -108,7 +108,20 @@ clicks: 2
 
 <div class="ask">电源、导线上的电荷也在运动，电路中的电场会不会随时间变化？</div>
 
-<div v-click="1">A、B 周围空间的电场，是由电源、导线等电路元件所积累的电荷共同形成的。这些电荷有的流走了，另外的又来补充——电荷的分布是稳定的，不随时间变化。</div>
+<div v-click="1" class="three-col">
+<div class="stack-tight">
+<div class="mini-title">电源维持电势差</div>
+<div>使导体两端保持稳定的电压。</div>
+</div>
+<div class="stack-tight">
+<div class="mini-title">电荷流走又补充</div>
+<div>导线内电荷的空间分布稳定。</div>
+</div>
+<div class="stack-tight">
+<div class="mini-title">电场因此不变</div>
+<div>稳定的电荷分布产生恒定的电场。</div>
+</div>
+</div>
 
 <div v-click="2">
 <DefinitionBox term="恒定电场">
@@ -122,7 +135,7 @@ clicks: 2
 
 ---
 layout: base-flex
-clicks: 2
+clicks: 3
 ---
 
 # 恒定电流
@@ -137,13 +150,19 @@ clicks: 2
 
 <div class="stack">
 
-<div v-click="1">电流表的示数保持恒定。自由电荷在恒定电场的作用下定向运动，运动中与导体内不动的粒子不断碰撞——碰撞阻碍了定向运动，结果是大量自由电荷定向运动的平均速率不随时间变化。</div>
+<div v-click="1">闭合开关，电流表的示数保持 <Latex tex="0.30\ \text{A}" />。</div>
 
+<div v-click="2" class="stack-tight">
+<div>恒定电场使自由电子定向运动；</div>
+<div>电子与导体内不动的粒子碰撞，定向运动受到阻碍；</div>
+<div>大量电子定向运动的平均速率不随时间变化。</div>
 </div>
 
 </div>
 
-<div v-click="2">
+</div>
+
+<div v-click="3">
 <DefinitionBox term="恒定电流">
 
 <div>大小、方向都不随时间变化的电流，叫作恒定电流（steady current）。</div>
@@ -240,9 +259,9 @@ clicks: 3
 
 <div class="stack">
 
-<div v-click="2">自由电子朝任何方向运动的机会都一样，从宏观上看没有电荷的定向移动，因而也没有电流。</div>
+<div v-click="2">每个电子都乱跑，机会均等 → 宏观上无<b>净定向移动</b> → 无电流。</div>
 
-<div v-click="3">导体两端有电势差时，导体内部就建立了电场：自由电子在热运动之外，还要在静电力的作用下定向移动，从而形成电流。</div>
+<div v-click="3">加电场后：电子叠加一个与 <Latex tex="E" /> <b class="text-accent">反向的定向移动</b> → 形成电流。</div>
 
 </div>
 

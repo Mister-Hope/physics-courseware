@@ -52,7 +52,7 @@ clicks: 3
 <div class="page-grow">
 <div class="split-wide">
 <div class="stack">
-<div class="ask">电子（质量 <Latex tex="m" />、电荷量 <Latex tex="e" />）从负极板旁由静止释放，两板间电压为 <Latex tex="U" />。电子到达正极板时的速度多大？</div>
+<div class="ask">电子（质量 <Latex tex="m" />、电荷量 <Latex tex="e" />）从负极板旁由静止释放，两板间电压为 <Latex tex="U" />、间距为 <Latex tex="d" />。电子到达正极板时的速度多大？</div>
 <div v-click="1"><b>思路一</b>：牛顿第二定律 + 匀变速直线运动公式——先求加速度 <Latex tex="a = \frac{eU}{md}" />，再由 <Latex tex="v^2 = 2ad" /> 求速度。</div>
 <div v-click="2"><b>思路二</b>：静电力做功 + 动能定理——由 <Latex tex="W = eU" /> 直接求速度。</div>
 <div class="info-hint" v-click="3">匀强电场、且要分析运动时间等过程量 → 思路一；只涉及位移、速率，或电场不均匀 → 思路二。</div>
@@ -280,21 +280,6 @@ title: 示波管怎样显示信号波形
 </div>
 
 ---
-layout: base-flex
----
-
-# 本课小结
-
-<div class="page-grow page-around">
-<div class="stack">
-<div class="summary-line">加速：<Latex tex="qU = \dfrac{1}{2}mv^2" />，<Latex tex="v = \sqrt{\dfrac{2qU}{m}}" />——末速度只由电荷量 <Latex tex="q" />、电势差 <Latex tex="U" /> 决定。</div>
-<div class="summary-line">偏转（类平抛）：<Latex tex="t = \dfrac{l}{v_0}" />，<Latex tex="a = \dfrac{qU}{md}" />，<Latex tex="y = \dfrac{qUl^2}{2mdv_0^2}" />，<Latex tex="\tan\theta = \dfrac{qUl}{mdv_0^2}" />。</div>
-<div class="summary-line">射出电场后不受静电力，做匀速直线运动；示波管通过改变偏转电压控制亮斑的位置。</div>
-<div class="tip-hint">示波管 <Latex tex="\text{YY}'" /> 加信号电压、<Latex tex="\text{XX}'" /> 加扫描电压，两者周期相同时，荧光屏上显示稳定的信号波形。</div>
-</div>
-</div>
-
----
 layout: exercise-split
 clicks: 4
 class: tight-gap
@@ -328,3 +313,18 @@ title: 练习　质子治疗中的加速电场
 <div v-click="1">由 <Latex tex="v^2 = 2ad" /> 得 <Latex tex="a = \dfrac{v^2}{2d} = \dfrac{(1.0\times10^7)^2}{2\times4.0}\ \text{m/s}^2 = 1.25\times10^{13}\ \text{m/s}^2" />。</div>
 <div v-click="2">由 <Latex tex="qE = ma" /> 得 <Latex tex="E = \dfrac{ma}{q} = \dfrac{1.67\times10^{-27}\times1.25\times10^{13}}{1.6\times10^{-19}}\ \text{V/m} \approx 1.3\times10^{5}\ \text{V/m}" />。</div>
 <div class="tip-hint" v-click="3">用动能定理一步得到同一个结果：<Latex tex="qEd = \dfrac{1}{2}mv^2" />，<Latex tex="E = \dfrac{mv^2}{2qd}" />。</div>
+
+---
+layout: base-flex
+---
+
+# 本课小结
+
+<div class="page-grow page-around">
+<div class="stack">
+<div class="summary-line">加速：<Latex tex="qU = \dfrac{1}{2}mv^2" />，<Latex tex="v = \sqrt{\dfrac{2qU}{m}}" />——末速度只由电荷量 <Latex tex="q" />、电势差 <Latex tex="U" /> 决定。</div>
+<div class="summary-line">偏转（类平抛）：<Latex tex="t = \dfrac{l}{v_0}" />，<Latex tex="a = \dfrac{qU}{md}" />，<Latex tex="y = \dfrac{qUl^2}{2mdv_0^2}" />，<Latex tex="\tan\theta = \dfrac{qUl}{mdv_0^2}" />。</div>
+<div class="summary-line">射出电场后不受静电力，做匀速直线运动；示波管通过改变偏转电压控制亮斑的位置。</div>
+<div class="tip-hint">示波管 <Latex tex="\text{YY}'" /> 加信号电压、<Latex tex="\text{XX}'" /> 加扫描电压，两者周期相同时，荧光屏上显示稳定的信号波形。</div>
+</div>
+</div>

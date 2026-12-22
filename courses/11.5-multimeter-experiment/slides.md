@@ -195,6 +195,25 @@ clicks: 2
 </div>
 
 ---
+clicks: 3
+title: 欧姆挡的电路原理
+---
+
+# 欧姆挡的电路原理
+
+<div class="page-grow page-grow-tight" style="gap:.25rem">
+<div class="ask">电阻挡的表盘左端是 <Latex tex="\infty" />、右端是 0：表内电路怎样把 <Latex tex="R_x" /> 变成指针的偏转？</div>
+
+<OhmMeterInternalSvg />
+
+<div class="stack-tight">
+<div v-click="1">表内：电源 <Latex tex="E" />、表头 <Latex tex="G" /> 与调零电阻串联，总内阻为 <Latex tex="R_{\text{内}}" />。表笔短接时 <Latex tex="I_g=E/R_{\text{内}}" />，指针满偏——欧姆零点。</div>
+<div v-click="2">接入 <Latex tex="R_x" /> 后 <Latex tex="I=E/(R_{\text{内}}+R_x)" />：<Latex tex="R_x" /> 越大，<Latex tex="I" /> 越小，指针越靠左；<Latex tex="R_x\to\infty" /> 时标作 <Latex tex="\infty" />。刻度左大右小，也不均匀。</div>
+<div v-click="3" class="tip-hint"><Latex tex="I=I_g/2" /> 时 <Latex tex="R_x=R_{\text{内}}" />。本表中值 <Latex tex="15\ \Omega" />：<Latex tex="\times1" /> 挡内阻约 <Latex tex="15\ \Omega" />，<Latex tex="\times100" /> 挡约 <Latex tex="1500\ \Omega" />；换挡后重新调零。</div>
+</div>
+</div>
+
+---
 clicks: 2
 ---
 
@@ -245,6 +264,26 @@ clicks: 3
 <div v-click="3" class="stack">
 <div>所以测二极管时，把<b>黑表笔接二极管正极</b>、红表笔接负极，二极管正向导通，电阻<b>很小</b>。</div>
 <div>两支表笔对调，二极管反向截止，电阻<b>很大</b>。两次读数差这么多，正说明二极管<b>具有单向导电性</b>；反过来也能用它判断二极管的正负极 —— 阻值小的那一次，黑表笔接的就是正极。</div>
+</div>
+</div>
+
+---
+clicks: 4
+title: 用电压挡查找断路
+---
+
+# 用电压挡查找断路
+
+<div class="page-grow page-grow-tight">
+<div class="ask">闭合开关后两灯都不亮：怎样用电压挡找出哪一段断路？</div>
+
+<FaultProbeSvg :step="$clicks" />
+
+<div class="stack-tight">
+<div v-click="1"><b>先测电源：</b>直流电压挡并在电源两端，示数约为 <Latex tex="E" />，说明电源和开关能供电。</div>
+<div v-click="2">测 <Latex tex="L_1" /> 两端：示数约为 <Latex tex="E" />。是 <Latex tex="L_1" /> 断路吗？</div>
+<div v-click="3">测 <Latex tex="L_2" /> 两端：示数约为 <Latex tex="0" />。结合上一步，<Latex tex="L_1" /> 断路。</div>
+<div v-click="4" class="tip-hint">电压表内阻很大，并在断路处时把电路“接回”通了；断路处电阻极大，几乎分得全部电源电压。若用欧姆挡查灯丝，必须先<b>断电、断开元件</b>。</div>
 </div>
 </div>
 

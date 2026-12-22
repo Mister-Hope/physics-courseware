@@ -285,6 +285,28 @@ clicks: 2
 
 ---
 layout: base-flex
+title: "均匀拉长后，电阻怎么变"
+clicks: 3
+---
+
+# 均匀拉长后，电阻怎么变
+
+<div class="page-grow" style="--page-gap:.8rem">
+
+<div class="ask">把一段粗细均匀的电阻丝均匀拉长到原来的 <Latex tex="n" /> 倍，电阻会变为原来的几倍？</div>
+
+<UniformStretchSvg :step="$clicks" />
+
+<div v-click="1" class="summary-line">拉长时体积不变：<Latex tex="l' = nl" />，同时横截面积变为 <Latex tex="S' = \dfrac{S}{n}" />。</div>
+
+<div v-click="2" class="summary-line">材料没变，<Latex tex="\rho" /> 不变：<Latex tex="R' = \rho\dfrac{l'}{S'} = \rho\dfrac{nl}{S/n} = n^2\rho\dfrac{l}{S} = n^2R" />。</div>
+
+<div v-click="3" class="tip-hint">拉长 2 倍，电阻变为 4 倍——长度 2 倍，横截面积减半。</div>
+
+</div>
+
+---
+layout: base-flex
 title: "两个式子各回答什么问题"
 clicks: 2
 ---
@@ -320,19 +342,20 @@ clicks: 2
 ---
 layout: base-flex
 title: "材料的导电性能"
+clicks: 1
 ---
 
 # 材料的导电性能
 
 <div class="page-grow">
 
-<div class="three-col mt-3">
+<div class="three-col mt-1">
 
 <div>
 
 <div class="mini-title"><mdi-flash-outline class="icon-md" />导体</div>
 
-<div class="mini-note mt-1">金属中自由电子很多，电阻率 <Latex tex="\rho" /> 很小，如铜、铝、银。</div>
+<div class="mini-note mt-1">金属中自由电子很多，电阻率 <Latex tex="\rho" /> 很小，如铜、铝、银；温度升高时金属的 <Latex tex="\rho" /> 增大。</div>
 
 </div>
 
@@ -348,11 +371,13 @@ title: "材料的导电性能"
 
 <div class="mini-title"><mdi-lightbulb-on-outline class="icon-md" />半导体</div>
 
-<div class="mini-note mt-1">导电性能会随温度、光照明显改变（如复印机里的光导体），其 <Latex tex="I" />-<Latex tex="U" /> 图线不是直线。</div>
+<div class="mini-note mt-1">导电性能介于导体和绝缘体之间；温度升高或光照增强时，电阻率会明显减小——可制成热敏电阻、光敏电阻。</div>
 
 </div>
 
 </div>
+
+<div v-click="1" class="tip-hint">电阻率由材料决定，还会随温度、光照等条件变化；金属和半导体的电阻率随温度的变化方向正好相反。</div>
 
 </div>
 

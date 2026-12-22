@@ -39,3 +39,8 @@
 .ex-stem {
   text-wrap: pretty;
 }
+
+/* P20（教材 9.1 练习 3）两问的解析较长：只在这一页收紧解析栏行距，保留完整题干和小问。 */
+.slidev-layout.exercise-split.q3-tight .ex-analysis {
+  gap: 0.1rem;
+}

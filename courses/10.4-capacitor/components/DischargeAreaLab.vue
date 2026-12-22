@@ -20,7 +20,7 @@ const currentAt = (t: number, voltage = selectedVoltage.value): number =>
   (voltage / R_OHM) * Math.exp(-t / TAU_S) * 1000;
 
 const dischargeCurve = computed(() => ({
-  formula: (t: number) => currentAt(t),
+  formula: (t: number): number => currentAt(t),
   samples: 220,
   color: "var(--c-accent-2)",
   width: 3.5,
@@ -97,7 +97,7 @@ const areas = computed(() => {
         >
           <Latex :tex="`${voltage}\\ \\text{V}`" />
         </button>
-        <span class="dal-fixed"><Latex tex="R=1.00\\ \\text{k}\\Omega" /></span>
+        <span class="dal-fixed"><Latex tex="R=1.00\ \text{k}\Omega" /></span>
       </div>
       <div class="dal-graph">
         <CoordAxes

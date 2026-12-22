@@ -261,6 +261,25 @@ title: 电表的改装：电流表
 </div>
 
 ---
+clicks: 3
+title: 改装电表的校准
+---
+
+# 改装电表的校准
+
+<div class="page-grow" style="--page-gap:.8rem">
+<div class="ask">电阻按公式算好了，刻度一定准吗？怎样检查并调准？</div>
+
+<MeterCalibrationCompare />
+
+<div class="stack-tight">
+<div v-click="1"><b>接法：</b>电压表校准，改装表与标准表<b>并联</b>；电流表校准，两表<b>串联</b>。分压（或限流）调读数，从零附近到满刻度逐点比较。</div>
+<div v-click="2">改装电压表读数偏大 → 串联电阻偏小，应<b>增大</b> <Latex tex="R" />；改装电流表读数偏大 → 并联电阻偏大，应<b>减小</b> <Latex tex="R" />。</div>
+<div v-click="3" class="tip-hint">校准要覆盖不同刻度位置，不能只对某一读数；若表头指针未指零，先机械调零。</div>
+</div>
+</div>
+
+---
 layout: exercise-split
 clicks: 3
 title: 例题　有两个量程的电压表

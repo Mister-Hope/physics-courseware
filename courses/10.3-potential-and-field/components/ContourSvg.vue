@@ -7,14 +7,14 @@
     <ellipse cx="247" cy="160" rx="87" ry="54" fill="rgba(226,168,70,0.08)" stroke="var(--c-physics)" stroke-width="1.6" stroke-opacity="0.9" />
     <ellipse cx="264" cy="160" rx="50" ry="31" fill="rgba(226,168,70,0.1)" stroke="var(--c-physics)" stroke-width="1.6" stroke-opacity="0.95" />
     <ellipse cx="276" cy="160" rx="20" ry="12" fill="rgba(226,168,70,0.14)" stroke="var(--c-physics)" stroke-width="1.8" />
-    <text x="48" y="164" fill="#e2c07a" font-size="11" font-family="KaTeX_Main">40</text>
-    <text x="108" y="164" fill="#e2c07a" font-size="11" font-family="KaTeX_Main">60</text>
-    <text x="168" y="164" fill="#e2c07a" font-size="11" font-family="KaTeX_Main">80</text>
-    <text x="222" y="164" fill="#e2c07a" font-size="11" font-family="KaTeX_Main">100</text>
-    <text x="276" y="164" text-anchor="middle" fill="#e2c07a" font-size="11" font-family="KaTeX_Main">120</text>
+    <text x="48" y="164" fill="#e2c07a" font-size="15" font-family="KaTeX_Main">40</text>
+    <text x="108" y="164" fill="#e2c07a" font-size="15" font-family="KaTeX_Main">60</text>
+    <text x="168" y="164" fill="#e2c07a" font-size="15" font-family="KaTeX_Main">80</text>
+    <text x="222" y="164" fill="#e2c07a" font-size="15" font-family="KaTeX_Main">100</text>
+    <text x="276" y="164" text-anchor="middle" fill="#e2c07a" font-size="15" font-family="KaTeX_Main">120</text>
     <circle cx="90" cy="160" r="5" fill="#e2e8f0" />
-    <text x="90" y="144" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-style="italic" font-family="KaTeX_Math">a</text>
+    <text x="90" y="144" text-anchor="middle" fill="#e2e8f0" font-size="16" font-style="italic" font-family="KaTeX_Math">a</text>
     <circle cx="322" cy="160" r="5" fill="#e2e8f0" />
-    <text x="322" y="144" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-style="italic" font-family="KaTeX_Math">b</text>
+    <text x="322" y="144" text-anchor="middle" fill="#e2e8f0" font-size="16" font-style="italic" font-family="KaTeX_Math">b</text>
   </svg>
 </template>

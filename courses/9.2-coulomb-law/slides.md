@@ -162,7 +162,7 @@ clicks: 3
 title: 库仑定律实验室
 ---
 
-<div class="page-grow">
+<div class="page-grow" style="--page-gap: .5rem">
 
 <div class="ask">把 <Latex tex="q_1" />、<Latex tex="q_2" />、<Latex tex="r" /> 调一调，<Latex tex="F" /> 会怎么变？</div>
 
@@ -301,6 +301,24 @@ title: 练习：正方形四个顶点上的点电荷
 <div v-click="2"><Latex tex="F_1" />、<Latex tex="F_2" /> 的合力为 <Latex tex="\sqrt{2}\,k\frac{q^2}{a^2}" />，方向沿对角线向外，与 <Latex tex="F_3" /> 同向。</div>
 
 <div v-click="3"><Latex tex="F = \sqrt{2}\,k\frac{q^2}{a^2} + \frac{kq^2}{2a^2} = \frac{(2\sqrt{2}+1)kq^2}{2a^2}" />，方向沿对角线向外。</div>
+
+---
+layout: base-flex
+clicks: 2
+title: 拓展：三个自由点电荷的平衡
+---
+
+<div class="page-grow stack-tight">
+
+<div class="ask">带正电的 <Latex tex="A" />、<Latex tex="B" /> 分别带 <Latex tex="+4q" />、<Latex tex="+q" />，相距 <Latex tex="L" />。在连线上放入第三个点电荷 <Latex tex="C" />，怎样放置才能使三个电荷都静止？</div>
+
+<ThreeChargeBalanceSvg :step="$clicks" />
+
+<div v-click="1" style="font-size: 0.95rem; line-height: 1.55"><Latex tex="C" /> 要在 <Latex tex="A" />、<Latex tex="B" /> 之间（区间外两力同向，不能平衡）。对 <Latex tex="C" /> 分析：<Latex tex="F_A=F_B" />，故 <Latex tex="AC:CB=\sqrt{4q}:\sqrt{q}=2:1" />，即 <Latex tex="C" /> 距 <Latex tex="A" /> 为 <Latex tex="\dfrac{2L}{3}" />。</div>
+
+<div v-click="2" style="font-size: 0.95rem; line-height: 1.55">再让 <Latex tex="A" /> 平衡：<Latex tex="B" /> 对 <Latex tex="A" /> 的斥力向左，<Latex tex="C" /> 对 <Latex tex="A" /> 的力必须向右，所以 <Latex tex="C" /> 带负电。<br>由 <Latex tex="k\dfrac{4q\cdot q}{L^2}=k\dfrac{4q\cdot|q_C|}{(2L/3)^2}" />，解得 <Latex tex="q_C=-\dfrac{4q}{9}" />；此值也保证 <Latex tex="B" /> 平衡。</div>
+
+</div>
 
 ---
 layout: base-flex

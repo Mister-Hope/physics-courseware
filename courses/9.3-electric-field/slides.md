@@ -105,7 +105,7 @@ title: 试探电荷
 
 <ProbeChargeIntroSvg />
 
-<div class="stack">
+<div class="stack" style="--stack-gap: .5rem; --hint-pad-y: .46rem">
 
 <div class="ask">要用电荷去研究电场的性质，这个电荷应该满足什么条件？</div>
 
@@ -154,7 +154,7 @@ title: 静电力与电荷量之比会变吗
 
 # $F$ 与 $q$ 成正比吗？
 
-<div class="page-grow stack-tight">
+<div class="page-grow stack-tight" style="gap: .3rem; --hint-pad-y: .42rem">
 
 <ProbeFieldLab :show-ratio="$clicks >= 1" />
 
@@ -216,7 +216,7 @@ title: 点电荷的电场
 
 # 点电荷的电场
 
-<div class="page-grow stack-tight">
+<div class="page-grow stack-tight" style="gap: .22rem; --hint-pad-y: .42rem">
 
 <div>与电荷量为 <Latex tex="Q" /> 的点电荷相距 <Latex tex="r" /> 处的电场强度 <span class="text-[1.3rem]"><Latex tex="E = k\dfrac{Q}{r^2}" /></span></div>
 
@@ -338,6 +338,27 @@ title: 等量点电荷的电场线对比
 <div><b>连线</b>：<Latex tex="O" /> 点为零，向两侧增大；方向都指向 <Latex tex="O" />。</div>
 <div><b>中垂线</b>：<Latex tex="O" /> 点为零，向外先增后减；方向背离 <Latex tex="O" /> 点。</div>
 <div><b>对称点</b>：场强等大、反向。</div>
+</div>
+</div>
+
+</div>
+
+---
+layout: base-flex
+clicks: 3
+title: 由轨迹判断静电力的方向
+---
+
+<div class="page-grow stack-tight">
+
+<div class="ask">粒子只受静电力，沿图中曲线运动。它所受的静电力指向哪里？</div>
+
+<div class="half-grid" style="grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); align-items:center">
+<TrajectoryConcaveSvg :step="$clicks" />
+<div class="stack-tight">
+<div v-click="1" class="tip-hint" style="font-size: .9rem">做曲线运动的粒子，所受合力总指向轨迹的<b>凹侧</b>——图中轨迹向右弯，静电力 <Latex tex="F" /> 向右。</div>
+<div v-click="2" class="info-hint" style="font-size: .9rem">若匀强电场 <Latex tex="E" /> 水平向右，则 <Latex tex="F=qE" /> 与 <Latex tex="E" /> 同向——该粒子带<b class="text-accent">正电</b>。</div>
+<div v-click="3" class="warn-hint" style="font-size: .9rem">轨迹的切线方向是粒子的速度方向，不是静电力方向；电场线也不是粒子的运动轨迹。</div>
 </div>
 </div>
 

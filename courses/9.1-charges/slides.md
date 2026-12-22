@@ -54,7 +54,7 @@ title: 两种电荷
 
 # 两种电荷
 
-<div class="page-grow">
+<div class="page-grow" style="--page-gap: .4rem">
 
 <div class="ask">两种物体摩擦后各带什么电？正电荷、负电荷是怎么定的？</div>
 
@@ -105,9 +105,9 @@ title: 检验物体是否带电
 <div class="figure"><ElectroscopeLab /></div>
 <div class="divider-l stack">
 
-<div v-click="1">玻璃瓶内有两片金属箔，用金属丝挂在一根金属杆的下端，杆的上端穿过绝缘的瓶塞从瓶口伸出。<b>把带电体接触金属球</b>，电荷就转移到金属箔上，两片金属箔带<b>同种电荷</b>相互排斥而张开。</div>
+<div v-click="1">玻璃瓶内有两片金属箔，挂在金属杆下端，杆顶是露出瓶塞的金属球。<b>让带电体接触金属球</b>，电荷经金属杆传到金属箔，两片箔带<b>同种电荷</b>而张开。</div>
 
-<div v-click="2">移开带电体，箔片<b class="text-accent">仍然张开</b>——验电器已带上电：可检验物体是否带电，以及电荷的<b class="text-accent">种类</b>和<b class="text-accent">相对数量</b>。箔片换成指针、外壳用金属，叫<b class="text-accent-2">静电计</b>；一束金属箔条叫<b class="text-accent">验电羽</b>。</div>
+<div v-click="2">移开带电体，箔片<b class="text-accent">仍然张开</b>：验电器已带电，可检验物体是否带电，并比较电荷的<b class="text-accent">种类</b>和<b class="text-accent">相对数量</b>。把箔片换成指针、外壳换成金属壳，就是<b class="text-accent-2">静电计</b>。</div>
 
 </div>
 </div>
@@ -168,7 +168,7 @@ title: 摩擦起电的原因
 
 # 摩擦起电的原因
 
-<div class="page-grow">
+<div class="page-grow" style="--page-gap: .18rem">
 
 <div class="ask">摩擦为什么能使原来电中性的物体带电？</div>
 
@@ -218,7 +218,7 @@ title: 导体与绝缘体
 
 # 导体与绝缘体
 
-<div class="page-grow">
+<div class="page-grow" style="--page-gap: .4rem">
 
 <div class="ask">为什么金属容易导电，而绝缘体几乎不导电？</div>
 
@@ -372,7 +372,7 @@ title: 电荷量是 e 的整数倍
 clicks: 3
 title: 电荷守恒定律
 ---
-<div class="page-grow">
+<div class="page-grow" style="--page-gap: .4rem">
 
 <div class="ask">摩擦起电、接触带电、感应起电——创造了电荷吗？</div>
 
@@ -465,6 +465,7 @@ title: 练习：导体分开后 A 带负电
 layout: exercise-split
 clicks: 2
 title: 练习：导体分成两部分的电荷
+class: q3-tight
 ---
 
 <template v-slot:stem>

@@ -207,7 +207,7 @@ title: 几种电场的等势面
 
 ---
 layout: base-flex
-clicks: 4
+clicks: 3
 class: title-ask
 title: 正负电荷在电势高处电势能都大吗
 ---
@@ -216,11 +216,22 @@ title: 正负电荷在电势高处电势能都大吗
 
 <div class="page-grow page-grow-tight">
 <div class="stack">
-<div>质量相等的物体，处于较高位置时重力势能较大。电荷有正、负之分，电势能随电势的变化与重力势能随位置的变化不同。</div>
-<div v-click="1">某点电势的高低由电场决定，与放在该点的试探电荷无关——就像某处位置的高低，与放在该处的物体质量无关。</div>
-<div v-click="2">但电势能是电荷与电场共有的：<Latex tex="E_p = q\varphi" />。电势相同，正电荷与负电荷的电势能符号相反。</div>
-<div v-click="3">例如在 <Latex tex="\varphi = 5\ \text{V}" /> 处：<Latex tex="q = 2\times 10^{-9}\ \text{C}" /> 时 <Latex tex="E_p = 1\times 10^{-8}\ \text{J}" />；<Latex tex="q = -2\times 10^{-9}\ \text{C}" /> 时 <Latex tex="E_p = -1\times 10^{-8}\ \text{J}" />。</div>
-<div class="tip-hint" v-click="4">电势越高，正电荷的电势能越大，负电荷的电势能越小。电荷量数值相等的正、负电荷，在电势高处并不都具有较大的电势能。</div>
+<div>电势 <Latex tex="\varphi" /> 由电场决定；电势能 <Latex tex="E_p = q\varphi" /> 由电荷 <Latex tex="q" /> 和所在处的电势共同决定。</div>
+<div class="half-grid">
+<div class="stack-tight" v-click="1">
+<div class="mini-title">正电荷 <Latex tex="q > 0" /></div>
+<div>所在处电势越高，电势能越大。</div>
+<div><Latex tex="\varphi = 5\ \text{V}" />，<Latex tex="q = 2\times 10^{-9}\ \text{C}" />：</div>
+<div><Latex tex="E_p = q\varphi = 1\times 10^{-8}\ \text{J}" /></div>
+</div>
+<div class="stack-tight divider-l" v-click="2">
+<div class="mini-title">负电荷 <Latex tex="q < 0" /></div>
+<div>所在处电势越高，电势能越小。</div>
+<div><Latex tex="\varphi = 5\ \text{V}" />，<Latex tex="q = -2\times 10^{-9}\ \text{C}" />：</div>
+<div><Latex tex="E_p = q\varphi = -1\times 10^{-8}\ \text{J}" /></div>
+</div>
+</div>
+<div class="tip-hint" v-click="3">同一点、电荷量大小相同的正负电荷，电势能等值异号；比较时把 <Latex tex="q" /> 的正负号一并代入 <Latex tex="E_p = q\varphi" />。</div>
 </div>
 </div>
 

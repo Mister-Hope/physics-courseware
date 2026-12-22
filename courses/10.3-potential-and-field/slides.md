@@ -168,9 +168,9 @@ title: 电场不均匀时还有确定答案吗
 
 <div class="page-grow page-around">
 <div class="stack">
-<div class="ask">例题中 <Latex tex="M" />、<Latex tex="N" /> 是平行金属板，板间是匀强电场。如果 <Latex tex="M" />、<Latex tex="N" /> 是其他形状、中间的电场不再均匀，例题中的三个问题还有确定答案吗？为什么？</div>
+<div class="ask">例题中 <Latex tex="M" />、<Latex tex="N" /> 是平行金属板，板间是匀强电场。如果 <Latex tex="M" />、<Latex tex="N" /> 是其他形状、中间的电场不再均匀，例题中的两问还有确定答案吗？为什么？</div>
 <div v-click="1">（1）没有确定答案：电场不均匀，各处 <Latex tex="E" /> 不同，静电力随位置变化，<Latex tex="E = \dfrac{U}{d}" /> 用不上。</div>
-<div class="info-hint" v-click="2">（2）（3）仍有确定答案：<Latex tex="qU = \dfrac{1}{2}mv^2" /> 只由两板间的电势差决定，与电场是否均匀无关。</div>
+<div class="info-hint" v-click="2">（2）仍有确定答案：<Latex tex="qU = \dfrac{1}{2}mv^2" /> 只由两板间的电势差决定，与电场是否均匀无关。</div>
 </div>
 </div>
 
@@ -238,15 +238,14 @@ clicks: 2
 
 ---
 layout: base-flex
-clicks: 4
 title: 本课小结
 ---
 
 <div class="page-grow page-around">
 <div class="stack">
-<div class="summary-line" v-click="1">匀强电场中 <Latex tex="U_{AB} = Ed" />：<Latex tex="d" /> 是这两点<b>沿电场方向</b>的距离，不是两点连线的长度。</div>
-<div class="summary-line" v-click="2"><Latex tex="E = \dfrac{U_{AB}}{d}" />：电场强度在数值上等于沿电场方向单位距离上降低的电势，单位 <Latex tex="\text{V/m}" /> 与 <Latex tex="\text{N/C}" /> 相同。</div>
-<div class="summary-line" v-click="3">静电力做功 <Latex tex="W = qU_{AB}" /> 只由初末位置决定，与路径、与电场是否均匀都无关。</div>
-<div class="tip-hint" v-click="4">相邻等势线电势差相同时，电场强度越大，间距 <Latex tex="d" /> 越小——这就是电场线密的地方等势线也密的原因。</div>
+<div class="summary-line">匀强电场中 <Latex tex="U_{AB} = Ed" />：<Latex tex="d" /> 是这两点<b>沿电场方向</b>的距离，不是两点连线的长度。</div>
+<div class="summary-line"><Latex tex="E = \dfrac{U_{AB}}{d}" />：电场强度在数值上等于沿电场方向单位距离上降低的电势，单位 <Latex tex="\text{V/m}" /> 与 <Latex tex="\text{N/C}" /> 相同。</div>
+<div class="summary-line">静电力做功 <Latex tex="W = qU_{AB}" /> 只由初末位置决定，与路径、与电场是否均匀都无关。</div>
+<div class="tip-hint">相邻等势线电势差相同时，电场强度越大，间距 <Latex tex="d" /> 越小——这就是电场线密的地方等势线也密的原因。</div>
 </div>
 </div>

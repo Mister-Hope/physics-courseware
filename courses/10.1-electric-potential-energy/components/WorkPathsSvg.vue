@@ -22,7 +22,7 @@ defineProps<{
     <text x="412" y="41" text-anchor="end" fill="var(--c-accent)" font-size="19" font-style="italic" font-family="KaTeX_Math">E</text>
     <path d="M 70 165 L 260 165" fill="none" stroke="var(--c-physics)" stroke-width="2.4" />
     <path d="M 260 165 L 260 60" fill="none" stroke="var(--c-physics)" stroke-width="2.4" stroke-dasharray="7 5" />
-    <path d="M 70 165 L 260 60" fill="none" stroke="var(--c-accent-2)" stroke-width="2.4" stroke-dasharray="7 5" />
+    <path d="M 70 165 L 260 60" fill="none" stroke="var(--c-accent-2)" stroke-width="2.4" />
     <circle cx="260" cy="165" r="4" fill="var(--c-neutral-300)" />
     <circle cx="260" cy="60" r="5" fill="none" stroke="var(--c-accent)" stroke-width="2" />
     <circle cx="70" cy="165" r="10" fill="var(--c-force)" fill-opacity="0.22" stroke="var(--c-force)" stroke-width="2.2" />
@@ -33,8 +33,8 @@ defineProps<{
     <g v-if="showAngle">
       <CourseArrow :from="{ x: 70, y: 165 }" :to="{ x: 146, y: 165 }" stroke="var(--c-force)" stroke-width="3" />
       <text
-        x="140"
-        y="150"
+        x="118"
+        y="190"
         text-anchor="middle"
         fill="var(--c-force)"
         font-size="19"

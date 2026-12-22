@@ -79,21 +79,21 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
 
       <div class="cdr-step" v-if="mode === 'U' && step >= 4">
         <b class="cdr-key">求电场能：</b>
-        <Latex tex="E_p=\frac12 QU" />；<Latex tex="Q\downarrow" />、<Latex tex="U" /> 不变，得
-        <b class="cdr-result cdr-down"><Latex tex="E_p\downarrow" /></b>。
+        <Latex tex="E_{\text{电}}=\frac12 QU" />；<Latex tex="Q\downarrow" />、<Latex tex="U" /> 不变，得
+        <b class="cdr-result cdr-down"><Latex tex="E_{\text{电}}\downarrow" /></b>。
       </div>
       <div class="cdr-step" v-else-if="mode === 'q' && step >= 4">
         <b class="cdr-key">求电场能：</b>
-        <Latex tex="E_p=\frac12 QU" />；<Latex tex="Q" /> 不变、<Latex tex="U\uparrow" />，得
-        <b class="cdr-result cdr-up"><Latex tex="E_p\uparrow" /></b>。
+        <Latex tex="E_{\text{电}}=\frac12 QU" />；<Latex tex="Q" /> 不变、<Latex tex="U\uparrow" />，得
+        <b class="cdr-result cdr-up"><Latex tex="E_{\text{电}}\uparrow" /></b>。
       </div>
 
       <div class="cdr-result-summary" v-if="step >= 4">
         <template v-if="mode === 'U'">
-          <Latex tex="C\downarrow" />　<Latex tex="Q\downarrow" />　<Latex tex="E\downarrow" />　<Latex tex="E_p\downarrow" />
+          <Latex tex="C\downarrow" />　<Latex tex="Q\downarrow" />　<Latex tex="E\downarrow" />　<Latex tex="E_{\text{电}}\downarrow" />
         </template>
         <template v-else>
-          <Latex tex="C\downarrow" />　<Latex tex="U\uparrow" />　<Latex tex="E" /> 不变　<Latex tex="E_p\uparrow" />
+          <Latex tex="C\downarrow" />　<Latex tex="U\uparrow" />　<Latex tex="E" /> 不变　<Latex tex="E_{\text{电}}\uparrow" />
         </template>
       </div>
     </div>

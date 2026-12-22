@@ -15,15 +15,16 @@ const r = ref(0.12); // P 点到点电荷的距离，单位 m
 const E = computed(() => (K * QMAG) / (r.value * r.value));
 const E2 = computed(() => (K * QMAG) / (4 * r.value * r.value));
 
-// 箭头长度：以 r 取最小值时的场强为参考；E(2r) 恒为 E/4，长度也严格 1 : 4
-const E_REF = (K * QMAG) / (0.05 * 0.05);
-const len1 = computed(() => Math.max(8, 56 * (E.value / E_REF)));
-const len2 = computed(() => Math.max(6, 14 * (E.value / E_REF)));
+// 同一 r 下 E(r) : E(2r) = 4 : 1，箭头长度按此比例绘制；场强数值随 r 在右侧读数中更新。
+const len1 = 32;
+const len2 = 8;
+const SPHERE_LEN = 14;
 const dir = computed(() => (positive.value ? 1 : -1));
 
 const OX = 110;
-const OY = 88;
-const d1 = computed(() => 80 + ((r.value - 0.05) / 0.25) * 120);
+const OY = 85;
+// 球面半径 40–68，给球面上 14 长的径向箭头留出 viewBox 内的空间
+const d1 = computed(() => 40 + ((r.value - 0.05) / 0.25) * 28);
 const d2 = computed(() => 2 * d1.value);
 
 const SPHERE_DIRS = Array.from({ length: 8 }, (_, i) => {
@@ -49,7 +50,7 @@ const ratioTex = computed(() => String.raw`\dfrac{E(r)}{E(2r)} = 4`);
 
 <template>
   <div class="pcl">
-    <svg viewBox="0 0 720 170" class="pcl-fig">
+    <svg viewBox="0 0 300 170" class="pcl-fig">
       <line
         :x1="OX"
         :y1="OY"
@@ -73,12 +74,18 @@ const ratioTex = computed(() => String.raw`\dfrac{E(r)}{E(2r)} = 4`);
           v-for="(d, i) in SPHERE_DIRS"
           :key="`s${i}`"
           :from="{ x: OX + d.x * d1, y: OY + d.y * d1 }"
-          :to="{ x: OX + d.x * (d1 + dir * len1), y: OY + d.y * (d1 + dir * len1) }"
+          :to="{ x: OX + d.x * (d1 + dir * SPHERE_LEN), y: OY + d.y * (d1 + dir * SPHERE_LEN) }"
           stroke="var(--c-field)"
           :stroke-width="2"
         />
       </g>
-      <circle :cx="OX" :cy="OY" r="18" fill="var(--c-danger)" fill-opacity="0.9" />
+      <circle
+        :cx="OX"
+        :cy="OY"
+        r="18"
+        :fill="positive ? 'var(--c-danger)' : 'var(--c-velocity)'"
+        fill-opacity="0.9"
+      />
       <text
         :x="OX"
         :y="OY"
@@ -88,7 +95,7 @@ const ratioTex = computed(() => String.raw`\dfrac{E(r)}{E(2r)} = 4`);
         font-size="18"
         fill="#fff"
       >
-        +
+        {{ positive ? "+" : "−" }}
       </text>
       <text
         :x="OX"
@@ -97,7 +104,7 @@ const ratioTex = computed(() => String.raw`\dfrac{E(r)}{E(2r)} = 4`);
         font-family="KaTeX_Math"
         font-style="italic"
         font-size="14"
-        fill="var(--c-danger)"
+        :fill="positive ? 'var(--c-danger)' : 'var(--c-velocity)'"
       >
         Q
       </text>
@@ -220,6 +227,7 @@ const ratioTex = computed(() => String.raw`\dfrac{E(r)}{E(2r)} = 4`);
 
 .pcl-read {
   font-size: 0.92rem;
+  line-height: 1.3;
 }
 
 .pcl-ratio {

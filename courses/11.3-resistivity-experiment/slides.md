@@ -264,6 +264,57 @@ clicks: 2
 clicks: 3
 ---
 
+# 电流表接在哪一边？
+
+<div class="page-grow">
+<div class="ask">金属丝约 <Latex tex="5\ \Omega" />。电流表内阻约 <Latex tex="0.1\ \Omega" />，电压表内阻约 <Latex tex="3\ \text{k}\Omega" />：选外接还是内接？</div>
+
+<MeterConnectionCompare class="mt-1" />
+
+<div class="stack-tight">
+<div v-click="1"><b>内接</b>：<Latex tex="R_{\text{测}}=\dfrac{U}{I}=R+R_A>R" />；<b>外接</b>：<Latex tex="R_{\text{测}}=\dfrac{U}{I}=R\parallel R_V<R" />。</div>
+<div v-click="2">比较误差：<Latex tex="\dfrac{R_A}{R}" /> 与 <Latex tex="\dfrac{R}{R_V}" /> 谁小。即 <Latex tex="R>\sqrt{R_A R_V}" /> 时用内接，<Latex tex="R<\sqrt{R_A R_V}" /> 时用外接。</div>
+<div v-click="3">这里 <Latex tex="\sqrt{R_A R_V}\approx17\ \Omega\gg5\ \Omega" />，选<b>外接</b>；内接误差约 <Latex tex="2\%" />，外接仅约 <Latex tex="0.17\%" />。</div>
+</div>
+</div>
+
+---
+clicks: 2
+---
+
+# 分压还是限流？
+
+<div class="page-grow">
+<div class="ask">要让金属丝两端的电压连续可调，滑动变阻器该怎样接入？</div>
+
+<div class="three-col">
+<div>
+<div class="mini-title">限流接法</div>
+<div>变阻器与待测电阻<b>串联</b></div>
+<div>只接“一端 + 滑片”</div>
+<div>电压不能从零起调，范围较小</div>
+</div>
+<div>
+<div class="mini-title">分压接法</div>
+<div>待测电阻与变阻器<b>一部分并联</b></div>
+<div>接“两端 + 滑片”</div>
+<div>电压可从零调到接近电源电压</div>
+</div>
+<div>
+<div class="mini-title">怎么选</div>
+<div>小电阻、只需几组数据：<b>限流</b></div>
+<div>要从零调压、范围大，或 <Latex tex="R_x\gg R_{\text{滑}}" />：<b>分压</b></div>
+</div>
+</div>
+
+<div v-click="1"><b>闭合开关前：</b>限流接法把接入阻值调到<b>最大</b>；分压接法把待测电阻两端电压调到<b>零</b>。</div>
+<div v-click="2" class="tip-hint">本实验的金属丝只有几欧，用<b>限流接法</b>就能读取多组 <Latex tex="U" />、<Latex tex="I" />；需要从零起调时才用分压。</div>
+</div>
+
+---
+clicks: 3
+---
+
 # 操作与记录
 
 <div class="page-grow">
