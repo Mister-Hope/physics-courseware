@@ -169,6 +169,25 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
           <stop offset="55%" stop-color="#96602c" />
           <stop offset="100%" stop-color="#5c3614" />
         </linearGradient>
+        <linearGradient :id="`bcd-${uid}-robe`" x1="0" y1="0" x2="0.85" y2="1">
+          <stop offset="0%" stop-color="#fbbf24" />
+          <stop offset="52%" stop-color="#d97706" />
+          <stop offset="100%" stop-color="#92400e" />
+        </linearGradient>
+        <linearGradient :id="`bcd-${uid}-hat`" x1="0" y1="0" x2="1" y2="0.7">
+          <stop offset="0%" stop-color="#f3d59b" />
+          <stop offset="55%" stop-color="#c8934d" />
+          <stop offset="100%" stop-color="#8b5e34" />
+        </linearGradient>
+        <linearGradient :id="`bcd-${uid}-oar`" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fde68a" />
+          <stop offset="100%" stop-color="#b45309" />
+        </linearGradient>
+        <linearGradient :id="`bcd-${uid}-glass`" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92" />
+          <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.72" />
+        </linearGradient>
       </defs>
 
       <!-- ==================== 1. 夜空与远山层峦 ==================== -->
@@ -324,113 +343,155 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
 
       <!-- ==================== 5. 轻舟与戴斗笠船夫（先画船，过桥洞时从拱洞中透出） ==================== -->
       <g :transform="`translate(${boatX}, 0) scale(${boatFacing}, 1)`">
-        <!-- 船底吃水线波浪与船尾水花 -->
+        <!-- 船身拖出的细碎尾流、吃水线与船侧浪花 -->
+        <g fill="none" stroke="#bae6fd" stroke-linecap="round">
+          <path d="M -104 164 Q -92 161 -79 164" stroke-width="1.1" stroke-opacity="0.22" />
+          <path d="M -92 169 Q -79 166 -67 169" stroke-width="1.3" stroke-opacity="0.3" />
+          <path d="M -57 165 Q -35 170 -14 167 M 23 167 Q 44 170 62 164" stroke-width="1.5" stroke-opacity="0.6" />
+        </g>
         <ellipse
           cx="0"
           cy="166"
-          rx="50"
-          ry="4.5"
+          rx="53"
+          ry="5"
           fill="color-mix(in srgb, var(--c-velocity-light) 18%, transparent)"
         />
-        <path
-          d="M -52 165 Q -32 169 -12 166 M 24 166 Q 42 169 54 164"
-          fill="none"
-          stroke="rgba(186,230,253,0.55)"
-          stroke-width="1.5"
-          stroke-linecap="round"
-        />
 
-        <!-- 船夫身体与衣衫（位于船舱内） -->
+        <!-- 船夫：斗笠、面部、交领短衫与腰带（下半身由船舷自然遮住） -->
         <path
-          d="M -22 149 C -22 128 -2 128 -2 149 Z"
-          fill="var(--c-accent)"
-          stroke="#fef08a"
-          stroke-width="1"
-        />
-        <!-- 船夫头部 -->
-        <circle cx="-12" cy="121" r="6.8" fill="var(--c-text)" />
-        <!-- 江南船夫竹编斗笠 -->
-        <path
-          d="M -25 119 Q -12 108 1 119 Z"
-          fill="#d4a373"
-          stroke="#fef08a"
+          d="M -24 151 C -25 137 -18 128 -10 127 C -2 126 6 133 9 150 Z"
+          :fill="`url(#bcd-${uid}-robe)`"
+          stroke="#fde68a"
           stroke-width="1.1"
           stroke-linejoin="round"
         />
-
-        <!-- 传统翘首木船船体 -->
         <path
-          d="M -50 144 Q -42 147 -32 148 H 30 Q 42 147 52 141 L 41 163 Q 0 173 -40 163 Z"
-          :fill="`url(#bcd-${uid}-hull)`"
-          stroke="#eab308"
-          stroke-width="1.4"
-          stroke-linejoin="round"
-        />
-        <!-- 船舷木质护条与船篷横档 -->
-        <line
-          x1="-38"
-          y1="152"
-          x2="36"
-          y2="152"
-          stroke="rgba(254,240,138,0.5)"
+          d="M -17 131 Q -9 139 -1 130"
+          fill="none"
+          stroke="#fef3c7"
           stroke-width="1.3"
           stroke-linecap="round"
         />
-        <line
-          x1="-28"
-          y1="158"
-          x2="28"
-          y2="158"
-          stroke="color-mix(in srgb, var(--c-neutral-900) 35%, transparent)"
+        <path
+          d="M -21 142 Q -9 146 4 141"
+          fill="none"
+          stroke="#78350f"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M -13 135 Q -11 140 -13 145"
+          fill="none"
+          stroke="#78350f"
+          stroke-linecap="round"
+          stroke-opacity="0.7"
+          stroke-width="0.9"
+        />
+        <circle cx="-12" cy="119.5" r="6.4" fill="#f2c6a0" stroke="#7c2d12" stroke-width="0.8" />
+        <path
+          d="M -18 119 Q -16 124 -12 126"
+          fill="none"
+          stroke="#7c2d12"
+          stroke-width="0.9"
+          stroke-linecap="round"
+        />
+        <!-- 竹编斗笠：锥面渐变、帽檐与编纹 -->
+        <path
+          d="M -27 118 Q -12 101 3 118 Q -7 116.5 -12 116.5 Q -18 116.5 -27 118 Z"
+          :fill="`url(#bcd-${uid}-hat)`"
+          stroke="#fde68a"
           stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M -22 115 Q -12 110.5 -2 115 M -17 120 Q -12 118.3 -7 120"
+          fill="none"
+          stroke="#7c4a1e"
+          stroke-linecap="round"
+          stroke-opacity="0.65"
+          stroke-width="0.8"
+        />
+        <path
+          d="M -28 118 Q -12 121.5 4 118"
+          fill="none"
+          stroke="#fef3c7"
+          stroke-width="1.4"
           stroke-linecap="round"
         />
 
-        <!-- 船夫手臂与动态摇动的木桨 -->
+        <!-- 船夫握桨：斜襟长袖 + 顺势摆动的手与木桨 -->
         <g :transform="`rotate(${oarSwing}, 4, 138)`">
-          <line
-            x1="-6"
-            y1="136"
-            x2="10"
-            y2="142"
-            stroke="var(--c-neutral-50)"
-            stroke-width="2.4"
-            stroke-linecap="round"
+          <path
+            d="M -4 130 C 4 131 13 136 19 142 L 12 147 C 7 142 1 140 -4 140 Z"
+            fill="#b45309"
+            stroke="#fcd34d"
+            stroke-width="0.9"
+            stroke-linejoin="round"
           />
+          <circle cx="15.5" cy="142" r="2.8" fill="#f2c6a0" stroke="#7c2d12" stroke-width="0.7" />
           <line
             x1="4"
-            y1="138"
-            x2="42"
-            y2="167"
+            y1="137"
+            x2="49"
+            y2="169"
             stroke="var(--c-neutral-300)"
-            stroke-width="2.5"
+            stroke-width="2.6"
             stroke-linecap="round"
           />
-          <ellipse
-            cx="45"
-            cy="169.5"
-            rx="4.5"
-            ry="9"
-            transform="rotate(-36 45 169.5)"
-            fill="var(--c-neutral-200)"
-            stroke="var(--c-text-dim)"
+          <path
+            d="M 43 165 L 55 172 L 51 179 L 40 174 Z"
+            :fill="`url(#bcd-${uid}-oar)`"
+            stroke="#fde68a"
             stroke-width="1"
+            stroke-linejoin="round"
           />
+          <path d="M 45 169 L 51 175" fill="none" stroke="#78350f" stroke-width="0.8" />
         </g>
+
+        <!-- 传统翘首木船：深色船腹、上翘船头与浅金船舷 -->
+        <path
+          d="M -61 140 C -56 147 -50 150 -42 151 L 34 151 C 48 147 58 139 66 130 C 64 145 56 157 45 164 C 29 170 10 171 -24 170 C -41 169 -54 157 -61 140 Z"
+          :fill="`url(#bcd-${uid}-hull)`"
+          stroke="#f5c35b"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M -56 141 C -49 148 -43 149 34 149 C 48 145 58 138 64 132"
+          fill="none"
+          stroke="#ffe2a0"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-opacity="0.9"
+        />
+        <!-- 船板拼缝与暗部，给木船一点体积 -->
+        <path
+          d="M -51 157 C -39 164 -19 165 23 164 C 38 162 49 154 57 146"
+          fill="none"
+          stroke="#3b210d"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-opacity="0.6"
+        />
+        <path
+          d="M -37 153 Q -10 157 29 152 M -10 170 Q 11 166 35 164"
+          fill="none"
+          stroke="#f8d48a"
+          stroke-linecap="round"
+          stroke-opacity="0.3"
+          stroke-width="0.9"
+        />
+        <path d="M 46 164 Q 57 156 65 135" fill="none" stroke="#3b210d" stroke-width="1.4" stroke-opacity="0.5" />
+        <circle cx="44" cy="145" r="1.3" fill="#ffe2a0" />
+        <circle cx="40" cy="145" r="1.3" fill="#ffe2a0" />
+        <circle cx="36" cy="145" r="1.3" fill="#ffe2a0" />
       </g>
 
-      <!-- ==================== 6. 漂流的水杯（位于近景水面 y=178，与船身错开绝不互相遮挡） ==================== -->
+      <!-- ==================== 6. 漂流的水杯（位于近景水面 y≈178，与船身错开绝不互相遮挡） ==================== -->
       <g :transform="`translate(${cupX}, 0)`">
-        <!-- 水杯周围的同心水波涟漪 -->
-        <ellipse
-          cx="0"
-          cy="181"
-          rx="18"
-          ry="5"
-          fill="none"
-          stroke="rgba(125,211,252,0.35)"
-          stroke-width="1.2"
-        />
+        <!-- 水杯投在水面的投影与两圈渐淡的同心涟漪 -->
+        <ellipse cx="0" cy="181" rx="26" ry="6.5" fill="none" stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1.1" />
+        <ellipse cx="0" cy="181" rx="18" ry="4.8" fill="none" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1.2" />
         <ellipse
           cx="0"
           cy="181"
@@ -438,32 +499,38 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
           ry="3.2"
           fill="color-mix(in srgb, var(--c-physics-light) 22%, transparent)"
         />
-        <!-- 水杯杯身（微倾漂浮感） -->
-        <g transform="rotate(8 0 174)">
+        <!-- 玻璃水杯：透明杯身、杯内水面、高光与弧形把手 -->
+        <g transform="rotate(8 0 172)">
           <path
-            d="M -6.5 165 H 6.5 L 5 180 Q 0 182.5 -5 180 Z"
-            fill="var(--c-neutral-50)"
-            stroke="var(--c-physics-light)"
-            stroke-width="1.3"
+            d="M -9 157 L -7.4 180 Q -4.8 184.8 0 185 Q 4.8 184.8 7.4 180 L 9 157 Z"
+            :fill="`url(#bcd-${uid}-glass)`"
+            stroke="#bae6fd"
+            stroke-width="1.5"
             stroke-linejoin="round"
           />
-          <!-- 杯身亮色装饰腰线 -->
-          <line
-            x1="-5.8"
-            y1="171"
-            x2="5.8"
-            y2="171"
-            stroke="var(--c-physics-light)"
-            stroke-width="2.2"
-          />
-          <!-- 水杯把手 -->
           <path
-            d="M 6.2 168 Q 11.5 172 5.6 177"
-            fill="none"
-            stroke="var(--c-neutral-200)"
-            stroke-width="1.5"
-            stroke-linecap="round"
+            d="M -8.2 169 Q 0 171.2 8.2 169 L 7.2 180 Q 0 184 -7.2 180 Z"
+            fill="#38bdf8"
+            fill-opacity="0.38"
           />
+          <ellipse cx="0" cy="157" rx="9" ry="2.7" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.2" />
+          <ellipse cx="0" cy="169" rx="8" ry="1.8" fill="#7dd3fc" fill-opacity="0.5" />
+          <path
+            d="M -5.5 161 Q -5.3 171 -3.7 179"
+            fill="none"
+            stroke="#ffffff"
+            stroke-linecap="round"
+            stroke-opacity="0.88"
+            stroke-width="1.4"
+          />
+          <path
+            d="M 8 160 Q 16 162.5 14 170 Q 13 175 7.4 177"
+            fill="none"
+            stroke="#bae6fd"
+            stroke-linecap="round"
+            stroke-width="2.3"
+          />
+          <circle cx="-2.5" cy="180.5" r="1.2" fill="#e0f2fe" fill-opacity="0.8" />
         </g>
       </g>
 
@@ -639,6 +706,7 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
     <div v-if="interactive" class="bcd-timeline" aria-hidden="true">
       <div class="bcd-track">
         <span class="bcd-track-fill" :style="{ width: `${(tau / TAU_MAX) * 100}%` }" />
+        <span class="bcd-track-thumb" :style="{ left: `${(tau / TAU_MAX) * 100}%` }" />
         <span class="bcd-track-tick" />
       </div>
       <div class="bcd-labels">
@@ -805,9 +873,12 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
 
 .bcd-track {
   position: relative;
-  height: 4px;
+  height: 6px;
+  margin-block: 2px;
+  border: 1px solid color-mix(in srgb, var(--c-text-dim) 20%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--c-text-dim) 18%, transparent);
+  background: color-mix(in srgb, var(--c-text-dim) 12%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--c-neutral-900) 45%, transparent);
 }
 
 .bcd-track-fill {
@@ -815,6 +886,19 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
   inset: 0 auto 0 0;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--c-accent), var(--c-accent-2));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c-accent) 30%, transparent);
+}
+
+.bcd-track-thumb {
+  position: absolute;
+  top: 50%;
+  width: 0.46rem;
+  height: 0.46rem;
+  border: 2px solid var(--c-neutral-900);
+  border-radius: 50%;
+  background: var(--c-accent-light);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c-accent) 65%, transparent);
+  transform: translate(-50%, -50%);
 }
 
 .bcd-track-tick {
@@ -822,27 +906,34 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
   top: -3px;
   left: 50%;
 
-  width: 2px;
+  width: 1px;
   height: 10px;
   border-radius: 999px;
 
-  background: color-mix(in srgb, var(--c-text) 55%, transparent);
+  background: color-mix(in srgb, var(--c-text) 45%, transparent);
+  transform: translateX(-50%);
 }
 
 .bcd-labels {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  color: #7b8798;
-  font-size: 0.66rem;
+  margin-top: -0.12rem;
+  color: #8fa1b8;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .bcd-step-link {
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    text-shadow 0.15s ease;
 }
 
 .bcd-step-link:hover {
   color: var(--c-text);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--c-accent) 45%, transparent);
 }
 
 .bcd-labels > span:nth-child(2) {
