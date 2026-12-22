@@ -87,16 +87,16 @@ clickAnimation: none
 
 ---
 title: 克劳修斯表述
-clicks: 2
+clicks: 3
 clickAnimation: none
 zoom: 0.88
 ---
 
 <div class="page-grow">
   <div class="ask">热量能自发地从低温物体传到高温物体吗？</div>
-  <DefinitionBox term="热力学第二定律（克劳修斯表述）">热量不能自发地从低温物体传到高温物体。</DefinitionBox>
   <div class="sl-figure"><HeatFlowSvg :step="$clicks" /></div>
-  <div class="tip-hint" v-click="2">这里的关键是“自发”：不需要第三者的介入，也不对第三者产生任何影响。</div>
+  <DefinitionBox v-click="2" term="热力学第二定律（克劳修斯表述）">热量不能自发地从低温物体传到高温物体。</DefinitionBox>
+  <div class="tip-hint" v-click="3">这里的关键是“自发”：不需要第三者的介入，也不对第三者产生任何影响。</div>
 </div>
 
 ---
@@ -116,16 +116,16 @@ zoom: 0.9
 
 ---
 title: 开尔文表述
-clicks: 2
+clicks: 3
 clickAnimation: none
 zoom: 0.84
 ---
 
 <div class="page-grow">
   <div class="ask">热机能把从高温热库吸收的热量全部变成功吗？</div>
-  <DefinitionBox term="热力学第二定律（开尔文表述）">不可能从单一热库吸收热量，使之完全变成功，而不产生其他影响。</DefinitionBox>
   <div class="sl-figure"><HeatEngineSvg :step="$clicks" /></div>
-  <div class="tip-hint" v-click="2">热机必然向低温热库放热，<Latex tex="W < Q" />；要持续做功，就必须有低温热库。</div>
+  <DefinitionBox v-click="3" term="热力学第二定律（开尔文表述）">不可能从单一热库吸收热量，使之完全变成功，而不产生其他影响。</DefinitionBox>
+  <div class="tip-hint" v-click="3">热机必然向低温热库放热，<Latex tex="W < Q" />；要持续做功，就必须有低温热库。</div>
 </div>
 
 ---
@@ -223,14 +223,14 @@ clickAnimation: none
 title: 熵：从微观态看方向性
 clicks: 2
 clickAnimation: none
-zoom: 0.92
+zoom: 0.94
 ---
 
 <div class="page-grow">
   <div class="ask">气体自由膨胀后，为什么不会自动回到原来的状态？</div>
-  <div class="sl-figure sl-figure-sm"><MicrostatesSvg :step="$clicks" /></div>
-  <div class="sl-lede">4 个分子，每个分子在 A 或 B，共有 <Latex tex="2^4=16" /> 种微观态。膨胀前只有 1 种（4 个都在 A）；膨胀后 16 种都可能，回到初始状态的概率只有 <Latex tex="1/16" />。</div>
-  <div class="tip-hint" v-click="2"><Latex tex="N" /> 个分子回到原状态的概率是 <Latex tex="1/2^N" />，实际上不可能；系统总是自发向无序度更大的方向发展。</div>
+  <div class="sl-figure sl-figure-micro"><MicrostatesSvg :step="$clicks" /></div>
+  <div class="sl-lede" v-click="1">4 个分子，每个分子在 A 或 B，共有 <Latex tex="2^4=16" /> 种微观态；只有 <b>1 种</b> 是 4 个分子全回到 A，概率 <Latex tex="\frac{1}{16}" />。</div>
+  <div class="tip-hint" v-click="2"><Latex tex="N" /> 个分子回到原状态的概率是 <Latex tex="\frac{1}{2^N}" />；自发过程总向无序度更大的方向发展。</div>
 </div>
 
 ---
@@ -276,29 +276,29 @@ zoom: 0.95
     <div class="sl-judge-card">
       <b>①</b>
       <div class="sl-judge-text">一杯热茶自然放置，会自动变得更热。</div>
-      <div class="sl-judge-answer sl-judge-no" v-click="1">不能发生；违背克劳修斯表述。</div>
+      <div class="sl-judge-answer sl-judge-no" v-click="1">不能发生；这相当于热量自发从低温处传到高温的茶，违背克劳修斯表述。</div>
     </div>
     <div class="sl-judge-card">
       <b>②</b>
       <div class="sl-judge-text">蒸汽机把蒸汽的内能全部转化成机械能。</div>
-      <div class="sl-judge-answer sl-judge-no" v-click="2">不能发生；违背开尔文表述。</div>
+      <div class="sl-judge-answer sl-judge-no" v-click="2">不能发生；内能不可能全部转化为机械能而不产生其他影响，违背开尔文表述。</div>
     </div>
     <div class="sl-judge-card">
       <b>③</b>
       <div class="sl-judge-text">桶中混浊的泥水静置后，泥沙下沉、水变清。</div>
-      <div class="sl-judge-answer sl-judge-yes" v-click="3">能发生；泥沙下沉是自发过程。</div>
+      <div class="sl-judge-answer sl-judge-yes" v-click="3">能发生；静置后泥沙下沉是自发过程。</div>
     </div>
     <div class="sl-judge-card">
       <b>④</b>
       <div class="sl-judge-text">电冰箱通电后，把箱内低温物体的热量传到箱外高温物体。</div>
-      <div class="sl-judge-answer sl-judge-yes" v-click="4">能发生；消耗了电能，不是自发的。</div>
+      <div class="sl-judge-answer sl-judge-yes" v-click="4">能发生；压缩机做功，热量被搬运到箱外，不是自发过程。</div>
     </div>
   </div>
 </div>
 
 ---
 title: 例题：汽车的能量去向
-clicks: 3
+clicks: 4
 clickAnimation: none
 layout: exercise-split
 zoom: 0.95
@@ -310,17 +310,17 @@ zoom: 0.95
 
 </template>
 
-燃料燃烧，化学能转化为内能；其中一部分通过热机做功，转化为机械能。
+<div v-click="1">燃料燃烧，化学能转化为内能；其中一部分通过热机做功，转化为机械能。</div>
 
-<div v-click="1">行驶中，机械能通过摩擦、空气阻力、刹车等转化为内能。</div>
+<div v-click="2">行驶中，机械能通过摩擦、空气阻力、刹车等转化为内能。</div>
 
-<div v-click="2">排气带走的内能、散热损失的内能，也进入环境。</div>
+<div v-click="3">排气带走的内能、散热损失的内能，也进入环境。</div>
 
-<div class="tip-hint" v-click="3">所有途径最终都使环境的内能增加；这些内能很难再自动聚集起来做功——能量耗散。</div>
+<div class="tip-hint" v-click="4">所有途径最终都使环境的内能增加；这些内能很难再自动聚集起来做功——能量耗散。</div>
 
 ---
 title: 例题：冰箱能让房间变冷吗
-clicks: 3
+clicks: 4
 clickAnimation: none
 layout: exercise-split
 zoom: 0.95
@@ -332,13 +332,13 @@ zoom: 0.95
 
 </template>
 
-冰箱工作时，把箱内的热量 <Latex tex="Q_c" /> 搬到箱外，同时消耗电能 <Latex tex="W" />。
+<div v-click="1">冰箱工作时，把箱内的热量 <Latex tex="Q_c" /> 搬到箱外，同时消耗电能 <Latex tex="W" />。</div>
 
-<div v-click="1">向箱外放出的热量 <Latex tex="Q_h=Q_c+W" />，大于从箱内搬走的热量。</div>
+<div v-click="2">向箱外放出的热量 <Latex tex="Q_h=Q_c+W" />，大于从箱内搬走的热量。</div>
 
-<div v-click="2">房间与外界没有热交换，净得热量 <Latex tex="W" />。</div>
+<div v-click="3">房间与外界没有热交换，净得热量 <Latex tex="W" />。</div>
 
-<div class="tip-hint" v-click="3">所以房间会变热，不会变冷。</div>
+<div class="tip-hint" v-click="4">所以房间会变热，不会变冷。</div>
 
 ---
 title: 小结

@@ -81,10 +81,242 @@
 }
 
 .exercise-split .step-line {
-  font-size: 0.94rem;
-  line-height: 1.42;
+  font-size: 0.88rem;
+  line-height: 1.36;
 }
 
 .exercise-split .step-line + .step-line {
   margin-top: 0.2rem;
+}
+
+/* P9 永动机：能量账本（机械能 → 对外做功 + 内能，总量守恒） */
+.pm-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.pm-lab-col {
+  min-width: 0;
+}
+
+.pm-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--c-border);
+  border-radius: 1rem;
+  background: rgb(30 41 59 / 35%);
+}
+
+.pm-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.pm-wheel {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pm-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.pm-bar {
+  display: flex;
+  height: 22px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgb(148 163 184 / 12%);
+}
+
+.pm-seg {
+  height: 100%;
+  transition: width 0.35s ease;
+}
+
+.pm-seg.is-mech {
+  background: var(--c-velocity);
+}
+
+.pm-seg.is-work {
+  background: var(--c-accent);
+}
+
+.pm-seg.is-heat {
+  background: var(--c-danger);
+}
+
+.pm-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.pm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.pm-key {
+  color: var(--c-text);
+  white-space: nowrap;
+}
+
+.pm-key::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+.pm-key.is-mech::before {
+  background: var(--c-velocity);
+}
+
+.pm-key.is-work::before {
+  background: var(--c-accent);
+}
+
+.pm-key.is-heat::before {
+  background: var(--c-danger);
+}
+
+.pm-val {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 4.6em;
+  white-space: nowrap;
+  color: var(--c-text);
+}
+
+.pm-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--c-border);
+  font-size: 0.82rem;
+  color: var(--c-text-dim);
+}
+
+.pm-total .pm-val {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.pm-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.pm-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.pm-slider-label {
+  flex: none;
+  font-size: 0.84rem;
+  color: var(--c-text-soft, var(--c-text));
+  white-space: nowrap;
+}
+
+.pm-slider :deep(.cs-row) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pm-slider-value {
+  flex: none;
+  width: 2.4em;
+  text-align: right;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-accent);
+}
+
+.pm-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pm-btn {
+  flex: none;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--c-accent);
+  background: rgb(226 168 70 / 16%);
+  color: var(--c-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.pm-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.pm-btn.is-ghost {
+  border-color: var(--c-border);
+  background: transparent;
+  color: var(--c-text-dim);
+}
+
+.pm-status {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--c-physics);
+  min-height: 2.5em;
+}
+
+.pm-text-col .ask {
+  font-size: 1.22rem;
+  line-height: 1.4;
+}
+
+.pm-text-col .step-line {
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.pm-text-col .line-judge {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.duck-page .ask {
+  font-size: 1.16rem;
+  line-height: 1.42;
+}
+
+.duck-page .mini-title {
+  font-size: 1.16rem;
+  margin-top: 0.15rem;
+}
+
+.duck-page .step-line {
+  font-size: 0.9rem;
+  line-height: 1.42;
 }

@@ -46,7 +46,7 @@ const { mode = "flow", step = 0 } = defineProps<{
         <text x="502" y="274" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-accent)">W</text>
       </g>
       <g v-if="step >= 2">
-        <text x="300" y="284" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-text)">
+        <text x="108" y="256" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-text)">
           Q<tspan font-size="11" dy="3">h</tspan><tspan font-size="16" dy="-3"> = Q</tspan><tspan font-size="11" dy="3">c</tspan
           ><tspan font-size="16" dy="-3"> + W</tspan>
         </text>

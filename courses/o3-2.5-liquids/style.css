@@ -7,3 +7,23 @@
 .step-line + .step-line {
   margin-top: 0.35rem;
 }
+
+/* P2 开篇：先看三幅液体表面现象，再归纳、提问 */
+.liquid-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  justify-content: center;
+}
+
+.liquid-phenomena {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* P8 接触薄层：附着力与内聚力谁更强 */
+.liquid-force-rule {
+  font-weight: 700;
+  font-size: 1.22rem;
+}

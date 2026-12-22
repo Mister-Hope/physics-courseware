@@ -2,7 +2,7 @@
 import { computed } from "vue";
 
 const { stage = 0 } = defineProps<{
-  /** 分步：0 只画轮子；1 摩擦生热；2 没有能量输入；3 总能量只减不增 */
+  /** 分步：0 只画轮子；1 摩擦生热；2 机械能不断转化为内能 */
   stage?: number;
 }>();
 
@@ -64,7 +64,7 @@ const weights = computed(() =>
       <text x="306" y="74" font-size="14" fill="var(--c-danger)">摩擦使机械能变成内能</text>
     </g>
     <g v-if="stage >= 2">
-      <text x="250" y="272" font-size="14" fill="var(--c-accent)" text-anchor="middle">总能量不会增加，只会减少</text>
+      <text x="250" y="272" font-size="14" fill="var(--c-accent)" text-anchor="middle">机械能不断转化为内能</text>
     </g>
   </svg>
 </template>

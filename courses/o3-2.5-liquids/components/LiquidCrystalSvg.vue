@@ -1,5 +1,6 @@
 <!-- 2.5 液体 P14：液晶的三种状态——结晶态、液晶态、液态中棒状分子的排列 -->
 <script setup lang="ts">
+const { step = 0 } = defineProps<{ step?: number }>();
 const crystalRods = [
   { x: 16, y: 34 },
   { x: 58, y: 34 },
@@ -14,7 +15,7 @@ const crystalRods = [
   { x: 58, y: 136 },
   { x: 100, y: 136 },
 ];
-const crystalRods2 = [
+const nematicRods = [
   { x: 16, y: 34 },
   { x: 60, y: 28 },
   { x: 96, y: 44 },
@@ -45,17 +46,18 @@ const liquidRods = [
 </script>
 
 <template>
-  <svg viewBox="0 0 440 236" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 440 252" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="6" y="16" width="140" height="146" rx="8" fill="rgba(226,168,70,0.08)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
     <rect x="152" y="16" width="140" height="146" rx="8" fill="rgba(226,168,70,0.08)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
     <rect x="298" y="16" width="136" height="146" rx="8" fill="rgba(226,168,70,0.08)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
+
     <g fill="var(--c-accent)">
       <rect v-for="(rod, index) in crystalRods" :key="`c${index}`" :x="rod.x" :y="rod.y" width="26" height="7" rx="3.5" />
     </g>
-    <g fill="var(--c-accent)">
-      <rect v-for="(rod, index) in crystalRods2" :key="`l${index}`" :x="rod.x + 146" :y="rod.y" width="26" height="7" rx="3.5" />
+    <g v-if="step >= 2" fill="var(--c-accent-light)">
+      <rect v-for="(rod, index) in nematicRods" :key="`n${index}`" :x="rod.x + 146" :y="rod.y" width="26" height="7" rx="3.5" />
     </g>
-    <g fill="var(--c-accent)">
+    <g v-if="step >= 3" fill="var(--c-accent)">
       <rect
         v-for="(rod, index) in liquidRods"
         :key="`f${index}`"
@@ -67,12 +69,21 @@ const liquidRods = [
         :transform="`rotate(${rod.a} ${rod.x + 305} ${rod.y + 3.5})`"
       />
     </g>
-    <text x="76" y="186" font-size="15" fill="var(--c-text)" text-anchor="middle">结晶态</text>
-    <text x="222" y="186" font-size="15" fill="var(--c-text)" text-anchor="middle">液晶态</text>
-    <text x="366" y="186" font-size="15" fill="var(--c-text)" text-anchor="middle">液态</text>
-    <text x="76" y="206" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">重心有序、取向有序</text>
-    <text x="222" y="206" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">重心无序、取向较有序</text>
-    <text x="366" y="206" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">重心、取向都无序</text>
-    <text x="220" y="228" font-size="12" fill="var(--c-text-mute)" text-anchor="middle">温度升高 →</text>
+
+    <g v-if="step >= 1">
+      <text x="76" y="186" font-size="16" fill="var(--c-text)" text-anchor="middle">结晶态</text>
+      <text x="76" y="208" font-size="13" fill="var(--c-accent)" text-anchor="middle">重心有序 · 取向有序</text>
+      <text x="76" y="228" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">温度较低</text>
+    </g>
+    <g v-if="step >= 2">
+      <text x="222" y="186" font-size="16" fill="var(--c-text)" text-anchor="middle">液晶态</text>
+      <text x="222" y="208" font-size="13" fill="var(--c-accent)" text-anchor="middle">重心无序 · 取向较有序</text>
+      <text x="222" y="228" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">温度升高，热运动增强</text>
+    </g>
+    <g v-if="step >= 3">
+      <text x="366" y="186" font-size="16" fill="var(--c-text)" text-anchor="middle">液态</text>
+      <text x="366" y="208" font-size="13" fill="var(--c-accent)" text-anchor="middle">重心无序 · 取向无序</text>
+      <text x="366" y="228" font-size="12" fill="var(--c-text-dim)" text-anchor="middle">温度继续升高</text>
+    </g>
   </svg>
 </template>

@@ -23,11 +23,21 @@ interface Grain {
   key: string;
   points: string;
   color: string;
+  angle: number;
+  cx: number;
+  cy: number;
 }
 interface Point {
   key: string;
   x: number;
   y: number;
+}
+interface Link {
+  key: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
 }
 
 const { mode = "nacl", showCell = false } = defineProps<{
@@ -43,16 +53,8 @@ const Y0 = 40;
 
 const buildIons = (): Ion[] => {
   const result: Ion[] = [];
-  for (let row = 0; row < ROWS; row += 1) {
-    for (let col = 0; col < COLS; col += 1) {
-      result.push({
-        key: `${row}-${col}`,
-        x: X0 + col * SPACING,
-        y: Y0 + row * SPACING,
-        plus: (row + col) % 2 === 0,
-      });
-    }
-  }
+  for (let row = 0; row < ROWS; row += 1)
+    for (let col = 0; col < COLS; col += 1) result.push({ key: `${row}-${col}`, x: X0 + col * SPACING, y: Y0 + row * SPACING, plus: (row + col) % 2 === 0 });
   return result;
 };
 
@@ -60,24 +62,10 @@ const buildBonds = (): Bond[] => {
   const result: Bond[] = [];
   for (let row = 0; row < ROWS; row += 1) {
     for (let col = 0; col < COLS; col += 1) {
-      if (col < COLS - 1) {
-        result.push({
-          key: `h${row}-${col}`,
-          x1: X0 + col * SPACING,
-          y1: Y0 + row * SPACING,
-          x2: X0 + (col + 1) * SPACING,
-          y2: Y0 + row * SPACING,
-        });
-      }
-      if (row < ROWS - 1) {
-        result.push({
-          key: `v${row}-${col}`,
-          x1: X0 + col * SPACING,
-          y1: Y0 + row * SPACING,
-          x2: X0 + col * SPACING,
-          y2: Y0 + (row + 1) * SPACING,
-        });
-      }
+      if (col < COLS - 1)
+        result.push({ key: `h${row}-${col}`, x1: X0 + col * SPACING, y1: Y0 + row * SPACING, x2: X0 + (col + 1) * SPACING, y2: Y0 + row * SPACING });
+      if (row < ROWS - 1)
+        result.push({ key: `v${row}-${col}`, x1: X0 + col * SPACING, y1: Y0 + row * SPACING, x2: X0 + col * SPACING, y2: Y0 + (row + 1) * SPACING });
     }
   }
   return result;
@@ -86,19 +74,41 @@ const buildBonds = (): Bond[] => {
 const ions = computed(buildIons);
 const bonds = computed(buildBonds);
 
-const buildAmorphous = (): Point[] => {
+// 非晶体：密集但错位的短程连接，没有整齐的行列周期。
+const buildAmorphous = (): { points: Point[]; links: Link[] } => {
   let seed = 20240524;
-  const result: Point[] = [];
-  for (let i = 0; i < 110; i += 1) {
+  const next = (): number => {
     seed = (seed * 48271) % 2147483647;
-    const x = 70 + (seed / 2147483647) * 700;
-    seed = (seed * 48271) % 2147483647;
-    const y = 40 + (seed / 2147483647) * 200;
-    result.push({ key: `p${i}`, x, y });
+    return seed / 2147483647;
+  };
+  const points: Point[] = [];
+  const cols = 17;
+  const rows = 6;
+  for (let row = 0; row < rows; row += 1) {
+    for (let col = 0; col < cols; col += 1) {
+      const x = 74 + col * 43 + (next() - 0.5) * 24;
+      const y = 52 + row * 38 + (next() - 0.5) * 22;
+      points.push({ key: `p-${row}-${col}`, x, y });
+    }
   }
-  return result;
+  const links: Link[] = [];
+  for (let row = 0; row < rows; row += 1) {
+    for (let col = 0; col < cols; col += 1) {
+      const i = row * cols + col;
+      const p = points[i];
+      if (col < cols - 1) {
+        const q = points[i + 1];
+        links.push({ key: `lr-${row}-${col}`, x1: p.x, y1: p.y, x2: q.x, y2: q.y });
+      }
+      if (row < rows - 1) {
+        const q = points[i + cols];
+        links.push({ key: `ld-${row}-${col}`, x1: p.x, y1: p.y, x2: q.x, y2: q.y });
+      }
+    }
+  }
+  return { points, links };
 };
-const amorphousPoints = computed(buildAmorphous);
+const amorphous = computed(buildAmorphous);
 
 const buildHexagons = (): Hex[] => {
   const size = 26;
@@ -121,21 +131,41 @@ const buildHexagons = (): Hex[] => {
 };
 const hexagons = computed(buildHexagons);
 
-const buildGrains = (): Grain[] => [
-  { key: "g1", points: "54,64 150,38 238,76 214,170 112,192 44,132", color: "var(--c-sky)" },
-  { key: "g2", points: "238,76 330,52 404,96 378,184 286,196 214,170", color: "var(--c-accent)" },
-  { key: "g3", points: "404,96 492,60 566,104 538,190 448,208 378,184", color: "var(--c-physics)" },
-  { key: "g4", points: "566,104 654,72 726,118 700,204 610,214 538,190", color: "var(--c-sky)" },
-  { key: "g5", points: "112,192 214,170 286,196 262,254 156,262 58,236", color: "var(--c-physics)" },
-  { key: "g6", points: "286,196 378,184 448,208 424,264 318,268 262,254", color: "var(--c-accent)" },
-  { key: "g7", points: "448,208 538,190 610,214 586,264 480,270 424,264", color: "var(--c-sky)" },
-  { key: "g8", points: "610,214 700,204 744,236 724,268 586,264", color: "var(--c-physics)" },
+const grainDefs = [
+  { key: "g1", points: "54,64 150,38 238,76 214,170 112,192 44,132", color: "var(--c-sky)", angle: 24 },
+  { key: "g2", points: "238,76 330,52 404,96 378,184 286,196 214,170", color: "var(--c-accent)", angle: -28 },
+  { key: "g3", points: "404,96 492,60 566,104 538,190 448,208 378,184", color: "var(--c-physics)", angle: 62 },
+  { key: "g4", points: "566,104 654,72 726,118 700,204 610,214 538,190", color: "var(--c-sky)", angle: -12 },
+  { key: "g5", points: "112,192 214,170 286,196 262,254 156,262 58,236", color: "var(--c-physics)", angle: 78 },
+  { key: "g6", points: "286,196 378,184 448,208 424,264 318,268 262,254", color: "var(--c-accent)", angle: 8 },
+  { key: "g7", points: "448,208 538,190 610,214 586,264 480,270 424,264", color: "var(--c-sky)", angle: -52 },
+  { key: "g8", points: "610,214 700,204 744,236 724,268 586,264", color: "var(--c-physics)", angle: 34 },
 ];
-const grains = buildGrains();
+const grains: Grain[] = grainDefs.map((grain) => {
+  const nums = grain.points.split(" ").map((pair) => pair.split(",").map(Number));
+  const cx = nums.reduce((sum, [x]) => sum + x, 0) / nums.length;
+  const cy = nums.reduce((sum, [, y]) => sum + y, 0) / nums.length;
+  return { key: grain.key, points: grain.points, color: grain.color, angle: grain.angle, cx, cy };
+});
 </script>
 
 <template>
   <svg :viewBox="showCell ? '0 0 320 200' : '0 0 840 280'" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs v-if="mode === 'grains'">
+      <template v-for="grain in grains" :key="`def-${grain.key}`">
+        <pattern
+          :id="`grain-pattern-${grain.key}`"
+          width="15"
+          height="15"
+          patternUnits="userSpaceOnUse"
+          :patternTransform="`rotate(${grain.angle} ${grain.cx} ${grain.cy})`"
+        >
+          <path d="M 15 0 L 0 0 0 15" fill="none" :stroke="grain.color" stroke-width="1.25" opacity="0.55" />
+        </pattern>
+        <clipPath :id="`grain-clip-${grain.key}`"><polygon :points="grain.points" /></clipPath>
+      </template>
+    </defs>
+
     <g v-if="mode === 'nacl'">
       <line v-for="bond in bonds" :key="bond.key" :x1="bond.x1" :y1="bond.y1" :x2="bond.x2" :y2="bond.y2" stroke="var(--c-line)" stroke-width="1.2" />
       <circle
@@ -150,28 +180,62 @@ const grains = buildGrains();
       />
       <g v-if="showCell">
         <rect x="92" y="32" width="62" height="62" rx="3" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-dasharray="6 4" />
-        <line x1="100" y1="40" x2="146" y2="86" stroke="var(--c-accent)" stroke-width="2" />
-        <text x="123" y="26" text-anchor="middle" font-size="22" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">a/2</text>
-        <text x="152" y="72" font-size="22" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">d</text>
+        <g v-click="1">
+          <line x1="100" y1="40" x2="146" y2="86" stroke="var(--c-accent)" stroke-width="2" />
+          <text x="123" y="26" text-anchor="middle" font-size="22" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">a/2</text>
+          <text x="152" y="72" font-size="22" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">d</text>
+        </g>
       </g>
       <g v-if="!showCell">
         <circle cx="742" cy="58" r="7" fill="var(--c-force)" stroke="var(--c-bg)" stroke-width="1.5" />
-        <text x="758" y="65" font-size="19" font-family="KaTeX_Main" fill="var(--c-text)">Na⁺</text>
+        <text x="756" y="65" font-size="19" font-family="KaTeX_Main" fill="var(--c-text)">Na⁺</text>
         <circle cx="742" cy="92" r="7" fill="var(--c-velocity)" stroke="var(--c-bg)" stroke-width="1.5" />
-        <text x="758" y="99" font-size="19" font-family="KaTeX_Main" fill="var(--c-text)">Cl⁻</text>
+        <text x="756" y="99" font-size="19" font-family="KaTeX_Main" fill="var(--c-text)">Cl⁻</text>
       </g>
     </g>
 
     <g v-else-if="mode === 'amorphous'">
-      <circle v-for="point in amorphousPoints" :key="point.key" :cx="point.x" :cy="point.y" r="5" fill="var(--c-text-dim)" opacity="0.75" />
+      <line
+        v-for="link in amorphous.links"
+        :key="`l-${link.key}`"
+        :x1="link.x1"
+        :y1="link.y1"
+        :x2="link.x2"
+        :y2="link.y2"
+        stroke="var(--c-line)"
+        stroke-width="1.5"
+        opacity="0.8"
+      />
+      <circle v-for="point in amorphous.points" :key="`c-${point.key}`" :cx="point.x" :cy="point.y" r="4.6" fill="var(--c-text-dim)" opacity="0.9" />
     </g>
 
     <g v-else-if="mode === 'graphene'">
-      <polygon v-for="hex in hexagons" :key="hex.key" :points="hex.points" fill="none" stroke="var(--c-accent-2)" stroke-width="1.8" />
+      <polygon v-for="hex in hexagons" :key="hex.key" :points="hex.points" fill="none" stroke="var(--c-accent-2)" stroke-width="2" />
     </g>
 
     <g v-else>
-      <polygon v-for="grain in grains" :key="grain.key" :points="grain.points" fill="none" :stroke="grain.color" stroke-width="2.4" stroke-linejoin="round" />
+      <template v-for="grain in grains" :key="grain.key">
+        <polygon :points="grain.points" :fill="`url(#grain-pattern-${grain.key})`" />
+        <polygon :points="grain.points" :fill="grain.color" opacity="0.08" />
+        <polygon :points="grain.points" fill="none" :stroke="grain.color" stroke-width="2.6" stroke-linejoin="round" />
+        <g v-click="1">
+          <line
+            :x1="grain.cx - 16"
+            :y1="grain.cy + 10"
+            :x2="grain.cx + 16"
+            :y2="grain.cy - 10"
+            :stroke="grain.color"
+            stroke-width="3"
+            stroke-linecap="round"
+            :transform="`rotate(${grain.angle} ${grain.cx} ${grain.cy})`"
+          />
+          <polygon
+            :points="`${grain.cx + 21},${grain.cy - 13} ${grain.cx + 15},${grain.cy - 4} ${grain.cx + 25},${grain.cy - 4}`"
+            :fill="grain.color"
+            :transform="`rotate(${grain.angle} ${grain.cx} ${grain.cy})`"
+          />
+        </g>
+      </template>
     </g>
   </svg>
 </template>

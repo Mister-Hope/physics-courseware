@@ -46,10 +46,25 @@
 
 /* 题目页：步骤多时压紧，避免最后一击顶出画布 */
 .exercise-split .step-line {
-  font-size: 0.9rem;
-  line-height: 1.38;
+  font-size: 0.86rem;
+  line-height: 1.32;
 }
 
 .exercise-split .step-line + .step-line {
-  margin-top: 0.14rem;
+  margin-top: 0.1rem;
+}
+
+/* P14 Ek–ν 图：右栏推导文字收紧，给交互图留出空间 */
+.ek-copy .step-line {
+  font-size: 0.88rem;
+  line-height: 1.42;
+}
+
+.ek-copy .step-line + .step-line {
+  margin-top: 0.2rem;
+}
+
+.ek-copy .tip-hint {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
 }

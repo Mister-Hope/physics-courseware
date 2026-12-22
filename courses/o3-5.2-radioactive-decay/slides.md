@@ -148,7 +148,7 @@ clicks: 3
 
 ---
 title: 半衰期
-clicks: 3
+clicks: 2
 ---
 
 # 半衰期
@@ -160,7 +160,19 @@ clicks: 3
 <div class="step-line">氡 222 的半衰期是 <Latex tex="3.8\ \text{d}" />：每经过 <Latex tex="3.8\ \text{d}" />，剩余的原子核数变为原来的一半。</div>
 <div class="step-line">第一个 <Latex tex="3.8\ \text{d}" /> 后剩 <Latex tex="\frac{1}{2}" />，第二个后剩 <Latex tex="\frac{1}{4}" />，第三个后剩 <Latex tex="\frac{1}{8}" />。</div>
 </div>
-<div class="step-line" v-click="3">单个原子核只能知道衰变的概率，无法预测它何时衰变；半衰期描述的是大量原子核的统计规律。</div>
+</div>
+
+---
+title: 半衰期是统计规律
+clicks: 4
+---
+
+# 半衰期是统计规律
+
+<div class="page-grow page-around">
+<div class="ask ask-lead">16 个氡 222 原子核，每过 3.8 天，未衰变的约剩多少个？</div>
+<HalfLifeNuclei :step="$clicks" />
+<div class="tip-hint" v-click="4">单个原子核何时衰变无法预测；半衰期描述的是大量原子核的统计规律，对少量原子核不适用。</div>
 </div>
 
 ---
@@ -171,7 +183,7 @@ clicks: 3
 # 半衰期的定量规律
 
 <div class="page-grow">
-<div class="half-grid" style="grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center">
+<div class="half-grid" style="align-items: center">
 <div style="width: 100%">
 <HalfLifeChart />
 </div>
@@ -179,7 +191,8 @@ clicks: 3
 <div class="ask">经过 <Latex tex="n" /> 个半衰期，剩下的原子核数是原来的多少？</div>
 <div class="step-line" v-click="1">每经过一个半衰期，剩余原子核数减为原来的一半。</div>
 <div class="step-line" v-click="2">经过 <Latex tex="n" /> 个半衰期：<Latex tex="N = N_0 \left(\frac{1}{2}\right)^n" />。</div>
-<div class="step-line" v-click="3">半衰期为 <Latex tex="T" />，经过时间 <Latex tex="t" />：<Latex tex="N = N_0 \left(\frac{1}{2}\right)^{t/T}" />，<Latex tex="m = m_0 \left(\frac{1}{2}\right)^{t/T}" />。</div>
+<div class="step-line" v-click="3">半衰期为 <Latex tex="T" />，经过时间 <Latex tex="t" />：<Latex tex="N = N_0 \left(\frac{1}{2}\right)^{t/T}" />。</div>
+<div class="step-line" v-click="3">质量同样按此规律减少：<Latex tex="m = m_0 \left(\frac{1}{2}\right)^{t/T}" />。</div>
 </div>
 </div>
 </div>

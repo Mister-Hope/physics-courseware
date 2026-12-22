@@ -109,6 +109,10 @@
   max-width: 660px;
 }
 
+.sl-figure-micro {
+  max-width: 640px;
+}
+
 .sl-figure svg {
   display: block;
   width: 100%;
@@ -310,7 +314,7 @@
   color: var(--c-accent);
 
   font-weight: 700;
-  font-size: 2.2rem;
+  font-size: 2rem;
   letter-spacing: 0.04em;
   text-align: center;
 }
@@ -327,7 +331,7 @@
   flex-direction: column;
   gap: 0.25rem;
 
-  padding: 0.85rem 1rem;
+  padding: 0.7rem 0.95rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
 

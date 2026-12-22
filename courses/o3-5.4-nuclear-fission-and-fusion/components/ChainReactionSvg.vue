@@ -57,19 +57,23 @@ const reveal = (gen: number): { visibility: "visible" | "hidden" } => ({
 const midX = (edge: TreeEdge): number => (edge.x1 + edge.x2) / 2;
 
 const midY = (edge: TreeEdge): number => (edge.y1 + edge.y2) / 2;
+
+/** 代次与裂变次数跟着节点一起出现，避免初态就剧透后面的数量增长 */
+const genLabels = [
+  { gen: 1, y: 62, left: "第 1 代", right: "1 次裂变" },
+  { gen: 2, y: 132, left: "第 2 代", right: "2 次" },
+  { gen: 3, y: 202, left: "第 3 代", right: "4 次" },
+  { gen: 4, y: 272, left: "第 4 代", right: "8 次" },
+];
 </script>
 
 <template>
   <!-- 第 6 页：链式反应示意图。一个中子引发一次裂变，每次裂变放出 2 个中子（示意），逐代增加 -->
   <svg viewBox="0 0 840 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="链式反应逐代增加示意图">
-    <text x="20" y="62" font-size="12" fill="var(--c-text-dim)">第 1 代</text>
-    <text x="20" y="132" font-size="12" fill="var(--c-text-dim)">第 2 代</text>
-    <text x="20" y="202" font-size="12" fill="var(--c-text-dim)">第 3 代</text>
-    <text x="20" y="272" font-size="12" fill="var(--c-text-dim)">第 4 代</text>
-    <text x="720" y="62" font-size="12" fill="var(--c-text-dim)">1 次裂变</text>
-    <text x="720" y="132" font-size="12" fill="var(--c-text-dim)">2 次</text>
-    <text x="720" y="202" font-size="12" fill="var(--c-text-dim)">4 次</text>
-    <text x="720" y="272" font-size="12" fill="var(--c-text-dim)">8 次</text>
+    <g v-for="label in genLabels" :key="`gen-${label.gen}`" :style="reveal(label.gen)">
+      <text x="20" :y="label.y" font-size="12" fill="var(--c-text-dim)">{{ label.left }}</text>
+      <text x="720" :y="label.y" font-size="12" fill="var(--c-text-dim)">{{ label.right }}</text>
+    </g>
     <circle cx="450" cy="22" r="4" fill="var(--c-velocity)" />
     <CourseArrow :from="{ x: 450, y: 28 }" :to="{ x: 450, y: 45 }" stroke="var(--c-velocity)" stroke-width="2" />
     <text x="462" y="27" font-family="KaTeX_Math" font-style="italic" font-size="14" fill="var(--c-velocity)">n</text>

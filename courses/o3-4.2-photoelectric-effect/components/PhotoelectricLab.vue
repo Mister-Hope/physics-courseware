@@ -1,4 +1,4 @@
-<!-- 第 14 页：光电效应实验室（选材料、调频率，真算 Ek 与遏止电压） -->
+<!-- 第 15 页：光电效应实验室（选材料、调频率，按 hν、Ek=hν−W0 真算并联动读数） -->
 <template>
   <div class="lab">
     <div class="lab-materials">
@@ -66,19 +66,28 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+/**
+ * 每 1×10^14 Hz 光子的能量（eV）：h × 10^14 / e = 0.41356677 eV。
+ * h = 6.62607015e-34 J·s、e = 1.602176634e-19 C，h/e = 4.135667696×10^-15 V·s。
+ * 由教材逸出功 W0 反推截止频率 νc = W0/h，保证 hν、Ek=hν−W0 与 νc 自洽。
+ */
+const H_E_14 = 0.41356677;
+
 const materials = [
-  { name: "钠", w0: 2.29, nuC: 5.53 },
-  { name: "钾", w0: 2.25, nuC: 5.44 },
-  { name: "钨", w0: 4.54, nuC: 10.95 },
-];
+  { name: "钠", w0: 2.29 },
+  { name: "钾", w0: 2.25 },
+  { name: "钨", w0: 4.54 },
+].map(({ name, w0 }) => ({ name, w0, nuC: w0 / H_E_14 }));
 
 const material = ref("钠");
 const f = ref(8);
 
 const current = computed(() => materials.find((m) => m.name === material.value) ?? materials[0]);
-const hnu = computed(() => 0.414375 * f.value);
+const hnu = computed(() => H_E_14 * f.value);
 const canEmit = computed(() => f.value >= current.value.nuC);
-const ek = computed(() => (canEmit.value ? Math.max(0, hnu.value - current.value.w0) : 0));
+const ek = computed(() =>
+  canEmit.value ? H_E_14 * (f.value - current.value.nuC) : 0,
+);
 const ec = computed(() => ek.value);
 
 const scaleMax = 5.5;

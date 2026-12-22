@@ -1,17 +1,13 @@
 <script setup lang="ts">
-import { computed } from "vue";
-
-const { showLabels = true } = defineProps<{
-  /** 是否显示乙醚、水、毛毡等标注 */
-  showLabels?: boolean;
+const { step = 0 } = defineProps<{
+  /** 分步：1 标注部件；2 水蒸发吸热；3 乙醚蒸气液化、液柱上升、小鸭倾倒；4 气体相通、乙醚流回 */
+  step?: number;
 }>();
-
-const labels = computed(() => showLabels);
 </script>
 
 <template>
-  <!-- 饮水小鸭：甲 直立；乙 头颈前倾、尖嘴浸入水中（下球内的乙醚仍留在球底） -->
-  <svg viewBox="58 78 256 202" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <!-- 饮水小鸭：甲 直立；乙 头颈前倾、尖嘴浸入水中（分步出现，下球内的乙醚留在球底） -->
+  <svg viewBox="20 62 330 240" width="100%" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <clipPath id="duck-body-a">
         <circle cx="96" cy="196" r="32" />
@@ -20,11 +16,12 @@ const labels = computed(() => showLabels);
         <circle cx="200" cy="202" r="32" />
       </clipPath>
     </defs>
-    <line x1="58" y1="240" x2="314" y2="240" stroke="var(--c-text-dim)" stroke-width="1.2" opacity="0.45" />
+    <line x1="28" y1="240" x2="336" y2="240" stroke="var(--c-text-dim)" stroke-width="1.2" opacity="0.45" />
 
     <!-- 甲：直立 -->
     <g>
       <rect x="92" y="130" width="8" height="70" fill="rgba(96, 165, 250, 0.2)" stroke="var(--c-velocity)" stroke-width="1.2" />
+      <rect v-if="step >= 3" x="93.6" y="152" width="4.8" height="44" rx="2" fill="var(--c-accent)" opacity="0.9" />
       <circle cx="96" cy="196" r="32" fill="#0d1322" stroke="var(--c-velocity)" stroke-width="1.6" />
       <rect x="64" y="204" width="64" height="28" fill="rgba(226, 168, 70, 0.4)" clip-path="url(#duck-body-a)" />
       <circle cx="96" cy="124" r="17" fill="#0d1322" stroke="var(--c-velocity)" stroke-width="1.6" />
@@ -35,8 +32,8 @@ const labels = computed(() => showLabels);
       <text x="96" y="270" font-size="15" fill="var(--c-text-dim)" text-anchor="middle">甲　直立</text>
     </g>
 
-    <!-- 乙：头颈前倾，尖嘴浸入水中 -->
-    <g>
+    <!-- 乙：头颈前倾，尖嘴浸入水中（第 3 步出现） -->
+    <g v-if="step >= 3">
       <g transform="rotate(80 200 202)">
         <rect x="196" y="136" width="8" height="70" fill="rgba(96, 165, 250, 0.2)" stroke="var(--c-velocity)" stroke-width="1.2" />
         <circle cx="200" cy="130" r="17" fill="#0d1322" stroke="var(--c-velocity)" stroke-width="1.6" />
@@ -50,14 +47,28 @@ const labels = computed(() => showLabels);
       <path d="M 250 206 L 302 206 L 300 234 Q 276 240 252 234 Z" fill="rgba(96, 165, 250, 0.32)" />
       <line x1="249" y1="206" x2="303" y2="206" stroke="var(--c-velocity)" stroke-width="1.2" opacity="0.85" />
       <text x="276" y="270" font-size="15" fill="var(--c-text-dim)" text-anchor="middle">乙　倾倒</text>
+      <g v-if="step >= 4">
+        <text x="214" y="300" font-size="13" fill="var(--c-velocity)" text-anchor="middle">气体相通，乙醚流回，重心下移</text>
+        <line x1="250" y1="286" x2="240" y2="236" stroke="var(--c-velocity)" stroke-width="1" stroke-dasharray="3 3" opacity="0.75" />
+      </g>
     </g>
 
-    <g v-if="labels">
+    <g v-if="step >= 1">
       <line x1="150" y1="92" x2="116" y2="110" stroke="var(--c-accent)" stroke-width="1" opacity="0.75" />
       <text x="154" y="90" font-size="13" fill="var(--c-accent)">毛毡吸水</text>
       <line x1="146" y1="252" x2="122" y2="216" stroke="var(--c-accent)" stroke-width="1" opacity="0.75" />
       <text x="136" y="260" font-size="13" fill="var(--c-accent)">乙醚</text>
-      <text x="276" y="162" font-size="13" fill="var(--c-velocity)" text-anchor="middle">水</text>
+      <text x="312" y="162" font-size="13" fill="var(--c-velocity)">水</text>
+    </g>
+
+    <g v-if="step >= 2">
+      <text x="146" y="112" font-size="13" fill="var(--c-physics)">水蒸发，从空气吸热</text>
+      <line x1="144" y1="116" x2="113" y2="123" stroke="var(--c-physics)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8" />
+    </g>
+
+    <g v-if="step >= 3">
+      <text x="132" y="152" font-size="13" fill="var(--c-accent)">乙醚蒸气液化，液柱上升</text>
+      <line x1="130" y1="148" x2="104" y2="158" stroke="var(--c-accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8" />
     </g>
   </svg>
 </template>

@@ -102,22 +102,30 @@ const labels = [
       <template #overlay="{ x, y, px2user }">
         <g v-if="mode === 'trend' && step >= 1">
           <CourseArrow
-            :from="{ x: x(18), y: y(9.55) }"
-            :to="{ x: x(88), y: y(9.55) }"
+            :from="{ x: x(20), y: y(5.1) }"
+            :to="{ x: x(56), y: y(5.1) }"
             stroke="var(--c-physics)"
             :stroke-width="2.4 * px2user"
             :head-size="11 * px2user"
           />
+          <!-- 裂变箭头指向 ¹⁴⁴Ba、⁸⁹Kr 两个典型裂变产物的质量数 -->
           <CourseArrow
-            :from="{ x: x(252), y: y(9.55) }"
-            :to="{ x: x(182), y: y(9.55) }"
+            :from="{ x: x(235), y: y(6.4) }"
+            :to="{ x: x(144), y: y(6.4) }"
+            stroke="var(--c-accent-2)"
+            :stroke-width="2.4 * px2user"
+            :head-size="11 * px2user"
+          />
+          <CourseArrow
+            :from="{ x: x(235), y: y(4.4) }"
+            :to="{ x: x(89), y: y(4.4) }"
             stroke="var(--c-accent-2)"
             :stroke-width="2.4 * px2user"
             :head-size="11 * px2user"
           />
           <text
-            :x="x(70)"
-            :y="y(9.55) - 9 * px2user"
+            :x="x(38)"
+            :y="y(3.9)"
             text-anchor="middle"
             :font-size="14 * px2user"
             font-family="KaTeX_Main, ui-sans-serif, system-ui"
@@ -126,8 +134,8 @@ const labels = [
             聚变
           </text>
           <text
-            :x="x(217)"
-            :y="y(9.55) - 9 * px2user"
+            :x="x(164)"
+            :y="y(3.3)"
             text-anchor="middle"
             :font-size="14 * px2user"
             font-family="KaTeX_Main, ui-sans-serif, system-ui"

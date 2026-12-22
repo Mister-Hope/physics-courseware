@@ -323,55 +323,20 @@ clicks: 4
 
 ---
 layout: base-flex
-clicks: 3
+clicks: 4
 ---
 
-## 遏止电压与频率的关系
+## 最大初动能与频率的关系
 
 <div class="page-grow">
-<div class="half-grid" style="grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center">
-<div style="width:100%">
-
-```comp CoordAxes
-x-range: [0, 1.2e15]
-y-range: [0, 3.2]
-x-axis:
-  quantity: \nu
-  unit: Hz
-y-axis:
-  quantity: U
-  sub: c
-  unit: V
-view:
-  width: 460
-  height: 320
-ticks:
-  x: []
-  y: []
-  labels: false
-curves:
-  - points:
-      - x: 5.53e14
-        y: 0
-      - x: 1.2e15
-        y: 2.68
-    color: var(--c-accent)
-    width: 2.6
-labels:
-  - x: 5.53e14
-    y: 0
-    tex: \nu_{\text{c}}
-    anchor: top
-  - x: 8.6e14
-    y: 1.7
-    tex: \text{斜率} = \frac{h}{e}
-```
-
-</div>
-<div class="stack">
-<div class="step-line">由 <Latex tex="eU_{\text{c}} = E_{\text{k}}" /> 和 <Latex tex="E_{\text{k}} = h\nu - W_0" /> 消去 <Latex tex="E_{\text{k}}" />，得 <Latex tex="U_{\text{c}} = \dfrac{h}{e}\nu - \dfrac{W_0}{e}" />。</div>
-<div class="step-line" v-click="1"><Latex tex="U_{\text{c}}" /> 与 <Latex tex="\nu" /> 是线性关系，直线的斜率是 <Latex tex="\dfrac{h}{e}" />。</div>
-<div class="step-line" v-click="2">1907 年起，密立根测量多种金属的 <Latex tex="U_{\text{c}}" /> 与 <Latex tex="\nu" />，由此算出的 <Latex tex="h" /> 与黑体辐射的结果在 <Latex tex="0.5\%" /> 的误差内一致。</div>
+<div class="half-grid" style="grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center">
+<EkNuExplorer :step="$clicks" />
+<div class="stack ek-copy">
+<div class="step-line">爱因斯坦方程：<Latex tex="E_{\text{k}} = h\nu - W_0" />。</div>
+<div class="step-line" v-click="1">图线是一条直线：<Latex tex="E_{\text{k}}" /> 随 <Latex tex="\nu" /> 线性增大。</div>
+<div class="step-line" v-click="2">斜率是 <Latex tex="h" />；横截距是截止频率 <Latex tex="\nu_{\text{c}} = W_0 / h" />。</div>
+<div class="step-line" v-click="3">不同金属：斜率同为 <Latex tex="h" />，图线互相平行；<Latex tex="W_0" /> 越大，<Latex tex="\nu_{\text{c}}" /> 越大。</div>
+<div class="tip-hint" v-click="4">由 <Latex tex="eU_{\text{c}} = E_{\text{k}}" /> 知，<Latex tex="U_{\text{c}}" />–<Latex tex="\nu" /> 图线斜率是 <Latex tex="h" /> 与 <Latex tex="e" /> 之比；密立根测多种金属，算出的 <Latex tex="h" /> 与黑体辐射结果在 <Latex tex="0.5\%" /> 以内一致。</div>
 </div>
 </div>
 </div>
@@ -423,11 +388,10 @@ clicks: 3
 <div class="step-line">（1）波长确定，频率就不变：最大初动能、遏止电压都不变。</div>
 <div class="step-line" v-click="1">强度增加：单位时间的光子数增多，光电子数增多，饱和电流增大。</div>
 <div class="step-line" v-click="2">频率增加：每个光子的能量增大，最大初动能、遏止电压都增大。</div>
-<div class="step-line" v-click="3">（2）绿光恰能发生，说明绿光频率等于截止频率：紫光频率更高，能发生；红光频率更低，不能发生。</div>
+<div class="step-line" v-click="3">（2）绿光恰能发生说明其频率等于截止频率：紫光更高能发生，红光更低不能发生。</div>
 
 ---
 layout: base-flex
-clicks: 4
 ---
 
 ## 本节的规律
@@ -437,7 +401,7 @@ clicks: 4
 <div class="summary-line"><strong>光电效应</strong>　光照射金属表面，使电子逸出；逸出的电子叫光电子。</div>
 <div class="summary-line"><strong>实验规律</strong>　存在截止频率；存在饱和电流；存在遏止电压；几乎是瞬时的。</div>
 <div class="summary-line"><strong>光电效应方程</strong>　<Latex tex="E_{\text{k}} = h\nu - W_0" />，只有 <Latex tex="h\nu > W_0" /> 时才能逸出。</div>
+<div class="summary-line"><strong>最大初动能图像</strong>　<Latex tex="E_{\text{k}}" />–<Latex tex="\nu" /> 图线的斜率是 <Latex tex="h" />，横截距是 <Latex tex="\nu_{\text{c}} = \dfrac{W_0}{h}" />。</div>
 <div class="summary-line"><strong>遏止电压</strong>　<Latex tex="eU_{\text{c}} = E_{\text{k}}" />，<Latex tex="U_{\text{c}} = \dfrac{h}{e}\nu - \dfrac{W_0}{e}" />。</div>
-<div class="tip-hint" v-click="4">下一节：原子的核式结构模型——用粒子去“看”原子内部。</div>
 </div>
 </div>

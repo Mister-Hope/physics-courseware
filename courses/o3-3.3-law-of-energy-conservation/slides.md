@@ -27,21 +27,22 @@ subtitle: "不同形式的能量之间怎样转化"
 
 ---
 title: 饮水小鸭是永动机吗
-clicks: 3
+clicks: 4
 clickAnimation: none
 ---
 
 <div class="page-grow">
-<div class="half-grid" style="grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center">
+<div class="half-grid duck-page" style="grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center">
 <div class="stack">
 <div class="ask ask-lead">“饮水小鸭”喝一口水就直立，<br />过一会儿又俯下身去喝水。</div>
 <div class="mini-title" v-click="1">它是一架永动机吗？</div>
-<div class="step-line" v-click="1">不是。它靠周围环境提供的热量工作。</div>
-<div class="step-line" v-click="2">头部毛毡吸水后蒸发，从空气中吸热，乙醚汽化、液柱上升，重心上移，小鸭倾倒。</div>
-<div class="step-line" v-click="3">倒地后气体相通，乙醚流回，重心下移，小鸭重新站起。</div>
+<div class="step-line" v-click="1">不是。它靠从周围环境吸收的热量工作。</div>
+<div class="step-line" v-click="2">头部毛毡上的水蒸发，从空气中吸热，头部温度降低。</div>
+<div class="step-line" v-click="3">上段管中的乙醚蒸气液化，压强减小，液柱上升，重心上移，小鸭倾倒。</div>
+<div class="step-line" v-click="4">倾斜后上下气体相通，乙醚流回下球，重心下移，小鸭重新直立。</div>
 </div>
 <div style="width:100%">
-<DuckSvg :show-labels="$clicks >= 1" />
+<DuckSvg :step="$clicks" />
 </div>
 </div>
 </div>
@@ -147,7 +148,7 @@ clicks: 3
 <div class="page-grow">
 <div class="half-grid" style="grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center">
 <div style="width:100%">
-<EnergyChainSvg :step="$clicks + 1" />
+<EnergyChainSvg :step="$clicks" />
 </div>
 <div class="stack-tight side-note">
 <div class="ask">这些过程中，能量怎样转化或转移？</div>
@@ -189,16 +190,16 @@ clicks: 4
 ## 永动机为什么不可能制成
 
 <div class="page-grow">
-<div class="half-grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center">
-<div style="width:100%">
-<PerpetualMotionSvg :stage="$clicks" />
+<div class="pm-page">
+<div class="pm-lab-col">
+<PerpetualMotionLab />
 </div>
-<div class="stack">
+<div class="stack pm-text-col">
 <div class="ask">这些机器为什么全都失败了？</div>
-<div class="step-line" v-click="1">轮子转动要克服摩擦，机械能不断变成内能。</div>
+<div class="step-line" v-click="1">轮子转动要克服摩擦，机械能转化为内能。</div>
 <div class="step-line" v-click="2">没有燃料或动力输入，就没有能量补充。</div>
-<div class="step-line" v-click="3">总能量只会减少，不会增加。</div>
-<div class="line-judge" v-click="4">违背能量守恒定律，所以永远不可能制成。</div>
+<div class="step-line" v-click="3">机械能每对外做功、克服摩擦一次就少一部分；总能量始终守恒。</div>
+<div class="line-judge" v-click="4">要它永远对外做功，就得凭空产生能量——违背能量守恒，所以不可能制成。</div>
 </div>
 </div>
 </div>
@@ -314,7 +315,7 @@ clicks: 3
 
 <div class="step-line" v-click="1">（1）不符合。永久磁铁的磁场不能提供新的能量，转动的机械能只会因摩擦而减少。</div>
 <div class="step-line" v-click="2">（2）不符合。船行驶要克服水的阻力，没有动力就没有能量补充。</div>
-<div class="step-line" v-click="3">（3）符合。太阳辐射的能量可以转化为飞机的机械能。</div>
+<div class="step-line" v-click="3">（3）符合。太阳辐射能可以转化为飞机的机械能。</div>
 
 ---
 title: 本节的规律
@@ -328,19 +329,4 @@ title: 本节的规律
 <div class="summary-line"><strong>第一类永动机</strong>　不需要动力或燃料却不断对外做功，违背能量守恒。</div>
 <div class="summary-line"><strong>普适性</strong>　从力学、热学到电磁、化学、生命与核过程，能量守恒都成立。</div>
 <div class="tip-hint">能量守恒定律是自然界最普遍、最重要的基本定律之一。</div>
-</div>
-
----
-title: 下一节：过程的方向
-clicks: 2
-clickAnimation: none
----
-
-<div class="page-grow page-around">
-<div class="stack" style="max-width: 800px; margin: 0 auto; text-align: center; align-items: center">
-<div class="ask ask-lead">能量守恒只说明总量不变。<br />它能告诉我们某个过程能不能自发发生吗？</div>
-<div class="mini-title" v-click="1">不能。这是过程的方向问题。</div>
-<div class="step-line" v-click="1">热量总是自发地从高温物体传到低温物体，反过来却不会自发发生。</div>
-<div class="tip-hint" v-click="2">3.4 热力学第二定律</div>
-</div>
 </div>

@@ -42,25 +42,26 @@ title: 食盐和松香
 
 ---
 layout: base-flex
+clicks: 2
 ---
 
 # 晶体与非晶体
 
 <div class="page-grow">
-<div class="ask">哪些固体是晶体？它们和非晶体有什么不同？</div>
+<div class="ask">观察外形，这些固体可以分成哪两类？</div>
 <div class="solid-cols">
-<div>
-<div class="mini-title">晶体</div>
-<div class="solid-list">石英、云母、明矾、食盐、硫酸铜、味精……</div>
-<div class="mini-note">有天然的、规则的几何形状</div>
+<div class="solid-sort-card" :class="{ 'is-sorted': $clicks >= 1 }">
+<div class="solid-sort-head" v-click="1">晶体</div>
+<div class="solid-list">石英　云母　明矾<br />食盐　硫酸铜　味精</div>
+<div class="mini-note" v-click="1">有天然的、规则的几何形状</div>
 </div>
-<div>
-<div class="mini-title">非晶体</div>
-<div class="solid-list">玻璃、蜂蜡、松香、沥青、橡胶……</div>
-<div class="mini-note">没有规则的外形</div>
+<div class="solid-sort-card" :class="{ 'is-sorted': $clicks >= 1 }">
+<div class="solid-sort-head solid-sort-head-alt" v-click="1">非晶体</div>
+<div class="solid-list">玻璃　蜂蜡　松香<br />沥青　橡胶……</div>
+<div class="mini-note" v-click="1">没有规则的外形</div>
 </div>
 </div>
-<div v-click="1" class="tip-hint">晶体有规则的外形；非晶体没有规则的外形。</div>
+<div v-click="2" class="tip-hint">晶体有规则的外形；非晶体没有规则的外形。</div>
 </div>
 
 ---
@@ -77,21 +78,31 @@ layout: base-flex
 
 ---
 layout: base-flex
+clicks: 3
 ---
 
 # 熔点
 
 <div class="page-grow">
-<div class="ask">晶体和非晶体熔化时有什么不同？</div>
+<div class="ask">持续加热，晶体和非晶体的温度变化一样吗？</div>
 <div class="half-grid">
-<div class="solid-card"><div class="mini-title">晶体</div><div>有确定的熔点，熔化过程中温度不变。</div></div>
-<div class="solid-card"><div class="mini-title">非晶体</div><div>没有确定的熔化温度，<br />熔化时逐渐变软。</div></div>
+<div class="solid-card solid-melt-card" v-click="1">
+<div class="mini-title">晶体</div>
+<div class="solid-melt-lead">有确定的熔点</div>
+<div>熔化时继续吸热，<br />温度保持不变。</div>
 </div>
-<div v-click="1" class="tip-hint">金属没有规则的外形，却有确定的熔点——它是晶体吗？</div>
+<div class="solid-card solid-melt-card" v-click="2">
+<div class="mini-title">非晶体</div>
+<div class="solid-melt-lead">没有确定的熔点</div>
+<div>加热时温度继续升高，<br />逐渐变软、流动。</div>
+</div>
+</div>
+<div v-click="3" class="tip-hint">金属没有规则的外形，却有确定的熔点——它是多晶体。</div>
 </div>
 
 ---
 layout: base-flex
+clicks: 2
 ---
 
 # 各向异性与各向同性
@@ -99,15 +110,16 @@ layout: base-flex
 <div class="page-grow">
 <div class="ask">玻璃片和云母片上的石蜡熔化区域，为什么形状不同？</div>
 <WaxMeltSvg class="solid-figure" />
-<div v-click="1" class="half-grid">
+<div v-click="2" class="half-grid">
 <div><b>各向同性</b>：玻璃沿各个方向的导热性能相同。</div>
 <div><b>各向异性</b>：云母沿不同方向的导热性能不同。</div>
 </div>
-<div v-click="1" class="tip-hint">晶体可以表现出各向异性；非晶体沿各个方向的物理性质都相同。</div>
+<div v-click="2" class="tip-hint">晶体可以表现出各向异性；非晶体沿各个方向的物理性质都相同。</div>
 </div>
 
 ---
 layout: base-flex
+clicks: 2
 ---
 
 # 单晶体与多晶体
@@ -117,16 +129,17 @@ layout: base-flex
 <div class="half-grid">
 <LatticeSvg class="solid-fig" mode="grains" />
 <div>
-<div><b>单晶体</b>：有规则的几何形状，<br />物理性质各向异性。</div>
-<div><b>多晶体</b>：由许多晶粒组成；<br />整体没有规则外形，各向同性，<br />但有确定的熔点。</div>
-<div class="mini-note">每个晶粒都是单晶体，晶粒取向杂乱。</div>
+<div class="solid-grain-text" v-click="1"><b>单晶体</b>：有规则的几何外形，<br />物理性质表现为各向异性。</div>
+<div class="solid-grain-text" v-click="1"><b>多晶体</b>：由许多小晶粒组成；<br />整体没有规则外形，表现为各向同性，<br />但有确定的熔点。</div>
+<div class="mini-note" v-click="1">每个晶粒都是单晶体，晶粒内规则排列，<br />不同晶粒的取向杂乱。</div>
 </div>
 </div>
-<div v-click="1" class="tip-hint">蔗糖块是多晶体，单个蔗糖颗粒是单晶体；金属也是多晶体。</div>
+<div v-click="2" class="tip-hint">蔗糖块是多晶体，单个蔗糖颗粒是单晶体；金属也是多晶体。</div>
 </div>
 
 ---
 layout: base-flex
+clicks: 2
 ---
 
 # 晶体的微观结构
@@ -134,11 +147,13 @@ layout: base-flex
 <div class="page-grow">
 <div class="ask">晶体中的原子、分子或离子是怎样排列的？</div>
 <LatticeSvg class="solid-figure" mode="nacl" />
-<div v-click="1" class="tip-hint">20 世纪初，X 射线衍射证实了晶体中粒子的规则排列；70 年代电子显微镜、1982 年扫描隧道显微镜让人类直接看到原子。</div>
+<div v-click="1" class="tip-hint">钠离子与氯离子在空间中有规律地交替排列，具有空间周期性。</div>
+<div v-click="2" class="solid-evidence">20 世纪初，X 射线衍射证实了晶体中粒子的规则排列；20 世纪 70 年代电子显微镜、1982 年扫描隧道显微镜让人类直接看到原子。</div>
 </div>
 
 ---
 layout: base-flex
+clicks: 2
 ---
 
 # 石墨与金刚石
@@ -146,14 +161,16 @@ layout: base-flex
 <div class="page-grow">
 <div class="ask">同样由碳原子组成，为什么石墨很软，金刚石很硬？</div>
 <CarbonAllotropesSvg class="solid-figure" />
-<div class="stack">
-<div><b>石墨</b>：层状结构，层间距离大、作用力弱，质地松软，可作润滑剂。</div>
-<div><b>金刚石</b>：碳原子间作用力强，硬度大，可切割玻璃。</div>
+<div class="stack" v-click="1">
+<div><b>石墨</b>：层内碳原子形成六边形网状结构，层间距离大、作用力弱，容易滑动，所以质软，可作润滑剂。</div>
+<div><b>金刚石</b>：碳原子间作用力强，形成空间网状结构，硬度大，可切割玻璃。</div>
 </div>
+<div v-click="2" class="tip-hint">同种元素，原子的排列方式不同，宏观性质可以差别很大。</div>
 </div>
 
 ---
 layout: base-flex
+clicks: 1
 ---
 
 # 非晶体的微观结构
@@ -161,11 +178,12 @@ layout: base-flex
 <div class="page-grow">
 <div class="ask">非晶体中的粒子是怎样排列的？</div>
 <LatticeSvg class="solid-figure" mode="amorphous" />
-<div v-click="1" class="tip-hint">非晶体中粒子的排列没有空间周期性；沿各个方向的物理性质相同，表现为各向同性。</div>
+<div v-click="1" class="tip-hint">粒子排列没有空间周期性，整体无序；沿各个方向的物理性质相同，表现为各向同性。</div>
 </div>
 
 ---
 layout: base-flex
+clicks: 2
 ---
 
 # 晶体与非晶体的转化
@@ -174,18 +192,23 @@ layout: base-flex
 <div class="ask">同一种物质，可以既是晶体又是非晶体吗？</div>
 <div class="solid-flow">
 <span class="solid-flow-node">天然石英晶体</span>
+<span class="ghost-step" :class="{ 'is-visible': $clicks >= 1 }">
+<span class="solid-flow-piece">
 <mdi-arrow-right class="text-3xl" />
 <span class="solid-flow-node">熔化</span>
 <mdi-arrow-right class="text-3xl" />
 <span class="solid-flow-node">再凝固</span>
 <mdi-arrow-right class="text-3xl" />
 <span class="solid-flow-node">石英玻璃（非晶体）</span>
+</span>
+</span>
 </div>
-<div v-click="1" class="tip-hint">同种物质可以以晶体或非晶体形态存在；有些非晶体在一定条件下也能转化为晶体。</div>
+<div v-click="2" class="tip-hint">同种物质可以以晶体或非晶体形态存在；有些非晶体在一定条件下也能转化为晶体。</div>
 </div>
 
 ---
 layout: base-flex
+clicks: 5
 ---
 
 # 晶体与非晶体的比较
@@ -197,13 +220,13 @@ layout: base-flex
 <tr><th>项目</th><th>单晶体</th><th>多晶体</th><th>非晶体</th></tr>
 </thead>
 <tbody>
-<tr><td>外形</td><td>有规则</td><td>无规则（晶粒）</td><td>无规则</td></tr>
-<tr><td>熔点</td><td>确定</td><td>确定</td><td>不确定</td></tr>
-<tr><td>各向异性</td><td>有</td><td>无（各向同性）</td><td>无（各向同性）</td></tr>
-<tr><td>微观结构</td><td>规则、有周期性</td><td>晶粒内规则，整体无序</td><td>无序</td></tr>
+<tr><td>外形</td><td v-click="1">有规则</td><td v-click="1">无规则（由晶粒组成）</td><td v-click="1">无规则</td></tr>
+<tr><td>熔点</td><td v-click="2">确定</td><td v-click="2">确定</td><td v-click="2">不确定</td></tr>
+<tr><td>物理性质</td><td v-click="3">各向异性</td><td v-click="3">各向同性</td><td v-click="3">各向同性</td></tr>
+<tr><td>微观结构</td><td v-click="4">规则，有空间周期性</td><td v-click="4">晶粒内规则，整体取向杂乱</td><td v-click="4">无序，没有空间周期性</td></tr>
 </tbody>
 </table>
-<div v-click="1" class="tip-hint">单晶体和多晶体都是晶体，都有确定的熔点。</div>
+<div v-click="5" class="tip-hint">单晶体和多晶体都是晶体，都有确定的熔点；根本区别在于微观粒子是否规则排列。</div>
 </div>
 
 ---
@@ -226,12 +249,21 @@ zoom: 0.92
 ---
 layout: exercise-split
 clicks: 3
+zoom: 0.9
 title: 例题：薄片是晶体吗
 ---
 
 <template v-slot:stem>
 
 在薄片中央 <Latex tex="O" /> 点放一个针状热源，在 <Latex tex="x" /> 轴、<Latex tex="y" /> 轴上到 <Latex tex="O" /> 点距离相等的 <Latex tex="x_1" />、<Latex tex="y_1" /> 两点各放一个测温元件。发现两点温度缓慢升高，但没有差异，于是得出“薄片是非晶体”的结论。这个结论科学吗？为什么？
+
+</template>
+
+<template v-slot:fig>
+
+<div class="solid-sensor">
+<PlateSensorSvg />
+</div>
 
 </template>
 

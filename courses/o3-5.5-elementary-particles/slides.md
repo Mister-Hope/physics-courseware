@@ -92,7 +92,7 @@ clicks: 3
 clickAnimation: none
 ---
 
-# 反粒子：性质相同、电荷相反
+# 反粒子：质量、寿命、自旋相同，电荷相反
 
 <div class="page-grow">
 <div class="ask">正电子和电子、反质子和质子，哪里一样、哪里相反？</div>
@@ -124,6 +124,31 @@ clickAnimation: none
 <div class="page-grow page-grow-tight">
 <div class="ask">400 多种粒子，按“参与哪种相互作用”“有没有内部结构”，可以分成哪几类？</div>
 <ParticleClassTree :step="$clicks" />
+</div>
+
+---
+layout: base-flex
+title: 分类练习
+clicks: 2
+clickAnimation: none
+---
+
+# 给下列粒子分类
+
+<div class="page-grow">
+<div class="ask">质子、中子、电子、<Latex tex="\pi" /> 介子、电子中微子、光子、<Latex tex="\text{W}" /> 玻色子、胶子、希格斯玻色子，各属于哪一类？</div>
+<table class="data-table ep-table-fix ep-class-table" v-click="1">
+<thead>
+<tr><th>类别</th><th>这些粒子</th><th>判断依据</th></tr>
+</thead>
+<tbody>
+<tr><td>强子</td><td>质子、中子、<Latex tex="\pi" /> 介子</td><td>参与强相互作用，有内部结构</td></tr>
+<tr><td>轻子</td><td>电子、电子中微子</td><td>不参与强相互作用，未发现内部结构</td></tr>
+<tr><td>规范玻色子</td><td>光子、<Latex tex="\text{W}" /> 玻色子、胶子</td><td>传递相互作用</td></tr>
+<tr><td>希格斯玻色子</td><td>希格斯玻色子</td><td>希格斯场的量子激发，使基本粒子获得质量</td></tr>
+</tbody>
+</table>
+<div class="tip-hint" v-click="2">先看是否传递相互作用，再看是否参与强相互作用——同一种分类标准要贯彻到底。</div>
 </div>
 
 ---

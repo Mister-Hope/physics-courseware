@@ -29,9 +29,10 @@ chapter: "第二章 气体、固体和液体"
 clicks: 2
 ---
 
-<div class="page-grow">
-<div class="ask ask-lead">在装满水的杯子里一枚一枚放入曲别针，水面鼓起却不溢出；<br />水黾能停在水面上，叶面上的露珠总是接近球形。</div>
-<div v-click="1" class="mini-title">这些现象说明：液体的表面具有与内部不同的性质。</div>
+<div class="page-grow liquid-open">
+<div class="ask ask-lead">装满水的杯子里逐枚放入曲别针，水面鼓起却不溢出；水黾能停在水面上，露珠接近球形。</div>
+<div class="liquid-phenomena"><SurfacePhenomenaSvg /></div>
+<div v-click="1" class="tip-hint">这些现象说明：液体的表面具有收缩的趋势。</div>
 <div v-click="2" class="ask">液体表面为什么会有“绷紧”的效果？</div>
 </div>
 
@@ -59,10 +60,10 @@ clicks: 3
 <div class="page-grow">
 <div class="ask ask-lead">为什么液体的表面有收缩的趋势？</div>
 <div class="half-grid" style="grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center">
-<div style="width:100%"><SurfaceLayerSvg :show-r="$clicks >= 1" /></div>
+<div style="width:100%"><SurfaceLayerSvg :step="$clicks" /></div>
 <div class="stack">
-<div class="step-line" v-click="1">液体内部：分子间平均距离略小于 <Latex tex="r_0" />，作用力表现为斥力。</div>
-<div class="step-line" v-click="2">表面层：分子比较稀疏，分子间距离略大于 <Latex tex="r_0" />，作用力表现为引力。</div>
+<div class="step-line" v-click="1">液体内部：分子间平均距离 <Latex tex="r<r_0" />，作用力表现为斥力。</div>
+<div class="step-line" v-click="2">表面层：分子比较稀疏，分子间平均距离 <Latex tex="r>r_0" />，作用力表现为引力。</div>
 <div class="step-line" v-click="3">表面层分子间的引力使液面像一张绷紧的膜。</div>
 </div>
 </div>
@@ -76,7 +77,7 @@ clicks: 3
 
 <div class="page-grow">
 <div class="half-grid" style="grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center">
-<div style="width:100%"><SurfaceLayerSvg mode="tension" /></div>
+<div style="width:100%"><SurfaceLayerSvg mode="tension" :step="$clicks" /></div>
 <div class="stack">
 <div class="step-line" v-click="1">沿液面画一条分界线 <Latex tex="MN" />，两侧液体之间存在一对与 <Latex tex="MN" /> 垂直、大小相等、方向相反的作用力。</div>
 <div class="step-line" v-click="2"><Latex tex="MN" /> 是任意画的，所以液面内各个方向都存在这种力：方向总跟液面相切，且与分界线垂直。</div>
@@ -116,7 +117,7 @@ clicks: 3
 
 <div class="page-grow">
 <div class="half-grid" style="grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); align-items: center">
-<div style="width:100%"><WettingSvg /></div>
+<div style="width:100%"><WettingSvg :step="$clicks" /></div>
 <div class="stack">
 <div class="step-line" v-click="1">水在洁净玻璃板上散开并附着在玻璃上——水<strong>浸润</strong>玻璃。</div>
 <div class="step-line" v-click="2">水在涂蜡玻璃板上滚来滚去、不能附着——水<strong>不浸润</strong>蜡。</div>
@@ -133,12 +134,15 @@ clicks: 3
 
 <div class="page-grow">
 <div class="ask">液体和固体接触时，为什么有时浸润、有时不浸润？</div>
+<div class="half-grid" style="grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: center">
+<div style="width:100%"><AdhesionCohesionSvg :step="$clicks" /></div>
 <div class="stack">
-<div class="step-line" v-click="1">液体与固体接触的薄层里，液体分子同时受到两种作用：<strong>附着力</strong>——固体分子对液体分子的引力；<strong>内聚力</strong>——液体分子之间的引力。</div>
-<div class="step-line" v-click="2" style="font-size:1.24rem; font-weight:700">附着力 &gt; 内聚力：液体能够浸润固体。</div>
-<div class="step-line" v-click="3" style="font-size:1.24rem; font-weight:700">附着力 &lt; 内聚力：液体不浸润固体。</div>
+<div class="step-line" v-click="1">固液接触薄层里的液体分子，同时受两种吸引：<strong>附着力</strong>来自固体分子，<strong>内聚力</strong>来自液体分子。</div>
+<div class="step-line liquid-force-rule" v-click="2">附着力 &gt; 内聚力：浸润。</div>
+<div class="step-line liquid-force-rule" v-click="3">附着力 &lt; 内聚力：不浸润。</div>
+<div v-click="3" class="tip-hint">同一种液体，对不同的固体可能浸润，也可能不浸润。</div>
 </div>
-<div v-click="3" class="warn-hint">同一种液体，对不同的固体可能浸润，也可能不浸润。</div>
+</div>
 </div>
 
 ---
@@ -148,7 +152,7 @@ clicks: 2
 <div class="page-grow">
 <div class="ask ask-lead">浸润的液体和不浸润的液体，放在玻璃管中，液面形状一样吗？</div>
 <div class="half-grid" style="grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center">
-<div style="width:100%"><WettingSvg mode="meniscus" /></div>
+<div style="width:100%"><WettingSvg mode="meniscus" :step="$clicks" /></div>
 <div class="stack">
 <div class="step-line" v-click="1">浸润：液面与管壁接触处向上弯，沿管壁上升。</div>
 <div class="step-line" v-click="2">不浸润：液面与管壁接触处向下弯，沿管壁下降。</div>
@@ -165,7 +169,7 @@ clicks: 3
 <div class="page-grow">
 <div class="ask">把内径不同的细管插入水中，管内液面会怎样变化？</div>
 <div class="half-grid" style="grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); align-items: center">
-<div style="width:100%"><CapillarySvg /></div>
+<div style="width:100%"><CapillarySvg :step="$clicks" /></div>
 <div class="stack-tight">
 <div class="step-line" v-click="1">洁净细玻璃管插入水中：管内液面比水面高，而且上升得更高。</div>
 <div class="step-line" v-click="2">塑料笔芯插入水中：管内液面比水面低，下降得更明显。</div>
@@ -181,13 +185,16 @@ clicks: 3
 # 毛细现象的原因
 
 <div class="page-grow">
-<div class="ask">液面为什么会上升，又为什么停在一定高度？</div>
+<div class="half-grid" style="grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); align-items: center">
+<div style="width:100%"><CapillaryForceSvg :step="$clicks" /></div>
 <div class="stack">
-<div class="step-line" v-click="1">液体浸润管壁，管内液面弯曲；表面张力沿管壁方向形成向上的拉力。</div>
-<div class="step-line" v-click="2">这个拉力使管中的液体向上运动，液体所受重力随上升高度增大。</div>
-<div class="step-line" v-click="3">当向上的表面张力与重力平衡时，液面稳定在一定的高度。</div>
+<div class="ask">液面为什么会上升，又为什么停在一定高度？</div>
+<div class="step-line" v-click="1">浸润液体沿管壁向上拉，表面张力形成向上的拉力。</div>
+<div class="step-line" v-click="2">液柱上升，重力随上升高度增大。</div>
+<div class="step-line" v-click="3">向上的拉力与液柱重力平衡，液面稳定在一定高度。</div>
+<div v-click="3" class="tip-hint">管的内径越小，液面弯曲越厉害，上升（下降）越明显。</div>
 </div>
-<div v-click="3" class="tip-hint">管的内径越小，液面弯曲得越厉害，上升（下降）得越明显。</div>
+</div>
 </div>
 
 ---
@@ -224,7 +231,7 @@ clicks: 3
 <div class="page-grow">
 <div class="ask ask-lead">温度变化时，液晶分子的排列怎样变化？</div>
 <div class="half-grid" style="grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: center">
-<div style="width:100%"><LiquidCrystalSvg /></div>
+<div style="width:100%"><LiquidCrystalSvg :step="$clicks" /></div>
 <div class="stack-tight">
 <div class="step-line" v-click="1">低温时凝固成结晶态：分子取向有序，分子重心位置也有序。</div>
 <div class="step-line" v-click="2">温度升高，分子热运动增强：重心位置的有序性消失，转为液晶态，取向有序程度下降。</div>

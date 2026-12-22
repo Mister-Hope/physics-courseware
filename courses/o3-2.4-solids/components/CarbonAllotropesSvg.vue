@@ -1,8 +1,5 @@
 <script setup lang="ts">
-interface Hex {
-  key: string;
-  points: string;
-}
+// 石墨与金刚石的微观结构：初态只给两种碳结构，点击后标出层间弱作用与空间强作用。
 interface Atom {
   key: string;
   x: number;
@@ -16,88 +13,71 @@ interface Bond {
   y2: number;
 }
 
-const LAYER_YS = [80, 145, 210];
-const WEAK_X = [120, 175, 230];
-const GRAPHITE_SIZE = 17;
+const LAYERS = [76, 140, 204];
+const S = 10.5;
+const HEX_W = Math.sqrt(3) * S;
 
-const buildGraphiteHexes = (): Hex[] => {
-  const result: Hex[] = [];
-  for (const [layerIndex, y] of LAYER_YS.entries()) {
-    for (let col = 0; col < 5; col += 1) {
-      const cx = 112 + col * GRAPHITE_SIZE * 1.5;
-      const cy = y + (col % 2 === 0 ? 0 : GRAPHITE_SIZE * 0.866);
-      const points: string[] = [];
-      for (let k = 0; k < 6; k += 1) {
-        const angle = (Math.PI / 3) * k;
-        points.push(`${(cx + GRAPHITE_SIZE * Math.cos(angle)).toFixed(1)},${(cy + GRAPHITE_SIZE * Math.sin(angle)).toFixed(1)}`);
+const buildGraphite = (): { key: string; x: number; y: number; points: string }[] => {
+  const centers: { key: string; x: number; y: number; points: string }[] = [];
+  for (const [li, cy] of LAYERS.entries()) {
+    for (const [ri, dy] of [-S, S * 0.5].entries()) {
+      const offset = ri % 2 === 0 ? 0 : HEX_W / 2;
+      for (let x = 59 + offset; x <= 294; x += HEX_W) {
+        const y = cy + dy;
+        const points = Array.from({ length: 6 }, (_, k) => {
+          const angle = (Math.PI / 3) * k - Math.PI / 2;
+          return `${(x + S * Math.cos(angle)).toFixed(1)},${(y + S * Math.sin(angle)).toFixed(1)}`;
+        }).join(" ");
+        centers.push({ key: `h-${li}-${ri}-${x.toFixed(1)}`, x, y, points });
       }
-      result.push({ key: `g${layerIndex}-${col}`, points: points.join(" ") });
     }
   }
-  return result;
+  return centers;
 };
-const graphiteHexes = buildGraphiteHexes();
+const graphiteHexes = buildGraphite();
 
-const DIAMOND_ROWS = [
-  { y: 88, xs: [480, 540, 600, 660] },
-  { y: 150, xs: [510, 570, 630] },
-  { y: 212, xs: [480, 540, 600, 660] },
+const ROWS = [
+  { y: 100, xs: [486, 544, 602, 660] },
+  { y: 154, xs: [515, 573, 631] },
+  { y: 208, xs: [486, 544, 602, 660] },
 ];
-
-const buildDiamondAtoms = (): Atom[] => {
-  const result: Atom[] = [];
-  for (const [rowIndex, row] of DIAMOND_ROWS.entries())
-    for (const [colIndex, x] of row.xs.entries()) result.push({ key: `a${rowIndex}-${colIndex}`, x, y: row.y });
-  return result;
-};
-const diamondAtoms = buildDiamondAtoms();
-
-const buildDiamondBonds = (): Bond[] => {
-  const result: Bond[] = [];
-  const [top, mid, bottom] = DIAMOND_ROWS;
-  for (const [colIndex, x] of top.xs.entries()) {
-    if (colIndex < mid.xs.length) result.push({ key: `t${colIndex}`, x1: x, y1: top.y, x2: mid.xs[colIndex], y2: mid.y });
-
-    if (colIndex > 0) result.push({ key: `t2-${colIndex}`, x1: x, y1: top.y, x2: mid.xs[colIndex - 1], y2: mid.y });
+const diamondAtoms: Atom[] = ROWS.flatMap((row, ri) => row.xs.map((x, ci) => ({ key: `a-${ri}-${ci}`, x, y: row.y })));
+const diamondBonds: Bond[] = [];
+for (let ri = 0; ri < ROWS.length - 1; ri += 1) {
+  for (const [ci, x] of ROWS[ri].xs.entries()) {
+    for (const [ni, nx] of ROWS[ri + 1].xs.entries())
+      if (Math.abs(nx - x) <= 30) diamondBonds.push({ key: `b-${ri}-${ci}-${ni}`, x1: x, y1: ROWS[ri].y, x2: nx, y2: ROWS[ri + 1].y });
   }
-  for (const [colIndex, x] of mid.xs.entries()) {
-    if (colIndex < bottom.xs.length) result.push({ key: `b${colIndex}`, x1: x, y1: mid.y, x2: bottom.xs[colIndex], y2: bottom.y });
-
-    if (colIndex > 0) result.push({ key: `b2-${colIndex}`, x1: x, y1: mid.y, x2: bottom.xs[colIndex - 1], y2: bottom.y });
-  }
-  result.push({ key: "b-last", x1: mid.xs[mid.xs.length - 1], y1: mid.y, x2: bottom.xs[bottom.xs.length - 1], y2: bottom.y });
-  return result;
-};
-const diamondBonds = buildDiamondBonds();
+}
 </script>
 
 <template>
   <svg viewBox="0 0 840 280" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <text x="50" y="40" font-size="19" font-weight="600" fill="var(--c-text)">石墨</text>
+    <text x="48" y="38" font-size="21" font-weight="600" fill="var(--c-text)">石墨</text>
+    <text x="470" y="38" font-size="21" font-weight="600" fill="var(--c-text)">金刚石</text>
+
     <g>
-      <template v-for="(x, xi) in WEAK_X" :key="`weak-x-${xi}`">
-        <line
-          v-for="(y, index) in LAYER_YS.slice(0, 2)"
-          :key="`weak-${xi}-${index}`"
-          :x1="x"
-          :y1="y + 22"
-          :x2="x"
-          :y2="LAYER_YS[index + 1] - 22"
-          stroke="var(--c-text-dim)"
-          stroke-width="1.4"
-          stroke-dasharray="4 5"
+      <rect x="48" y="55" width="252" height="42" rx="10" fill="rgb(59 130 246 / 13%)" />
+      <rect x="42" y="119" width="264" height="42" rx="10" fill="rgb(59 130 246 / 13%)" />
+      <rect x="48" y="183" width="252" height="42" rx="10" fill="rgb(59 130 246 / 13%)" />
+      <polygon v-for="hex in graphiteHexes" :key="hex.key" :points="hex.points" fill="none" stroke="var(--c-sky)" stroke-width="1.5" />
+      <g v-click="1">
+        <path
+          d="M112 101 L112 115 M146 101 L146 115 M180 101 L180 115 M214 101 L214 115 M248 101 L248 115 M112 165 L112 179 M146 165 L146 179 M180 165 L180 179 M214 165 L214 179 M248 165 L248 179"
+          stroke="var(--c-accent)"
+          stroke-width="3"
+          stroke-dasharray="3 4"
         />
-      </template>
-      <polygon v-for="hex in graphiteHexes" :key="hex.key" :points="hex.points" fill="none" stroke="var(--c-sky)" stroke-width="1.8" />
+        <text x="50" y="257" font-size="17" fill="var(--c-accent)">层间距离大，作用力弱</text>
+      </g>
     </g>
 
-    <text x="470" y="40" font-size="19" font-weight="600" fill="var(--c-text)">金刚石</text>
     <g>
-      <line v-for="bond in diamondBonds" :key="bond.key" :x1="bond.x1" :y1="bond.y1" :x2="bond.x2" :y2="bond.y2" stroke="var(--c-accent)" stroke-width="2" />
-      <circle v-for="atom in diamondAtoms" :key="atom.key" :cx="atom.x" :cy="atom.y" r="7" fill="var(--c-accent)" stroke="var(--c-bg)" stroke-width="1.4" />
+      <line v-for="bond in diamondBonds" :key="bond.key" :x1="bond.x1" :y1="bond.y1" :x2="bond.x2" :y2="bond.y2" stroke="var(--c-accent)" stroke-width="2.8" />
+      <circle v-for="atom in diamondAtoms" :key="atom.key" :cx="atom.x" :cy="atom.y" r="8" fill="var(--c-accent)" stroke="var(--c-bg)" stroke-width="1.5" />
+      <g v-click="1">
+        <text x="478" y="257" font-size="17" fill="var(--c-accent)">空间网状结构，作用力强</text>
+      </g>
     </g>
-
-    <text x="50" y="262" font-size="15" fill="var(--c-text-dim)">层与层之间作用力弱</text>
-    <text x="470" y="262" font-size="15" fill="var(--c-text-dim)">碳原子间作用力强</text>
   </svg>
 </template>

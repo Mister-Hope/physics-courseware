@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
-const { initial = 5000 } = defineProps<{ initial?: number }>();
+const { initial = 5000, step = 0 } = defineProps<{ initial?: number; step?: number }>();
 
 const temp = ref(initial);
 
@@ -18,7 +18,7 @@ const intensity = (lambda: number, t: number): number => {
 /** 维恩位移：λ_max = b/T，b = 2898 μm·K */
 const peakLambda = computed<number>(() => 2898 / temp.value);
 
-const curves = computed(() => [
+const referenceCurves = [
   {
     formula: (x: number): number => intensity(x, 4000),
     color: "var(--c-text-dim)",
@@ -33,6 +33,10 @@ const curves = computed(() => [
     dashed: true,
     opacity: 0.5,
   },
+];
+
+const curves = computed(() => [
+  ...(step >= 1 ? referenceCurves : []),
   {
     formula: (x: number): number => intensity(x, temp.value),
     color: "var(--c-accent)",
@@ -40,16 +44,23 @@ const curves = computed(() => [
   },
 ]);
 
-const marks = computed(() => [
-  {
-    x: peakLambda.value,
-    y: intensity(peakLambda.value, temp.value),
-    dot: true,
-    dotColor: "var(--c-accent)",
-  },
-]);
+const marks = computed(() =>
+  step >= 1
+    ? [
+        {
+          x: peakLambda.value,
+          y: intensity(peakLambda.value, temp.value),
+          dot: true,
+          dotColor: "var(--c-accent)",
+        },
+      ]
+    : [],
+);
 
-const peakText = computed<string>(() => peakLambda.value.toFixed(2));
+const peakTex = computed<string>(
+  () => `\\approx ${peakLambda.value.toFixed(2)}\\ \\mu\\text{m}`,
+);
+const tempTex = computed<string>(() => `${temp.value}\\ \\text{K}`);
 </script>
 
 <template>
@@ -70,11 +81,11 @@ const peakText = computed<string>(() => peakLambda.value.toFixed(2));
       <div class="pk-readout">
         <div class="pk-readout-row">
           <span class="pk-readout-label">温度</span>
-          <span class="pk-readout-value">{{ temp }} K</span>
+          <span class="pk-readout-value"><Latex :tex="tempTex" /></span>
         </div>
-        <div class="pk-readout-row">
+        <div class="pk-readout-row" :class="{ 'pk-hidden': step < 1 }">
           <span class="pk-readout-label">峰值波长</span>
-          <span class="pk-readout-value">≈ {{ peakText }} μm</span>
+          <span class="pk-readout-value"><Latex :tex="peakTex" /></span>
         </div>
       </div>
       <CourseSlider
@@ -87,7 +98,7 @@ const peakText = computed<string>(() => peakLambda.value.toFixed(2));
         label-width="4.6rem"
         accent="gold"
       />
-      <div class="mini-note">虚线为 4000 K 与 6000 K 的曲线，用来对比。</div>
+      <div class="mini-note" :class="{ 'pk-hidden': step < 1 }">虚线为 4000 K 与 6000 K 的参考曲线。</div>
     </div>
   </div>
 </template>

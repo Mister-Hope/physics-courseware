@@ -66,7 +66,7 @@ clicks: 1
 
 # 氧气分子的速率分布
 
-<div class="page-grow">
+<div class="page-grow page-grow-tight">
 <div class="ask">同温下，氧气分子的速率有规律吗？</div>
 <table class="sm-table sm-table-dist">
 <thead>
@@ -142,8 +142,9 @@ curves:
 <div class="page-grow sm-derive">
 <div class="ask">选一个与器壁正碰的分子：碰前动量 <Latex tex="mv" />，碰后 <Latex tex="-mv" />。</div>
 <div v-click="1">分子受到的冲量 <Latex tex="F\Delta t = -mv - mv = -2mv" /></div>
-<div v-click="2">由牛顿第三定律，器壁受到的力 <Latex tex="F' = \dfrac{2mv}{\Delta t}" /></div>
-<div class="tip-hint" v-click="3">速率越大，一次碰撞的冲量越大；单位时间内撞击的分子数越多，压强也越大。</div>
+<div v-click="2">气体分子受到的平均作用力 <Latex tex="F = -\dfrac{2mv}{\Delta t}" /></div>
+<div v-click="3">由牛顿第三定律，器壁受到的力 <Latex tex="F' = \dfrac{2mv}{\Delta t}" /></div>
+<div class="tip-hint" v-click="4">速率越大，一次碰撞的冲量越大；单位时间内撞击的分子数越多，压强也越大。</div>
 </div>
 
 ---

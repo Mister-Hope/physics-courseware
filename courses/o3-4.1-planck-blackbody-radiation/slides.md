@@ -93,7 +93,7 @@ clickAnimation: none
   :x-axis="{ quantity: 'λ', unit: 'μm' }"
   :y-axis="{ quantity: 'I' }"
   :curves="[{ formula: (x) => x > 0 ? 1 / (x ** 5 * (Math.exp(1.4388e4 / (x * 5000)) - 1)) : 0, color: 'var(--c-accent)', width: 2.8 }]"
-  :labels="[{ x: 0.58, y: 0.102, dot: true, dotColor: 'var(--c-accent)', showAt: 1 }, { x: 0.64, y: 0.116, text: '峰值', anchor: 'start', showAt: 1 }]"
+  :labels="[{ x: 0.5796, y: 0.1074, dot: true, dotColor: 'var(--c-accent)', showAt: 1 }, { x: 0.64, y: 0.121, text: '峰值', anchor: 'start', showAt: 1 }]"
   :step="$clicks"
   :view="{ width: 520, height: 340 }"
 />
@@ -110,15 +110,15 @@ clickAnimation: none
 ---
 layout: base-flex
 title: 温度升高，曲线怎样变化？
-clicks: 1
+clicks: 2
 clickAnimation: none
 ---
 
 # 温度升高，曲线怎样变化？
 
 <div class="page-grow">
-<PlanckCurveExplorer />
-<div class="summary-line" v-click="1">温度升高：各波长的辐射强度都增大，峰值向短波方向移动。</div>
+<PlanckCurveExplorer :step="$clicks" />
+<div class="summary-line" v-click="2">温度升高：各波长的辐射强度都增大，峰值向短波方向移动。</div>
 </div>
 
 ---
@@ -149,7 +149,7 @@ clickAnimation: none
 ---
 layout: base-flex
 title: 短波区为什么成了经典理论的“灾难”？
-clicks: 2
+clicks: 3
 clickAnimation: none
 ---
 
@@ -170,9 +170,9 @@ clickAnimation: none
 />
 </div>
 <div class="stack">
-<div class="pk-point">按经典理论，短波区的辐射强度<br />会<strong>趋于无穷大</strong>。</div>
-<div class="pk-point" v-click="1">实验曲线却在短波区趋于 0，<br />二者严重不符。</div>
-<div class="tip-hint" v-click="2">经典理论在短波区失效，这一困难被称为“紫外灾难”。</div>
+<div class="pk-point" v-click="1">按经典理论，短波区的辐射强度<br />会<strong>趋于无穷大</strong>。</div>
+<div class="pk-point" v-click="2">实验曲线却在短波区趋于 0，<br />二者严重不符。</div>
+<div class="tip-hint" v-click="3">经典理论在短波区失效，这一困难被称为“紫外灾难”。</div>
 <div class="mini-note">两条曲线在长波端取相同值，便于比较；<br />实验曲线取 <Latex tex="T=5000\ \text{K}" />。</div>
 </div>
 </div>
@@ -305,8 +305,12 @@ clickAnimation: none
 <span class="pk-timeline-text">生于德国基尔，大学时选择物理作为专业。</span>
 </div>
 <div class="pk-timeline-item">
+<span class="pk-timeline-year">1879</span>
+<span class="pk-timeline-text">获博士学位，论文研究热力学第二定律。</span>
+</div>
+<div class="pk-timeline-item">
 <span class="pk-timeline-year">1900</span>
-<span class="pk-timeline-text">提出能量子假说，创立黑体辐射理论。</span>
+<span class="pk-timeline-text">年底提出能量子假说，创立黑体辐射理论。</span>
 </div>
 <div class="pk-timeline-item">
 <span class="pk-timeline-year">1918</span>
@@ -314,18 +318,4 @@ clickAnimation: none
 </div>
 </div>
 <div class="tip-hint" v-click="1">普朗克常量 <Latex tex="h" /> 以他的名字命名；他迈出的这一步，开启了量子论。</div>
-</div>
-
----
-layout: base-flex
-title: 下一节：光电效应
-clicks: 0
-clickAnimation: none
----
-
-# 下一节：光电效应
-
-<div class="page-grow">
-<div class="ask-lead">如果能量是一份一份的，那么光本身是不是也一份一份的？</div>
-<div class="pk-point">下一节将从光电效应实验出发，研究光的粒子性。</div>
 </div>

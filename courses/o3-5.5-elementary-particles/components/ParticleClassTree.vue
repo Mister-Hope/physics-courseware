@@ -66,8 +66,8 @@ interface TreeNode {
 const { step = 0 } = defineProps<{ step?: number }>();
 
 const items: TreeNode[] = [
-  { name: "强子", detail: "参与强相互作用：质子、中子、介子、超子", center: 40 },
-  { name: "轻子", detail: "不参与强相互作用：电子、中微子等 6 种", center: 124 },
+  { name: "强子", detail: "参与强相互作用，有内部结构：质子、中子、介子、超子", center: 40 },
+  { name: "轻子", detail: "不参与强相互作用，未发现内部结构：电子、中微子等 6 种", center: 124 },
   { name: "规范玻色子", detail: "传递相互作用：光子、中间玻色子、胶子", center: 208 },
   { name: "希格斯玻色子", detail: "使基本粒子获得质量：2012 年由大型强子对撞机发现", center: 292 },
 ];

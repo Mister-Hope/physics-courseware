@@ -174,3 +174,92 @@
 
   white-space: nowrap;
 }
+
+/* 分类初态：先观察，点击后才出现类别与判据 */
+.solid-sort-card {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--c-line);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.solid-sort-card.is-sorted {
+  border-style: solid;
+  border-color: var(--c-accent);
+  background: rgb(226 168 70 / 6%);
+}
+
+.solid-sort-card:last-child.is-sorted {
+  border-color: var(--c-sky);
+  background: rgb(96 165 250 / 6%);
+}
+
+.solid-sort-head {
+  min-height: 1.7rem;
+  margin-bottom: 0.25rem;
+
+  color: var(--c-accent);
+
+  font-weight: 700;
+  font-size: 1.28rem;
+}
+
+.solid-sort-head-alt {
+  color: var(--c-sky);
+}
+
+/* 熔点：两种固体分别点击出现，留出固定卡片位置 */
+.solid-melt-card {
+  min-height: 9.8rem;
+  padding: 1rem 1.25rem;
+}
+
+.solid-melt-lead {
+  margin: 0.25rem 0 0.55rem;
+  color: var(--c-accent);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.solid-melt-card:last-child .solid-melt-lead {
+  color: var(--c-sky);
+}
+
+.solid-grain-text {
+  margin-bottom: 0.55rem;
+}
+
+.solid-evidence {
+  color: var(--c-text-dim);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* 转化过程：未到点击步骤时保留占位，不移动已有节点 */
+.ghost-step {
+  visibility: hidden;
+}
+
+.ghost-step.is-visible {
+  visibility: visible;
+}
+
+.solid-flow-piece {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.solid-sensor {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.solid-sensor svg {
+  width: 100%;
+  max-width: 330px;
+}

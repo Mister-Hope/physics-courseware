@@ -46,17 +46,22 @@ clickAnimation: none
 
 ---
 title: "内能是什么？"
-clicks: 2
+clicks: 3
 clickAnimation: none
 ---
 
 # 内能是什么？
 
 <div class="page-grow">
+<div class="wr-split">
+<div class="wr-fig"><InternalEnergySvg :step="$clicks" /></div>
 <div class="stack">
-<div class="wr-point" v-click="1"><strong>内能</strong>：物体内所有分子的热运动动能与分子间相互作用势能的总和。</div>
-<div class="wr-point" v-click="1">内能由物体的<strong>温度</strong>、<strong>体积</strong>和分子数共同决定。</div>
-<div class="tip-hint" v-click="2">内能是状态量：状态确定，内能就确定。</div>
+<div class="ask">物体内部的分子具有哪些能量？</div>
+<div class="wr-point" v-click="1"><strong>分子动能</strong>：所有分子都在永不停息地做无规则热运动。</div>
+<div class="wr-point" v-click="2"><strong>分子势能</strong>：分子之间还存在相互作用。</div>
+<div class="wr-point" v-click="2">物体内所有分子的动能与势能的总和，叫<strong>内能</strong>；它由<strong>温度</strong>、<strong>体积</strong>和<strong>分子数</strong>共同决定。</div>
+<div class="tip-hint" v-click="3">内能是状态量：状态确定，内能就确定。</div>
+</div>
 </div>
 </div>
 
@@ -71,7 +76,7 @@ clickAnimation: none
 <div class="page-grow">
 <div class="wr-split">
 <div class="wr-fig">
-<JouleExperimentsSvg />
+<JouleExperimentsSvg :step="$clicks" />
 </div>
 <div class="stack">
 <div class="mini-note">两次实验，水温都升高了，但做功的形式不同。</div>
@@ -144,11 +149,15 @@ clickAnimation: none
 # 只靠传热，能不能改变内能？
 
 <div class="page-grow">
-<div class="mini-note">热传递的方向：从高温物体到低温物体。</div>
-<div class="wr-formula-big" v-click="1"><Latex tex="\Delta U=U_2-U_1=Q" display /></div>
+<div class="wr-split">
+<div class="wr-fig"><HeatFlowSvg :step="$clicks" /></div>
 <div class="stack">
-<div class="wr-point" v-click="1"><strong>吸热</strong>：<Latex tex="Q>0" />，内能增加。</div>
-<div class="wr-point" v-click="2"><strong>放热</strong>：<Latex tex="Q<0" />，内能减少。</div>
+<div class="ask">热传递时，高温物体和低温物体的内能各怎样变？</div>
+<div class="wr-formula-big" v-click="1"><Latex tex="\Delta U=U_2-U_1=Q" display /></div>
+<div class="wr-point" v-click="1">低温物体<strong>吸热</strong>：<Latex tex="Q>0" />，内能增加。</div>
+<div class="wr-point" v-click="2">高温物体<strong>放热</strong>：<Latex tex="Q<0" />，内能减少。</div>
+<div class="summary-line" v-click="2">只靠传热，也能改变物体的内能。</div>
+</div>
 </div>
 </div>
 
