@@ -2,8 +2,23 @@
 <template>
   <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
     <g v-if="type === 'thomson'">
-      <circle cx="210" cy="150" r="132" fill="var(--c-accent)" fill-opacity="0.1" stroke="var(--c-accent)" stroke-width="1.8" stroke-opacity="0.55" />
-      <g class="nu-hide" :class="{ 'nu-show': step >= 1 }">
+      <template v-if="step < 1">
+        <circle
+          cx="210"
+          cy="150"
+          r="132"
+          fill="var(--c-accent)"
+          fill-opacity="0.04"
+          stroke="var(--c-accent)"
+          stroke-width="1.6"
+          stroke-dasharray="6 7"
+          stroke-opacity="0.45"
+        />
+        <text x="210" y="166" text-anchor="middle" font-size="52" font-family="system-ui, sans-serif" fill="var(--c-accent)" fill-opacity="0.7">？</text>
+        <text x="210" y="268" text-anchor="middle" font-size="16" font-family="system-ui, sans-serif" fill="var(--c-text-mute)">正电荷与电子怎样分布</text>
+      </template>
+      <g v-else>
+        <circle cx="210" cy="150" r="132" fill="var(--c-accent)" fill-opacity="0.1" stroke="var(--c-accent)" stroke-width="1.8" stroke-opacity="0.55" />
         <text x="210" y="48" text-anchor="middle" font-size="24" font-family="KaTeX_Main" fill="var(--c-accent)" fill-opacity="0.55">+</text>
         <text x="210" y="266" text-anchor="middle" font-size="24" font-family="KaTeX_Main" fill="var(--c-accent)" fill-opacity="0.55">+</text>
         <text x="110" y="104" text-anchor="middle" font-size="24" font-family="KaTeX_Main" fill="var(--c-accent)" fill-opacity="0.55">+</text>
@@ -50,10 +65,10 @@
       <circle cx="210" cy="150" r="27" fill="var(--c-danger)" fill-opacity="0.13" />
       <circle cx="210" cy="150" r="9" fill="var(--c-danger)" />
       <line x1="219" y1="141" x2="258" y2="102" stroke="var(--c-line)" stroke-width="1.1" />
-      <text x="262" y="98" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text)">原子核</text>
+      <text x="262" y="98" font-size="18" font-family="system-ui, sans-serif" fill="var(--c-text)">原子核</text>
       <text x="210" y="198" text-anchor="middle" font-size="19" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text)">+Ze</text>
       <line x1="298" y1="118" x2="342" y2="74" stroke="var(--c-line)" stroke-width="1.1" />
-      <text x="346" y="70" font-size="16" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">电子</text>
+      <text x="346" y="70" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">电子</text>
     </g>
   </svg>
 </template>
@@ -61,13 +76,3 @@
 <script setup lang="ts">
 const { type = "thomson", step = 0 } = defineProps<{ type?: "thomson" | "rutherford"; step?: number }>();
 </script>
-
-<style scoped>
-.nu-hide {
-  visibility: hidden;
-}
-
-.nu-show {
-  visibility: visible;
-}
-</style>

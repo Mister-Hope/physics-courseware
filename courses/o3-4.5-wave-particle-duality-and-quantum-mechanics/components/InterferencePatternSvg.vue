@@ -1,44 +1,66 @@
-<!-- 第 8 页：电子束通过双缝，在屏上形成明暗相间的干涉条纹（示意） -->
+<!-- 4.5 P8：电子双缝干涉——初态只有入射电子束、双缝与空白屏；step≥1 才显出双缝后的波前与屏上明暗条纹 -->
+<script setup lang="ts">
+import { computed } from "vue";
+
+/** Step = 当前页已点击数；≥1 时显示双缝后的波前与屏上干涉条纹 */
+const { step = 0 } = defineProps<{ step?: number }>();
+
+const revealed = computed(() => step >= 1);
+
+/** 屏上 9 条亮纹的纵坐标与亮度（中央最亮、向两侧减弱，示意双缝干涉的等间距亮纹） */
+const FRINGES = [0.3, 0.52, 0.78, 0.94, 1, 0.94, 0.78, 0.52, 0.3].map((opacity, i) => ({
+  y: 150 + (i - 4) * 22,
+  opacity,
+}));
+
+/** 两条缝的中心（与屏障开口对齐）以及屏的几何位置 */
+const SLIT_TOP = 112;
+const SLIT_BOTTOM = 188;
+const SCREEN_X = 446;
+const SCREEN_CENTER_X = 455;
+
+/** 从每条缝向右扩散的波前半径 */
+const WAVE_RADII = [34, 60, 86, 112, 138, 164, 190];
+</script>
+
 <template>
-  <svg viewBox="0 0 420 240" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 520 300" width="100%" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <clipPath id="interference-right">
-        <rect x="118" y="18" width="300" height="204" />
+      <marker id="xx3-inter-beam-head" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--c-velocity)" />
+      </marker>
+      <clipPath id="xx3-interference-waves-clip">
+        <rect x="170" y="16" width="270" height="268" />
       </clipPath>
     </defs>
-    <circle cx="24" cy="120" r="5" fill="var(--c-accent)" />
-    <line x1="29" y1="120" x2="112" y2="120" stroke="var(--c-velocity)" stroke-width="2" stroke-linecap="round" />
-    <path d="M 112 120 l -10 -5 M 112 120 l -10 5" fill="none" stroke="var(--c-velocity)" stroke-width="2" stroke-linecap="round" />
-    <text x="70" y="108" font-family="KaTeX_Main" font-size="11" fill="var(--c-text-dim)" text-anchor="middle">电子束</text>
-    <g fill="none" stroke="var(--c-physics)" stroke-width="1.3" opacity="0.5">
-      <path d="M 42 62 q 8 10 0 20 t 0 20 t 0 20 t 0 20 t 0 20" />
-      <path d="M 64 62 q 8 10 0 20 t 0 20 t 0 20 t 0 20 t 0 20" />
+    <rect x="14" y="124" width="72" height="52" rx="11" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2" />
+    <circle cx="34" cy="150" r="6" fill="var(--c-accent)" />
+    <text x="66" y="110" text-anchor="middle" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">电子束</text>
+    <g stroke="var(--c-velocity)" stroke-width="2.6" stroke-linecap="round" opacity="0.85">
+      <line x1="86" y1="112" x2="150" y2="112" marker-end="url(#xx3-inter-beam-head)" />
+      <line x1="86" y1="150" x2="154" y2="150" marker-end="url(#xx3-inter-beam-head)" />
+      <line x1="86" y1="188" x2="150" y2="188" marker-end="url(#xx3-inter-beam-head)" />
     </g>
-    <g stroke="var(--c-text-dim)" stroke-width="4" stroke-linecap="round">
-      <line x1="118" y1="42" x2="118" y2="90" />
-      <line x1="118" y1="106" x2="118" y2="134" />
-      <line x1="118" y1="150" x2="118" y2="198" />
+    <rect x="130" y="88" width="26" height="124" rx="12" fill="var(--c-velocity)" opacity="0.1" />
+    <g stroke="var(--c-text-dim)" stroke-width="7" stroke-linecap="round">
+      <line x1="166" y1="34" x2="166" y2="102" />
+      <line x1="166" y1="122" x2="166" y2="178" />
+      <line x1="166" y1="198" x2="166" y2="266" />
     </g>
-    <g clip-path="url(#interference-right)" fill="none" stroke="var(--c-physics)" stroke-width="1.2" opacity="0.35">
-      <circle cx="118" cy="98" r="28" />
-      <circle cx="118" cy="98" r="52" />
-      <circle cx="118" cy="98" r="76" />
-      <circle cx="118" cy="98" r="100" />
-      <circle cx="118" cy="142" r="28" />
-      <circle cx="118" cy="142" r="52" />
-      <circle cx="118" cy="142" r="76" />
-      <circle cx="118" cy="142" r="100" />
+    <text x="166" y="290" text-anchor="middle" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">双缝</text>
+    <g v-if="revealed" clip-path="url(#xx3-interference-waves-clip)" fill="none" stroke="var(--c-physics)" stroke-width="1.9">
+      <g v-for="r in WAVE_RADII" :key="`top-${r}`" :opacity="r <= 112 ? 0.5 : 0.32">
+        <circle :cx="166" :cy="SLIT_TOP" :r="r" />
+      </g>
+      <g v-for="r in WAVE_RADII" :key="`bottom-${r}`" :opacity="r <= 112 ? 0.5 : 0.32">
+        <circle :cx="166" :cy="SLIT_BOTTOM" :r="r" />
+      </g>
     </g>
-    <rect x="300" y="34" width="16" height="172" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.4" />
-    <g fill="var(--c-accent)">
-      <rect x="301" y="52" width="14" height="6" rx="3" opacity="0.45" />
-      <rect x="301" y="74" width="14" height="6" rx="3" opacity="0.7" />
-      <rect x="301" y="96" width="14" height="6" rx="3" opacity="0.9" />
-      <rect x="301" y="118" width="14" height="6" rx="3" opacity="1" />
-      <rect x="301" y="140" width="14" height="6" rx="3" opacity="0.9" />
-      <rect x="301" y="162" width="14" height="6" rx="3" opacity="0.7" />
-      <rect x="301" y="184" width="14" height="6" rx="3" opacity="0.45" />
+    <rect :x="SCREEN_X" y="34" width="18" height="232" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2" />
+    <g v-if="revealed" fill="var(--c-accent)">
+      <rect v-for="fringe in FRINGES" :key="fringe.y" :x="SCREEN_X + 3" :y="fringe.y - 5" width="12" height="10" rx="5" :opacity="fringe.opacity" />
     </g>
-    <text x="308" y="228" font-family="KaTeX_Main" font-size="11" fill="var(--c-text-dim)" text-anchor="middle">屏</text>
+    <text v-else :x="SCREEN_CENTER_X" y="158" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-text-mute)">?</text>
+    <text :x="SCREEN_CENTER_X" y="290" text-anchor="middle" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">屏</text>
   </svg>
 </template>

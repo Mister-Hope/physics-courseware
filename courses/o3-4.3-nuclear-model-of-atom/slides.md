@@ -50,7 +50,7 @@ clickAnimation: none
 <div class="nu-split">
 <div class="nu-fig">
 <AtomModelSvg type="thomson" :step="$clicks" />
-<div class="fig-cap">汤姆孙设想的原子（示意图）</div>
+<div class="fig-cap">原子内部正电荷与电子的分布（示意图）</div>
 </div>
 <div class="stack">
 <div class="ask">正电荷和电子在原子内部怎样分布？</div>
@@ -177,28 +177,28 @@ clickAnimation: none
 ---
 
 <div class="page-grow">
-<div class="ask">按核式结构模型，α 粒子散射的偏转角大小由什么决定？</div>
-<div class="nu-three">
-<div class="nu-explain" v-click="1">
-<div class="nu-explain-title">离核很远</div>
-<div class="nu-point">受到的库仑斥力很小</div>
-<div class="nu-point">几乎沿原来的方向前进</div>
-<div class="nu-tag mini-note">绝大多数</div>
+<div class="nu-split">
+<div class="nu-fig">
+<AlphaScatteringExplainSvg :step="$clicks" />
+<div class="fig-cap">α 粒子离核远近不同时的散射轨迹（示意图）</div>
 </div>
-<div class="nu-explain" v-click="2">
-<div class="nu-explain-title">离核较近</div>
-<div class="nu-point">受到的库仑斥力较大</div>
-<div class="nu-point">发生大角度偏转</div>
-<div class="nu-tag mini-note">少数</div>
+<div class="stack nu-p9-stack">
+<div class="ask">偏转角的大小由什么决定？</div>
+<div class="nu-case nu-case-blue" :class="{ 'nu-on': $clicks >= 1 }">
+<div class="nu-case-head">离核很远<span class="nu-case-tag">绝大多数</span></div>
+<div class="nu-case-body">库仑斥力很小 → 几乎沿原方向前进</div>
 </div>
-<div class="nu-explain" v-click="3">
-<div class="nu-explain-title">几乎正对核</div>
-<div class="nu-point">受到的库仑斥力最强</div>
-<div class="nu-point">偏转角大于 <Latex tex="90^\circ" />，几乎被撞回来</div>
-<div class="nu-tag mini-note">极少数</div>
+<div class="nu-case nu-case-gold" :class="{ 'nu-on': $clicks >= 2 }">
+<div class="nu-case-head">离核较近<span class="nu-case-tag">少数</span></div>
+<div class="nu-case-body">库仑斥力较大 → 发生大角度偏转</div>
+</div>
+<div class="nu-case nu-case-red" :class="{ 'nu-on': $clicks >= 3 }">
+<div class="nu-case-head">几乎正对核<span class="nu-case-tag">极少数</span></div>
+<div class="nu-case-body">库仑斥力最强 → 偏转角大于 <Latex tex="90^\circ" />，几乎被撞回来</div>
+</div>
+<div class="tip-hint" :class="{ 'nu-on': $clicks >= 3 }" style="margin-top: 0.1rem">偏转角取决于 α 粒子与原子核的最近距离。</div>
 </div>
 </div>
-<div class="tip-hint" v-click="3">偏转角的大小，取决于 α 粒子与原子核的最近距离。</div>
 </div>
 
 ---
@@ -310,17 +310,4 @@ clickAnimation: none
 <div class="nu-tl-row" v-click="2"><div class="nu-tl-year">1911</div><div class="nu-tl-text">卢瑟福提出核式结构模型：正电荷和几乎全部质量集中在原子核上。</div></div>
 </div>
 <div class="tip-hint" v-click="2">核电荷为 <Latex tex="+Ze" />；核半径约 <Latex tex="10^{-15}\ \text{m}" />，原子半径约 <Latex tex="10^{-10}\ \text{m}" />，相差十万倍。</div>
-</div>
-
----
-layout: base-flex
-title: 下一节：电子在核外怎样运动？
-clicks: 1
-clickAnimation: none
----
-
-<div class="page-grow page-around">
-<div class="ask-lead">α 粒子散射实验让我们知道：原子具有核式结构。</div>
-<div class="ask">电子在原子核的周围怎样运动？</div>
-<div class="summary-line" v-click="1">下一节：氢原子光谱和玻尔的原子模型。</div>
 </div>

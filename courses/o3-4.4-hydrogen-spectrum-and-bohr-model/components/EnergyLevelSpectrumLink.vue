@@ -1,4 +1,4 @@
-<!-- 4.4 P10：能级跃迁与巴耳末系谱线联动——点击跃迁箭头或谱线，查看对应的能量差与波长（真实公式计算） -->
+<!-- 4.4 P10：能级跃迁与巴耳末系谱线联动——初态只显示能级与谱线；点击一条谱线，才画出对应的 n→2 跃迁箭头并给出读数（真实公式计算） -->
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
@@ -15,9 +15,9 @@ const LEVELS = [
   { n: 6, y: 58, e: -0.38 },
 ];
 
-/** 谱带横向映射：400–700 nm → x 520–830 */
-const X_MIN = 520;
-const X_MAX = 830;
+/** 谱带横向映射：400–700 nm → x 540–840 */
+const X_MIN = 540;
+const X_MAX = 840;
 const LAMBDA_MIN = 400;
 const LAMBDA_MAX = 700;
 
@@ -51,18 +51,20 @@ const LINES = [
 const TICKS = [400, 500, 600, 700];
 
 /** 四条跃迁箭头分四车道，避免重叠 */
-const LANES: Record<number, number> = { 3: 100, 4: 170, 5: 240, 6: 310 };
+const LANES: Record<number, number> = { 3: 100, 4: 168, 5: 236, 6: 304 };
 
-const selected = ref(3);
+/** 0 表示尚未选中任何谱线：初态不画跃迁箭头，不泄露答案 */
+const selected = ref(0);
 
 /** 当前选中的谱线 */
-const current = computed(() => LINES.find((line) => line.n === selected.value) ?? LINES[0]);
+const current = computed(() => LINES.find((line) => line.n === selected.value));
 
 /** 能级的纵坐标 */
 const levelY = (n: number): number => LEVELS.find((level) => level.n === n)?.y ?? 0;
 
-/** 能级短横的颜色：选中的跃迁两端点亮 */
+/** 能级短横的颜色：选中谱线后点亮它的初态能级与终态 n=2 */
 const barFill = (n: number): string => {
+  if (!current.value) return "var(--c-text-dim)";
   if (n === selected.value) return current.value.color;
   if (n === 2) return "var(--c-accent)";
 
@@ -70,19 +72,42 @@ const barFill = (n: number): string => {
 };
 
 /** 能级短横的不透明度 */
-const barOpacity = (n: number): number => (n === selected.value || n === 2 ? 1 : 0.4);
+const barOpacity = (n: number): number => {
+  if (!current.value) return 0.55;
+
+  return n === selected.value || n === 2 ? 1 : 0.42;
+};
+
+/** 当前选中能级的文字颜色 */
+const labelFill = (n: number): string => {
+  if (!current.value) return "var(--c-text-dim)";
+  if (n === selected.value) return current.value.color;
+  if (n === 2) return "var(--c-accent)";
+
+  return "var(--c-text-dim)";
+};
 </script>
 
 <template>
   <div class="hs-link">
-    <svg viewBox="0 0 860 270" width="100%" xmlns="http://www.w3.org/2000/svg">
-      <text x="60" y="36" font-size="10" fill="var(--c-text-dim)">激发态</text>
-      <text x="60" y="266" font-size="10" fill="var(--c-text-dim)">基态</text>
+    <svg viewBox="0 0 880 272" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <text x="60" y="34" font-size="14" fill="var(--c-text-dim)">激发态</text>
+      <text x="60" y="266" font-size="14" fill="var(--c-text-dim)">基态</text>
+      <text
+        v-if="!current"
+        x="262"
+        y="34"
+        text-anchor="middle"
+        font-size="14"
+        fill="var(--c-text-mute)"
+      >
+        点击谱线，查看对应的跃迁
+      </text>
       <rect
-        x="520"
-        y="46"
-        width="310"
-        height="160"
+        x="540"
+        y="48"
+        width="300"
+        height="158"
         rx="4"
         fill="var(--c-bg-soft)"
         stroke="var(--c-border)"
@@ -90,82 +115,79 @@ const barOpacity = (n: number): number => (n === selected.value || n === 2 ? 1 :
       <g v-for="level in LEVELS" :key="level.n">
         <rect
           x="60"
-          :y="level.y - 1.2"
-          width="332"
-          :height="level.n === selected || level.n === 2 ? 2.6 : 1.8"
-          rx="1.2"
+          :y="level.y - 1.4"
+          width="352"
+          :height="level.n === selected || (current && level.n === 2) ? 3 : 2"
+          rx="1.4"
           :fill="barFill(level.n)"
           :opacity="barOpacity(level.n)"
         />
         <text
-          x="402"
-          :y="level.y + 4"
+          x="424"
+          :y="level.y + 5"
           font-family="KaTeX_Main"
-          font-size="11"
-          :fill="level.n === 2 ? 'var(--c-accent)' : 'var(--c-text-dim)'"
+          font-size="15"
+          :fill="labelFill(level.n)"
+          :opacity="current ? 1 : 0.75"
         >
           n = {{ level.n }}
         </text>
         <text
-          x="436"
-          :y="level.y + 4"
+          x="472"
+          :y="level.y + 5"
           font-family="KaTeX_Main"
-          font-size="10.5"
-          :fill="level.n === 2 ? 'var(--c-accent)' : 'var(--c-text-dim)'"
+          font-size="13.5"
+          :fill="labelFill(level.n)"
+          opacity="0.82"
         >
           {{ level.e.toFixed(2).replace("-", "−") }} eV
         </text>
       </g>
-      <g v-for="line in LINES" :key="line.n" style="cursor: pointer" @click="selected = line.n">
-        <rect
-          :x="LANES[line.n] - 16"
-          :y="levelY(line.n) - 6"
-          width="32"
-          :height="138 - levelY(line.n)"
-          fill="transparent"
-        />
-        <circle
-          :cx="LANES[line.n]"
-          :cy="levelY(line.n) + 2"
-          :r="line.n === selected ? 3.2 : 2.2"
-          :fill="line.color"
-          :opacity="line.n === selected ? 1 : 0.45"
-        />
-        <CourseArrow
-          :from="{ x: LANES[line.n], y: levelY(line.n) + 5 }"
-          :to="{ x: LANES[line.n], y: 128 }"
-          :stroke="line.color"
-          :stroke-width="line.n === selected ? 3.2 : 1.8"
-          :stroke-dasharray="line.n === selected ? undefined : '4 3'"
-          :opacity="line.n === selected ? 1 : 0.45"
-        />
+      <g
+        v-for="line in LINES"
+        :key="line.n"
+        style="cursor: pointer"
+        role="button"
+        :aria-label="`查看 ${line.name} 的跃迁`"
+        @click="selected = line.n"
+      >
+        <rect :x="line.x - 11" y="46" width="22" height="166" fill="transparent" />
         <text
-          :x="line.x"
+          :x="line.x + (line.n === 3 ? -5 : line.n === 5 ? 5 : 0)"
           y="38"
-          text-anchor="middle"
-          font-size="13"
+          :text-anchor="line.n === 3 ? 'end' : line.n === 5 ? 'start' : 'middle'"
+          font-size="15"
           font-weight="700"
           :fill="line.color"
-          :opacity="line.n === selected ? 1 : 0.5"
+          :opacity="line.n === selected ? 1 : 0.82"
         >
           {{ line.name }}
         </text>
-        <rect :x="line.x - 14" y="44" width="28" height="166" fill="transparent" />
         <rect
-          :x="line.x - (line.n === selected ? 8 : 5)"
-          y="48"
-          :width="line.n === selected ? 16 : 10"
-          height="158"
+          :x="line.x - (line.n === selected ? 9 : 6)"
+          y="52"
+          :width="line.n === selected ? 18 : 12"
+          height="148"
           :fill="line.color"
           :opacity="line.n === selected ? 0.22 : 0.1"
         />
         <rect
-          :x="line.x - (line.n === selected ? 2 : 1.5)"
-          y="48"
-          :width="line.n === selected ? 4 : 3"
-          height="158"
+          :x="line.x - (line.n === selected ? 2.25 : 1.5)"
+          y="52"
+          :width="line.n === selected ? 4.5 : 3"
+          height="148"
           :fill="line.color"
-          :opacity="line.n === selected ? 1 : 0.5"
+          :opacity="line.n === selected ? 1 : 0.62"
+        />
+      </g>
+      <g v-if="current">
+        <circle :cx="LANES[current.n]" :cy="levelY(current.n) + 2" r="4" :fill="current.color" />
+        <CourseArrow
+          :from="{ x: LANES[current.n], y: levelY(current.n) + 6 }"
+          :to="{ x: LANES[current.n], y: 126 }"
+          :stroke="current.color"
+          :stroke-width="3.2"
+          :head-size="10"
         />
       </g>
       <g v-for="tick in TICKS" :key="tick">
@@ -173,16 +195,16 @@ const barOpacity = (n: number): number => (n === selected.value || n === 2 ? 1 :
           :x1="xOf(tick)"
           y1="206"
           :x2="xOf(tick)"
-          y2="213"
+          y2="214"
           stroke="var(--c-border)"
           stroke-width="1"
         />
         <text
           :x="xOf(tick)"
-          y="230"
+          y="232"
           :text-anchor="tick === 400 ? 'start' : tick === 700 ? 'end' : 'middle'"
           font-family="KaTeX_Main"
-          font-size="10"
+          font-size="13.5"
           fill="var(--c-text-dim)"
         >
           {{ tick }} nm
@@ -192,19 +214,19 @@ const barOpacity = (n: number): number => (n === selected.value || n === 2 ? 1 :
     <div class="hs-readout">
       <div class="hs-cell">
         <span class="mini-note">谱线</span>
-        <span class="hs-cell-v">{{ current.name }}</span>
+        <span class="hs-cell-v">{{ current ? current.name : "—" }}</span>
       </div>
       <div class="hs-cell">
         <span class="mini-note">跃迁</span>
-        <span class="hs-cell-v">n = {{ current.n }} → 2</span>
+        <span class="hs-cell-v">{{ current ? `n = ${current.n} → 2` : "—" }}</span>
       </div>
       <div class="hs-cell">
         <span class="mini-note">能量差</span>
-        <span class="hs-cell-v">{{ current.deltaE.toFixed(2) }} eV</span>
+        <span class="hs-cell-v">{{ current ? `${current.deltaE.toFixed(2)} eV` : "—" }}</span>
       </div>
       <div class="hs-cell">
         <span class="mini-note">波长</span>
-        <span class="hs-cell-v">{{ Math.round(current.lambda) }} nm</span>
+        <span class="hs-cell-v">{{ current ? `${Math.round(current.lambda)} nm` : "—" }}</span>
       </div>
     </div>
   </div>

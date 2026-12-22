@@ -27,37 +27,76 @@
   line-height: 1.68;
 }
 
-/* ── 三种散射结果三栏（第 9 页）── */
-.nu-three {
+/* ── 三种散射结果：与左侧轨迹图同步分步出现的三个说明卡（第 9 页）── */
+.nu-case {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
-}
-
-.nu-explain {
-  display: grid;
-  gap: 0.35rem;
-  align-content: start;
-
+  gap: 0.1rem;
   min-width: 0;
-  padding: 0.9rem 1rem;
-  border-top: 2px solid var(--c-border);
+  padding: 0.4rem 0.7rem;
+  border-left: 3px solid var(--c-border);
+  border-radius: 0.55rem;
+  background: var(--c-surface);
+
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
-.nu-explain-title {
-  color: var(--c-accent);
+.nu-case.nu-on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.nu-case-blue {
+  border-left-color: var(--c-velocity);
+}
+
+.nu-case-gold {
+  border-left-color: var(--c-accent);
+}
+
+.nu-case-red {
+  border-left-color: var(--c-danger);
+}
+
+.nu-case-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   font-weight: 700;
+  line-height: 1.4;
 }
 
-.nu-tag {
-  justify-self: start;
-
-  margin-top: 0.3rem;
-  padding: 0.1rem 0.6rem;
+.nu-case-tag {
+  padding: 0.05rem 0.55rem;
   border: 1px solid var(--c-border);
   border-radius: 999px;
-
   color: var(--c-text-dim);
+  font-size: 0.68rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.nu-case-body {
+  color: var(--c-text-dim);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.nu-p9-stack {
+  gap: 0.5rem;
+}
+
+.nu-split .tip-hint {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.nu-split .tip-hint.nu-on {
+  visibility: visible;
+  opacity: 1;
 }
 
 /* ── 时间线（第 15 页）── */

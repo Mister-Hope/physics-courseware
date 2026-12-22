@@ -98,19 +98,17 @@ title: 怎样判断射线的电性
 ---
 
 <div class="page-grow">
+<div class="half-grid" style="align-items: center">
 <div class="stack">
-<div class="ask">
-在磁场垂直纸面向里的实验中，α 射线向上偏、β 射线向下偏（上一页）。它们各带什么电？
+<div class="ask">上一页中，α 射线向上偏、β 射线向下偏。它们各带什么电？</div>
+<div v-click="1">由左手定则：α 射线带正电，β 射线带负电。</div>
+<div class="ask">改用电场时，两电极怎样放置，才能使三种射线沿上一页的方向偏转？</div>
+<div v-click="2">上极板接负极、下极板接正极。电场向上：α 射线受力向上，β 射线受力向下，γ 射线不带电、不偏转。</div>
+<div class="mini-note">左手定则：让磁感线穿入掌心，四指指向正电荷的运动方向，拇指指向洛伦兹力的方向。</div>
 </div>
-<div v-click="1">由左手定则判断：α 射线带正电，β 射线带负电。</div>
-<div class="ask">
-如果改用电场，两电极怎样放置，才能使三种射线大致沿上一页图中的方向偏转？
-</div>
-<div v-click="2">
-上极板接负极、下极板接正极。电场方向向上：α 射线受向上的力，β 射线受向下的力，γ 射线不带电、不偏转。
-</div>
-<div class="mini-note">
-左手定则：让磁感线穿入掌心，四指指向正电荷的运动方向，拇指所指就是洛伦兹力的方向。
+<div class="figure">
+<ThreeRaysElectricFieldSvg :step="$clicks" />
+<div class="fig-cap">电场中三种射线的偏转（示意图）</div>
 </div>
 </div>
 </div>
@@ -277,10 +275,10 @@ clicks: 1
 <div class="half-grid">
 <div class="stack-dense">
 <div class="ask">质子数相同、中子数不同的原子，是什么关系？</div>
-<DefinitionBox term="同位素">
+<DefinitionBox term="同位素" v-click="1">
 质子数相同而中子数不同的原子，互称同位素。
 </DefinitionBox>
-<div class="mini-note">它们在元素周期表中占据同一位置。</div>
+<div class="mini-note" v-click="1">它们在元素周期表中占据同一位置。</div>
 <div class="stack-tight" v-click="1">
 <div class="text-lg leading-normal">氕 <Latex tex="{}^{1}_{1}\mathrm{H}" /></div>
 <div class="text-lg leading-normal">氘 <Latex tex="{}^{2}_{1}\mathrm{H}" />（重氢）</div>

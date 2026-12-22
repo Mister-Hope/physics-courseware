@@ -34,3 +34,18 @@
 .microscope-cols {
   align-items: start;
 }
+
+/* 第 5 页数据表：先给对象与条件，动量/波长两列点击后才揭示（初态占位，不提前给答案、不顶版面） */
+.reveal-box {
+  display: inline-grid;
+  align-items: baseline;
+  justify-items: start;
+}
+
+.reveal-box > * {
+  grid-area: 1 / 1;
+}
+
+.reveal-placeholder {
+  color: var(--c-text-mute);
+}

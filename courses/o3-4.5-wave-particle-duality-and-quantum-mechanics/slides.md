@@ -96,8 +96,8 @@ clicks: 3
 <tr><th>对象</th><th>动量 <Latex tex="p" /></th><th>德布罗意波长 <Latex tex="\lambda" /></th></tr>
 </thead>
 <tbody>
-<tr><td>子弹（<Latex tex="m = 10\ \text{g}" />，<Latex tex="v = 300\ \text{m/s}" />）</td><td><Latex tex="3.0\ \text{kg}\cdot\text{m/s}" /></td><td><Latex tex="2.2\times10^{-34}\ \text{m}" /></td></tr>
-<tr><td>电子（经 <Latex tex="U = 100\ \text{V}" /> 加速）</td><td><Latex tex="5.4\times10^{-24}\ \text{kg}\cdot\text{m/s}" /></td><td><Latex tex="1.2\times10^{-10}\ \text{m}" /></td></tr>
+<tr><td>子弹（<Latex tex="m = 10\ \text{g}" />，<Latex tex="v = 300\ \text{m/s}" />）</td><td><span class="reveal-box"><span v-if="$clicks < 1" class="reveal-placeholder">—</span><span v-click="1" class="reveal-data"><Latex tex="3.0\ \text{kg}\cdot\text{m/s}" /></span></span></td><td><span class="reveal-box"><span v-if="$clicks < 1" class="reveal-placeholder">—</span><span v-click="1" class="reveal-data"><Latex tex="2.2\times10^{-34}\ \text{m}" /></span></span></td></tr>
+<tr><td>电子（经 <Latex tex="U = 100\ \text{V}" /> 加速）</td><td><span class="reveal-box"><span v-if="$clicks < 1" class="reveal-placeholder">—</span><span v-click="1" class="reveal-data"><Latex tex="5.4\times10^{-24}\ \text{kg}\cdot\text{m/s}" /></span></span></td><td><span class="reveal-box"><span v-if="$clicks < 1" class="reveal-placeholder">—</span><span v-click="1" class="reveal-data"><Latex tex="1.2\times10^{-10}\ \text{m}" /></span></span></td></tr>
 </tbody>
 </table>
 <div class="step-line" v-click="1">子弹的波长比原子核的尺度还小得多，它通过任何障碍都不会产生可观察的衍射。</div>
@@ -123,7 +123,7 @@ clicks: 3
 </div>
 <div class="figure">
 <CrystalLatticeSvg />
-<div class="fig-cap">晶体中的原子按周期排列，原子间距 <Latex tex="d" /> 约为 <Latex tex="10^{-10}\ \text{m}" /></div>
+<div class="fig-cap">原子按周期排列，间距 <Latex tex="d" /> 约为 <Latex tex="10^{-10}\ \text{m}" /></div>
 </div>
 </div>
 </div>
@@ -143,8 +143,8 @@ clicks: 3
 <div class="step-line" v-click="3">1929 年德布罗意、1937 年戴维森与 G. P. 汤姆孙，先后获得诺贝尔物理学奖。</div>
 </div>
 <div class="figure">
-<DiffractionPatternSvg />
-<div class="fig-cap">电子束穿过多晶薄膜，在荧光屏上形成的衍射图样（示意）</div>
+<DiffractionPatternSvg :step="$clicks" />
+<div class="fig-cap">电子束穿过晶体薄膜的装置（示意图）</div>
 </div>
 </div>
 </div>
@@ -164,8 +164,8 @@ clicks: 3
 <div class="tip-hint" v-click="3">不仅电子，中子、质子、原子、分子也都具有波动性。实物粒子和光一样，具有波粒二象性。</div>
 </div>
 <div class="figure">
-<InterferencePatternSvg />
-<div class="fig-cap">电子双缝干涉的屏上条纹（示意）</div>
+<InterferencePatternSvg :step="$clicks" />
+<div class="fig-cap">电子束通过双缝的装置（示意图）</div>
 </div>
 </div>
 </div>

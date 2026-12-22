@@ -1,142 +1,131 @@
-<!-- 5.1 氢的同位素：点击原子核增加一个中子（氕 → 氘 → 氚 → 氕），Z 恒为 1，A 随中子数变化 -->
+<!-- 5.1 P13 同位素：氕 / 氘 / 氚三档切换；质子数恒为 1，中子数 0/1/2，质量数与核符号由选择实时计算 -->
+<script setup lang="ts">
+import { computed, ref } from "vue";
+
+interface Isotope {
+  /** 中文名称 */
+  name: string;
+  /** 中子数 */
+  neutrons: number;
+}
+
+/** 氢的三种同位素：质子数同为 1，中子数依次为 0、1、2 */
+const ISOTOPES: Isotope[] = [
+  { name: "氕", neutrons: 0 },
+  { name: "氘", neutrons: 1 },
+  { name: "氚", neutrons: 2 },
+];
+
+/** 当前选中的同位素：初态为氕 */
+const selected = ref(0);
+
+/** 当前同位素 */
+const current = computed((): Isotope => ISOTOPES[selected.value]);
+
+/** 中子数 */
+const neutronCount = computed((): number => current.value.neutrons);
+
+/** 质量数 A = 质子数 Z + 中子数 N，这里 Z = 1 */
+const massNumber = computed((): number => 1 + neutronCount.value);
+
+/** 核符号 */
+const symbol = computed((): string => String.raw`{}^{${massNumber.value}}_{1}\mathrm{H}`);
+
+/** 质子圆心：无中子时居中；有中子时向左让出位置 */
+const protonCenter = computed((): { x: number; y: number } =>
+  neutronCount.value === 0 ? { x: 160, y: 124 } : { x: 132, y: 124 },
+);
+
+/** 中子位置：最多放两个，与质子相切并上下对称 */
+const NEUTRON_SLOTS = [
+  { x: 194, y: 96 },
+  { x: 194, y: 152 },
+] as const;
+</script>
+
 <template>
   <div class="iso">
-    <svg
-      viewBox="138 42 142 142"
-      width="100%"
-      role="button"
-      tabindex="0"
-      aria-label="点击增加一个中子"
-      @click="addNeutron"
-      @keydown.enter.prevent="addNeutron"
-      @keydown.space.prevent="addNeutron"
-    >
-      <circle
-        cx="188"
-        cy="112"
-        r="30"
-        fill="var(--c-danger)"
-        stroke="var(--c-bg)"
-        stroke-width="2.5"
-      />
-      <text
-        x="188"
-        y="120"
-        text-anchor="middle"
-        font-family="KaTeX_Math"
-        font-style="italic"
-        font-size="23"
-        fill="var(--c-bg)"
+    <div class="iso-tabs" role="tablist" aria-label="选择氢的同位素">
+      <button
+        v-for="(item, index) in ISOTOPES"
+        :key="item.name"
+        type="button"
+        role="tab"
+        class="iso-tab"
+        :class="{ 'iso-tab-active': selected === index }"
+        :aria-selected="selected === index"
+        @click="selected = index"
       >
-        p
-      </text>
-      <g v-if="neutrons >= 1">
+        {{ item.name }}
+      </button>
+    </div>
+    <div class="iso-figure">
+      <svg viewBox="0 0 320 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="160" cy="124" r="86" fill="var(--c-accent)" opacity="0.05" />
         <circle
-          cx="236"
-          cy="86"
-          r="24"
-          fill="var(--c-physics)"
+          :cx="protonCenter.x"
+          :cy="protonCenter.y"
+          r="38"
+          fill="var(--c-danger)"
           stroke="var(--c-bg)"
-          stroke-width="2.5"
+          stroke-width="3"
         />
         <text
-          x="236"
-          y="93"
+          :x="protonCenter.x"
+          :y="protonCenter.y + 10"
           text-anchor="middle"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="20"
+          font-size="32"
           fill="var(--c-bg)"
         >
-          n
+          p
         </text>
-      </g>
-      <g v-if="neutrons >= 2">
-        <circle
-          cx="236"
-          cy="140"
-          r="24"
-          fill="var(--c-physics)"
-          stroke="var(--c-bg)"
-          stroke-width="2.5"
-        />
-        <text
-          x="236"
-          y="147"
-          text-anchor="middle"
-          font-family="KaTeX_Math"
-          font-style="italic"
-          font-size="20"
-          fill="var(--c-bg)"
-        >
-          n
-        </text>
-      </g>
-      <g v-if="neutrons < 2" opacity="0.6">
-        <circle
-          :cx="nextSlot.x"
-          :cy="nextSlot.y"
-          r="24"
-          fill="none"
-          stroke="var(--c-text-dim)"
-          stroke-width="1.4"
-          stroke-dasharray="4 4"
-        />
-        <line
-          :x1="nextSlot.x - 7"
-          :y1="nextSlot.y"
-          :x2="nextSlot.x + 7"
-          :y2="nextSlot.y"
-          stroke="var(--c-text-dim)"
-          stroke-width="1.4"
-          stroke-linecap="round"
-        />
-        <line
-          :x1="nextSlot.x"
-          :y1="nextSlot.y - 7"
-          :x2="nextSlot.x"
-          :y2="nextSlot.y + 7"
-          stroke="var(--c-text-dim)"
-          stroke-width="1.4"
-          stroke-linecap="round"
-        />
-      </g>
-    </svg>
+        <g v-for="slot in NEUTRON_SLOTS.slice(0, neutronCount)" :key="slot.x + '-' + slot.y">
+          <circle
+            :cx="slot.x"
+            :cy="slot.y"
+            r="30"
+            fill="var(--c-physics)"
+            stroke="var(--c-bg)"
+            stroke-width="3"
+          />
+          <text
+            :x="slot.x"
+            :y="slot.y + 9"
+            text-anchor="middle"
+            font-family="KaTeX_Math"
+            font-style="italic"
+            font-size="26"
+            fill="var(--c-bg)"
+          >
+            n
+          </text>
+        </g>
+      </svg>
+    </div>
     <div class="iso-readout">
       <div class="iso-counts">
-        <span class="mini-note">质子数</span>
-        <span><Latex tex="Z = 1" /></span>
-        <span class="mini-note">中子数</span>
-        <span>{{ neutrons }}</span>
-        <span class="mini-note">质量数</span>
-        <span><Latex :tex="'A = ' + massNumber" /></span>
+        <div class="iso-cell">
+          <span class="mini-note">质子数</span>
+          <span class="iso-cell-v"><Latex tex="Z = 1" /></span>
+        </div>
+        <div class="iso-cell">
+          <span class="mini-note">中子数</span>
+          <span class="iso-cell-v">{{ neutronCount }}</span>
+        </div>
+        <div class="iso-cell">
+          <span class="mini-note">质量数</span>
+          <span class="iso-cell-v"><Latex :tex="'A = ' + massNumber" /></span>
+        </div>
       </div>
       <div class="iso-id">
-        <span class="text-xl">{{ names[neutrons] }}</span>
-        <span class="text-2xl leading-normal"><Latex :tex="symbol" /></span>
+        <span class="iso-name">{{ current.name }}</span>
+        <span class="iso-symbol"><Latex :tex="symbol" /></span>
       </div>
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { computed, ref } from "vue";
-
-const names = ["氕", "氘", "氚"] as const;
-const neutrons = ref(0);
-
-const massNumber = computed((): number => neutrons.value + 1);
-const symbol = computed((): string => String.raw`{}^{${massNumber.value}}_{1}\mathrm{H}`);
-
-/** 下一个待添加中子的位置：空位用虚线圆 + 十字提示 */
-const nextSlot = computed((): { x: number; y: number } =>
-  neutrons.value === 0 ? { x: 236, y: 86 } : { x: 236, y: 140 },
-);
-
-const addNeutron = (): void => {
-  neutrons.value = (neutrons.value + 1) % 3;
-};
-</script>
 
 <style scoped>
 .iso {
@@ -146,36 +135,105 @@ const addNeutron = (): void => {
   width: 100%;
 }
 
-.iso svg {
-  display: block;
+.iso-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.28rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-surface);
+}
 
-  width: 58%;
-  height: auto;
-  margin: 0 auto;
-
+.iso-tab {
+  appearance: none;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-text-dim);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
   cursor: pointer;
-  user-select: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.iso-tab:hover {
+  color: var(--c-text);
+}
+
+.iso-tab:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.iso-tab-active {
+  background: var(--c-accent);
+  color: var(--c-bg);
+}
+
+.iso-figure {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.iso-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .iso-readout {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-
-  padding-top: 0.45rem;
+  gap: 0.45rem;
+  padding-top: 0.5rem;
   border-top: 1px solid var(--c-border);
 }
 
 .iso-counts {
   display: grid;
-  grid-template-columns: 4.6em 1fr;
-  row-gap: 0.1rem;
-  align-items: baseline;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.iso-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+
+.iso-cell-v {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
 }
 
 .iso-id {
   display: flex;
-  gap: 0.55rem;
+  gap: 0.6rem;
   align-items: baseline;
+  justify-content: center;
+}
+
+.iso-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.iso-symbol {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: var(--c-accent);
 }
 </style>

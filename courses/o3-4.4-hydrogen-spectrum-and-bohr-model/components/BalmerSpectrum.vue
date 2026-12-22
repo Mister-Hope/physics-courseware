@@ -1,13 +1,13 @@
-<!-- 4.4 P4：氢原子可见光区四条谱线——点击谱线查看对应跃迁与波长（波长由巴耳末公式真实计算） -->
+<!-- 4.4 P4：氢原子可见光区四条谱线——初态不选中任何一条；点击谱线才显示对应跃迁、能量差与波长（由巴耳末公式真实计算） -->
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
 /** 里德伯常量，单位 m⁻¹ */
 const RYDBERG = 1.097e7;
 
-/** 可见光波长范围与谱带横向映射：400–700 nm → x 30–850 */
+/** 可见光波长范围与谱带横向映射：400–700 nm → x 30–870 */
 const X_MIN = 30;
-const X_MAX = 850;
+const X_MAX = 870;
 const LAMBDA_MIN = 400;
 const LAMBDA_MAX = 700;
 
@@ -37,119 +37,142 @@ const LINES = [
   spectralLine(6, "Hδ", "var(--c-hint-important)"),
 ];
 
-const selected = ref(3);
+/** 0 表示尚未选中任何谱线：初态不提前露出答案 */
+const selected = ref(0);
 
-/** 当前选中的谱线 */
-const current = computed(() => LINES.find((line) => line.n === selected.value) ?? LINES[0]);
+/** 当前选中的谱线；未选中时为 undefined */
+const current = computed(() => LINES.find((line) => line.n === selected.value));
+
+/** 点击谱线：可重复点击切换到另一条 */
+const pick = (n: number): void => {
+  selected.value = n;
+};
 </script>
 
 <template>
   <div class="hs-spectrum">
-    <svg viewBox="0 0 880 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 900 200" width="100%" xmlns="http://www.w3.org/2000/svg">
       <rect
         x="30"
-        y="58"
-        width="820"
+        y="64"
+        width="840"
         height="52"
-        rx="4"
+        rx="6"
         fill="var(--c-bg-soft)"
         stroke="var(--c-border)"
       />
-      <g v-for="line in LINES" :key="line.n" style="cursor: pointer" @click="selected = line.n">
-        <rect :x="line.x - 17" y="52" width="34" height="74" fill="transparent" />
+      <text
+        v-if="!current"
+        x="480"
+        y="48"
+        text-anchor="middle"
+        font-size="14"
+        fill="var(--c-text-mute)"
+      >
+        点击谱带中的一条亮线
+      </text>
+      <g
+        v-for="line in LINES"
+        :key="line.n"
+        style="cursor: pointer"
+        role="button"
+        :aria-label="`查看 ${line.name} 的数据`"
+        @click="pick(line.n)"
+      >
+        <rect :x="line.x - 24" y="52" width="48" height="84" fill="transparent" />
         <text
           :x="line.x"
           y="44"
           text-anchor="middle"
-          font-size="13.5"
+          font-size="16"
           font-weight="700"
           :fill="line.color"
-          :opacity="line.n === selected ? 1 : 0.55"
+          :opacity="line.n === selected ? 1 : 0.78"
         >
           {{ line.name }}
         </text>
         <rect
-          :x="line.x - (line.n === selected ? 7 : 4)"
-          y="62"
-          :width="line.n === selected ? 14 : 8"
+          :x="line.x - (line.n === selected ? 9 : 5.5)"
+          y="68"
+          :width="line.n === selected ? 18 : 11"
           height="44"
-          rx="7"
+          rx="8"
           :fill="line.color"
-          :opacity="line.n === selected ? 0.22 : 0.1"
+          :opacity="line.n === selected ? 0.24 : 0.1"
         />
         <rect
-          :x="line.x - (line.n === selected ? 2 : 1.5)"
-          y="62"
-          :width="line.n === selected ? 4 : 3"
+          :x="line.x - (line.n === selected ? 2.25 : 1.5)"
+          y="68"
+          :width="line.n === selected ? 4.5 : 3"
           height="44"
           rx="2"
           :fill="line.color"
-          :opacity="line.n === selected ? 1 : 0.55"
+          :opacity="line.n === selected ? 1 : 0.62"
         />
+      </g>
+      <g v-if="current">
         <rect
-          v-if="line.n === selected"
-          :x="line.x - 32"
-          y="120"
-          width="64"
-          height="22"
-          rx="11"
-          :fill="line.color"
-          opacity="0.14"
+          :x="current.x - 46"
+          y="128"
+          width="92"
+          height="28"
+          rx="14"
+          :fill="current.color"
+          opacity="0.18"
         />
         <text
-          v-if="line.n === selected"
-          :x="line.x"
-          y="135.5"
+          :x="current.x"
+          y="147.5"
           text-anchor="middle"
           font-family="KaTeX_Main"
-          font-size="12"
+          font-size="14"
           font-weight="700"
-          :fill="line.color"
+          :fill="current.color"
         >
-          {{ Math.round(line.lambda) }} nm
+          {{ Math.round(current.lambda) }} nm
         </text>
       </g>
-      <line x1="30" y1="158" x2="850" y2="158" stroke="var(--c-border)" stroke-width="1" />
-      <line x1="30" y1="154" x2="30" y2="162" stroke="var(--c-border)" stroke-width="1" />
-      <line x1="303.3" y1="154" x2="303.3" y2="162" stroke="var(--c-border)" stroke-width="1" />
-      <line x1="576.7" y1="154" x2="576.7" y2="162" stroke="var(--c-border)" stroke-width="1" />
-      <line x1="850" y1="154" x2="850" y2="162" stroke="var(--c-border)" stroke-width="1" />
+      <line x1="30" y1="168" x2="870" y2="168" stroke="var(--c-border)" stroke-width="1" />
+      <line x1="30" y1="164" x2="30" y2="172" stroke="var(--c-border)" stroke-width="1" />
+      <line x1="310" y1="164" x2="310" y2="172" stroke="var(--c-border)" stroke-width="1" />
+      <line x1="590" y1="164" x2="590" y2="172" stroke="var(--c-border)" stroke-width="1" />
+      <line x1="870" y1="164" x2="870" y2="172" stroke="var(--c-border)" stroke-width="1" />
       <text
-        x="90"
-        y="182"
+        x="30"
+        y="192"
         text-anchor="start"
         font-family="KaTeX_Main"
-        font-size="11"
+        font-size="14"
         fill="var(--c-text-dim)"
       >
         400 nm
       </text>
       <text
-        x="330"
-        y="182"
+        x="310"
+        y="192"
         text-anchor="middle"
         font-family="KaTeX_Main"
-        font-size="11"
+        font-size="14"
         fill="var(--c-text-dim)"
       >
         500 nm
       </text>
       <text
-        x="570"
-        y="182"
+        x="590"
+        y="192"
         text-anchor="middle"
         font-family="KaTeX_Main"
-        font-size="11"
+        font-size="14"
         fill="var(--c-text-dim)"
       >
         600 nm
       </text>
       <text
-        x="810"
-        y="182"
+        x="870"
+        y="192"
         text-anchor="end"
         font-family="KaTeX_Main"
-        font-size="11"
+        font-size="14"
         fill="var(--c-text-dim)"
       >
         700 nm
@@ -158,19 +181,19 @@ const current = computed(() => LINES.find((line) => line.n === selected.value) ?
     <div class="hs-readout">
       <div class="hs-cell">
         <span class="mini-note">谱线</span>
-        <span class="hs-cell-v">{{ current.name }}</span>
+        <span class="hs-cell-v">{{ current ? current.name : "—" }}</span>
       </div>
       <div class="hs-cell">
         <span class="mini-note">跃迁</span>
-        <span class="hs-cell-v">n = {{ current.n }} → 2</span>
+        <span class="hs-cell-v">{{ current ? `n = ${current.n} → 2` : "—" }}</span>
       </div>
       <div class="hs-cell">
         <span class="mini-note">能量差</span>
-        <span class="hs-cell-v">{{ current.deltaE.toFixed(2) }} eV</span>
+        <span class="hs-cell-v">{{ current ? `${current.deltaE.toFixed(2)} eV` : "—" }}</span>
       </div>
       <div class="hs-cell">
         <span class="mini-note">波长</span>
-        <span class="hs-cell-v">{{ Math.round(current.lambda) }} nm</span>
+        <span class="hs-cell-v">{{ current ? `${Math.round(current.lambda)} nm` : "—" }}</span>
       </div>
     </div>
   </div>

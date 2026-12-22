@@ -1,11 +1,11 @@
-<!-- 4.4 P3：三种光源的光谱对比——白炽灯连续谱、氢与钠的线状谱（谱线位置按波长真实映射） -->
+<!-- 4.4 P3：三种光源的光谱对比——白炽灯连续谱、氢与钠的线状谱（波长按 400–700 nm 真实线性映射，字号已放大） -->
 <script setup lang="ts">
 /** 里德伯常量，单位 m⁻¹ */
 const RYDBERG = 1.097e7;
 
-/** 可见光波长范围与谱带横向映射：400–700 nm → x 130–810 */
-const X_MIN = 130;
-const X_MAX = 810;
+/** 可见光波长范围与谱带横向映射：400–700 nm → x 150–835 */
+const X_MIN = 150;
+const X_MAX = 835;
 const LAMBDA_MIN = 400;
 const LAMBDA_MAX = 700;
 
@@ -30,46 +30,49 @@ const hydrogenLines = [
   spectralLine(6, "var(--c-hint-important)"),
 ];
 
-/** 钠原子特征谱线（589 nm 附近的黄光，双线在图上合并为一条） */
+/** 钠原子特征谱线（黄光 589 nm，双线在分辨率下并作一条） */
 const sodiumX = xOf(589);
+
+/** 刻度位置（nm）：400、500、600、700 */
+const TICKS: { lambda: number; anchor: "start" | "middle" | "end" }[] = [
+  { lambda: 400, anchor: "start" },
+  { lambda: 500, anchor: "middle" },
+  { lambda: 600, anchor: "middle" },
+  { lambda: 700, anchor: "end" },
+];
 </script>
 
 <template>
-  <svg viewBox="0 0 860 228" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 900 252" width="100%" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="hs-spectrum-continuous" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0%" stop-color="var(--c-hint-important)" />
-        <stop offset="20%" stop-color="var(--c-accent-2)" />
-        <stop offset="38%" stop-color="var(--c-physics)" />
-        <stop offset="54%" stop-color="var(--c-ok)" />
-        <stop offset="70%" stop-color="var(--c-accent)" />
-        <stop offset="86%" stop-color="var(--c-accent)" />
-        <stop offset="100%" stop-color="var(--c-danger)" />
+        <stop offset="0%" stop-color="#8b5cf6" />
+        <stop offset="18%" stop-color="#3b82f6" />
+        <stop offset="38%" stop-color="#22c55e" />
+        <stop offset="55%" stop-color="#eab308" />
+        <stop offset="72%" stop-color="#f97316" />
+        <stop offset="88%" stop-color="#ef4444" />
+        <stop offset="100%" stop-color="#b91c1c" />
       </linearGradient>
     </defs>
-    <text x="124" y="49" text-anchor="end" font-size="13" fill="var(--c-text-dim)">白炽灯</text>
-    <rect x="130" y="28" width="680" height="34" rx="3" fill="url(#hs-spectrum-continuous)" opacity="0.9" />
-    <text x="818" y="49" font-size="12" fill="var(--c-text-dim)">连续谱</text>
-    <text x="124" y="109" text-anchor="end" font-size="13" fill="var(--c-text-dim)">氢原子</text>
-    <rect x="130" y="88" width="680" height="34" rx="3" fill="var(--c-bg-soft)" stroke="var(--c-border)" />
+    <text x="140" y="57" text-anchor="end" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text)">白炽灯 · 连续谱</text>
+    <rect x="150" y="30" width="685" height="40" rx="4" fill="url(#hs-spectrum-continuous)" opacity="0.92" />
+    <text x="140" y="113" text-anchor="end" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text)">氢原子 · 线状谱</text>
+    <rect x="150" y="86" width="685" height="40" rx="4" fill="var(--c-bg-soft)" stroke="var(--c-border)" />
     <g v-for="line in hydrogenLines" :key="line.n">
-      <rect :x="line.x - 5" y="95" width="10" height="20" rx="4" :fill="line.color" opacity="0.18" />
-      <rect :x="line.x - 1.5" y="95" width="3" height="20" rx="1.5" :fill="line.color" />
+      <rect :x="line.x - 6" y="93" :width="12" height="26" rx="5" :fill="line.color" opacity="0.2" />
+      <rect :x="line.x - 2" y="93" :width="4" height="26" rx="2" :fill="line.color" />
     </g>
-    <text x="818" y="109" font-size="12" fill="var(--c-text-dim)">线状谱</text>
-    <text x="124" y="169" text-anchor="end" font-size="13" fill="var(--c-text-dim)">钠原子</text>
-    <rect x="130" y="148" width="680" height="34" rx="3" fill="var(--c-bg-soft)" stroke="var(--c-border)" />
-    <rect :x="sodiumX - 6" y="154" width="12" height="22" rx="5" fill="var(--c-accent)" opacity="0.2" />
-    <rect :x="sodiumX - 2" y="154" width="4" height="22" rx="2" fill="var(--c-accent)" />
-    <text x="818" y="169" font-size="12" fill="var(--c-text-dim)">线状谱</text>
-    <line x1="130" y1="192" x2="810" y2="192" stroke="var(--c-border)" stroke-width="1" />
-    <line x1="130" y1="188" x2="130" y2="196" stroke="var(--c-border)" stroke-width="1" />
-    <line x1="356.7" y1="188" x2="356.7" y2="196" stroke="var(--c-border)" stroke-width="1" />
-    <line x1="583.3" y1="188" x2="583.3" y2="196" stroke="var(--c-border)" stroke-width="1" />
-    <line x1="810" y1="188" x2="810" y2="196" stroke="var(--c-border)" stroke-width="1" />
-    <text x="130" y="214" text-anchor="start" font-family="KaTeX_Main" font-size="11" fill="var(--c-text-dim)">400 nm</text>
-    <text x="356.7" y="214" text-anchor="middle" font-family="KaTeX_Main" font-size="11" fill="var(--c-text-dim)">500 nm</text>
-    <text x="583.3" y="214" text-anchor="middle" font-family="KaTeX_Main" font-size="11" fill="var(--c-text-dim)">600 nm</text>
-    <text x="810" y="214" text-anchor="end" font-family="KaTeX_Main" font-size="11" fill="var(--c-text-dim)">700 nm</text>
+    <text x="140" y="173" text-anchor="end" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text)">钠原子 · 线状谱</text>
+    <rect x="150" y="146" width="685" height="40" rx="4" fill="var(--c-bg-soft)" stroke="var(--c-border)" />
+    <rect :x="sodiumX - 7" y="153" width="14" height="26" rx="6" fill="var(--c-accent)" opacity="0.22" />
+    <rect :x="sodiumX - 2.5" y="153" width="5" height="26" rx="2.5" fill="var(--c-accent)" />
+    <line x1="150" y1="206" x2="835" y2="206" stroke="var(--c-border)" stroke-width="1" />
+    <g v-for="tick in TICKS" :key="tick.lambda">
+      <line :x1="xOf(tick.lambda)" y1="200" :x2="xOf(tick.lambda)" y2="208" stroke="var(--c-border)" stroke-width="1" />
+      <text :x="xOf(tick.lambda)" y="237" :text-anchor="tick.anchor" font-family="KaTeX_Main" font-size="15" fill="var(--c-text-dim)">
+        {{ tick.lambda }} nm
+      </text>
+    </g>
   </svg>
 </template>
