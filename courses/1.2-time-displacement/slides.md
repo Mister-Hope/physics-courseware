@@ -91,7 +91,11 @@ layout: base-flex
 
 # 时间轴
 
+<div class="page-grow">
+
 <TimeAxis />
+
+</div>
 ---
 layout: base-flex
 ---
@@ -379,12 +383,12 @@ layout: base-flex
 
 <v-clicks>
 
-<div class="text-sm leading-relaxed">
-  以时刻 <Latex tex="t" /> 为<span class="text-accent">横轴</span>、位置 <Latex tex="x" /> 为<span class="text-accent-2">纵轴</span>，图线即位置—时间图像。
-  <br />初始位置为原点时，位置与位移相等，即 <span class="text-accent"><Latex tex="x\text{-}t" /> 图像</span>。
+<div class="text-base leading-relaxed">
+  以时刻 <Latex tex="t" /> 为<span class="text-accent">横轴</span>、位置 <Latex tex="x" /> 为<span class="text-accent-2">纵轴</span>，<br>图线即位置—时间图像。
+  <br />初始位置为原点时，位置与位移相等，<br>即 <span class="text-accent"><Latex tex="x\text{-}t" /> 图像</span>。
 </div>
 
-<div class="text-sm leading-relaxed">从 <span class="text-accent"><Latex tex="x\text{-}t" /> 图像</span> 可直观看出物体在不同时间内的位移。</div>
+<div class="text-base leading-relaxed">从 <span class="text-accent"><Latex tex="x\text{-}t" /> 图像</span> 可直观看出物体<br>在不同时间内的位移。</div>
 
 </v-clicks>
 
@@ -637,27 +641,27 @@ layout: base-flex
 
 <div>
   <div class="flex items-center gap-2 mb-2"><mdi-clock-time-eight-outline class="text-accent text-xl" /><span class="font-semibold text-lg">时间</span></div>
-  <div class="text-sm opacity-75 mb-1">时刻 = 时间轴上的<span class="text-accent">点</span></div>
-  <div class="text-sm opacity-75">时间间隔 = 两点间的<span class="text-accent-2">线段</span></div>
+  <div class="text-base opacity-75 mb-1">时刻 = 时间轴上的<span class="text-accent">点</span></div>
+  <div class="text-base opacity-75">时间间隔 = 两点间的<span class="text-accent-2">线段</span></div>
 </div>
 
 <div>
   <div class="flex items-center gap-2 mb-2"><mdi-arrow-right-bold-circle-outline class="text-accent-2 text-xl" /><span class="font-semibold text-lg">位移</span></div>
-  <div class="text-sm opacity-75 mb-1">初位置指向末位置的有向线段 —— <span class="text-accent">矢量</span></div>
-  <div class="text-sm opacity-75">直线运动：<Latex tex="\Delta x = x_2 - x_1" /></div>
+  <div class="text-base opacity-75 mb-1">初位置指向末位置的有向线段 —— <span class="text-accent">矢量</span></div>
+  <div class="text-base opacity-75">直线运动：<Latex tex="\Delta x = x_2 - x_1" /></div>
 </div>
 
 <div class="col-span-2">
   <div class="flex items-center gap-2 mb-2">
     <mdi-printer-pos class="text-accent text-xl" /><span class="font-semibold text-lg">打点计时器</span>
-    <span class="text-sm opacity-60">电源频率 <Latex tex="50\ \text{Hz}" />，每隔 <Latex tex="0.02\ \text{s}" /> 打一个点</span>
+    <span class="text-base opacity-60">电源频率 <Latex tex="50\ \text{Hz}" />，每隔 <Latex tex="0.02\ \text{s}" /> 打一个点</span>
   </div>
   <div class="grid grid-cols-2 gap-x-8">
-    <div class="text-sm opacity-75 mb-1"><span class="text-accent font-semibold">电磁式</span>：约 <Latex tex="8\ \text{V}" /> 交流 · 振针 + 复写纸</div>
-    <div class="text-sm opacity-75 mb-1"><span class="text-accent-2 font-semibold">电火花式</span>：<Latex tex="220\ \text{V}" /> 交流 · 放电针 + 墨粉纸盘</div>
+    <div class="text-base opacity-75 mb-1"><span class="text-accent font-semibold">电磁式</span>：约 <Latex tex="8\ \text{V}" /> 交流 · 振针 + 复写纸</div>
+    <div class="text-base opacity-75 mb-1"><span class="text-accent-2 font-semibold">电火花式</span>：<Latex tex="220\ \text{V}" /> 交流 · 放电针 + 墨粉纸盘</div>
   </div>
-  <div class="text-sm opacity-75 mt-1">摩擦阻力：电磁式<span class="text-accent">较大</span>（振针压在纸带上），电火花式<span class="text-accent-2">较小</span>（不接触纸带）</div>
-  <div class="text-sm opacity-75 mt-1">纸带同时记录了<span class="text-accent">时间</span>（数点）与<span class="text-accent-2">位置</span>（量距）——描出每个点的 <Latex tex="(t,\ x)" /> 就是 <span class="text-accent"><Latex tex="x\text{-}t" /> 图像</span>，相邻两点的距离 = 位移大小</div>
+  <div class="text-base opacity-75 mt-1">摩擦阻力：电磁式<span class="text-accent">较大</span>（振针压在纸带上），电火花式<span class="text-accent-2">较小</span>（不接触纸带）</div>
+  <div class="text-base opacity-75 mt-1">纸带同时记录了<span class="text-accent">时间</span>（数点）与<span class="text-accent-2">位置</span>（量距）——描出每个点的 <Latex tex="(t,\ x)" /> 就是 <span class="text-accent"><Latex tex="x\text{-}t" /> 图像</span>，相邻两点的距离 = 位移大小</div>
 </div>
 
 </v-clicks>

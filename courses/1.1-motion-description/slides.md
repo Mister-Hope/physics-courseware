@@ -132,18 +132,18 @@ layout: base-flex
 <div class="grid grid-cols-2 gap-8 mt-6">
 
 <div>
-  <div class="flex items-center gap-2 mb-2"><mdi-bird class="text-accent-2 text-xl" /><span class="font-semibold text-lg">雄鹰翱翔</span></div>
+  <div class="flex items-center gap-2 mb-2"><mdi-bird class="text-accent-2 text-2xl" /><span class="font-semibold text-xl">雄鹰翱翔</span></div>
   <v-clicks>
-    <div class="mb-2 text-sm">身体在<span class="text-accent">向前</span>运动</div>
-    <div class="mb-2 text-sm">翅膀在向前的同时还<span class="text-accent-2">上下</span>运动</div>
+    <div class="mb-3 text-base leading-relaxed">身体在<span class="text-accent">向前</span>运动</div>
+    <div class="mb-3 text-base leading-relaxed">翅膀在向前的同时还<span class="text-accent-2">上下</span>运动</div>
   </v-clicks>
 </div>
 
 <div class="divider-l">
-  <div class="flex items-center gap-2 mb-2"><mdi-soccer class="text-accent-2 text-xl" /><span class="font-semibold text-lg">足球滚动</span></div>
+  <div class="flex items-center gap-2 mb-2"><mdi-soccer class="text-accent-2 text-2xl" /><span class="font-semibold text-xl">足球滚动</span></div>
   <v-clicks>
-    <div class="mb-2 text-sm">它在<span class="text-accent">向前</span>运动</div>
-    <div class="mb-2 text-sm">同时还在<span class="text-accent-2">转动</span></div>
+    <div class="mb-3 text-base leading-relaxed">它在<span class="text-accent">向前</span>运动</div>
+    <div class="mb-3 text-base leading-relaxed">同时还在<span class="text-accent-2">转动</span></div>
   </v-clicks>
 </div>
 
@@ -279,15 +279,15 @@ layout: base-flex
 <v-clicks>
 
 <div>
-  <div class="flex items-center gap-2 mb-2"><mdi-head-question-outline class="text-accent text-xl" /><span class="font-semibold text-lg">能否看成质点</span></div>
-  <div class="text-base leading-relaxed mb-2">由<span class="text-accent">所研究的问题</span>决定。</div>
-  <div class="text-base leading-relaxed">同一个物体，研究的问题不同，有时可以，有时不能。</div>
+  <div class="flex items-center gap-2 mb-2"><mdi-head-question-outline class="text-accent text-2xl" /><span class="font-semibold text-xl">能否看成质点</span></div>
+  <div class="text-lg leading-relaxed mb-2">由<span class="text-accent">所研究的问题</span>决定。</div>
+  <div class="text-lg leading-relaxed">同一个物体，研究的问题不同，<br>有时可以，有时不能。</div>
 </div>
 
 <div class="divider-l">
-  <div class="flex items-center gap-2 mb-2"><mdi-tools class="text-accent text-xl" /><span class="font-semibold text-lg">理想化模型</span></div>
-  <div class="text-base leading-relaxed mb-2">突出<span class="text-accent">主要因素</span>、忽略<span class="text-accent-2">次要因素</span>——物理学常用的科学方法。</div>
-  <div class="text-base leading-relaxed">质点只保留"<span class="text-accent-2">有质量</span>"，忽略大小与形状；以后还有光滑斜面、轻质弹簧、点电荷……</div>
+  <div class="flex items-center gap-2 mb-2"><mdi-tools class="text-accent text-2xl" /><span class="font-semibold text-xl">理想化模型</span></div>
+  <div class="text-lg leading-relaxed mb-2">突出<span class="text-accent">主要因素</span>、忽略<span class="text-accent-2">次要因素</span>——<br>物理学常用的科学方法。</div>
+  <div class="text-lg leading-relaxed">质点只保留"<span class="text-accent-2">有质量</span>"，忽略大小与形状；以后还有光滑斜面、轻质弹簧、点电荷……</div>
 </div>
 
 </v-clicks>
@@ -387,28 +387,28 @@ layout: base-flex
   <span>选做参考的物体，有什么讲究？</span>
 </div>
 
-<div class="grid grid-cols-2 gap-x-10 gap-y-6">
+<div class="grid grid-cols-2 gap-x-12 gap-y-7">
 
 <v-clicks>
 
 <div>
-  <div class="flex items-center gap-2 mb-1"><mdi-swap-horizontal class="text-accent text-xl" /><span class="font-semibold text-lg">① 任意性</span></div>
-  <div class="text-sm opacity-75">同一运动，参考系不唯一，可以任意选择</div>
+  <div class="flex items-center gap-2 mb-1"><mdi-swap-horizontal class="text-accent text-2xl" /><span class="font-semibold text-xl">① 任意性</span></div>
+  <div class="text-base leading-relaxed opacity-75">同一运动，参考系不唯一，可以任意选择</div>
 </div>
 
 <div>
-  <div class="flex items-center gap-2 mb-1"><mdi-source-branch class="text-accent-2 text-xl" /><span class="font-semibold text-lg">② 相对性</span></div>
-  <div class="text-sm opacity-75">物体是运动还是静止，取决于所选的参考系</div>
+  <div class="flex items-center gap-2 mb-1"><mdi-source-branch class="text-accent-2 text-2xl" /><span class="font-semibold text-xl">② 相对性</span></div>
+  <div class="text-base leading-relaxed opacity-75">物体是运动还是静止，取决于所选的参考系</div>
 </div>
 
 <div>
-  <div class="flex items-center gap-2 mb-1"><mdi-link-variant class="text-accent text-xl" /><span class="font-semibold text-lg">③ 同一性</span></div>
-  <div class="text-sm opacity-75">研究同一问题时，始终选用同一个参考系</div>
+  <div class="flex items-center gap-2 mb-1"><mdi-link-variant class="text-accent text-2xl" /><span class="font-semibold text-xl">③ 同一性</span></div>
+  <div class="text-base leading-relaxed opacity-75">研究同一问题时，始终选用同一个参考系</div>
 </div>
 
 <div>
-  <div class="flex items-center gap-2 mb-1"><mdi-compare class="text-accent-2 text-xl" /><span class="font-semibold text-lg">④ 差异性</span></div>
-  <div class="text-sm opacity-75">同一物体在不同参考系中，运动情况（轨迹、快慢）不同</div>
+  <div class="flex items-center gap-2 mb-1"><mdi-compare class="text-accent-2 text-2xl" /><span class="font-semibold text-xl">④ 差异性</span></div>
+  <div class="text-base leading-relaxed opacity-75">同一物体在不同参考系中，<br>运动情况（轨迹、快慢）不同</div>
 </div>
 
 </v-clicks>
@@ -509,20 +509,20 @@ layout: base-flex
 
 <div class="page-grow page-grow-tight">
 
-<div class="grid grid-cols-2 gap-x-10 gap-y-7">
+<div class="grid grid-cols-2 gap-x-10 gap-y-10">
 
 <v-clicks>
 
 <div>
-  <div class="flex items-center gap-2 mb-2"><mdi-creation class="text-accent text-xl" /><span class="font-semibold text-lg">质点</span></div>
-  <div class="text-base leading-relaxed opacity-75 mb-1">忽略大小形状、有质量的点——理想化模型</div>
-  <div class="text-base leading-relaxed opacity-75">能否看成质点由<span class="text-accent">研究的问题</span>决定</div>
+  <div class="flex items-center gap-2 mb-2"><mdi-creation class="text-accent text-2xl" /><span class="font-semibold text-xl">质点</span></div>
+  <div class="text-lg leading-relaxed opacity-75 mb-1">忽略大小形状、有质量的点——<br>理想化模型</div>
+  <div class="text-lg leading-relaxed opacity-75">能否看成质点由<span class="text-accent">研究的问题</span>决定</div>
 </div>
 
 <div>
-  <div class="flex items-center gap-2 mb-2"><mdi-source-branch class="text-accent-2 text-xl" /><span class="font-semibold text-lg">参考系</span></div>
-  <div class="text-base leading-relaxed opacity-75 mb-1">选作参考的物体</div>
-  <div class="text-base leading-relaxed opacity-75">运动是<span class="text-accent">绝对</span>的，描述是<span class="text-accent-2">相对</span>的</div>
+  <div class="flex items-center gap-2 mb-2"><mdi-source-branch class="text-accent-2 text-2xl" /><span class="font-semibold text-xl">参考系</span></div>
+  <div class="text-lg leading-relaxed opacity-75 mb-1">选作参考的物体</div>
+  <div class="text-lg leading-relaxed opacity-75">运动是<span class="text-accent">绝对</span>的，描述是<span class="text-accent-2">相对</span>的</div>
 </div>
 
 </v-clicks>

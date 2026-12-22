@@ -180,7 +180,7 @@ const showInterval = (): void => {
 }
 
 .time-btn {
-  padding: 0.35rem 1.1rem;
+  padding: 0.4rem 1.25rem;
   border: 1px solid color-mix(in srgb, var(--c-accent) 45%, transparent);
   border-radius: 999px;
 
@@ -188,7 +188,7 @@ const showInterval = (): void => {
   color: var(--c-accent);
 
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 1rem;
 
   cursor: pointer;
 
@@ -213,7 +213,7 @@ const showInterval = (): void => {
 
 .time-hint {
   color: var(--c-neutral-300);
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 .time-hl {

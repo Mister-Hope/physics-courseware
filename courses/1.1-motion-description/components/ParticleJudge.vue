@@ -105,12 +105,18 @@ const choose = (item: JudgeItem, choice: boolean): void => {
 <style scoped>
 .judge-list {
   display: grid;
+  flex: 1 1 auto;
   grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
   gap: 0.5rem 0.9rem;
 }
 
 .judge-card {
-  padding: 0.42rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 0.5rem 1.05rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
 
@@ -137,8 +143,8 @@ const choose = (item: JudgeItem, choice: boolean): void => {
   align-items: center;
   justify-content: center;
 
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.32rem;
+  height: 1.32rem;
   border: 1px solid color-mix(in srgb, var(--c-accent) 35%, transparent);
   border-radius: 50%;
 
@@ -146,12 +152,12 @@ const choose = (item: JudgeItem, choice: boolean): void => {
   color: var(--c-accent);
 
   font-weight: 700;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
 }
 
 .judge-scene {
   color: var(--c-text);
-  font-size: 0.86rem;
+  font-size: 0.95rem;
 }
 
 .judge-badge {
@@ -162,7 +168,7 @@ const choose = (item: JudgeItem, choice: boolean): void => {
   border-radius: 999px;
 
   font-weight: 700;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
 }
 
 .judge-badge.right {
@@ -179,19 +185,21 @@ const choose = (item: JudgeItem, choice: boolean): void => {
 
 .judge-actions {
   display: flex;
+  align-items: flex-start;
   gap: 0.5rem;
-  margin-top: 0.38rem;
+  min-height: 2.6rem;
+  margin-top: 0.5rem;
 }
 
 .judge-opt {
-  padding: 0.24rem 0.9rem;
+  padding: 0.3rem 1rem;
   border: 1px solid color-mix(in srgb, var(--c-ok) 45%, transparent);
   border-radius: 999px;
 
   background: var(--c-ok-soft);
   color: var(--c-ok);
 
-  font-size: 0.75rem;
+  font-size: 0.84rem;
 
   cursor: pointer;
 
@@ -213,7 +221,8 @@ const choose = (item: JudgeItem, choice: boolean): void => {
   display: flex;
   gap: 0.5rem;
   align-items: flex-start;
-  margin-top: 0.55rem;
+  min-height: 2.6rem;
+  margin-top: 0.5rem;
 }
 
 .judge-tick {
@@ -223,7 +232,7 @@ const choose = (item: JudgeItem, choice: boolean): void => {
 
 .judge-reason {
   color: #cbd5e1;
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   line-height: 1.5;
 }
 </style>

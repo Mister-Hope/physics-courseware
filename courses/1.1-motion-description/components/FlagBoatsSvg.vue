@@ -104,7 +104,7 @@ const { step = 2 } = defineProps<{
         stroke="var(--c-neutral-500)"
         stroke-width="1"
       />
-      <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c-neutral-200)">河岸</text>
+      <text x="0" y="4.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--c-neutral-200)">河岸</text>
     </g>
 
     <!-- 岸上旗杆立柱 -->
@@ -122,15 +122,15 @@ const { step = 2 } = defineProps<{
       <line x1="0" y1="0" x2="72" y2="0" stroke="var(--c-accent-glow)" stroke-width="2.6" marker-end="url(#fbs-arrow)" />
       <rect
         x="12"
-        y="-14"
-        width="52"
-        height="18"
+        y="-15"
+        width="60"
+        height="20"
         rx="4"
         fill="color-mix(in srgb, var(--c-neutral-900) 92%, transparent)"
         stroke="var(--c-accent-glow)"
         stroke-width="1"
       />
-      <text x="36" y="-1" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c-accent-glow)" textLength="46" lengthAdjust="spacingAndGlyphs">
+      <text x="38" y="-1" text-anchor="middle" font-size="14" font-weight="700" fill="var(--c-accent-glow)" textLength="56" lengthAdjust="spacingAndGlyphs">
         风向向右
       </text>
     </g>
@@ -167,25 +167,25 @@ const { step = 2 } = defineProps<{
 
       <!-- 船名 A 标识牌 -->
       <circle cx="0" cy="15" r="9.5" fill="var(--c-neutral-900)" stroke="var(--c-physics-light)" stroke-width="1.4" />
-      <text x="0" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c-neutral-200)">A</text>
+      <text x="0" y="19.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--c-neutral-200)">A</text>
 
       <!-- 教学分析批注（随 step 显示）：位置完美包裹旗帜，文字移至外侧(左侧)防重叠 -->
       <g v-if="step >= 1">
         <!-- 蓝框精准对齐旗帜范围 (x: 0~42, y: -48~-24) -->
         <rect x="-3" y="-50" width="48" height="28" rx="5" fill="none" stroke="var(--c-physics-light)" stroke-width="1.5" stroke-dasharray="4 3" />
         <!-- 提示移至 A 船外侧（左侧），彻底拉开与 B 船的间距 -->
-        <g transform="translate(-104, -46)">
+        <g transform="translate(-116, -46)">
           <rect
             x="0"
             y="0"
-            width="104"
+            width="116"
             height="20"
             rx="4"
             fill="color-mix(in srgb, var(--c-neutral-900) 92%, transparent)"
             stroke="var(--c-physics-light)"
             stroke-width="1"
           />
-          <text x="52" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc" textLength="96" lengthAdjust="spacingAndGlyphs">
+          <text x="58" y="14.5" text-anchor="middle" font-size="13" font-weight="700" fill="#7dd3fc" textLength="108" lengthAdjust="spacingAndGlyphs">
             旗向右 (与风同向)
           </text>
         </g>
@@ -194,16 +194,16 @@ const { step = 2 } = defineProps<{
       <!-- A 船状态结论 (step >= 1) -->
       <g v-if="step >= 1" transform="translate(0, 42)">
         <rect
-          x="-82"
+          x="-96"
           y="-10"
-          width="164"
+          width="192"
           height="20"
           rx="4"
           fill="color-mix(in srgb, var(--c-neutral-900) 92%, transparent)"
           stroke="color-mix(in srgb, var(--c-physics-light) 50%, transparent)"
           stroke-width="1"
         />
-        <text x="0" y="4" text-anchor="middle" font-size="10.5" fill="var(--c-neutral-300)" textLength="156" lengthAdjust="spacingAndGlyphs">
+        <text x="0" y="4.5" text-anchor="middle" font-size="13" fill="var(--c-neutral-300)" textLength="180" lengthAdjust="spacingAndGlyphs">
           可能静止 / 向左 / 向右但慢于风
         </text>
       </g>
@@ -241,25 +241,25 @@ const { step = 2 } = defineProps<{
 
       <!-- 船名 B 标识牌 -->
       <circle cx="0" cy="15" r="9.5" fill="var(--c-neutral-900)" stroke="var(--c-accent-glow)" stroke-width="1.4" />
-      <text x="0" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c-neutral-200)">B</text>
+      <text x="0" y="19.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--c-neutral-200)">B</text>
 
       <!-- 教学分析批注（随 step 显示）：位置完美包裹旗帜，文字移至外侧(右侧)防重叠 -->
       <g v-if="step >= 2">
         <!-- 黄框精准对齐旗帜范围 (x: -42~0, y: -48~-24) -->
         <rect x="-45" y="-50" width="48" height="28" rx="5" fill="none" stroke="var(--c-accent-glow)" stroke-width="1.5" stroke-dasharray="4 3" />
         <!-- 提示移至 B 船外侧（右侧），彻底拉开与 A 船的间距 -->
-        <g transform="translate(10, -46)">
+        <g transform="translate(8, -46)">
           <rect
             x="0"
             y="0"
-            width="104"
+            width="116"
             height="20"
             rx="4"
             fill="color-mix(in srgb, var(--c-neutral-900) 92%, transparent)"
             stroke="var(--c-accent-glow)"
             stroke-width="1"
           />
-          <text x="52" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#fcd34d" textLength="96" lengthAdjust="spacingAndGlyphs">
+          <text x="58" y="14.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fcd34d" textLength="108" lengthAdjust="spacingAndGlyphs">
             旗向左 (与风反向)
           </text>
         </g>
@@ -268,22 +268,22 @@ const { step = 2 } = defineProps<{
       <!-- B 船状态结论 (step >= 2，锁定选项 C) -->
       <g v-if="step >= 2" transform="translate(0, 42)">
         <rect
-          x="-94"
+          x="-100"
           y="-10"
-          width="188"
+          width="200"
           height="20"
           rx="4"
           fill="color-mix(in srgb, var(--c-neutral-900) 95%, transparent)"
           stroke="#ef4444"
           stroke-width="1.2"
         />
-        <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fca5a5" textLength="180" lengthAdjust="spacingAndGlyphs">
+        <text x="0" y="4.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fca5a5" textLength="188" lengthAdjust="spacingAndGlyphs">
           必向右且 v
-          <tspan font-size="8" dy="2">B</tspan>
-          <tspan font-size="10.5" dy="-2">></tspan>
+          <tspan font-size="10" dy="2">B</tspan>
+          <tspan font-size="13" dy="-2">></tspan>
           v
-          <tspan font-size="8" dy="2">风</tspan>
-          <tspan font-size="10.5" dy="-2">（正确选项 C）</tspan>
+          <tspan font-size="10" dy="2">风</tspan>
+          <tspan font-size="13" dy="-2">（正确选项 C）</tspan>
         </text>
       </g>
     </g>
