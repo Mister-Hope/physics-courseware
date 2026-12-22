@@ -311,13 +311,22 @@ title: 电流磁场的应用
 ---
 
 <div class="page-grow stack">
-<div class="ask">电磁起重机、电动机、电磁继电器、磁浮列车、电磁弹射——它们为什么都用电磁铁，而不用永磁体？</div>
-<div class="three-col text-center">
-<div>电磁起重机</div>
-<div>电动机 · 电磁继电器</div>
-<div>磁浮列车 · 电磁弹射</div>
+<div class="ask">电磁起重机吸起钢铁后，怎样把它放下？磁浮列车又怎样精确控制吸引力？</div>
+<div class="three-col">
+<div class="stack stack-tight">
+<div class="mini-title">电磁起重机</div>
+<div>通电吸引钢铁，<br />断电就放下。<br />调电流改变吸力。</div>
 </div>
-<div v-click="1" class="tip-hint">与天然磁体的磁场相比，电流磁场的强弱容易控制（改变电流的大小、通断即可），因此在实际中有很多重要的应用。</div>
+<div class="stack stack-tight">
+<div class="mini-title">电磁继电器</div>
+<div>线圈通电时吸合衔铁，<br />断开时释放——<br />用电流控制电路的开关。</div>
+</div>
+<div class="stack stack-tight">
+<div class="mini-title">磁浮列车</div>
+<div>按需要调节电流，<br />控制悬浮与牵引的电磁力。</div>
+</div>
+</div>
+<div v-click="1" class="tip-hint">关键在于：与永磁体相比，电流磁场的强弱和方向容易控制——改变电流的大小、方向或通断即可。</div>
 </div>
 
 ---
@@ -434,7 +443,12 @@ title: 拓展：磁感线为什么闭合
 
 <div class="page-grow stack">
 <div class="ask">把一根条形磁体从中间切开，会得到只有一个磁极的磁体吗？</div>
-<div v-click="1" class="info-hint">切开以后，每一半仍然是完整的磁体，各有 N 极和 S 极。</div>
-<div v-click="2" class="info-hint">继续切下去，仍然找不到只有一个磁极的「磁单极子」。</div>
-<div v-click="3" class="tip-hint">所以磁感线没有起点、也没有终点——它总是闭合的。</div>
+<div class="split-wide">
+<div class="figure"><MagnetCutSvg :step="$clicks" /></div>
+<div class="stack stack-tight">
+<div v-click="1" class="info-hint">切开以后，每一段仍同时有 N 极和 S 极。</div>
+<div v-click="2" class="info-hint">继续切，每一块仍然有两极，找不到只有一个磁极的「磁单极子」。</div>
+<div v-click="3" class="tip-hint">磁感线没有起点、也没有终点——它总是闭合的。</div>
+</div>
+</div>
 </div>

@@ -227,24 +227,23 @@ clicks: 2
 title: 电磁感应现象的应用
 ---
 
-# 电磁感应现象的应用
-
 <div class="page-grow">
+<div class="ask">发电机、变压器、电磁炉中，是什么在变化，才产生了感应电流？</div>
 <div class="three-col">
-<div>
+<div v-click="1" class="stack stack-tight">
 <div class="mini-title"><mdi-flash />发电机</div>
-<div>根据电磁感应制造的最早的发电机，后来成长为电厂里巨大的发电机，开辟了人类社会的电气化时代。</div>
+<div>线圈在磁场中转动 →<br />穿过线圈的磁通量变化 →<br />产生感应电流。</div>
 </div>
-<div>
+<div v-click="2" class="stack stack-tight">
 <div class="mini-title"><mdi-transmission-tower />变压器</div>
-<div>根据电磁感应制造，<br />用于输电。</div>
+<div>原线圈中的电流变化 →<br />铁芯中的磁通量变化 →<br />副线圈中出现感应电流。</div>
 </div>
-<div>
+<div v-click="3" class="stack stack-tight">
 <div class="mini-title"><mdi-stove />电磁炉</div>
-<div>根据电磁感应制造。</div>
+<div>炉内线圈中的电流变化 →<br />穿过锅底的磁通量变化 →<br />锅底中产生感应电流，发热。</div>
 </div>
 </div>
-<div class="mini-note text-center">面对"这有什么用"的取笑，法拉第回答："夫人，新生的婴儿又有什么用呢？"</div>
+<div v-click="4" class="tip-hint">从实验室的发电机到身边的电器，共同点仍是：<b>穿过闭合导体的磁通量发生变化</b>。</div>
 </div>
 
 ---

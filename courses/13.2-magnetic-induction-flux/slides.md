@@ -72,7 +72,7 @@ title: 用什么检验磁场
 
 <div class="mini-title">通电导线</div>
 
-<div v-click="2" class="info-hint">电流 <Latex tex="I" /> 可以由电流表测量，长度 <Latex tex="l" /> 可以量——用它受到的力就能定量研究磁场。</div>
+<div v-click="2" class="info-hint">电流 <Latex tex="I" /> 可用电流表测，长度 <Latex tex="l" /> 可用刻度尺量——再测出导线受到的力 <Latex tex="F" />，就能定量研究磁场。</div>
 
 </div>
 
@@ -318,7 +318,7 @@ zoom: 0.92
 
 <div v-click="1" class="info-hint">单位：韦伯（韦），符号 <Latex tex="\text{Wb}" />，<Latex tex="1\ \text{Wb} = 1\ \text{T}\cdot\text{m}^2" />。</div>
 
-<div v-click="2" class="tip-hint"><Latex tex="B" /> 也是“垂直于磁场方向的单位面积上的磁感线条数”，所以 <Latex tex="\Phi = BS" /> 就是<strong>穿过这个面的条数</strong>；由它得 <Latex tex="B = \dfrac{\Phi}{S}" />。</div>
+<div v-click="2" class="tip-hint">画磁感线时按比例取密度：穿过面的条数正比于 <Latex tex="\Phi" />；于是 <Latex tex="B = \dfrac{\Phi}{S}" /> 表示垂直于磁场方向的单位面积上的磁通量。</div>
 
 </div>
 
@@ -462,7 +462,7 @@ zoom: 0.90
 
 <div v-click="1" class="tip-hint">由 <Latex tex="F = IlB" />，<Latex tex="F" /> 与 <Latex tex="I" /> 成正比——图线是过原点的直线。</div>
 
-<div v-click="2" class="info-hint">两组数据对应不同的磁场（或不同的通电长度）：斜率 <Latex tex="k = Bl" />，<Latex tex="B" /> 越大斜率越大。</div>
+<div v-click="2" class="info-hint">对同一根导线（<Latex tex="l" /> 不变）：斜率 <Latex tex="k = Bl" />，<Latex tex="B" /> 越大斜率越大。</div>
 
 <div v-click="3" class="warn-hint">图线必须过原点：<Latex tex="I = 0" /> 时 <Latex tex="F = 0" />；只有磁场或通电长度改变，斜率才会变。</div>
 

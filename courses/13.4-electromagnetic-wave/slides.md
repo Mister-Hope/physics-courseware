@@ -286,7 +286,7 @@ title: 练习：电磁波的传播
 
 <div v-click="1">不需要介质（在真空中也能传播）。</div>
 
-<div v-click="2">速度等于光速，<Latex tex="c = 3\times10^{8}\ \text{m/s}" />。</div>
+<div v-click="2">真空中的速度等于光速 <Latex tex="c = 3\times10^{8}\ \text{m/s}" />；在介质中比真空中小。</div>
 
 ---
 layout: exercise-split

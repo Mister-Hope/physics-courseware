@@ -196,7 +196,7 @@ clicks: 2
 
 <DefinitionBox v-click="1" term="光子" tone="blue">爱因斯坦把能量子假设进行了推广：电磁场本身就是不连续的，光本身就是由一个个不可分割的能量子组成的；频率为 <Latex tex="\nu" /> 的光的能量子为 <Latex tex="h\nu" />。这些能量子后来被叫作<span class="def-term">光子</span>。</DefinitionBox>
 
-<div v-click="2">一束光的能量是一份一份累加的：<Latex tex="E = N h\nu" />（<Latex tex="N" /> 为光子数）。</div>
+<div v-click="2">同一频率 <Latex tex="\nu" /> 的一束光由 <Latex tex="N" /> 个光子组成时，总能量 <Latex tex="E = N h\nu" />。</div>
 
 </div>
 
