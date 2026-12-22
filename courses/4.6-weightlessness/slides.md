@@ -367,6 +367,6 @@ title: '思考题'
 ---
 
 <div class="page-grow" style="justify-content: center">
-<div class="ask ask-lead">如果物体的加速度大于 <Latex tex="g" />，会出现什么现象？</div>
+<div class="ask ask-lead text-4xl leading-normal">如果物体的加速度大于 <Latex tex="g" />，<br>会出现什么现象？</div>
 <div class="tip-hint" v-click="1">支持力不可能为负 —— 人会离开地板，被顶棚压住。</div>
 </div>

@@ -29,7 +29,7 @@ layout: base-flex
 ---
 
 <div class="page-grow">
-<div class="ask text-5xl leading-normal">滑冰运动员不再用力蹬冰，就会慢慢停下来 —— 没有力，物体就不能运动吗？</div>
+<div class="ask text-5xl leading-normal">滑冰运动员不再用力蹬冰，<br>就会慢慢停下来 ——<br>没有力，物体就不能运动吗？</div>
 </div>
 
 ---
@@ -55,7 +55,7 @@ clicks: 2
 <div class="half-grid">
 <div class="stack">
 <div class="mini-title"><mdi-eye-outline class="text-xl" /> 他观察到的现象</div>
-<div>球沿斜面向下滚，速度增大；向上滚，速度减小。</div>
+<div>球沿斜面向下滚，速度增大；<br>向上滚，速度减小。</div>
 <div v-click="1">那么在水平面上滚动，速度应该不增不减。</div>
 </div>
 <div class="stack divider-l" v-click="1">

@@ -249,7 +249,7 @@ clicks: 3
 # 电学导出单位的推导
 
 <div class="page-grow">
-<div class="ask">初中学过的电压与电阻，它们的单位也是导出单位；推导它们时，还要用到电流的单位 <Latex tex="\text{A}" />。</div>
+<div class="ask">初中学过的电压与电阻，它们的单位也是导出单位；<br>推导它们时，还要用到电流的单位 <Latex tex="\text{A}" />。</div>
 
 <div class="derive-row">
 <Latex tex="U = \frac{P}{I}" />

@@ -331,9 +331,9 @@ title: '滑块—木板的 v-t 图'
 <div class="figure-cell"><SlipBoardVt :step="$clicks" /></div>
 <div class="stack divider-l solution-stack">
 <div class="ask">两条 <Latex tex="v\text{-}t" /> 图线围成的面积表示什么？</div>
-<div v-click="1">物块：<Latex tex="6 \to 2\ \text{m/s}" /> 匀减速；木板：<Latex tex="0 \to 2\ \text{m/s}" /> 匀加速。</div>
+<div v-click="1">物块：<Latex tex="6 \to 2\ \text{m/s}" /> 匀减速；<br>木板：<Latex tex="0 \to 2\ \text{m/s}" /> 匀加速。</div>
 <div v-click="2">交点：<Latex tex="t = 2\ \text{s}" /> 时二者共速 <Latex tex="2\ \text{m/s}" />。</div>
-<div v-click="3">两条线之间的面积 = 相对位移 <Latex tex="\Delta x = \frac{1}{2}\times 6\times 2 = 6\ \text{m}" />。</div>
+<div v-click="3">两条线之间的面积 = 相对位移<br><Latex tex="\Delta x = \frac{1}{2}\times 6\times 2 = 6\ \text{m}" />。</div>
 <div class="tip-hint" v-click="4">木板至少 <Latex tex="6\ \text{m}" /> 长；只有 <Latex tex="4\ \text{m}" /> 的话，物块在共速前就滑出去了。</div>
 </div>
 </div>

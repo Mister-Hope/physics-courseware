@@ -167,7 +167,7 @@ layout: base-flex
 ---
 
 <div class="page-grow">
-<div class="ask text-5xl leading-normal">怎样从纸带求出 <Latex tex="a" />？<br>又怎样由 <Latex tex="a" /> 看出它与 <Latex tex="F" />、<Latex tex="M" /> 的关系？</div>
+<div class="ask text-5xl leading-normal">怎样从纸带求出 <Latex tex="a" />？<br>又怎样由 <Latex tex="a" /> 看出它<br>与 <Latex tex="F" />、<Latex tex="M" /> 的关系？</div>
 </div>
 
 ---

@@ -85,7 +85,7 @@ clicks: 3
 </div>
 <div class="stack divider-l">
 <div>哪个方向有合力，那个方向就有加速度；</div>
-<div>哪个方向合力为零，那个方向的加速度就为零。</div>
+<div>哪个方向合力为零，<br>那个方向的加速度就为零。</div>
 <div class="mini-note">多数问题只在平面内运动，两个方向就够了。</div>
 </div>
 </div>
