@@ -37,9 +37,9 @@ title: 从位移说起
 <div class="stack">
 <div v-click="2"><b class="text-accent-2">路程不同</b>：路线不同，轨迹的<b class="text-accent-2">长度</b>就不同</div>
 
-<div v-click="3"><b class="text-accent">位置的变化相同</b>：都从北京到了重庆，只跟起点、终点有关</div>
+<div v-click="3"><b class="text-accent">位置的变化相同</b>：都从北京到了重庆，<br>只跟起点、终点有关</div>
 
-<div v-click="4" class="info-hint">位移 = 由初位置指向末位置的<b class="text-accent">有向线段</b>，用 <Latex tex="x" /> 表示。</div>
+<div v-click="4" class="info-hint">位移 = 由初位置指向末位置的<br><b class="text-accent">有向线段</b>，用 <Latex tex="x" /> 表示。</div>
 </div>
 <div v-click="1" class="divider-l">
 <PathVsDisplacementSvg />
@@ -69,7 +69,7 @@ layout: base-flex
 </div>
 </div>
 
-<div v-click="3" class="warn-hint" style="--hint-pad-y:.5rem">位移描述的不是"位置"，而是<b class="text-accent">位置的变化量</b>；起点与终点一旦对调，就是另一个位移。</div>
+<div v-click="3" class="warn-hint" style="--hint-pad-y:.5rem">位移描述的不是"位置"，而是<b class="text-accent">位置的变化量</b>；<br>起点与终点一旦对调，就是另一个位移。</div>
 </div>
 
 ---
@@ -126,7 +126,7 @@ clicks: 6
 </div>
 </div>
 
-<div v-click="6" class="tip-hint">矢量和标量是<b class="text-accent">有实际意义的物理量</b>；向量和数是<b class="text-accent-2">抽象的数学对象</b> —— 但加减规律完全一致。</div>
+<div v-click="6" class="tip-hint">矢量和标量是<b class="text-accent">有实际意义的物理量</b>；向量和数是<b class="text-accent-2">抽象的数学对象</b><br>—— 但加减规律完全一致。</div>
 </div>
 
 ---
@@ -166,11 +166,11 @@ title: 位移怎么相加？
 
 <div class="half-grid">
 <div class="stack">
-<div v-click="2"><b class="text-accent">规矩</b>：把后一个位移的起点，移到前一个位移的终点（首尾相接）</div>
+<div v-click="2"><b class="text-accent">规矩</b>：把后一个位移的起点，<br>移到前一个位移的终点（首尾相接）</div>
 
-<div v-click="3"><b class="text-accent">结果</b>：从第一个位移的起点，指向最后一个位移的终点（<b class="text-accent-2">三角形法则</b>）</div>
+<div v-click="3"><b class="text-accent">结果</b>：从第一个位移的起点，<br>指向最后一个位移的终点（<b class="text-accent-2">三角形法则</b>）</div>
 
-<div v-click="4" class="tip-hint"><Latex tex="|x| = \sqrt{3^2 + 4^2} = 5\ \text{m}" />，方向与正东方向成 <Latex tex="53.1^\circ" />（偏北）。</div>
+<div v-click="4" class="tip-hint"><Latex tex="|x| = \sqrt{3^2 + 4^2} = 5\ \text{m}" />，<br>方向与正东方向成 <Latex tex="53.1^\circ" /><br>（偏北）。</div>
 </div>
 <div v-click="1" class="divider-l">
 <DisplacementTriangleSvg />
@@ -208,7 +208,7 @@ clicks: 5
 <div class="divider-l stack">
 <div v-click="2"><b class="text-accent">负矢量</b> <Latex tex="-\vec{b}" />：大小不变、方向相反，即 <Latex tex="(-x_2,\ -y_2)" /></div>
 
-<div v-click="3">于是 <Latex tex="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" />，坐标按分量相减：<Latex tex="(x_1 - x_2,\ y_1 - y_2)" /></div>
+<div v-click="3">于是 <Latex tex="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" />，<br>坐标按分量相减：<Latex tex="(x_1 - x_2,\ y_1 - y_2)" /></div>
 
 <div v-click="4">几何意义：<Latex tex="\vec{a} - \vec{b} = \overrightarrow{BA}" /></div>
 
@@ -236,7 +236,7 @@ title: 运算律：和数一样好用吗？
 
 <div v-click="5" class="mini-note">三个矢量首尾相接，先拼哪两个都一样</div>
 
-<div v-click="5" class="tip-hint">所以矢量加减可以像数一样<b class="text-accent-2">自由地交换、结合</b>。</div>
+<div v-click="5" class="tip-hint">所以矢量加减可以像数一样<br><b class="text-accent-2">自由地交换、结合</b>。</div>
 </div>
 <div v-click="1" class="divider-l stack">
 <ParallelogramSumSvg />
@@ -260,7 +260,7 @@ title: 把矢量写成 (4, 3)，默认了什么？
 
 <div v-click="3">两组"单位向量之和"再相加，就拼回原来那条矢量，而且<b class="text-accent">只有一种拼法</b></div>
 
-<div v-click="4" class="tip-hint"><Latex tex="\vec{a} = (4,\ 3) = 4\vec{i} + 3\vec{j}" />：用"点对"代替箭头，靠的就是<b class="text-accent">先沿轴分解、再唯一地拼回去</b>。</div>
+<div v-click="4" class="tip-hint"><Latex tex="\vec{a} = (4,\ 3) = 4\vec{i} + 3\vec{j}" />：用"点对"代替箭头，<br>靠的就是<b class="text-accent">先沿轴分解、再唯一地拼回去</b>。</div>
 
 <div v-click="5" class="mini-note">这就是用坐标表示矢量的<b class="text-accent-2">科学简化</b>：把二维的箭头问题，化成两条一维直线上的问题</div>
 </div>
@@ -332,7 +332,7 @@ layout: base-flex
 <div class="stack">
 <div>
 正六边形 <Latex tex="OABCDE" />（顶点依次为 <Latex tex="O,\ A,\ B,\ C,\ D,\ E" />，顺时针），边长 <Latex tex="1\ \text{m}" />。求合位移
-<Latex tex="\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} + \overrightarrow{OD} + \overrightarrow{OE}" /> 的大小和方向。
+<Latex tex="\overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC} + \overrightarrow{OD} + \overrightarrow{OE}" /> 的<br>大小和方向。
 </div>
 
 <div class="ask">五个矢量加起来，等于多少？</div>
@@ -353,9 +353,9 @@ clicks: 5
 <div class="page-grow">
 <div class="half-grid">
 <div class="stack">
-<div v-click="2"><Latex tex="\overrightarrow{OB} = \overrightarrow{EC}" />：把 <Latex tex="\overrightarrow{OB}" /> 平移到 <Latex tex="E" /> 点起，终点落在 <Latex tex="C" />，于是 <Latex tex="\overrightarrow{OE} + \overrightarrow{OB} = \overrightarrow{OC}" /></div>
+<div v-click="2"><Latex tex="\overrightarrow{OB} = \overrightarrow{EC}" />：把 <Latex tex="\overrightarrow{OB}" /> 平移到 <Latex tex="E" /> 点起，<br>终点落在 <Latex tex="C" />，于是 <Latex tex="\overrightarrow{OE} + \overrightarrow{OB} = \overrightarrow{OC}" /></div>
 
-<div v-click="3"><Latex tex="\overrightarrow{OD} = \overrightarrow{AC}" />：把 <Latex tex="\overrightarrow{OD}" /> 平移到 <Latex tex="A" /> 点起，终点也落在 <Latex tex="C" />，于是 <Latex tex="\overrightarrow{OA} + \overrightarrow{OD} = \overrightarrow{OC}" /></div>
+<div v-click="3"><Latex tex="\overrightarrow{OD} = \overrightarrow{AC}" />：把 <Latex tex="\overrightarrow{OD}" /> 平移到 <Latex tex="A" /> 点起，<br>终点也落在 <Latex tex="C" />，于是 <Latex tex="\overrightarrow{OA} + \overrightarrow{OD} = \overrightarrow{OC}" /></div>
 
 <div v-click="4">剩下一个 <Latex tex="\overrightarrow{OC}" /> 没人配 —— 总和 = 三个 <Latex tex="\overrightarrow{OC}" /></div>
 
@@ -395,11 +395,11 @@ layout: base-flex
 <div class="divider-l stack">
 <div><b class="text-accent-2">一列一列加</b>：x 分量 <Latex tex="0.5 + 1.5 + 2 + 1.5 + 0.5 = 6" /></div>
 
-<div>y 分量<b class="text-accent">两两抵消</b>：<Latex tex="\frac{\sqrt3}{2}" /> 与 <Latex tex="-\frac{\sqrt3}{2}" /> 各出现两次，和为 0</div>
+<div>y 分量<b class="text-accent">两两抵消</b>：<br><Latex tex="\frac{\sqrt3}{2}" /> 与 <Latex tex="-\frac{\sqrt3}{2}" /> 各出现两次，和为 0</div>
 
-<div class="tip-hint">合矢量 <Latex tex="\vec{s} = (6,\ 0)" /> → 大小 <b class="text-accent">6 m</b>，方向沿 <Latex tex="\overrightarrow{OC}" />。</div>
+<div class="tip-hint">合矢量 <Latex tex="\vec{s} = (6,\ 0)" /> →<br>大小 <b class="text-accent">6 m</b>，方向沿 <Latex tex="\overrightarrow{OC}" />。</div>
 
-<div class="mini-note">两种解法结果相同：几何拼合看方向，正交分解算数值</div>
+<div class="mini-note">两种解法结果相同：<br>几何拼合看方向，正交分解算数值</div>
 </div>
 </div>
 </div>
@@ -442,7 +442,7 @@ layout: base-flex
 <div class="page-grow">
 <div class="stack stack-dense">
 <div class="mini-title"><mdi-vector-combine /> 加减法：几何一套、坐标一套</div>
-<div><b class="text-accent">几何</b>：首尾相接，从第一个的起点指向最后一个的终点（三角形、平行四边形、多边形是同一件事）</div>
+<div><b class="text-accent">几何</b>：首尾相接，从第一个的起点指向最后一个的终点<br>（三角形、平行四边形、多边形是同一件事）</div>
 <div><b class="text-accent">坐标</b>：<Latex tex="\vec{a} \pm \vec{b} = (x_1 \pm x_2,\ y_1 \pm y_2)" />，即<b class="text-accent-2">对应分量相加减</b>；减法 <Latex tex="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" /></div>
 <div><Latex tex="\vec{a} - \vec{b}" /> 几何上从 <Latex tex="\vec{b}" /> 的终点指向 <Latex tex="\vec{a}" /> 的终点；交换律、结合律都成立</div>
 </div>
@@ -465,10 +465,10 @@ title: 想一想
 <div class="mini-title"><mdi-lightbulb-on-outline /> 课后三问</div>
 <div class="ask">1. 三个矢量首尾相接恰好闭合，它们的和是多少？一定要两两成 <Latex tex="120^\circ" /> 吗？</div>
 <div class="ask">2. <Latex tex="\vec{a} + \vec{b} = \vec{0}" /> 说明了什么？</div>
-<div class="ask">3. 矢量 <Latex tex="(-3,\ 4)" /> 的模长是多少？方向怎么描述？</div>
+<div class="ask">3. 矢量 <Latex tex="(-3,\ 4)" /> 的模长是多少？<br>方向怎么描述？</div>
 </div>
 <div class="divider-l stack">
-<div class="tip-hint">物理的矢量与数学的向量遵循同一套加减规则；把矢量表示成坐标，就能按分量做加减。</div>
+<div class="tip-hint">物理的矢量与数学的向量遵循<br>同一套加减规则；<br>把矢量表示成坐标，<br>就能按分量做加减。</div>
 </div>
 </div>
 </div>
