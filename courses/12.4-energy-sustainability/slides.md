@@ -220,11 +220,14 @@ layout: base-flex
 
 ---
 layout: base-flex
+clicks: 3
 ---
 
 # 熵增：能量耗散的方向
 
 <div class="page-grow" style="--page-gap: 0.75rem">
+
+<div class="tag-icon"><mdi-flask-outline /> 拓展 · 不作考试要求</div>
 
 <div><span class="text-accent">熵</span> <Latex tex="S" />：描述一个系统无序（混乱）程度的物理量。</div>
 
@@ -250,7 +253,7 @@ layout: base-flex
 
 <v-click>
 
-<div class="tip-hint">房间不打扫会越来越乱，乱了的房间不会自己变整齐——自然过程总是朝着无序程度更大的方向走。</div>
+<div class="tip-hint">气体总是自发地向真空扩散，不会自动缩回原来的容器——自然过程总是朝着无序程度更大的方向走。</div>
 
 </v-click>
 
@@ -329,6 +332,55 @@ layout: base-flex
 </div>
 
 </v-click>
+
+</div>
+
+---
+layout: base-flex
+clicks: 5
+---
+
+<div class="page-grow">
+
+<div class="ask ask-lead">给下面这些能源贴两个标签：可再生吗？清洁吗？</div>
+
+<div class="energy-quiz-grid">
+
+<div class="energy-quiz-card">
+
+<div class="energy-quiz-name">水能 · 风能 · 太阳能</div>
+
+<div v-click="1" class="energy-quiz-tags"><span class="energy-quiz-tag">可再生</span><span class="energy-quiz-tag">清洁</span></div>
+
+</div>
+
+<div class="energy-quiz-card">
+
+<div class="energy-quiz-name">天然气</div>
+
+<div v-click="2" class="energy-quiz-tags"><span class="energy-quiz-tag">不可再生</span><span class="energy-quiz-tag">清洁</span></div>
+
+</div>
+
+<div class="energy-quiz-card">
+
+<div class="energy-quiz-name">核能</div>
+
+<div v-click="3" class="energy-quiz-tags"><span class="energy-quiz-tag">不可再生</span><span class="energy-quiz-tag">清洁</span></div>
+
+</div>
+
+<div class="energy-quiz-card">
+
+<div class="energy-quiz-name">煤炭 · 石油</div>
+
+<div v-click="4" class="energy-quiz-tags"><span class="energy-quiz-tag">不可再生</span><span class="energy-quiz-tag">非清洁</span></div>
+
+</div>
+
+</div>
+
+<div v-click="5" class="tip-hint">两把尺子各量各的：可再生 / 不可再生看能否在短时间内得到补充，清洁 / 非清洁看生产消费过程中对生态环境的污染程度。</div>
 
 </div>
 
@@ -518,11 +570,14 @@ layout: base-flex
 
 ---
 layout: base-flex
+clicks: 2
 ---
 
 # 提高能源利用率
 
-<div class="page-grow">
+<div class="page-grow" style="--page-gap: .4rem">
+
+<div class="ask">燃料提供的功率是 <Latex tex="70\ \text{kW}" />，真正驱动车轮的只有 <Latex tex="9\ \text{kW}" />——其余的能量去哪儿了？</div>
 
 <div class="figure">
 
@@ -530,11 +585,9 @@ layout: base-flex
 
 </div>
 
-<v-click>
+<div v-click="1">能源利用率 <Latex tex="\eta = \dfrac{W_{\text{有用}}}{W_{\text{输入}}} \times 100\% = \dfrac{9}{70} \times 100\% \approx 13\%" />；其余 <Latex tex="61\ \text{kW}" /> 主要变成废热散失了。</div>
 
-<div class="tip-hint">提高能源利用率，就是在不增加消耗的前提下，得到更多真正可用的能量。</div>
-
-</v-click>
+<div v-click="2" class="tip-hint">提高能源利用率，就是在不增加消耗的前提下，得到更多真正可用的能量。</div>
 
 </div>
 
@@ -543,7 +596,7 @@ layout: base-flex
 clicks: 3
 ---
 
-<div class="page-grow" style="--page-gap: 0.5rem;--hint-pad-y:.5rem">
+<div class="page-grow" style="--page-gap: 0.35rem;--hint-pad-y:.5rem">
 
 <div class="ask ask-lead">
 

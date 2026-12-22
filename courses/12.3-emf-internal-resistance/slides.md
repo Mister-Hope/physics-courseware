@@ -166,12 +166,12 @@ clicks: 2
 clicks: 2
 ---
 
-# 外接法：电压表的分流
+# 外接法：谁把电流分走了？
 
 <div class="page-grow">
 <div class="tag-icon"><mdi-calculator />分析方法 1 · 计算法</div>
 
-<div class="ask">电压表也要分走电流——电流表读数偏小，会让 <Latex tex="E" />、<Latex tex="r" /> 偏大还是偏小？</div>
+<div class="ask">电压表并联在电源两端。电流表读数还等于流过电源的电流吗？由此产生的误差，会让 <Latex tex="E" />、<Latex tex="r" /> 偏大还是偏小？</div>
 
 <div v-click="1">电压表也有电流流过：<Latex tex="I_V = \dfrac{U}{R_V}" />。这部分电流不经过电流表、却来自电源，所以流过电源的真实电流是 <Latex tex="I_0 = I + \dfrac{U}{R_V}" />——电流表读数 <Latex tex="I" /> 偏小。用真实电流列方程（修正）：</div>
 
@@ -240,14 +240,15 @@ clicks: 3
 clicks: 3
 ---
 
-# 内接法：电流表的分压
+# 内接法：谁把电压分走了？
 
-<div class="page-grow">
+<div class="page-grow" style="--page-gap:.5rem">
 <div class="tag-icon"><mdi-calculator />分析方法 1 · 计算法</div>
 
+<div class="ask">电流表串进电路后，电压表的读数还是电源的路端电压吗？</div>
+
 <div v-click="1" class="stack">
-<div>电流表有内阻 <Latex tex="R_A" />，它分走电压 <Latex tex="I R_A" />。</div>
-<div>电压表读数 <Latex tex="U" /> 比真实路端电压小：<Latex tex="U = U_0 - I R_A" />。</div>
+<div>电流表有内阻 <Latex tex="R_A" />，分走电压 <Latex tex="I R_A" />，所以电压表读数 <Latex tex="U = U_0 - I R_A" /> 比真实路端电压小。</div>
 </div>
 
 <div v-click="2" class="stack">
@@ -295,7 +296,7 @@ clicks: 2
 </div>
 
 ---
-clicks: 2
+clicks: 3
 title: 两种接法，怎么选？
 ---
 
@@ -311,6 +312,8 @@ title: 两种接法，怎么选？
 <div class="mini-title"><mdi-fruit-citrus class="icon-md" />测内阻大的电源</div>
 <div>内接法把电流表内阻计进内阻，只有 <Latex tex="r_0 \gg R_A" /> 时误差才小（如内阻上千欧的水果电池）。</div>
 </div>
+
+<div v-click="3" class="mini-note">若 <Latex tex="r_0 \approx 0.5\ \Omega" />、<Latex tex="R_V \approx 3\ \text{k}\Omega" />、<Latex tex="R_A \approx 0.5\ \Omega" />：外接法的相对误差约 <Latex tex="r_0/R_V \approx 0.02\%" />；内接法却测得 <Latex tex="r_{\text{测}} \approx r_0 + R_A \approx 1\ \Omega" />，偏大了一倍。</div>
 </div>
 
 ---

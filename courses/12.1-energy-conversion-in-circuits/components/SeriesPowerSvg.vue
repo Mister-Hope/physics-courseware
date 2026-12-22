@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 第 5 页：串联电路 —— 元件一律用共享 `<CircuitBattery>` / `<CircuitResistor>`，导线手画（1.6、止于元件两端）。 电源长板（正极）在上，电流自上导线向右、经两个电阻后由下导线回到负极。 */
+/** 功率分配实验页：串联电路 —— 元件一律用共享 `<CircuitBattery>` / `<CircuitResistor>`，导线手画（1.6、止于元件两端）。 电源长板（正极）在上，电流自上导线向右、经两个电阻后由下导线回到负极。 */
 </script>
 
 <template>

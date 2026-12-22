@@ -70,7 +70,7 @@ interface PlotArea {
 /**
  * 把手柄限制在坐标区内，并取到 0.001（保证读数里的 ΔU、ΔI 与显示值严格自洽）
  *
- * @param vec 手柄位置（物理量）
+ * @param vec - 手柄位置（物理量）
  * @returns 夹取后的手柄位置
  */
 const clampVec = (vec: Vec): Vec => ({
@@ -80,9 +80,9 @@ const clampVec = (vec: Vec): Vec => ({
 
 /* ────────────── 状态 ────────────── */
 
-/** 两个可拖拽手柄：初始落在由数据拟合出的直线 U = 2.02 − 0.08I 上 */
-const handleA = ref<Vec>({ i: 0.1, u: 2.013 });
-const handleB = ref<Vec>({ i: 1.8, u: 1.876 });
+/** 两个可拖拽手柄：初始是一条明显不合趋势的水平线，让学生先判断、再拖到与五点相符 */
+const handleA = ref<Vec>({ i: 0.1, u: 1.9 });
+const handleB = ref<Vec>({ i: 1.8, u: 1.9 });
 const dragging = ref<HandleId | null>(null);
 
 const handles = computed<readonly (Vec & { readonly id: HandleId })[]>(() => [
@@ -182,9 +182,9 @@ const labels = computed(() => {
  * 指针位置 → 手柄新位置：先用 SVG 的 `getBoundingClientRect()` 把客户端坐标换算成 viewBox 用户单位， 再按绘图区四边线性映射回数据坐标（`plot`
  * 来自 `#overlay` 插槽）
  *
- * @param id 手柄标识
- * @param event 指针事件
- * @param plot 绘图区四边（viewBox 用户单位）
+ * @param id - 手柄标识
+ * @param event - 指针事件
+ * @param plot - 绘图区四边（viewBox 用户单位）
  */
 const setHandle = (id: HandleId, event: PointerEvent, plot: PlotArea): void => {
   const svg = (event.currentTarget as SVGElement).ownerSVGElement;
@@ -244,7 +244,7 @@ const emf = computed<number>(() => currentLine.value.b);
 /**
  * 保留 2 位有效数字（如 0.0807 → "0.081"）
  *
- * @param value 原始数值
+ * @param value - 原始数值
  * @returns 两位有效数字的字符串
  */
 const formatSig2 = (value: number): string => {

@@ -135,94 +135,18 @@ layout: base-flex
 
 ---
 layout: base-flex
+title: 串、并联电路的功率分配
+clicks: 2
 ---
-
-# 串联电路的功率分配
 
 <div class="page-grow">
 
-<div class="ask">两个电阻 <Latex tex="R_1" />、<Latex tex="R_2" /> 串联，它们消耗的功率与电阻是什么关系？</div>
+<div class="ask">两个电阻接在同一电源上：串联时，阻值大的功率大吗？并联时呢？</div>
 
-<div class="half-grid">
+<PowerShareLab :reveal="$clicks >= 1" />
 
-<div v-click="1" class="figure">
-  <SeriesPowerSvg />
-</div>
-
-<div class="stack">
-
-<div v-click="2">串联电路各电阻<strong>电流相同</strong>：<Latex tex="I_1 = I_2 = I" />，因此 <Latex tex="P_1 = I^2R_1" />、<Latex tex="P_2 = I^2R_2" />。</div>
-
-<div v-click="3"><Latex tex="\dfrac{P_1}{P_2} = \dfrac{I^2R_1}{I^2R_2} = \dfrac{R_1}{R_2}" /></div>
-
-<div v-click="3" class="text-xl"><Latex tex="P_1 : P_2 = R_1 : R_2" /></div>
-
-</div>
-
-</div>
-
-<div v-click="4" class="tip-hint">
-  串联电路中，电阻越大分得的功率越多：功率与电阻<strong>成正比</strong>。
-</div>
-
-</div>
-
----
-layout: base-flex
----
-
-# 并联电路的功率分配
-
-<div class="page-grow">
-
-<div class="ask">两个电阻 <Latex tex="R_1" />、<Latex tex="R_2" /> 并联，它们消耗的功率与电阻又是什么关系？</div>
-
-<div class="half-grid">
-
-<div v-click="1" class="figure">
-  <ParallelPowerSvg />
-</div>
-
-<div class="stack">
-
-<div v-click="2">并联电路各电阻<strong>电压相同</strong>：<Latex tex="U_1 = U_2 = U" />，因此 <Latex tex="P_1 = \dfrac{U^2}{R_1}" />、<Latex tex="P_2 = \dfrac{U^2}{R_2}" />。</div>
-
-<div v-click="3"><Latex tex="\dfrac{P_1}{P_2} = \dfrac{U^2/R_1}{U^2/R_2} = \dfrac{R_2}{R_1}" /></div>
-
-<div v-click="3" class="text-xl"><Latex tex="P_1 : P_2 = R_2 : R_1" /></div>
-
-</div>
-
-</div>
-
-<div v-click="4" class="tip-hint">
-  并联电路中，电阻越大分得的功率越少：功率与电阻<strong>成反比</strong>。
-</div>
-
-</div>
-
----
-layout: base-flex
----
-
-# 串、并联电路的总功率
-
-<div class="page-grow">
-
-<div class="ask">电源提供的总功率，与各用电器的功率是什么关系？</div>
-
-<div v-click="1" class="stack-tight">
-  <div class="mini-title"><mdi-vector-line class="text-3xl" /> 串联</div>
-  <div class="text-xl"><Latex tex="P = P_1 + P_2 = I^2R_1 + I^2R_2 = I^2(R_1 + R_2)" /></div>
-</div>
-
-<div v-click="2" class="stack-tight">
-  <div class="mini-title"><mdi-call-split class="text-3xl" /> 并联</div>
-  <div class="text-xl"><Latex tex="P = P_1 + P_2 = \dfrac{U^2}{R_1} + \dfrac{U^2}{R_2}" /></div>
-</div>
-
-<div v-click="3" class="tip-hint">
-  无论串联还是并联，电路的总功率都等于各用电器功率之和——这正是<strong>能量守恒</strong>的体现。
+<div v-click="2" class="tip-hint">
+  无论串联还是并联，<Latex tex="P_{\text{总}} = P_1 + P_2 = UI" />——这正是<strong>能量守恒</strong>的体现。
 </div>
 
 </div>

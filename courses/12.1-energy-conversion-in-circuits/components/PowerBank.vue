@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * 充电宝：铭牌毫安时是电荷量（容量），能量 = 电动势 × 电荷量 = E·Q
+ * 充电宝：铭牌毫安时是电荷量（容量），能量 = 电压 × 电荷量 = U·Q
  *
  * 遵循 PPT 极简原则：
  *
@@ -293,10 +293,10 @@
           <Latex tex="Q = \dfrac{C}{1000}\ \text{A} \times 3600\ \text{s} = 36{,}000\ \text{C}" />
         </div>
         <div class="pb-line">
-          <Latex tex="W = E \cdot Q = 133{,}200\ \text{J}" />
+          <Latex tex="W = U \cdot Q = 133{,}200\ \text{J}" />
         </div>
         <div class="pb-line pb-line-wh">
-          <Latex tex="W = E \cdot \dfrac{C}{1000}\ \text{A}\cdot\text{h} = 37.0\ \text{Wh}" />
+          <Latex tex="W = U \cdot \dfrac{C}{1000}\ \text{A}\cdot\text{h} = 37.0\ \text{Wh}" />
         </div>
       </div>
 

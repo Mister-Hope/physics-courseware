@@ -8,3 +8,42 @@
    图标放大走共享字号阶梯（.mini-title 里的图标用 .text-xl），
    电路元件走上共享符号组件（<CircuitBattery> / <CircuitBulb>）。
    ═══════════════════════════════════════════════ */
+
+/* 能源分类页：给四种能源贴两个标签 */
+.energy-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.4rem;
+}
+
+.energy-quiz-card {
+  min-width: 0;
+  padding: 0.55rem 0.7rem 0.6rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.8rem;
+  background: var(--c-surface);
+}
+
+.energy-quiz-name {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.energy-quiz-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+}
+
+.energy-quiz-tag {
+  padding: 0.02rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c-accent) 16%, transparent);
+  color: var(--c-accent);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}

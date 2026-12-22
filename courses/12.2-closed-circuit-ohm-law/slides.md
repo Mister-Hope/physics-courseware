@@ -243,6 +243,20 @@ title: 改变外电阻，路端电压怎样变
 
 ---
 layout: base-flex
+clicks: 3
+title: 动态电路：支路电阻变化
+---
+
+<div class="page-grow">
+
+<div class="ask">把 <Latex tex="R_3" /> 从 <Latex tex="6\ \Omega" /> 调到 <Latex tex="12\ \Omega" />：灯泡变亮还是变暗？电流表读数怎样变？</div>
+
+<DynamicParallelCircuit :step="$clicks" />
+
+</div>
+
+---
+layout: base-flex
 clicks: 2
 title: 电源的输出功率与效率
 ---
