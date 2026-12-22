@@ -154,7 +154,7 @@ clicks: 1
 clicks: 2
 ---
 
-<div class="stack page-grow">
+<div class="stack page-grow" style="--stack-gap: 0.65rem">
 <div class="ask">导线与磁场不垂直时，安培力多大？</div>
 <AmpereAngleLab :step="$clicks" />
 <div class="tip-hint" v-click="1">把 <Latex tex="B" /> 分解：<Latex tex="B_{\parallel} = B\cos\theta" /> 不产生安培力，<Latex tex="B_{\perp} = B\sin\theta" /> 产生安培力。</div>
@@ -294,4 +294,3 @@ title: 课堂小结
 <div class="summary-row"><span class="summary-key">有效长度</span><span>弯曲导线用两端点间的距离代替</span></div>
 <div class="summary-row"><span class="summary-key">应用</span><span>磁电式电流表：辐向磁场、游丝、偏角与电流成正比、刻度均匀</span></div>
 </div>
-

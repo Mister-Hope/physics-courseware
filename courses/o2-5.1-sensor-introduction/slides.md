@@ -473,7 +473,7 @@ clickAnimation: none
 <div class="phone-list">
 <div class="phone-item"><mdi-microphone class="icon-md phone-item-icon" /><div class="phone-item-name">麦克风</div><div class="phone-item-qty">声音</div></div>
 <div class="phone-item"><mdi-camera class="icon-md phone-item-icon" /><div class="phone-item-name">摄像头</div><div class="phone-item-qty">图像</div></div>
-<div class="phone-item"><mdi-gesture-tap class="icon-md phone-item-icon" /><div class="phone-item-name">触控</div><div class="phone-item-qty">压力</div></div>
+<div class="phone-item"><mdi-gesture-tap class="icon-md phone-item-icon" /><div class="phone-item-name">触控</div><div class="phone-item-qty">位置</div></div>
 <div class="phone-item"><mdi-compass-outline class="icon-md phone-item-icon" /><div class="phone-item-name">指南针</div><div class="phone-item-qty">磁场</div></div>
 <div class="phone-item"><mdi-walk class="icon-md phone-item-icon" /><div class="phone-item-name">计步</div><div class="phone-item-qty">加速度</div></div>
 </div>
@@ -489,7 +489,7 @@ clickAnimation: none
 </div>
 </div>
 </div>
-<div class="tip-hint">智能手机安装十几种传感器，能感受声音、图像、压力、磁场、加速度等。</div>
+<div class="tip-hint">智能手机安装十几种传感器，能感受声音、图像、位置、磁场、加速度等。</div>
 </div>
 
 ---
