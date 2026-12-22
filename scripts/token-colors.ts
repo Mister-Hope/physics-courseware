@@ -82,7 +82,7 @@ const parseAlpha = (raw: string | undefined): number => {
 /**
  * 认一个 CSS 颜色字面值：`#abc` / `#aabbcc` / `rgb(r,g,b)` / `rgb(r g b)` / `rgb(r g b / a%)`。
  *
- * @param value 一个 CSS 颜色字面值
+ * @param value - 一个 CSS 颜色字面值
  * @returns 归一化的 hex（认不出的复杂函数为 null）与 0–1 的透明度
  */
 export const parseColor = (value: string): ParsedColor => {
@@ -124,7 +124,7 @@ for (const [value, token] of Object.entries(ALIASES)) {
 /**
  * Hex（含 3 位写法）→ token 名。
  *
- * @param value Hex 色值（3 位或 6 位写法）
+ * @param value - Hex 色值（3 位或 6 位写法）
  * @returns 对应的 token 名；不在 token 表里则为 null
  */
 export const tokenOfHex = (value: string): string | null => {

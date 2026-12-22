@@ -36,14 +36,15 @@
    ```
 
    如果 `node` 不在 PATH，先在宝塔「Node.js 版本管理器」里安装/切换到 26，再记下 `command -v node` 的绝对路径。
+
 4. 云安全组 / 宝塔防火墙放行：
 
-| 端口 | 协议 | 用途 |
-| --- | --- | --- |
-| 80 | TCP | 证书申请 / HTTP 跳转 |
-| 443 | TCP | 课件、VDO.Ninja 前端、WSS |
-| 3478 | TCP + UDP | STUN / TURN 控制 |
-| 39900-40000 | UDP | TURN 中继媒体（`no-tcp-relay`，只需 UDP） |
+| 端口        | 协议      | 用途                                      |
+| ----------- | --------- | ----------------------------------------- |
+| 80          | TCP       | 证书申请 / HTTP 跳转                      |
+| 443         | TCP       | 课件、VDO.Ninja 前端、WSS                 |
+| 3478        | TCP + UDP | STUN / TURN 控制                          |
+| 39900-40000 | UDP       | TURN 中继媒体（`no-tcp-relay`，只需 UDP） |
 
 > **`8443` 只给本机 Nginx 反代用，绝对不要对公网放行**；`5349` 未启用。
 > 下面第 4 步还会把 `vdoninja.js` 改成只监听 `127.0.0.1`，双保险。
@@ -89,11 +90,11 @@ cp /opt/phone-cam/turnserver.conf /etc/turnserver.conf
 
 编辑 `/etc/turnserver.conf`，替换 3 个占位符：
 
-| 占位符 | 填什么 | 示例 |
-| --- | --- | --- |
-| `__PUBLIC_IP__` | 云服务器公网 IP | `1.2.3.4` |
-| `__PRIVATE_IP__` | 服务器内网 IP（`ip -4 addr show scope global` 看主网卡，如 ens5） | `172.17.0.2` |
-| `__TURN_PASSWORD__` | 与课件 `#k=` 完全一致的密码 | `N7q...` |
+| 占位符              | 填什么                                                            | 示例         |
+| ------------------- | ----------------------------------------------------------------- | ------------ |
+| `__PUBLIC_IP__`     | 云服务器公网 IP                                                   | `1.2.3.4`    |
+| `__PRIVATE_IP__`    | 服务器内网 IP（`ip -4 addr show scope global` 看主网卡，如 ens5） | `172.17.0.2` |
+| `__TURN_PASSWORD__` | 与课件 `#k=` 完全一致的密码                                       | `N7q...`     |
 
 如果公网 IP **直接绑在网卡上、没有云 NAT**，把 `external-ip` 改成只写公网 IP：
 
@@ -331,14 +332,14 @@ addons:
 
 可选 props：
 
-| prop | 默认 | 说明 |
-| --- | --- | --- |
-| `stream-id` | `courseware_cam` | 与手机书签 `&push=` 一致；多机位时改这里 |
-| `host` | `https://cam.mister-hope.com` | 自托管 VDO.Ninja 首页 |
-| `wss` | 由 `host` 推导为 `wss://<host>/ws` | 信令地址 |
-| `stun` | 由 `host` 推导为 `stun:<hostname>:3478` | STUN 地址 |
-| `turn-user` | `teacher` | Coturn 用户名 |
-| `turn-host` | 由 `host` 推导 | Coturn 主机名（一般不用改） |
+| prop        | 默认                                    | 说明                                     |
+| ----------- | --------------------------------------- | ---------------------------------------- |
+| `stream-id` | `courseware_cam`                        | 与手机书签 `&push=` 一致；多机位时改这里 |
+| `host`      | `https://cam.mister-hope.com`           | 自托管 VDO.Ninja 首页                    |
+| `wss`       | 由 `host` 推导为 `wss://<host>/ws`      | 信令地址                                 |
+| `stun`      | 由 `host` 推导为 `stun:<hostname>:3478` | STUN 地址                                |
+| `turn-user` | `teacher`                               | Coturn 用户名                            |
+| `turn-host` | 由 `host` 推导                          | Coturn 主机名（一般不用改）              |
 
 ### 7.2 带密码打开
 
@@ -413,7 +414,7 @@ systemctl status coturn --no-pager
   1. 观看 URL 的 `p=` 保留正确密码；
   2. 只把 `turn=teacher;...` 里的密码改成错值；
   3. URL 加 `&relay` 后打开。
-  如果此时没有画面，而换回正确 TURN 密码后能出画面，就说明中继鉴权在生效；
+     如果此时没有画面，而换回正确 TURN 密码后能出画面，就说明中继鉴权在生效；
 - 公开的静态前端、`/ws` 信令和 STUN 仍然可以被任何人使用：它们只负责信令和打洞，不转发媒体。本方案接受“帮人打洞”，但不接受“没密码的人用我们的 39900-40000 转发音视频”。
 
 ## 9. 维护
@@ -440,16 +441,16 @@ systemctl status coturn --no-pager
 
 ## 10. 常见问题
 
-| 现象 | 排查 |
-| --- | --- |
-| `phone-cam-signal` 起不来 | 证书路径不对 / Node 绝对路径不对；`journalctl -u phone-cam-signal -n 100` |
-| `EADDRINUSE` | 8443 被别的进程占用；`ss -lntup | grep 8443` |
-| 页面能开，点按钮 iframe 502 | `/ws` 反代没生效；`curl -k https://127.0.0.1:8443/`；检查 `nginx -t` |
-| 画面一直转圈 | 信令连上了但媒体不通；先看 Ctrl+左键统计，再查 3478 / relay 端口 |
-| 只有 relay 能通 | 正常兜底；若长期如此，检查 STUN 3478 UDP 和云 NAT |
-| 手机不自动出图 | HTTPS 必须；iOS 首次要允许摄像头；低电量模式可能阻止自动播放 |
-| 地址栏 `#k` 还在 | 强刷 / 重新构建课件；确认使用的是最新 `workspace/shared`；不要复用旧 dev server |
-| 证书续期后信令 TLS 报错 | `systemctl restart phone-cam-signal` |
+| 现象                        | 排查                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| `phone-cam-signal` 起不来   | 证书路径不对 / Node 绝对路径不对；`journalctl -u phone-cam-signal -n 100`       |
+| `EADDRINUSE`                | 8443 被别的进程占用；`ss -lntup                                                 | grep 8443` |
+| 页面能开，点按钮 iframe 502 | `/ws` 反代没生效；`curl -k https://127.0.0.1:8443/`；检查 `nginx -t`            |
+| 画面一直转圈                | 信令连上了但媒体不通；先看 Ctrl+左键统计，再查 3478 / relay 端口                |
+| 只有 relay 能通             | 正常兜底；若长期如此，检查 STUN 3478 UDP 和云 NAT                               |
+| 手机不自动出图              | HTTPS 必须；iOS 首次要允许摄像头；低电量模式可能阻止自动播放                    |
+| 地址栏 `#k` 还在            | 强刷 / 重新构建课件；确认使用的是最新 `workspace/shared`；不要复用旧 dev server |
+| 证书续期后信令 TLS 报错     | `systemctl restart phone-cam-signal`                                            |
 
 ## 11. 为什么不用 Docker
 

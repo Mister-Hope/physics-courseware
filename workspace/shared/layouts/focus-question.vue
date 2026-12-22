@@ -34,7 +34,7 @@ const slots = useSlots();
 /**
  * Slot 里是否有真实内容（注释节点/纯空白不算）——空 slot 直接不渲染，避免留空容器
  *
- * @param nodes Slot 函数返回的 VNode 列表（slot 未传时是 undefined）
+ * @param nodes - Slot 函数返回的 VNode 列表（slot 未传时是 undefined）
  * @returns 有真实内容返回 true（注释节点、纯空白文本不算）
  */
 const hasRealContent = (nodes: VNode[] | undefined): boolean => {

@@ -29,11 +29,11 @@ const rad = (d: number): number => (d * Math.PI) / 180;
 /**
  * 圆弧 path（屏幕角度：0° 向右、90° 向下）
  *
- * @param cx 圆心 x 坐标
- * @param cy 圆心 y 坐标
- * @param r 圆弧半径
- * @param fromDeg 起始角度（度）
- * @param toDeg 终止角度（度）
+ * @param cx - 圆心 x 坐标
+ * @param cy - 圆心 y 坐标
+ * @param r - 圆弧半径
+ * @param fromDeg - 起始角度（度）
+ * @param toDeg - 终止角度（度）
  * @returns 圆弧的 SVG path 字符串
  */
 // 位置化数学助手：五个参数 (cx, cy, r, fromDeg, toDeg) 刻意保持位置化签名，便于与几何写法一一对应

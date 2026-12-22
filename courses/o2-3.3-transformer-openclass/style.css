@@ -39,7 +39,6 @@
 
 .p7-step-title {
   padding-left: 2.5rem;
-
   color: var(--c-text);
   font-weight: 600;
   font-size: 0.9rem;
@@ -74,8 +73,8 @@
 
 .p8-table th,
 .p8-table td {
-  padding: 0.22rem 0.35rem;
   vertical-align: middle;
+  padding: 0.22rem 0.35rem;
   text-align: center;
 }
 
@@ -88,7 +87,6 @@
 .p8-input {
   width: 4.4rem;
   padding: 0.06rem 0.2rem;
-  line-height: 1.2;
   border: 1px solid var(--c-border);
   border-radius: 0.3rem;
 
@@ -120,8 +118,10 @@
 
   font: inherit;
   font-size: 0.72rem;
-  cursor: pointer;
+
   opacity: 0.72;
+  cursor: pointer;
+
   transition:
     opacity 0.2s ease,
     border-color 0.2s ease;
@@ -346,7 +346,9 @@
 
 .p9-question {
   margin-top: 0.3rem;
+
   color: var(--c-accent);
+
   font-weight: 600;
   font-size: 1.05rem;
   line-height: 1.25;

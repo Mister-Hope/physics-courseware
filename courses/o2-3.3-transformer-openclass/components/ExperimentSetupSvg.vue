@@ -224,7 +224,16 @@
       <path d="M197 81.5 V60 H358 V150 H320 V125" />
       <path d="M220 81.5 V70 H320 V95" />
     </g>
-    <path d="M246 81.5 V78 H320" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3.5" opacity="0.85" />
+    <path
+      d="M246 81.5 V78 H320"
+      fill="none"
+      stroke="#2dd4bf"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-dasharray="5 3.5"
+      opacity="0.85"
+    />
     <!-- 节点 -->
     <circle cx="61" cy="70" r="2.5" fill="#e2e8f0" />
     <circle cx="61" cy="150" r="2.5" fill="#e2e8f0" />

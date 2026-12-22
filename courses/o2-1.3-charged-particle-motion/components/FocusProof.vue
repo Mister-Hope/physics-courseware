@@ -34,7 +34,7 @@ const X0 = 20;
 /**
  * 某条平行粒子的入射点
  *
- * @param k 入射高度（以 R 为单位）
+ * @param k - 入射高度（以 R 为单位）
  * @returns 入射点屏幕坐标
  */
 const entry = (k: number): { x: number; y: number } => ({

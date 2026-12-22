@@ -77,7 +77,7 @@ const clamp = (value: number, min: number, max: number): number =>
 /**
  * 把手柄的位置限制在坐标区内，并取到 0.001（保证读数里的 Δv、Δt 与显示值严格自洽）
  *
- * @param vec 手柄位置（物理量）
+ * @param vec - 手柄位置（物理量）
  * @returns 夹取后的手柄位置
  */
 const clampVec = (vec: Vec): Vec => ({
@@ -171,9 +171,9 @@ const labels = [
  * 指针位置 → 手柄新位置：先用 SVG 的 `getBoundingClientRect()` 把客户端坐标换算成 viewBox 用户单位， 再按绘图区四边线性映射回数据坐标（`plot`
  * 来自 `#overlay` 插槽）
  *
- * @param id 手柄标识
- * @param event 指针事件
- * @param plot 绘图区四边（viewBox 用户单位）
+ * @param id - 手柄标识
+ * @param event - 指针事件
+ * @param plot - 绘图区四边（viewBox 用户单位）
  */
 const setHandle = (id: HandleId, event: PointerEvent, plot: PlotArea): void => {
   const svg = (event.currentTarget as SVGElement).ownerSVGElement;
@@ -232,7 +232,7 @@ const accel = computed<number>(() => deltaV.value / deltaT.value);
 /**
  * 保留 2 位有效数字（如 0.7975 → "0.80"）；手柄重合等退化情形显示占位符
  *
- * @param value 原始数值
+ * @param value - 原始数值
  * @returns 两位有效数字的字符串
  */
 const formatSig2 = (value: number): string => {

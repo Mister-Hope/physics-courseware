@@ -52,7 +52,7 @@ const PHASE_RAMP = 0.25;
 /**
  * 段的形状（0 → 1 → 0）：两端各 `PHASE_RAMP` 用半个余弦平滑过渡，中间是 1 的平台。 导数在接缝处为 0，加速度连续。
  *
- * @param u 段内归一化进度（0 → 1）
+ * @param u - 段内归一化进度（0 → 1）
  * @returns 平滑系数（0 → 1）
  */
 const phaseShape = (u: number): number => {
@@ -66,7 +66,7 @@ const phaseShape = (u: number): number => {
  * 单程内 t 时刻的归一化加速度（竖直向上为正，取值 −1 ~ 1）： 加速段 `+shape`、匀速段 0、减速段 `−shape`。 `shape` 是「圆角梯形」：中间 50%
  * 的平台（学生要能看清 12.58 / 10.08 各停一会儿）， 两端各 25% 用半个余弦平滑升起/回落（导数为 0，加速度连续，示数不跳变）。
  *
- * @param t 单程内的时间（s）
+ * @param t - 单程内的时间（s）
  * @returns 归一化加速度（−1 ~ 1，向上为正）
  */
 export const accelNormAt = (t: number): number => {
@@ -96,7 +96,7 @@ const S_TOTAL = displacementTable[displacementTable.length - 1] ?? 1;
 /**
  * 单程归一化位移（0 → 1）：起步加速、中段匀速、到站减速，总位移恰好跨三层。
  *
- * @param t 单程内的时间（s）
+ * @param t - 单程内的时间（s）
  * @returns 归一化位移（0 → 1）
  */
 export const displacementFractionAt = (t: number): number => {
@@ -109,8 +109,8 @@ export const displacementFractionAt = (t: number): number => {
 /**
  * 单程内 t 时刻的示数：视重 ∝ 加速度 → 示数在参考值上按同一条曲线起伏。
  *
- * @param t 单程内的时间（s）
- * @param dir 运动方向（上升 / 下降）
+ * @param t - 单程内的时间（s）
+ * @param dir - 运动方向（上升 / 下降）
  * @returns 秤面示数（kg 口径，与视频原读数一致）
  */
 export const readingAt = (t: number, dir: TripDirection): number => {
@@ -126,7 +126,7 @@ export const readingAt = (t: number, dir: TripDirection): number => {
 /**
  * 单程内 t 时刻所处的阶段。
  *
- * @param t 单程内的时间（s）
+ * @param t - 单程内的时间（s）
  * @returns 所处阶段（加速 / 匀速 / 减速）
  */
 export const phaseAt = (t: number): TripPhase => {
@@ -138,8 +138,8 @@ export const phaseAt = (t: number): TripPhase => {
 /**
  * 单程内 t 时刻的运动状态文字（用于模拟面板、F–t 图标注）。
  *
- * @param t 单程内的时间（s）
- * @param dir 运动方向（上升 / 下降）
+ * @param t - 单程内的时间（s）
+ * @param dir - 运动方向（上升 / 下降）
  * @returns 状态文字，如「加速上升」
  */
 export const motionLabelAt = (t: number, dir: TripDirection): string => {
@@ -152,8 +152,8 @@ export const motionLabelAt = (t: number, dir: TripDirection): string => {
 /**
  * 单程内 t 时刻所在楼层（1 → 4 或 4 → 1，连续值，按积分出的真实位移走）。
  *
- * @param t 单程内的时间（s）
- * @param dir 运动方向（上升 / 下降）
+ * @param t - 单程内的时间（s）
+ * @param dir - 运动方向（上升 / 下降）
  * @returns 连续楼层值（1 → 4 或 4 → 1）
  */
 export const floorAt = (t: number, dir: TripDirection): number => {
@@ -164,7 +164,7 @@ export const floorAt = (t: number, dir: TripDirection): number => {
 /**
  * 一整趟时间轴（上升 → 停稳 → 下降）上 t 时刻的示数：F–t 图像直接用它采样。
  *
- * @param t 一整趟时间轴上的时间（s）
+ * @param t - 一整趟时间轴上的时间（s）
  * @returns 秤面示数（kg 口径）
  */
 export const readingAtTimeline = (t: number): number => {
@@ -176,7 +176,7 @@ export const readingAtTimeline = (t: number): number => {
 /**
  * 一整趟时间轴上的运动状态文字。
  *
- * @param t 一整趟时间轴上的时间（s）
+ * @param t - 一整趟时间轴上的时间（s）
  * @returns 状态文字，如「加速上升」「静止」
  */
 export const motionLabelAtTimeline = (t: number): string => {

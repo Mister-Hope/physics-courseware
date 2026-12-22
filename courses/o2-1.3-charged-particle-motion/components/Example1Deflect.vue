@@ -56,7 +56,7 @@ const PHI_END = 120 * DEG;
  *
  * φ = 0 正是 O，且切线沿 +x（v_0 方向）；φ 增大沿弧向 P。
  *
- * @param phi 参数角（弧度）
+ * @param phi - 参数角（弧度）
  * @returns 该参数角对应的屏幕坐标点
  */
 const onCircle = (phi) => ({ x: C.x + R * Math.sin(phi), y: C.y - R * Math.cos(phi) });
@@ -69,8 +69,8 @@ const M = { x: (O.x + P.x) / 2, y: (O.y + P.y) / 2 };
 /**
  * 单位向量（from → to）：直角标记与标注偏移都用它
  *
- * @param from 起点
- * @param to 终点
+ * @param from - 起点
+ * @param to - 终点
  * @returns 由 from 指向 to 的单位向量
  */
 const unit = (from, to) => {

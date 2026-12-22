@@ -49,7 +49,7 @@ interface Chunk {
  * `<`；CodeQL 因此按 `js/incomplete-multi-character-sanitization` 报警。 这里改成单遍扫描：输出只从原文切片拼接、不会被回扫，每个 `<`
  * 都必然被丢弃 （连同它所在的标签，或单独一个未闭合的尖括号），结果里不可能再出现标签。
  *
- * @param text 可能含 HTML 标签的文本
+ * @param text - 可能含 HTML 标签的文本
  * @returns 去掉标签后的文本
  */
 const stripHtmlTags = (text: string): string => {
@@ -79,7 +79,7 @@ const stripHtmlTags = (text: string): string => {
 /**
  * 去掉 markdown 行内标记，得到可读的纯文本（标题 / 检索摘要用）。
  *
- * @param text 一行 markdown
+ * @param text - 一行 markdown
  * @returns 去掉 HTML 标签与 `*`、`_`、`$`、反引号后的文本
  */
 export const stripInline = (text: string): string =>
@@ -93,7 +93,7 @@ export const stripInline = (text: string): string =>
  * ⚠️ 必须要求**至少一条真正的映射项**（`key: value`）：只有标题、或只有 `- 列表项` 的正文块 也能被下面那几条"顺带"匹配上（`#` 在 YAML 里是注释、`-`
  * 是列表），但 frontmatter 不可能一个 key 都没有。 少了这条，裸 `---` 分页下"整页只有一个标题"的页面会被当成 frontmatter 吞进下一页（页数少算）。
  *
- * @param chunk 待判断的若干行
+ * @param chunk - 待判断的若干行
  * @returns 这些行是否全部是 YAML frontmatter 语法
  */
 const looksLikeFrontmatter = (chunk: string[]): boolean => {
@@ -115,7 +115,7 @@ const looksLikeFrontmatter = (chunk: string[]): boolean => {
 /**
  * 数一页里有几次点击：优先取 frontmatter 的 `clicks:`，否则取 `v-click="N"` 的最大序号。
  *
- * @param chunk 该页的所有行（含 frontmatter）
+ * @param chunk - 该页的所有行（含 frontmatter）
  * @returns 点击数（没有就是 0）
  */
 const countClicks = (chunk: string[]): number => {
@@ -139,7 +139,7 @@ const countClicks = (chunk: string[]): number => {
  *
  * 代码块围栏（三个反引号）内的 `---` 会被跳过：代码块里的 YAML / Markdown 示例不能当分页符。
  *
- * @param markdown Slides.md 全文
+ * @param markdown - Slides.md 全文
  * @returns 按页序排列的页列表（空文件返回空数组，调用方需要"至少一页"语义时用 `countSlidePages`）
  */
 export const parseSlides = (markdown: string): SlidePage[] => {
@@ -211,7 +211,7 @@ export const parseSlides = (markdown: string): SlidePage[] => {
 /**
  * 只数页数：与 `parseSlides` 同一套规则，最少算 1 页。
  *
- * @param markdown Slides.md 全文
+ * @param markdown - Slides.md 全文
  * @returns 页数
  */
 export const countSlidePages = (markdown: string): number =>

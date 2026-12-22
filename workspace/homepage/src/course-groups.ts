@@ -17,7 +17,7 @@ const chineseDigits: Record<string, number> = {
 /**
  * 把「十二」这类中文数字换成阿拉伯数字（只用于教材章号，够 1–13 用）。
  *
- * @param text 中文数字
+ * @param text - 中文数字
  * @returns 数字；认不出来时返回 null
  */
 const chineseNumber = (text: string): number | null => {
@@ -36,7 +36,7 @@ const chineseNumber = (text: string): number | null => {
 /**
  * 从「§10.4」「§2.2·2.3」里取章号；「第二章习题课」按第二章归组。
  *
- * @param chapter 课件的章号字段
+ * @param chapter - 课件的章号字段
  * @returns 章号数字；取不到时返回 null
  */
 export const chapterNoOf = (chapter: string): number | null => {
@@ -52,8 +52,8 @@ export const chapterNoOf = (chapter: string): number | null => {
 /**
  * 这门课件归到哪一章：章号在该分册目录里就归该章，否则归 `other`。
  *
- * @param course 课件
- * @param group 所属分册
+ * @param course - 课件
+ * @param group - 所属分册
  * @returns 章号字符串（如 `"2"`）或 `other`
  */
 export const chapterKeyOf = (course: CourseMeta, group: TextbookGroup): string => {

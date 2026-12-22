@@ -36,7 +36,7 @@ let searchQuery = "";
 /**
  * 分册对应的地址。
  *
- * @param slug 分册 slug；空字符串表示「全部」
+ * @param slug - 分册 slug；空字符串表示「全部」
  * @returns 全部是 `/`，其余是 `/<分册 slug>/`
  */
 const bookHref = (slug: string): string => (slug === "" ? "/" : `/${slug}/`);
@@ -58,7 +58,7 @@ const MATH_TERM =
 /**
  * 转义文本，再把公式片段包进 `<em class="math-term">`。
  *
- * @param text 原始文本
+ * @param text - 原始文本
  * @returns 可直接插入 HTML 的字符串
  */
 const renderMathText = (text: string): string =>
@@ -67,8 +67,8 @@ const renderMathText = (text: string): string =>
 /**
  * 渲染一张课件卡片。
  *
- * @param course 课件元数据
- * @param hit 搜索命中结果：给了就高亮标题 / 标签，并在卡片上标出分册（搜索结果来自全部分册）
+ * @param course - 课件元数据
+ * @param hit - 搜索命中结果：给了就高亮标题 / 标签，并在卡片上标出分册（搜索结果来自全部分册）
  * @returns 卡片 HTML
  */
 const renderCourseCard = (course: CourseMeta, hit?: SearchHit): string => {
@@ -148,7 +148,7 @@ const renderMeta = (): void => {
 /**
  * 一组卡片（分组视图与搜索结果共用同一套栅格）。
  *
- * @param courses 课件列表
+ * @param courses - 课件列表
  * @returns 卡片栅格 HTML
  */
 const renderCards = (courses: CourseMeta[]): string =>
@@ -157,9 +157,9 @@ const renderCards = (courses: CourseMeta[]): string =>
 /**
  * 一章的标题行 + 该章课件卡片。
  *
- * @param label 左侧标签（「第 1 章」/「其他」）
- * @param title 章名
- * @param courses 该章课件
+ * @param label - 左侧标签（「第 1 章」/「其他」）
+ * @param title - 章名
+ * @param courses - 该章课件
  * @returns 分组 HTML
  */
 const renderChapter = (label: string, title: string, courses: CourseMeta[]): string =>
@@ -175,9 +175,9 @@ const renderChapter = (label: string, title: string, courses: CourseMeta[]): str
 /**
  * 渲染一个分组：按 `chapters` 的章序分组，章号对不上的归入「其他」；没有章目录的专题分组（如公开课）直接平铺卡片。
  *
- * @param group 分组
- * @param options 选项
- * @param options.showBookHead 是否显示分组大标题（「全部」视图显示，单个分组视图不显示）
+ * @param group - 分组
+ * @param options - 选项
+ * @param options.showBookHead - 是否显示分组大标题（「全部」视图显示，单个分组视图不显示）
  * @returns 分组 HTML
  */
 const renderBook = (group: TextbookGroup, options: { showBookHead: boolean }): string => {
@@ -278,7 +278,7 @@ const updatePageTitle = (): void => {
 /**
  * 切换分册：同步标题、页签与课程卡片（地址栏由调用方改）。
  *
- * @param slug 分册 slug；空字符串表示「全部」
+ * @param slug - 分册 slug；空字符串表示「全部」
  */
 const setActiveSlug = (slug: string): void => {
   activeSlug = slug;
@@ -403,7 +403,7 @@ const showLogoCustom = (): void => {
 /**
  * 「本机已保存」列表里的单个 chip：点它直接选用该 key 的 logo。
  *
- * @param saved 本机保存过的 { name: 存储 key, src: dataURL }
+ * @param saved - 本机保存过的 { name: 存储 key, src: dataURL }
  * @returns Chip 按钮元素
  */
 const renderSavedChip = (saved: { name: string; src: string }): HTMLButtonElement => {
@@ -590,7 +590,7 @@ const readQueryFromLocation = (): string =>
 /**
  * 把搜索词同步进地址栏（replaceState：不新增历史记录，刷新 / 分享能恢复）。
  *
- * @param value 搜索词；空串表示从地址栏移除 `?q=`
+ * @param value - 搜索词；空串表示从地址栏移除 `?q=`
  */
 const syncQueryToLocation = (value: string): void => {
   const url = new URL(location.href);
@@ -604,10 +604,10 @@ const syncQueryToLocation = (value: string): void => {
 /**
  * 应用搜索词并重绘：空词回到分册视图。
  *
- * @param raw 输入框原文
- * @param options 选项
- * @param options.fromInput 来自输入框：不回写 value（避免打断光标 / 输入法）
- * @param options.syncUrl 是否把关键词同步进地址栏
+ * @param raw - 输入框原文
+ * @param options - 选项
+ * @param options.fromInput - 来自输入框：不回写 value（避免打断光标 / 输入法）
+ * @param options.syncUrl - 是否把关键词同步进地址栏
  */
 const applySearch = (
   raw: string,

@@ -47,8 +47,8 @@ const progress = ref(0);
 /**
  * 引力加速度 a = −GM·r̂/r²（取 GM = 1、地球半径 = 1）
  *
- * @param x 位置横坐标
- * @param y 位置纵坐标
+ * @param x - 位置横坐标
+ * @param y - 位置纵坐标
  * @returns 加速度的两个分量
  */
 const accAt = (x: number, y: number): [number, number] => {
@@ -61,8 +61,8 @@ const accAt = (x: number, y: number): [number, number] => {
 /**
  * 四阶龙格–库塔推进一步
  *
- * @param s 当前状态（位置 + 速度）
- * @param dt 步长
+ * @param s - 当前状态（位置 + 速度）
+ * @param dt - 步长
  * @returns 下一步的状态
  */
 const rk4Step = (s: State, dt: number): State => {
@@ -87,7 +87,7 @@ const rk4Step = (s: State, dt: number): State => {
 /**
  * 真实引力场里的轨迹（GM = 1、R = 1）：RK4 积分，落地或飞出画面为止
  *
- * @param u 无量纲发射速度（v / 7.9）
+ * @param u - 无量纲发射速度（v / 7.9）
  * @returns 轨迹点列与终止原因
  */
 const integrate = (u: number): Trail => {
@@ -165,7 +165,7 @@ const apogeeTex = computed(() => {
 /**
  * 物理坐标 → 画布坐标：整体外扩 3.5 用户单位，保证贴地轨迹不会被地球的球面盖住
  *
- * @param p 无量纲物理坐标（y 向上）
+ * @param p - 无量纲物理坐标（y 向上）
  * @returns 画布坐标（y 向下）
  */
 const toCanvas = (p: Pt): Pt => {
@@ -211,7 +211,7 @@ const stop = (): void => {
 /**
  * 每帧推进一格（进度按真实时间走，与轨迹长短无关）
  *
- * @param now RAF 给的时间戳
+ * @param now - RAF 给的时间戳
  */
 const tick = (now: number): void => {
   const ratio = Math.min(1, (now - startedAt) / DURATION);

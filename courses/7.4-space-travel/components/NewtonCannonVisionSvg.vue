@@ -47,8 +47,8 @@ const V1 = 7.9;
 /**
  * 引力加速度 a = −GM·r̂/r²（取 GM = 1、地球半径 = 1）
  *
- * @param x 位置横坐标
- * @param y 位置纵坐标
+ * @param x - 位置横坐标
+ * @param y - 位置纵坐标
  * @returns 加速度的两个分量
  */
 const accAt = (x: number, y: number): [number, number] => {
@@ -61,8 +61,8 @@ const accAt = (x: number, y: number): [number, number] => {
 /**
  * 四阶龙格–库塔推进一步
  *
- * @param s 当前状态（位置 + 速度）
- * @param dt 步长
+ * @param s - 当前状态（位置 + 速度）
+ * @param dt - 步长
  * @returns 下一步的状态
  */
 const rk4Step = (s: State, dt: number): State => {
@@ -87,8 +87,8 @@ const rk4Step = (s: State, dt: number): State => {
 /**
  * 真实引力场里的轨迹（GM = 1、地球半径 = 1）：RK4 积分到落地为止
  *
- * @param speed 发射速度（km/s）
- * @param maxStep 最多积多少步
+ * @param speed - 发射速度（km/s）
+ * @param maxStep - 最多积多少步
  * @returns 轨迹点列（无量纲坐标，y 向上）
  */
 const integrate = (speed: number, maxStep: number): Pt[] => {
@@ -110,7 +110,7 @@ const integrate = (speed: number, maxStep: number): Pt[] => {
 /**
  * 物理坐标 → 画布坐标
  *
- * @param p 无量纲物理坐标（y 向上）
+ * @param p - 无量纲物理坐标（y 向上）
  * @returns 画布坐标（y 向下）
  */
 const toCanvas = (p: Pt): Pt => ({ x: C.x + p.x * SCALE, y: C.y - p.y * SCALE });

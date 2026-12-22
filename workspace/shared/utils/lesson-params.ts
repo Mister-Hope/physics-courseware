@@ -41,7 +41,7 @@ export const lessonParams: LessonParams = readParams(
 /**
  * 取本机按 <key> 保存过的 logo（dataURL），没有则 undefined。 localStorage 可能被隐私模式禁用，一律 try/catch 静默降级。
  *
- * @param key 保存时的键（主页按教师姓名写入）
+ * @param key - 保存时的键（主页按教师姓名写入）
  * @returns 保存过的 dataURL；本机没有该 key 或不可用时为 undefined
  */
 export const getSavedLogo = (key: string): string | undefined => {

@@ -10,9 +10,9 @@ const point = (x: number, y: number): Point => ({ x, y });
 /**
  * 从 from 沿 deg 方向走 len（deg 为屏幕坐标下的角度：向右下为正）
  *
- * @param from 起点
- * @param deg 屏幕坐标下的方向角（度）
- * @param len 沿该方向走的长度
+ * @param from - 起点
+ * @param deg - 屏幕坐标下的方向角（度）
+ * @param len - 沿该方向走的长度
  * @returns 走到的终点
  */
 const polar = (from: Point, deg: number, len: number): Point => point(from.x + len * Math.cos(rad(deg)), from.y + len * Math.sin(rad(deg)));
@@ -20,11 +20,11 @@ const polar = (from: Point, deg: number, len: number): Point => point(from.x + l
 /**
  * 轨道中心线取样用的三次贝塞尔
  *
- * @param a 曲线起点（贝塞尔第一控制点）
- * @param b 起点侧控制点
- * @param control2 终点侧控制点
- * @param d 曲线终点（贝塞尔第四控制点）
- * @param t 曲线参数，0 为起点、1 为终点
+ * @param a - 曲线起点（贝塞尔第一控制点）
+ * @param b - 起点侧控制点
+ * @param control2 - 终点侧控制点
+ * @param d - 曲线终点（贝塞尔第四控制点）
+ * @param t - 曲线参数，0 为起点、1 为终点
  * @returns 参数 t 处的曲线点
  */
 // 位置化的贝塞尔数学写法（四个控制点 + 参数按顺序给出），保留签名更贴合公式
@@ -43,8 +43,8 @@ const sampleBezier = (a: Point, b: Point, control2: Point, d: Point, count: numb
 /**
  * 把中心线整体平移 side，得到一条与中心线等距的轨道边线
  *
- * @param pts 中心线的取样点序列
- * @param side 平移距离（正负号决定偏向哪一侧）
+ * @param pts - 中心线的取样点序列
+ * @param side - 平移距离（正负号决定偏向哪一侧）
  * @returns 轨道边线的 SVG path 字符串
  */
 const rail = (pts: Point[], side: number): string =>

@@ -113,8 +113,8 @@ const deviationText = computed(
 /**
  * 把数值写成 a×10ᵇ 的两段（a 保留 digits 位有效数字）
  *
- * @param value 数值
- * @param digits 有效数字位数
+ * @param value - 数值
+ * @param digits - 有效数字位数
  * @returns 尾数与量级
  */
 const sci = (value: number, digits = 3): { mantissa: string; exponent: number } => {
@@ -127,9 +127,9 @@ const sci = (value: number, digits = 3): { mantissa: string; exponent: number } 
 /**
  * 写成整段 KaTeX：数字与量级之间不会夹进 HTML 空格
  *
- * @param value 数值
- * @param digits 有效数字位数
- * @param unit 单位（`\text{}` 里的内容，如 m、kg）
+ * @param value - 数值
+ * @param digits - 有效数字位数
+ * @param unit - 单位（`\text{}` 里的内容，如 m、kg）
  * @returns 整段公式的 LaTeX 源码
  */
 const sciTex = (value: number, digits: number, unit: string): string => {

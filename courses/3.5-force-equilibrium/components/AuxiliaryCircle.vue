@@ -144,10 +144,10 @@ const triShiftX = computed<number>(() => {
 /**
  * 计算三角形某条有向边 (from → to) 的外法线方向中点偏移坐标： 通过与三角形重心 centroid 点积校验，严格保证字母永远落在三角形外侧！
  *
- * @param from 有向边起点
- * @param to 有向边终点
- * @param centroid 三角形重心
- * @param dist 沿外法线方向的偏移距离
+ * @param from - 有向边起点
+ * @param to - 有向边终点
+ * @param centroid - 三角形重心
+ * @param dist - 沿外法线方向的偏移距离
  * @returns 标注坐标
  */
 const outerEdgeLabel = (from: Point, to: Point, centroid: Point, dist: number): Point => {

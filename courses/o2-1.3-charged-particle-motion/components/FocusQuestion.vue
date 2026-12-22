@@ -24,7 +24,7 @@ const X0 = 24;
 /**
  * 某条平行粒子的入射点：高度 y 的水平线与磁场圆左半侧的交点
  *
- * @param k 入射高度（以 R 为单位，|k| < 1）
+ * @param k - 入射高度（以 R 为单位，|k| < 1）
  * @returns 入射点（屏幕坐标）
  */
 const entry = (k: number): { x: number; y: number } => ({

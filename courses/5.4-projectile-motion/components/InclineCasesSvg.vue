@@ -35,11 +35,11 @@ const deg = (d: number): number => (d * Math.PI) / 180;
 /**
  * 屏幕坐标下的角弧（0° 向右、90° 向下）
  *
- * @param cx 圆心 x 坐标
- * @param cy 圆心 y 坐标
- * @param r 圆弧半径
- * @param fromDeg 起始角度（度）
- * @param toDeg 终止角度（度）
+ * @param cx - 圆心 x 坐标
+ * @param cy - 圆心 y 坐标
+ * @param r - 圆弧半径
+ * @param fromDeg - 起始角度（度）
+ * @param toDeg - 终止角度（度）
  * @returns 圆弧的 SVG path 字符串
  */
 // 位置化数学助手：五个参数 (cx, cy, r, fromDeg, toDeg) 刻意保持位置化签名，便于与几何写法一一对应
@@ -54,8 +54,8 @@ const arc = (cx: number, cy: number, r: number, fromDeg: number, toDeg: number):
 /**
  * 沿某方向的单位向量
  *
- * @param dx X 方向分量
- * @param dy Y 方向分量
+ * @param dx - X 方向分量
+ * @param dy - Y 方向分量
  * @returns 该方向的单位向量
  */
 const unit = (dx: number, dy: number): Velocity => {
@@ -66,9 +66,9 @@ const unit = (dx: number, dy: number): Velocity => {
 /**
  * 从 O 到 P 的抛物线：用二次贝塞尔，控制点取两条切线的交点
  *
- * @param from 抛物线起点
- * @param to 抛物线终点
- * @param control 二次贝塞尔控制点
+ * @param from - 抛物线起点
+ * @param to - 抛物线终点
+ * @param control - 二次贝塞尔控制点
  * @returns 抛物线的 SVG path 字符串
  */
 const parabola = (from: Vec, to: Vec, control: Vec): string => `M ${from.x} ${from.y} Q ${control.x} ${control.y} ${to.x} ${to.y}`;

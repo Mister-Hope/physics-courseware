@@ -299,7 +299,7 @@ const toJs = (value: BlockValue): string => {
       try {
         // 这里只在构建期借用 Function 构造器校验语法，不执行、也不进入运行时代码
         // oxlint-disable-next-line no-new-func, typescript/no-implied-eval
-        void new Function(`return (${value})`);
+        new Function(`return (${value})`);
       } catch {
         throw new Error(`[comp] 箭头函数表达式语法错误: ${value}`);
       }

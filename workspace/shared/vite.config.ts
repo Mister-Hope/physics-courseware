@@ -61,8 +61,8 @@ const SKIP_DIRS = new Set(["node_modules", "dist", ".git", ".temp", ".e2e"]);
  *
  * 注意：`<Latex tex="…">` 属性走的是模板字符串，**不需要**（也不能）做这层还原——HTML 属性不认 JS 转义。
  *
- * @param value 正则抓到的字符串字面量内容（不含两侧引号）
- * @param quote 字面量用的是单引号还是双引号（默认双引号）
+ * @param value - 正则抓到的字符串字面量内容（不含两侧引号）
+ * @param quote - 字面量用的是单引号还是双引号（默认双引号）
  * @returns 还原后的实际字符串
  */
 const decodeStringLiteral = (value: string, quote: '"' | "'" = '"'): string => {
@@ -141,9 +141,9 @@ const render = (
  * 认的写法：`<Latex tex="…">` / `<Latex tex='…'>`（含 `display`）、对象字面量 `{ tex: "…" }` / `{ tex: '…' }`；
  * 动态绑定（`:tex="…"`）不在这里处理，交给运行时。
  *
- * @param source 一份 `.vue` / `.md` 源码
- * @param inline 行内公式集合（原地写入、天然去重）
- * @param display 独立公式集合（原地写入、天然去重）
+ * @param source - 一份 `.vue` / `.md` 源码
+ * @param inline - 行内公式集合（原地写入、天然去重）
+ * @param display - 独立公式集合（原地写入、天然去重）
  */
 const collectFormulas = (source: string, inline: Set<string>, display: Set<string>): void => {
   for (const match of source.matchAll(TAG_RE)) {

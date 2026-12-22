@@ -71,7 +71,7 @@ const POSITION_AXIS_RANGE = { min: -1.4, max: 3.5 };
 /**
  * 数值保留一位小数，避免 SVG 路径里出现一长串浮点数
  *
- * @param value 原始数值
+ * @param value - 原始数值
  * @returns 四舍五入到 0.1 的数值
  */
 const round1 = (value: number): number => Math.round(value * 10) / 10;
@@ -79,9 +79,9 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
 /**
  * 数据值 → 画布横坐标（绘图区内）
  *
- * @param value 数据值
- * @param xMin 横轴下限（固定值）
- * @param xMax 横轴上限（固定值）
+ * @param value - 数据值
+ * @param xMin - 横轴下限（固定值）
+ * @param xMax - 横轴上限（固定值）
  * @returns 画布横坐标
  */
 const mapX = (value: number, xMin: number, xMax: number): number =>
@@ -90,9 +90,9 @@ const mapX = (value: number, xMin: number, xMax: number): number =>
 /**
  * 数据值 → 画布纵坐标（**数值越大画得越高**，a-t / v-t / v-x 的纵轴都用它）
  *
- * @param value 数据值
- * @param yMin 纵轴下限（固定值）
- * @param yMax 纵轴上限（固定值）
+ * @param value - 数据值
+ * @param yMin - 纵轴下限（固定值）
+ * @param yMax - 纵轴上限（固定值）
  * @returns 画布纵坐标
  */
 const mapY = (value: number, yMin: number, yMax: number): number =>
@@ -101,9 +101,9 @@ const mapY = (value: number, yMin: number, yMax: number): number =>
 /**
  * 数据值 → 画布纵坐标（**数值越大画得越低**）：给 x-t 的 x 轴用——x 向下为正，图线才是小球的真实轨迹形状
  *
- * @param value 数据值
- * @param min 纵轴下限（固定值，画在最上面）
- * @param max 纵轴上限（固定值，画在最下面）
+ * @param value - 数据值
+ * @param min - 纵轴下限（固定值，画在最上面）
+ * @param max - 纵轴上限（固定值，画在最下面）
  * @returns 画布纵坐标
  */
 const mapDown = (value: number, min: number, max: number): number =>
@@ -112,10 +112,10 @@ const mapDown = (value: number, min: number, max: number): number =>
 /**
  * 把线段终点沿反方向回退半个箭头长，让箭头尖端正好落在轴端（marker 的 refX 在三角形中心）
  *
- * @param x1 线段起点横坐标
- * @param y1 线段起点纵坐标
- * @param x2 线段终点横坐标
- * @param y2 线段终点纵坐标
+ * @param x1 - 线段起点横坐标
+ * @param y1 - 线段起点纵坐标
+ * @param x2 - 线段终点横坐标
+ * @param y2 - 线段终点纵坐标
  * @returns 回退后的线段终点坐标
  */
 const shaftEnd = (x1: number, y1: number, x2: number, y2: number): { x: number; y: number } => {
@@ -221,8 +221,8 @@ interface ChartSpec {
 /**
  * 量：KaTeX_Math 斜体
  *
- * @param text 文字
- * @param dx 段前额外间距
+ * @param text - 文字
+ * @param dx - 段前额外间距
  * @returns 文字段
  */
 const math = (text: string, dx = 0): Seg => ({ text, font: MATH, dx });
@@ -230,8 +230,8 @@ const math = (text: string, dx = 0): Seg => ({ text, font: MATH, dx });
 /**
  * 数字、运算符、单位：KaTeX_Main 正体
  *
- * @param text 文字
- * @param dx 段前额外间距
+ * @param text - 文字
+ * @param dx - 段前额外间距
  * @returns 文字段
  */
 const main = (text: string, dx = 0): Seg => ({ text, font: MAIN, dx });
@@ -239,8 +239,8 @@ const main = (text: string, dx = 0): Seg => ({ text, font: MAIN, dx });
 /**
  * 中文等继承页面字体的文字
  *
- * @param text 文字
- * @param dx 段前额外间距
+ * @param text - 文字
+ * @param dx - 段前额外间距
  * @returns 文字段
  */
 const plain = (text: string, dx = 0): Seg => ({ text, dx });
@@ -248,7 +248,7 @@ const plain = (text: string, dx = 0): Seg => ({ text, dx });
 /**
  * 上标（如 m/s 的平方、v₀ 的平方）
  *
- * @param text 上标文字
+ * @param text - 上标文字
  * @returns 文字段
  */
 const sup = (text: string): Seg => ({ text, sup: true });
@@ -256,7 +256,7 @@ const sup = (text: string): Seg => ({ text, sup: true });
 /**
  * 下标（如 v₀ 里的 0）
  *
- * @param text 下标文字
+ * @param text - 下标文字
  * @returns 文字段
  */
 const sub = (text: string): Seg => ({ text, sub: true });
@@ -264,7 +264,7 @@ const sub = (text: string): Seg => ({ text, sub: true });
 /**
  * 轴上的单位段：正体、比轴字母小一档
  *
- * @param text 文字（前面带斜杠，如 " /s"）
+ * @param text - 文字（前面带斜杠，如 " /s"）
  * @returns 文字段
  */
 const axisUnit = (text: string): Seg => ({ text, font: MAIN, size: AXIS_UNIT });
@@ -272,8 +272,8 @@ const axisUnit = (text: string): Seg => ({ text, font: MAIN, size: AXIS_UNIT });
 /**
  * 把上标/下标 抬高（压低）、缩小，并给紧随其后的段落补一个反向 dy 复位（dy 在 SVG 里是累加的）
  *
- * @param segs 文字段数组
- * @param base 基线字号（上标的大小与抬升量都按它算）
+ * @param segs - 文字段数组
+ * @param base - 基线字号（上标的大小与抬升量都按它算）
  * @returns 补好 dy / size 的文字段数组
  */
 const scripts = (segs: Seg[], base: number): Seg[] => {
@@ -308,7 +308,7 @@ const scripts = (segs: Seg[], base: number): Seg[] => {
 /**
  * 速度符号：v₀、−v₀、2v₀（系数含符号，1 就传空串）
  *
- * @param coeff 系数（如 "2"、"−"）
+ * @param coeff - 系数（如 "2"、"−"）
  * @returns 文字段数组
  */
 const speedSegs = (coeff = ""): Seg[] => [...(coeff ? [main(coeff)] : []), math("v"), sub("0")];
@@ -331,7 +331,7 @@ const heightSegs = (): Seg[] => [
 /**
  * 时间符号：v₀/g、2v₀/g、3v₀/g（系数 1 就传空串）
  *
- * @param coeff 系数（如 "2"、"3"）
+ * @param coeff - 系数（如 "2"、"3"）
  * @returns 文字段数组
  */
 const timeSegs = (coeff = ""): Seg[] => [
@@ -345,8 +345,8 @@ const timeSegs = (coeff = ""): Seg[] => [
 /**
  * 时间轴刻度：0 不画（原点另有 O），只标三个关键/参照时刻
  *
- * @param xMin 时间轴下限
- * @param xMax 时间轴上限
+ * @param xMin - 时间轴下限
+ * @param xMax - 时间轴上限
  * @returns 刻度数组
  */
 const timeTicks = (xMin: number, xMax: number): Tick[] =>
@@ -363,8 +363,8 @@ const timeTicks = (xMin: number, xMax: number): Tick[] =>
 /**
  * 速度轴刻度：−v₀、v₀、2v₀（0 不画，原点另有 O）
  *
- * @param yMin 速度轴下限
- * @param yMax 速度轴上限
+ * @param yMin - 速度轴下限
+ * @param yMax - 速度轴上限
  * @returns 刻度数组
  */
 const speedTicks = (yMin: number, yMax: number): Tick[] =>
@@ -381,10 +381,10 @@ const speedTicks = (yMin: number, yMax: number): Tick[] =>
 /**
  * 两点之间的线段路径
  *
- * @param x1 起点横坐标
- * @param y1 起点纵坐标
- * @param x2 终点横坐标
- * @param y2 终点纵坐标
+ * @param x1 - 起点横坐标
+ * @param y1 - 起点纵坐标
+ * @param x2 - 终点横坐标
+ * @param y2 - 终点纵坐标
  * @returns SVG 路径字符串
  */
 const segment = (x1: number, y1: number, x2: number, y2: number): string =>
@@ -393,10 +393,10 @@ const segment = (x1: number, y1: number, x2: number, y2: number): string =>
 /**
  * 按参数采样一条曲线
  *
- * @param from 参数起点
- * @param to 参数终点
- * @param steps 采样段数
- * @param pointOf 参数 → 画布坐标
+ * @param from - 参数起点
+ * @param to - 参数终点
+ * @param steps - 采样段数
+ * @param pointOf - 参数 → 画布坐标
  * @returns SVG 折线路径字符串
  */
 const sampleCurve = (
@@ -583,7 +583,7 @@ const buildPositionChart = (): ChartSpec => {
   /**
    * τ = t/(v₀/g) 时的画布坐标：x = (τ² − 2τ)·(v₀²/(2g))
    *
-   * @param tau 以 v₀/g 为单位的时间
+   * @param tau - 以 v₀/g 为单位的时间
    * @returns 画布坐标
    */
   const pointOf = (tau: number): { x: number; y: number } => ({
@@ -672,7 +672,7 @@ const buildVelocityPositionChart = (): ChartSpec => {
   /**
    * 速度 v（以 v₀ 为单位）对应的画布坐标：x = (v² − v₀²)/(2g)（以 v₀²/(2g) 为单位）
    *
-   * @param velocity 以 v₀ 为单位的速度
+   * @param velocity - 以 v₀ 为单位的速度
    * @returns 画布坐标
    */
   const pointOf = (velocity: number): { x: number; y: number } => ({

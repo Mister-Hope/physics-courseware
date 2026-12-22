@@ -48,7 +48,7 @@ const TEX_FIXES: [RegExp, string][] = [
  *
  * 注：轴单位的斜杠由 `normalizeUnit` 统一补，所以轴标签走完归一化后这里通常返回 `false`； 这个函数现在主要留给"自己带分隔符的旧写法"兜底。
  *
- * @param unit 单位字符串
+ * @param unit - 单位字符串
  * @returns 是否需要额外间隙
  */
 export const needsUnitGap = (unit: string): boolean => !/^[\s/(·]/u.test(unit);
@@ -61,7 +61,7 @@ export const needsUnitGap = (unit: string): boolean => !/^[\s/(·]/u.test(unit);
  *
  * 复合单位请自带括号（写 `"(m/s)"` → 渲染 `/ (m/s)` 的紧凑形式），避免出现 `v/m/s` 这种歧义。
  *
- * @param unit 单位字符串（带不带前导斜杠都行）
+ * @param unit - 单位字符串（带不带前导斜杠都行）
  * @returns 带前导斜杠的单位字符串
  */
 export const normalizeUnit = (unit: string): string => `/${unit.trim().replace(/^\/+\s*/u, "")}`;
@@ -79,7 +79,7 @@ export interface AxisMathPart {
  * `quantity: "1/M"` 这种带数字的轴量，整串交给 `KaTeX_Math` 时数字会因为没有字形而退化成系统字体 （`1/M` 里的 1 明显偏小）。把数字单独切出来用
  * `KaTeX_Main` 画，与 LaTeX 数学模式一致。
  *
- * @param quantity 轴量文本，如 `"t"`、`"1/M"`
+ * @param quantity - 轴量文本，如 `"t"`、`"1/M"`
  * @returns 片段数组，可直接铺成 `<tspan>`
  */
 export const axisMathParts = (quantity: string): AxisMathPart[] =>
@@ -91,7 +91,7 @@ export const axisMathParts = (quantity: string): AxisMathPart[] =>
 /**
  * 把标注里手写的 Unicode 数学符号换成 KaTeX 源码（`½` → `\frac{1}{2}`、`−` → `-`…）
  *
- * @param tex KaTeX 源码（可能夹着 Unicode 符号）
+ * @param tex - KaTeX 源码（可能夹着 Unicode 符号）
  * @returns 规整后的 KaTeX 源码
  */
 export const normalizeTex = (tex: string): string =>
@@ -118,7 +118,7 @@ export interface LabelTextSource {
 /**
  * 标注 → 片段数组：新写法（`tex` / `parts`）直接用，老写法（`math` / `sub` / `unit` / `sup`）就地翻译成 KaTeX
  *
- * @param label 含文字的标注配置
+ * @param label - 含文字的标注配置
  * @returns 交给 `ChartLabel` 的片段数组
  */
 export const labelParts = (label: LabelTextSource): ChartLabelPart[] => {

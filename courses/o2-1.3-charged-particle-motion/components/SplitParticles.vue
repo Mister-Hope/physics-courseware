@@ -31,8 +31,8 @@ const rad = (deg: number): number => (deg * Math.PI) / 180;
 /**
  * 圆上一点：θ 用数学角（0° 在右、逆时针为正），屏幕 y 向下故取负
  *
- * @param c 圆心与半径
- * @param theta 角度（度）
+ * @param c - 圆心与半径
+ * @param theta - 角度（度）
  * @returns 圆上该角度的点
  */
 const onCircle = (c: { x: number; y: number; r: number }, theta: number): Point => ({
@@ -43,9 +43,9 @@ const onCircle = (c: { x: number; y: number; r: number }, theta: number): Point 
 /**
  * 洛伦兹力：从圆上一点沿半径指向圆心，长度取 122（穿过圆心强化向心指向）
  *
- * @param from 起笔点（圆上一点）
- * @param center 圆心
- * @param len 箭头长度
+ * @param from - 起笔点（圆上一点）
+ * @param center - 圆心
+ * @param len - 箭头长度
  * @returns 箭头终点
  */
 const inward = (from: Point, center: Point, len: number): Point => {

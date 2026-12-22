@@ -13,7 +13,7 @@ const F2 = { x: C.x + FC, y: C.y };
 /**
  * 椭圆上参数角 θ 处的点
  *
- * @param deg 参数角（度）
+ * @param deg - 参数角（度）
  * @returns 画布坐标
  */
 const pointAt = (deg: number): { x: number; y: number } => {
@@ -37,7 +37,7 @@ const totalArc = arcLengths[arcLengths.length - 1];
 /**
  * 弧上按累计弧长比例 f 取点
  *
- * @param f 0–1 的比例
+ * @param f - 0–1 的比例
  * @returns 画布坐标
  */
 const pointAtFraction = (f: number): { x: number; y: number } => {
@@ -58,9 +58,9 @@ const P = pointAtFraction(2 / 3);
 /**
  * 弧上从 f1 到 f2 的采样点串（画扫过的面积用）
  *
- * @param f1 起点（累计弧长比例 0–1）
- * @param f2 终点（累计弧长比例 0–1）
- * @param steps 采样段数
+ * @param f1 - 起点（累计弧长比例 0–1）
+ * @param f2 - 终点（累计弧长比例 0–1）
+ * @param steps - 采样段数
  * @returns 可直接喂给 polygon 的坐标串
  */
 const arcBetween = (f1: number, f2: number, steps = 24): string =>
@@ -74,8 +74,8 @@ const areaS2 = `${F1.x},${F1.y} ${arcBetween(1 / 3, 2 / 3)}`;
 /**
  * 扇形质心附近的标注位置（太阳到这段弧上的点再往外挪一点）
  *
- * @param f1 起点（累计弧长比例）
- * @param f2 终点（累计弧长比例）
+ * @param f1 - 起点（累计弧长比例）
+ * @param f2 - 终点（累计弧长比例）
  * @returns 标注位置
  */
 const sectorLabel = (f1: number, f2: number): { x: number; y: number } => {
@@ -98,8 +98,8 @@ const LABEL_S2 = sectorLabel(1 / 3, 2 / 3);
 /**
  * 点标签沿半径方向往外挪，避免压住轨道
  *
- * @param point 轨道上的点
- * @param distance 沿半径向外挪的距离
+ * @param point - 轨道上的点
+ * @param distance - 沿半径向外挪的距离
  * @returns 标签位置
  */
 const labelOf = (point: { x: number; y: number }, distance = 30): { x: number; y: number } => {

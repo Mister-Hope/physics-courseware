@@ -68,7 +68,7 @@ const rad = (d: number): number => (d * Math.PI) / 180;
 /**
  * 圆周上角度 deg 处的点（屏幕坐标，y 轴向下）
  *
- * @param deg 角度（度）
+ * @param deg - 角度（度）
  * @returns 圆周上该角度处的点
  */
 const onCircle = (deg: number): Vec => ({ x: CX + R * Math.cos(rad(deg)), y: CY + R * Math.sin(rad(deg)) });
@@ -76,7 +76,7 @@ const onCircle = (deg: number): Vec => ({ x: CX + R * Math.cos(rad(deg)), y: CY 
 /**
  * 顺时针经过该处时的速度方向（切线）
  *
- * @param deg 角度（度）
+ * @param deg - 角度（度）
  * @returns 该处切线的单位方向矢量
  */
 const tangent = (deg: number): Vec => ({ x: -Math.sin(rad(deg)), y: Math.cos(rad(deg)) });
@@ -86,7 +86,7 @@ const along = (p: Vec, d: Vec, k: number): Vec => ({ x: p.x + d.x * k, y: p.y + 
 /**
  * 由圆心指向 deg 方向的单位矢量：把点的标注甩到圆外
  *
- * @param deg 角度（度）
+ * @param deg - 角度（度）
  * @returns 由圆心指向该方向的单位矢量
  */
 const outward = (deg: number): Vec => ({ x: Math.cos(rad(deg)), y: Math.sin(rad(deg)) });

@@ -50,9 +50,9 @@ export const fieldAt = (
 /**
  * 该点磁场方向角（屏幕坐标，弧度）
  *
- * @param x 屏幕坐标 x
- * @param y 屏幕坐标 y
- * @param poles 磁极列表
+ * @param x - 屏幕坐标 x
+ * @param y - 屏幕坐标 y
+ * @param poles - 磁极列表
  * @returns 方向角（弧度）
  */
 export const fieldAngle = (x: number, y: number, poles: readonly Pole[]): number => {
@@ -63,9 +63,9 @@ export const fieldAngle = (x: number, y: number, poles: readonly Pole[]): number
 /**
  * 条形磁体（N 在 +x 端）：返回两个磁极
  *
- * @param cx 磁体中心 x
- * @param cy 磁体中心 y
- * @param halfLength 磁体半长
+ * @param cx - 磁体中心 x
+ * @param cy - 磁体中心 y
+ * @param halfLength - 磁体半长
  * @returns N、S 两个磁极
  */
 export const barPoles = (cx: number, cy: number, halfLength: number): Pole[] => [
@@ -79,10 +79,10 @@ const toPath = (points: readonly [number, number][]): string =>
 /**
  * 从 N 极附近的起点沿磁场方向积分一条磁感线（RK4，步长 h）。 进入任一 S 极附近或走出 bounds 即停；太短的线丢掉。
  *
- * @param start 起点坐标
- * @param poles 磁极列表
- * @param bounds 画布边界，走出即停
- * @param opts 步长、最大步数与收尾半径
+ * @param start - 起点坐标
+ * @param poles - 磁极列表
+ * @param bounds - 画布边界，走出即停
+ * @param opts - 步长、最大步数与收尾半径
  * @returns 折线；步数不足 8 时返回 null
  */
 export const traceLine = (
@@ -130,9 +130,9 @@ export const traceLine = (
 /**
  * 在一条线的若干比例处取箭头（返回位置、方向角、三角形 path）
  *
- * @param line 磁感线
- * @param fractions 取箭头的比例位置（0–1）
- * @param size 箭头大小
+ * @param line - 磁感线
+ * @param fractions - 取箭头的比例位置（0–1）
+ * @param size - 箭头大小
  * @returns 每个箭头的位置与三角形 path
  */
 export const arrowsAlong = (
@@ -165,9 +165,9 @@ export const arrowsAlong = (
 /**
  * 沿 N 极周围取一圈起点（角度单位：度，0° 指向屏幕右侧，顺时针为正）
  *
- * @param pole 目标磁极
- * @param radius 起点圈的半径
- * @param anglesDeg 角度列表（度）
+ * @param pole - 目标磁极
+ * @param radius - 起点圈的半径
+ * @param anglesDeg - 角度列表（度）
  * @returns 起点坐标列表
  */
 export const seedsAround = (
@@ -183,9 +183,9 @@ export const seedsAround = (
 /**
  * 点在某个磁体矩形内（用于避开磁体、跳过内部起点）
  *
- * @param x 点 x
- * @param y 点 y
- * @param box 矩形
+ * @param x - 点 x
+ * @param y - 点 y
+ * @param box - 矩形
  * @returns 是否落在矩形内（边界算外）
  */
 export const inBox = (
@@ -198,9 +198,9 @@ export const inBox = (
  * 纵向压缩：点磁极模型算出的磁感线回路在竖向上张得很开（±240 用户单位）， 而一页里给图的高度只有 300 左右。这里把整幅图沿竖直方向按 k 压扁（以 cy 为中心），
  * 磁感线、箭头、小磁针转角都用同一个 k，画出来的切向与曲线仍然自洽。
  *
- * @param y 原始 y
- * @param cy 压缩中心
- * @param k 压缩比
+ * @param y - 原始 y
+ * @param cy - 压缩中心
+ * @param k - 压缩比
  * @returns 压缩后的 y
  */
 export const squashY = (y: number, cy: number, k: number): number => cy + (y - cy) * k;
@@ -208,10 +208,10 @@ export const squashY = (y: number, cy: number, k: number): number => cy + (y - c
 /**
  * 压缩后的磁场方向角（先压 y 分量再取角）
  *
- * @param x 屏幕 x
- * @param y 屏幕 y
- * @param poles 磁极列表
- * @param opts 压缩中心 cy 与压缩比 k
+ * @param x - 屏幕 x
+ * @param y - 屏幕 y
+ * @param poles - 磁极列表
+ * @param opts - 压缩中心 cy 与压缩比 k
  * @returns 方向角（弧度）
  */
 export const squashedAngle = (
@@ -227,9 +227,9 @@ export const squashedAngle = (
 /**
  * 把一条线沿竖直方向压扁（cy 为中心、k 为压缩比）
  *
- * @param line 原始折线
- * @param cy 压缩中心
- * @param k 压缩比
+ * @param line - 原始折线
+ * @param cy - 压缩中心
+ * @param k - 压缩比
  * @returns 压缩后的折线
  */
 export const squashLine = (line: Line, cy: number, k: number): Line => {

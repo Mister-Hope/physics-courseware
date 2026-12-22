@@ -26,8 +26,8 @@ const toXY = (g: { x: number; y: number }, deg: number, r: number): Pt => {
 /**
  * 轮齿：均匀分布一圈朝外的小短线
  *
- * @param g 齿轮（圆心与半径）
- * @param n 齿数
+ * @param g - 齿轮（圆心与半径）
+ * @param n - 齿数
  * @returns 每根齿的线段坐标
  */
 const teeth = (g: Gear, n: number): Tick[] =>

@@ -20,7 +20,7 @@ const COURSES_DIR = path.join(ROOT, "courses");
 /**
  * 由 slides.md 推断页数（保留旧导出名，外部调用方无需改动）。
  *
- * @param markdown 课件 slides.md 全文
+ * @param markdown - 课件 slides.md 全文
  * @returns 页数（最少 1）
  */
 export const countPages = countSlidePages;

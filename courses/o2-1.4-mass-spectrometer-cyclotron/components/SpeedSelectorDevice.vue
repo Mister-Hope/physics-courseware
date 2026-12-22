@@ -106,7 +106,7 @@ const bForce = computed(() => CHARGE * speed.value * B_FIELD);
 /**
  * 力的箭头长度：正比于力的大小（以 v = 2000 m/s 时的洛伦兹力为满量程）
  *
- * @param force 力的大小（N）
+ * @param force - 力的大小（N）
  * @returns 箭头长度（viewBox 用户单位）
  */
 const forceLength = (force: number): number => (force / F_REF) * F_ARROW_MAX;
@@ -125,7 +125,7 @@ const bTip = computed(() => ({ x: PX, y: AXIS_Y + bDir.value * bForceLen.value }
 /**
  * 受力标注位置：一律画在箭头尖端左侧（板外空白处），锚点右对齐
  *
- * @param tipY 箭头终点的纵坐标
+ * @param tipY - 箭头终点的纵坐标
  * @returns 文字基线锚点
  */
 const forceLabelAt = (tipY: number): { x: number; y: number } => ({ x: PX - 12, y: tipY + 9 });
@@ -172,7 +172,7 @@ const bBarWidth = computed(() => `${((bForce.value / F_REF) * 100).toFixed(1)}%`
 /**
  * 滑块输入：把速率写回响应式状态（受力箭头、对比条、轨迹随之真变）
  *
- * @param event 滑块输入事件
+ * @param event - 滑块输入事件
  */
 const onSpeedInput = (event: Event): void => {
   speed.value = Number((event.target as HTMLInputElement).value);

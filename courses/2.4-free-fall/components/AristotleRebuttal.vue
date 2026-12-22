@@ -16,7 +16,7 @@ const step = computed<number>(() => Math.max(0, Math.min($clicks.value, 4)));
 /**
  * 第 from 步起可见；不到就占着位置但不可见
  *
- * @param from 起始步号，$clicks 达到该值时这一块才显示
+ * @param from - 起始步号，$clicks 达到该值时这一块才显示
  * @returns 可见时返回空对象；未到该步时返回带 ar-hidden 的对象，占位但不可见
  */
 const show = (from: number): Record<string, boolean> =>

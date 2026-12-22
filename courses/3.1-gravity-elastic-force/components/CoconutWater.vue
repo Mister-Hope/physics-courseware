@@ -17,7 +17,7 @@ const fill = ref(0);
 /**
  * 给定水位（从球底算起、以球半径为 1）时水的质心与组合体质心
  *
- * @param height 水位
+ * @param height - 水位
  * @returns 水质心（距球底）与组合体质心（距球底），都以球半径为 1
  */
 const cocoAt = (height: number): { water: number; whole: number } => {

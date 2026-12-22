@@ -52,9 +52,9 @@ const C = { x: A.x + r, y: A.y };
 /**
  * 点 P 关于直线 Q1Q2 的镜像
  *
- * @param P 被镜像的点
- * @param Q1 直线上一点
- * @param Q2 直线上另一点
+ * @param P - 被镜像的点
+ * @param Q1 - 直线上一点
+ * @param Q2 - 直线上另一点
  * @returns 镜像点
  */
 const reflect = (P, Q1, Q2) => {
@@ -74,8 +74,8 @@ const M = reflect(A, O, C);
 /**
  * 单位向量（from → to）
  *
- * @param from 起点
- * @param to 终点
+ * @param from - 起点
+ * @param to - 终点
  * @returns 由 from 指向 to 的单位向量
  */
 const unit = (from, to) => {
@@ -90,9 +90,9 @@ const num = (v) => v.toFixed(2);
 /**
  * 从 p 沿 dir 走 len
  *
- * @param p 起点
- * @param dir 单位方向
- * @param len 走的距离
+ * @param p - 起点
+ * @param dir - 单位方向
+ * @param len - 走的距离
  * @returns 终点坐标
  */
 const go = (p, dir, len) => ({ x: p.x + dir.x * len, y: p.y + dir.y * len });
@@ -107,10 +107,10 @@ const aoPath = `M ${num(A.x)} ${num(A.y)} L ${num(O.x)} ${num(O.y)}`;
 /**
  * 直角标记（∠P = dir1 与 dir2 之间的角）
  *
- * @param P 角的顶点
- * @param dir1 一条边的单位方向
- * @param dir2 另一条边的单位方向
- * @param size 方角边长
+ * @param P - 角的顶点
+ * @param dir1 - 一条边的单位方向
+ * @param dir2 - 另一条边的单位方向
+ * @param size - 方角边长
  * @returns 折线路径
  */
 const rightAngle = (P, dir1, dir2, size) => {

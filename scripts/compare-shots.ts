@@ -86,7 +86,7 @@ const parseClicks = (file: string): number =>
 /**
  * 每页取**点击数最大**的那张（= 全部展开）；同一页拍了多步时不会被 c0 覆盖
  *
- * @param directory 一页一个 PNG 的目录
+ * @param directory - 一页一个 PNG 的目录
  * @returns 页码 → 该页"点击数最大"的那张图的路径
  */
 const readPages = (directory: string): Map<number, string> => {
@@ -124,8 +124,8 @@ const pairPages = (oldPages: Map<number, string>, newPages: Map<number, string>)
  * 官方导出的默认行为正是我们要的：**每页导出"点击到最后一步"的最终状态**（只有加 `--with-clicks` 才是每步一页）， 落地文件名为 `1.png` / `2.png`…，分辨率
  * 1960×1104（2 倍）。不再自己驱动浏览器截图。
  *
- * @param slug 课件目录名
- * @param artifactDir 导出落地的目录（会被清空重建）
+ * @param slug - 课件目录名
+ * @param artifactDir - 导出落地的目录（会被清空重建）
  */
 const shoot = (slug: string, artifactDir: string): void => {
   rmSync(artifactDir, { recursive: true, force: true });
@@ -262,8 +262,8 @@ const writeComparison = async (
 /**
  * 逐页算"旧/新差异比例"（缩到 320×180 用 canvas 比，避免整页逐像素太重）
  *
- * @param browser 已启动的 Chromium 实例（全页复用，不逐页开进程）
- * @param pairs 同一页的旧 / 新截图
+ * @param browser - 已启动的 Chromium 实例（全页复用，不逐页开进程）
+ * @param pairs - 同一页的旧 / 新截图
  * @returns 页码 → 变化像素占比
  */
 const diffRatios = async (
@@ -340,7 +340,7 @@ const diffRatios = async (
 /**
  * 总览图：每门课取"变化最大"的几页，全部课程合成一张大图
  *
- * @param slugs 要汇总的课件目录名
+ * @param slugs - 要汇总的课件目录名
  */
 const buildOverview = async (slugs: string[]): Promise<void> => {
   const perCourse = Number(flag("pages") ?? 3);

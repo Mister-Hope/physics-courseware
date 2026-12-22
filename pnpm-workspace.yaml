@@ -5,13 +5,13 @@ packages:
 catalog:
   "@iconify-json/mdi": "1.2.3"
   "@iconify/vue": "5.0.6"
-  "@slidev/cli": "53.2.1"
-  "@slidev/client": "53.2.1"
+  "@slidev/cli": "53.5.2"
+  "@slidev/client": "53.5.2"
   "@slidev/theme-default": "0.25.0"
   "@types/three": "0.187.0"
-  three: "0.187.0"
-  vite: "8.4.2"
-  vue: "3.5.47"
+  three: "0.188.0"
+  vite: "8.4.5"
+  vue: "3.5.48"
 catalogMode: prefer
 catalogPrune: true
 
@@ -21,6 +21,9 @@ packageExtensions:
   "@slidev/client":
     dependencies:
       "@vue/reactivity": "^3.5.45"
+  "@slidev/cli":
+    dependencies:
+      "@slidev/addon-comark": "^53.5.2"
 
 permissions:
   "@slidev/cli":

@@ -310,8 +310,8 @@ const geo = computed(() => {
 /**
  * 局部坐标 `(along, across)` → 组件内部绘图坐标（已处理 `orientation` 与 `mirror`）
  *
- * @param along 沿外壳长度的坐标（吊环端 0 → 挂钩端）
- * @param across 横跨外壳宽度的坐标（0 → S）
+ * @param along - 沿外壳长度的坐标（吊环端 0 → 挂钩端）
+ * @param across - 横跨外壳宽度的坐标（0 → S）
  * @returns 组件内部绘图坐标
  */
 const mapPoint = (along: number, across: number): Point => {
@@ -323,8 +323,8 @@ const mapPoint = (along: number, across: number): Point => {
 /**
  * 局部坐标 `(along, across)` → 父级 `<svg>` 全局坐标（加上 `x, y` 偏移，供 `defineExpose` 暴露给外部连线或对齐）
  *
- * @param along 沿外壳长度的坐标（吊环端 0 → 挂钩端）
- * @param across 横跨外壳宽度的坐标（0 → S）
+ * @param along - 沿外壳长度的坐标（吊环端 0 → 挂钩端）
+ * @param across - 横跨外壳宽度的坐标（0 → S）
  * @returns 父级 `<svg>` 坐标系下的点
  */
 const toWorldPoint = (along: number, across: number): Point => {

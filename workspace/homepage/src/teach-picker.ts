@@ -41,7 +41,7 @@ const pickableGroups = (): TextbookGroup[] => textbooks.filter((group) => group.
 /**
  * 当前筛选下的课件（保持教材顺序）。
  *
- * @param state 筛选状态
+ * @param state - 筛选状态
  * @returns 命中的课件及其分册
  */
 const filterCourses = (state: PickerState): { group: TextbookGroup; course: CourseMeta }[] =>
@@ -67,8 +67,8 @@ const filterCourses = (state: PickerState): { group: TextbookGroup; course: Cour
 /**
  * 渲染分册 chips。
  *
- * @param ui 选择器 DOM
- * @param state 筛选状态
+ * @param ui - 选择器 DOM
+ * @param state - 筛选状态
  */
 const renderBooks = (ui: PickerElements, state: PickerState): void => {
   ui.books.innerHTML = [
@@ -83,8 +83,8 @@ const renderBooks = (ui: PickerElements, state: PickerState): void => {
 /**
  * 渲染章节下拉：只有选定分册时可用（全部分册时章号会重）。
  *
- * @param ui 选择器 DOM
- * @param state 筛选状态（全部章节时会被拉回 `all`）
+ * @param ui - 选择器 DOM
+ * @param state - 筛选状态（全部章节时会被拉回 `all`）
  */
 const renderChapters = (ui: PickerElements, state: PickerState): void => {
   const group = pickableGroups().find((item) => item.slug === state.book);
@@ -129,8 +129,8 @@ const renderChapters = (ui: PickerElements, state: PickerState): void => {
 /**
  * 渲染课件列表（带当前选中态）。
  *
- * @param ui 选择器 DOM
- * @param state 筛选状态
+ * @param ui - 选择器 DOM
+ * @param state - 筛选状态
  */
 const renderList = (ui: PickerElements, state: PickerState): void => {
   const items = filterCourses(state);
@@ -153,8 +153,8 @@ const renderList = (ui: PickerElements, state: PickerState): void => {
 /**
  * 初始化选择器并绑定交互。
  *
- * @param ui 选择器涉及的 DOM
- * @param onChange 选中项变化后的回调（同步页数提示与授课链接）
+ * @param ui - 选择器涉及的 DOM
+ * @param onChange - 选中项变化后的回调（同步页数提示与授课链接）
  * @returns `render()`：外部在弹窗打开时重排一次
  */
 export const createCoursePicker = (

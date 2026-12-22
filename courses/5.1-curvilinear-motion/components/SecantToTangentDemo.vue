@@ -115,7 +115,7 @@ const toLocal = (event: PointerEvent): Point => {
 /**
  * 取曲线上离鼠标最近的位置作为 B（限制在 A 右侧，所以往左拖到底就与 A 重合）
  *
- * @param point 鼠标位置（已换算到 SVG 用户坐标）
+ * @param point - 鼠标位置（已换算到 SVG 用户坐标）
  */
 const moveBTo = (point: Point): void => {
   let bestT = T_MIN;

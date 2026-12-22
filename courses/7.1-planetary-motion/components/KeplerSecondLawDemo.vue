@@ -27,7 +27,7 @@ const SPEED_SCALE = 260;
 /**
  * 解开普勒方程 M = E − e·sinE（牛顿迭代）
  *
- * @param M 平近点角（弧度）
+ * @param M - 平近点角（弧度）
  * @returns 偏近点角 E（弧度）
  */
 const solveE = (M: number): number => {
@@ -40,7 +40,7 @@ const solveE = (M: number): number => {
 /**
  * 太阳为原点的轨道点
  *
- * @param M 平近点角（弧度）
+ * @param M - 平近点角（弧度）
  * @returns 该时刻行星的画布坐标
  */
 const pointAtM = (M: number): { x: number; y: number } => {
@@ -50,7 +50,7 @@ const pointAtM = (M: number): { x: number; y: number } => {
 /**
  * 归一化后的切向（速度）方向
  *
- * @param M 平近点角（弧度）
+ * @param M - 平近点角（弧度）
  * @returns 该时刻速度方向的单位向量
  */
 const tangentAtM = (M: number): { x: number; y: number } => {
@@ -63,7 +63,7 @@ const tangentAtM = (M: number): { x: number; y: number } => {
 /**
  * 到太阳的距离 r = a(1 − e·cosE)
  *
- * @param M 平近点角（弧度）
+ * @param M - 平近点角（弧度）
  * @returns 行星到太阳的距离
  */
 const distanceAtM = (M: number): number => A * (1 - ECC * Math.cos(solveE(M)));
@@ -78,7 +78,7 @@ let holdUntil = 0;
 /**
  * 每帧推进动画进度（绕完一个周期后停住一会儿，再从头演示）
  *
- * @param now RequestAnimationFrame 给出的时间戳（毫秒）
+ * @param now - RequestAnimationFrame 给出的时间戳（毫秒）
  */
 const tick = (now: number): void => {
   const dt = previous === 0 ? 0 : (now - previous) / 1000;

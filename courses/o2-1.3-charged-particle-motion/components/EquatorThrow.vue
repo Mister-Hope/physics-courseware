@@ -86,8 +86,8 @@ const LAND_LABEL: Point = { x: REF_LAND.x + 14, y: REF_LAND.y + 32 };
 /**
  * 抛物线：水平匀速 + 竖直匀加速 ⟹ 用 p = t / 总时长 参数化时 x 线性、y 二次
  *
- * @param p 归一化时间 0…1
- * @param range 水平射程
+ * @param p - 归一化时间 0…1
+ * @param range - 水平射程
  * @returns 该时刻抛体所在位置
  */
 const archAt = (p: number, range: number): Point => ({
@@ -98,8 +98,8 @@ const archAt = (p: number, range: number): Point => ({
 /**
  * 把抛物线采样成折线路径：动画小球走的是同一条曲线，不会"跑偏"
  *
- * @param range 水平射程
- * @param samples 采样段数
+ * @param range - 水平射程
+ * @param samples - 采样段数
  * @returns SVG 折线的 `d`
  */
 const sampleArch = (range: number, samples = 48): string =>

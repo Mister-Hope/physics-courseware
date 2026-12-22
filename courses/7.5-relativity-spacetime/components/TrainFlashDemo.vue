@@ -34,7 +34,7 @@ const DURATION = 2600;
 /**
  * 推进动画：把真实经过的时间映射成 0→1 的播放进度
  *
- * @param now RequestAnimationFrame 给的时间戳（ms）
+ * @param now - RequestAnimationFrame 给的时间戳（ms）
  */
 const tick = (now: number): void => {
   if (!startedAt) startedAt = now;

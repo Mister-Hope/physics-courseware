@@ -85,7 +85,7 @@ const open = ref(false);
   display: grid;
   place-items: center;
 
-  padding: clamp(0.75rem, 2.2vh, 1.5rem);
+  padding: 24px;
 
   background: rgb(3 7 18 / 72%);
 
@@ -191,11 +191,6 @@ const open = ref(false);
 }
 </style>
 
-@media (prefers-reduced-motion: reduce) {
-  .phone-cam-enter-active,
-  .phone-cam-leave-active,
-  .phone-cam-enter-active .phone-cam-dialog,
-  .phone-cam-leave-active .phone-cam-dialog {
-    transition-duration: 0.01ms;
-  }
-}
+@media (prefers-reduced-motion: reduce) { .phone-cam-enter-active, .phone-cam-leave-active,
+.phone-cam-enter-active .phone-cam-dialog, .phone-cam-leave-active .phone-cam-dialog {
+transition-duration: 0.01ms; } }

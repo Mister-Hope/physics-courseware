@@ -49,8 +49,8 @@ const GROUND_TICKS: number[] = Array.from({ length: 24 }, (_, index) => -56 + in
 /**
  * 计算从 start 到 end（从左往右，即 end.x >= start.x）有向线段的朝上单位法向量
  *
- * @param start 线段起点
- * @param end 线段终点
+ * @param start - 线段起点
+ * @param end - 线段终点
  * @returns 朝上的单位法向量
  */
 const upwardNormal = (start: Point, end: Point): Point => {
@@ -64,10 +64,10 @@ const upwardNormal = (start: Point, end: Point): Point => {
 /**
  * 求球心在平行的法向偏移轨道（距轨道 OFFSET）上，纵坐标恰为 targetY 时的精确位置
  *
- * @param from 轨道线段的起点
- * @param to 轨道线段的终点
- * @param normal 轨道的法向方向
- * @param targetY 目标纵坐标
+ * @param from - 轨道线段的起点
+ * @param to - 轨道线段的终点
+ * @param normal - 轨道的法向方向
+ * @param targetY - 目标纵坐标
  * @returns 球心坐标
  */
 const ballCenterAtY = (from: Point, to: Point, normal: Point, targetY: number): Point => {
@@ -87,8 +87,8 @@ const ballCenterAtY = (from: Point, to: Point, normal: Point, targetY: number): 
 /**
  * 求球心在左斜面（法向 normalLeft）与右斜面/水平面（法向 normalRight）交汇谷底处的精确角平分线切点： 在该点处球心到左、右两轨道的垂直距离均严格等于 TRACK_OFFSET
  *
- * @param normalLeft 左斜面的单位法向量
- * @param normalRight 右斜面 / 水平面的单位法向量
+ * @param normalLeft - 左斜面的单位法向量
+ * @param normalRight - 右斜面 / 水平面的单位法向量
  * @returns 谷底处的球心坐标
  */
 const cornerBallCenter = (normalLeft: Point, normalRight: Point): Point => {
@@ -156,8 +156,8 @@ let startTime = 0;
 /**
  * 按物理加减速规律映射弧长比例（下坡匀加速、上坡匀减速至 0，最后一步下坡加速后无缝衔接水平匀速）
  *
- * @param linearRatio 线性弧长比例
- * @param isScrollStage 是否为滚动阶段
+ * @param linearRatio - 线性弧长比例
+ * @param isScrollStage - 是否为滚动阶段
  * @returns 映射后的弧长比例
  */
 const easedRatio = (linearRatio: number, isScrollStage: boolean): number => {
@@ -171,8 +171,8 @@ const easedRatio = (linearRatio: number, isScrollStage: boolean): number => {
 /**
  * 按弧长在折线上取点
  *
- * @param path 折线顶点（首尾相连）
- * @param ratio 目标点占折线总长的比例
+ * @param path - 折线顶点（首尾相连）
+ * @param ratio - 目标点占折线总长的比例
  * @returns 折线上的点坐标
  */
 const posAt = (path: Point[], ratio: number): Point => {

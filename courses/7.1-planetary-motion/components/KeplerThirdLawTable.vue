@@ -30,7 +30,7 @@ const current = computed(() => PLANETS.find((item) => item.name === selected.val
 /**
  * 开普勒第三定律：k = a³/T²
  *
- * @param planet 一行行星数据
+ * @param planet - 一行行星数据
  * @returns 该行星的 a³/T²
  */
 const ratioOf = (planet: Planet): number => planet.a ** 3 / planet.T ** 2;

@@ -27,7 +27,7 @@ export interface MicrometerReading {
 /**
  * 由被测长度反推刻度状态：整毫米 → 半毫米线是否露出 → 可动刻度格数。
  *
- * @param value 被测长度（mm，量程 0～25）
+ * @param value - 被测长度（mm，量程 0～25）
  * @returns 该长度对应的固定刻度读数、半毫米线状态与可动刻度格数
  */
 export const calculateMicrometerReading = (value: number): MicrometerReading => {

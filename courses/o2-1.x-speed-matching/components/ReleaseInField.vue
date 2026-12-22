@@ -30,7 +30,7 @@ const toY = (y: number): number => (Y0 - y) * K;
 /**
  * 摆线参数方程（R = 1）
  *
- * @param theta 摆线参数角（弧度）
+ * @param theta - 摆线参数角（弧度）
  * @returns 该角度对应的世界坐标（y 向下为负）
  */
 const pointAt = (theta: number): { x: number; y: number } => ({

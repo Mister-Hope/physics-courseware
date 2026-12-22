@@ -10,8 +10,8 @@ const LAND_FAST = { x: 408, y: GROUND_Y };
 /**
  * 抛体轨迹在抛出点切线水平：用二次贝塞尔时控制点取水平中点，即得抛物线
  *
- * @param from 抛出点坐标
- * @param to 落点坐标
+ * @param from - 抛出点坐标
+ * @param to - 落点坐标
  * @returns 这条轨迹的 path 数据
  */
 const parabola = (from: { x: number; y: number }, to: { x: number; y: number }): string =>

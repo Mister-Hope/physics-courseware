@@ -9,7 +9,7 @@ import { computed } from "vue";
 /**
  * 图线上的瞬时速度（真实函数采样，不是手摆折线）。
  *
- * @param t 时刻（秒）
+ * @param t - 时刻（秒）
  * @returns 该时刻的速度（m/s）
  */
 const vOf = (t: number): number => 0.4 + (t * t) / 8;

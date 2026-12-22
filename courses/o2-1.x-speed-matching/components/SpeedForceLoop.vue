@@ -51,8 +51,8 @@ const OF: Point = { x: 660, y: 244 };
 /**
  * 极坐标 → 屏幕矢量：数学角（逆时针为正）换到 SVG 坐标（y 向下）
  *
- * @param len 模长
- * @param rad 数学角（弧度，逆时针为正）
+ * @param len - 模长
+ * @param rad - 数学角（弧度，逆时针为正）
  * @returns 屏幕矢量
  */
 const polar = (len: number, rad: number): Point => ({
@@ -62,7 +62,7 @@ const polar = (len: number, rad: number): Point => ({
 /**
  * 屏幕矢量绕起点逆时针转 90°：F = qv×B（B 向里、正电荷）正好把 v 逆时针转 90°
  *
- * @param v 原矢量
+ * @param v - 原矢量
  * @returns 逆时针转 90° 后的矢量
  */
 const rot90 = (v: Point): Point => ({ x: v.y, y: -v.x });
@@ -120,9 +120,9 @@ const fRealTip = computed<Point>(() => tipOf(OF, fRealVec.value));
 /**
  * 标签贴在箭头中点的一侧：沿垂直方向偏 side（负值在箭头左侧）
  *
- * @param o 箭头起点
- * @param v 箭头矢量
- * @param side 侧移量（负值在箭头左侧）
+ * @param o - 箭头起点
+ * @param v - 箭头矢量
+ * @param side - 侧移量（负值在箭头左侧）
  * @returns 标签位置
  */
 const sideLabel = (o: Point, v: Point, side: number): Point => {
@@ -135,10 +135,10 @@ const sideLabel = (o: Point, v: Point, side: number): Point => {
 /**
  * 标签甩在尖端斜外侧：沿箭头方向外推 out，再沿垂直方向侧移 side
  *
- * @param tip 箭头尖端
- * @param v 箭头矢量
- * @param out 沿箭头方向外推的距离
- * @param side 侧移量
+ * @param tip - 箭头尖端
+ * @param v - 箭头矢量
+ * @param out - 沿箭头方向外推的距离
+ * @param side - 侧移量
  * @returns 标签位置
  */
 const tipLabel = (tip: Point, v: Point, out: number, side: number): Point => {

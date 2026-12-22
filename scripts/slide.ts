@@ -35,7 +35,7 @@ const readSlides = (slug: string): { file: string; pages: SlidePage[] } | null =
 /**
  * 把 "15-17" / "19" 解析成页号数组
  *
- * @param args 命令行里给出的页号写法
+ * @param args - 命令行里给出的页号写法
  * @returns 解析出的页号列表
  */
 const parsePages = (args: string[]): number[] => {
@@ -88,10 +88,10 @@ const printCourseList = (): void => {
 /**
  * 找关键词出现在哪一页哪一行
  *
- * @param relative Slides.md 相对仓库根的路径
- * @param slug 课件名
- * @param pages 该课的页列表
- * @param keyword 要查找的关键词
+ * @param relative - Slides.md 相对仓库根的路径
+ * @param slug - 课件名
+ * @param pages - 该课的页列表
+ * @param keyword - 要查找的关键词
  */
 const printGrep = (relative: string, slug: string, pages: SlidePage[], keyword: string): void => {
   let hits = 0;
@@ -119,9 +119,9 @@ const printGrep = (relative: string, slug: string, pages: SlidePage[], keyword: 
 /**
  * 列出某课的页目：页号 / 标题 / 行号 / 点击数
  *
- * @param relative Slides.md 相对仓库根的路径
- * @param slug 课件名
- * @param pages 该课的页列表
+ * @param relative - Slides.md 相对仓库根的路径
+ * @param slug - 课件名
+ * @param pages - 该课的页列表
  */
 const printOutline = (relative: string, slug: string, pages: SlidePage[]): void => {
   console.log(`${relative} · 共 ${pages.length} 页\n`);
@@ -140,10 +140,10 @@ const printOutline = (relative: string, slug: string, pages: SlidePage[]): void 
 /**
  * 打印指定页源码
  *
- * @param relative Slides.md 相对仓库根的路径
- * @param pages 该课的页列表
- * @param pageNumbers 要打印的页号
- * @param wantsRaw 是否输出不带行号的原文
+ * @param relative - Slides.md 相对仓库根的路径
+ * @param pages - 该课的页列表
+ * @param pageNumbers - 要打印的页号
+ * @param wantsRaw - 是否输出不带行号的原文
  */
 const printPages = (
   relative: string,
@@ -181,10 +181,10 @@ const printPages = (
 /**
  * 处理 `--grep` 分支
  *
- * @param relative Slides.md 相对仓库根的路径
- * @param slug 课件名
- * @param pages 该课的页列表
- * @param rest 去掉课件标识之后的命令行参数
+ * @param relative - Slides.md 相对仓库根的路径
+ * @param slug - 课件名
+ * @param pages - 该课的页列表
+ * @param rest - 去掉课件标识之后的命令行参数
  * @returns 是否已按 --grep 处理（true 时调用方直接返回）
  */
 const runGrep = (relative: string, slug: string, pages: SlidePage[], rest: string[]): boolean => {
@@ -208,7 +208,7 @@ const runGrep = (relative: string, slug: string, pages: SlidePage[], rest: strin
 /**
  * 处理 `pnpm slide <课件> ...` 这一支
  *
- * @param rawArgs 去掉 node / 脚本名之后的命令行参数
+ * @param rawArgs - 去掉 node / 脚本名之后的命令行参数
  */
 const runForCourse = (rawArgs: string[]): void => {
   const [id = ""] = rawArgs;

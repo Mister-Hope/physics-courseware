@@ -26,7 +26,7 @@ interface CodeblockContext {
 /**
  * `comp` 代码块 → 组件标签
  *
- * @param ctx 代码块上下文
+ * @param ctx - 代码块上下文
  * @returns HTML 字符串；不是 `comp` 代码块时返回 `undefined`（交回默认渲染）
  */
 const compBlock = (ctx: CodeblockContext): string | null => {

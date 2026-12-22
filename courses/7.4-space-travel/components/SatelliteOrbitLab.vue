@@ -41,7 +41,7 @@ const periodTex = computed(() => {
 /**
  * 轨道半径（用户单位）：地球用同一个比例尺画，所以低轨会贴着球面——这正是真实的样子
  *
- * @param km 距离地心的千米数
+ * @param km - 距离地心的千米数
  * @returns 画布用户单位
  */
 const unitOf = (km: number): number => km * PER_KM;

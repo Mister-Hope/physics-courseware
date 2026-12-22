@@ -54,7 +54,7 @@ const yRange = computed((): [number, number] => [0, ((v0 * v0) / (2 * g)) * 1.25
 /**
  * 某抛射角下的整条轨迹（取到落地为止）
  *
- * @param deg 抛射角（度）
+ * @param deg - 抛射角（度）
  * @returns 从抛出点到落地的轨迹采样点（用户单位）
  */
 const path = (deg: number): { x: number; y: number }[] => {
@@ -135,9 +135,9 @@ const labels = computed(() => {
 /**
  * 初速度箭头末端（用户单位）：长度固定、方向由 θ 决定
  *
- * @param mapX 把用户单位的 x 映射成 SVG 坐标
- * @param mapY 把用户单位的 y 映射成 SVG 坐标
- * @param px2user 屏幕 px 换算成用户单位的比例
+ * @param mapX - 把用户单位的 x 映射成 SVG 坐标
+ * @param mapY - 把用户单位的 y 映射成 SVG 坐标
+ * @param px2user - 屏幕 px 换算成用户单位的比例
  * @returns 箭头末端在 SVG 坐标系中的位置
  */
 const arrowTip = (
@@ -153,12 +153,12 @@ const arrowTip = (
 /**
  * 角弧（用户单位；半径按屏幕 px 口径换算）
  *
- * @param cx 弧心 x（用户单位）
- * @param cy 弧心 y（用户单位）
- * @param rPx 弧半径（屏幕 px）
- * @param fromDeg 起始角（度）
- * @param toDeg 终止角（度）
- * @param px2user 屏幕 px 换算成用户单位的比例
+ * @param cx - 弧心 x（用户单位）
+ * @param cy - 弧心 y（用户单位）
+ * @param rPx - 弧半径（屏幕 px）
+ * @param fromDeg - 起始角（度）
+ * @param toDeg - 终止角（度）
+ * @param px2user - 屏幕 px 换算成用户单位的比例
  * @returns 角弧的 path 数据
  */
 // eslint-disable-next-line max-params

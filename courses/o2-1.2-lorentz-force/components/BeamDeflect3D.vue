@@ -95,7 +95,7 @@ let scaleCheckTick = 0;
 /**
  * 相机距离统一钳制（滚轮 / 双指捏合 / ＋－ 按钮共用，范围沿用原有的 5.5–15）
  *
- * @param value 目标距离
+ * @param value - 目标距离
  * @returns 钳制到 [5.5, 15] 的距离
  */
 const clampDistance = (value: number): number =>
@@ -129,10 +129,10 @@ let bFieldGroup: Group | null = null;
 /**
  * 3D 实体圆柱锥体矢量构造（用于 v 和 F）
  *
- * @param color 材质颜色
- * @param radius 箭柄半径
- * @param coneRadius 锥头半径
- * @param coneHeight 锥头高度
+ * @param color - 材质颜色
+ * @param radius - 箭柄半径
+ * @param coneRadius - 锥头半径
+ * @param coneHeight - 锥头高度
  * @returns 组装好的矢量 group（shaft 箭柄 + cone 箭头）
  */
 const createVectorMesh = (
@@ -190,9 +190,9 @@ const orientVector = (vecMesh: Group, start: Vector3, direction: Vector3, length
  * - 支持颜色配置（如金黄色 B、鲜红色 F 等）
  * - 外层 arrow 组支持在三维空间中定位与定向，并绕自身轴线实时自适应旋转 (Axial Billboard)， 正面始终朝向摄像机，绝不退化为一条线！
  *
- * @param fillColor 填充面颜色
- * @param lineColor 边缘轮廓线颜色
- * @param fillOpacity 填充面不透明度
+ * @param fillColor - 填充面颜色
+ * @param lineColor - 边缘轮廓线颜色
+ * @param fillOpacity - 填充面不透明度
  * @returns 组装好的二维扁平箭头 group
  */
 const createFlatAxialArrow = (
@@ -329,9 +329,9 @@ const createAxialFlatArrow = (): Group => createFlatAxialArrow(0xfbbf24, 0xfef08
 /**
  * 纯中文 Sprite 文字标牌（3:1 宽高比）
  *
- * @param text 标牌文字
- * @param color 文字与边框颜色
- * @param bgColor 背景色（默认深蓝）
+ * @param text - 标牌文字
+ * @param color - 文字与边框颜色
+ * @param bgColor - 背景色（默认深蓝）
  * @returns 带文字贴图的 Sprite
  */
 const createTextSprite = (
@@ -370,9 +370,9 @@ const createTextSprite = (
 /**
  * 专用正圆形 1:1 像素 Sprite 标牌（专为「＋」「－」设计，绝不压扁）
  *
- * @param text 标牌文字
- * @param color 文字与描边颜色
- * @param bgColor 背景色（默认深蓝）
+ * @param text - 标牌文字
+ * @param color - 文字与描边颜色
+ * @param bgColor - 背景色（默认深蓝）
  * @returns 带文字贴图的 Sprite
  */
 const createBadgeSprite = (
@@ -489,8 +489,8 @@ const createPreSlitBeamGeometry = (): BufferGeometry => {
 /**
  * 动态生成准直扁平长条薄片带几何体 (Flat Ribbon，从 x = 0.0 起始)
  *
- * @param bend 末端偏转量（正=向上，负=向下，0=直线）
- * @param width 光带总宽度
+ * @param bend - 末端偏转量（正=向上，负=向下，0=直线）
+ * @param width - 光带总宽度
  * @returns 拼接好的 BufferGeometry
  */
 const createFlatRibbonGeometry = (bend: number, width = 0.52): BufferGeometry => {
@@ -956,7 +956,7 @@ const buildVectorsAndLabels = (): void => {
 /**
  * 画布容器在幻灯片里的有效缩放：getBoundingClientRect 已含祖先的 CSS transform，clientWidth 是布局尺寸
  *
- * @param el 画布容器
+ * @param el - 画布容器
  * @returns 有效缩放系数（无法测量时为 1）
  */
 const getElementScale = (el: HTMLElement): number => {
@@ -971,7 +971,7 @@ const getElementScale = (el: HTMLElement): number => {
  * Slidev 会把整页 transform: scale(var(--slidev-slide-scale)) 放大，若只按 CSS 像素光栅化，canvas 会被二次放大而发虚；
  * setSize 仍用 CSS 布局尺寸（clientWidth/clientHeight），显示尺寸交给 CSS（width/height: 100%）。
  *
- * @param force 是否强制重设（初始化与 handleResize 时用）
+ * @param force - 是否强制重设（初始化与 handleResize 时用）
  */
 const syncRendererScale = (force = false): void => {
   const el = mountEl.value;
@@ -1033,7 +1033,7 @@ const updateCameraTransform = (): void => {
 /**
  * 只在本组件画布内消化触摸与缩放手势（Slidev 的翻页手势绑在页面 root 上，靠冒泡启动）
  *
- * @param e 原生触摸 / 缩放手势事件
+ * @param e - 原生触摸 / 缩放手势事件
  */
 const blockNativeGesture = (e: Event): void => {
   e.preventDefault();
@@ -1136,8 +1136,8 @@ const onPointerMove = (e: PointerEvent): void => {
 /**
  * 指针抬起 / 取消：维护指针集合、释放捕获，并在"松到只剩一指"时重置捏合基准，避免跳变
  *
- * @param e 指针事件
- * @param cancelled 是否为 pointercancel（取消时不记单击）
+ * @param e - 指针事件
+ * @param cancelled - 是否为 pointercancel（取消时不记单击）
  */
 const endPointer = (e: PointerEvent, cancelled: boolean): void => {
   // 同上：只处理本画布发起的指针，页面别处开始的滑动仍然要能让 Slidev 正常翻页

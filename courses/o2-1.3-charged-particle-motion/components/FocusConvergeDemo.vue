@@ -56,8 +56,8 @@ const rPx = computed(() => ratio.value * K);
 /**
  * 从 from 沿 dir 射出，裁到画布内（并限制最长 OUT_MAX）
  *
- * @param from 起点
- * @param dir 单位方向向量
+ * @param from - 起点
+ * @param dir - 单位方向向量
  * @returns 线段终点
  */
 const clipRay = (from: Point, dir: Point): Point => {

@@ -39,7 +39,7 @@ const nRel = computed(() => N * pRel.value);
 /**
  * 把存活的那几个点在 40 个位置里均匀铺开，避免全挤在一头
  *
- * @param count 平均能到达地面的个数
+ * @param count - 平均能到达地面的个数
  * @returns 长度 N 的布尔数组（true = 该位置画成"到达地面"）
  */
 const spreadDots = (count: number): boolean[] => {

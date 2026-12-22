@@ -33,7 +33,7 @@ const bar2 = computed(() => (work2.value / maxWork.value) * 100);
 /**
  * 把数值写成 a×10ᵇ + 单位 的 LaTeX
  *
- * @param value 数值
+ * @param value - 数值
  * @returns LaTeX 源码
  */
 const sciTex = (value: number): string => {
