@@ -50,7 +50,7 @@ clicks: 3
 <div class="p3-fig"><MolecularMotionSvg /></div>
 <div class="divider-l p3-notes">
 <div class="p3-note" v-click="1">每个分子都在运动，都具有动能。</div>
-<div class="p3-note" v-click="2">分子速率大小不一，动能也不断改变。</div>
+<div class="p3-note" v-click="2">同一时刻，不同分子的速率不同；同一分子的速率也随时间改变。</div>
 <div class="p3-note" v-click="3">热现象研究大量分子，重要的是<strong>平均动能</strong>。</div>
 </div>
 </div>
@@ -66,16 +66,7 @@ clicks: 2
 
 <div class="page-grow pt4">
 <div class="ask">温度升高时，分子的平均动能怎样变化？</div>
-<div class="p4-grid">
-<div class="p4-card">
-  <div class="p4-label">温度较低</div>
-  <div class="p4-speed">分子运动较慢</div>
-</div>
-<div class="p4-card p4-hot">
-  <div class="p4-label">温度较高</div>
-  <div class="p4-speed">分子运动较剧烈</div>
-</div>
-</div>
+<TemperatureKineticLab />
 <div class="p4-line" v-click="1">温度升高，分子热运动加剧，平均动能增大。</div>
 <div class="tip-hint" v-click="2">温度是分子热运动<strong>平均动能</strong>的标志。</div>
 </div>
@@ -124,12 +115,15 @@ clicks: 3
 
 <div class="page-grow pt7">
 <div class="ask">从一个分子靠近另一个分子的过程看，分子力做功怎样改变势能？</div>
+<div class="half-grid p7-grid">
+<div class="p7-lab"><ApproachPotentialLab /></div>
 <div class="step-list p7-steps">
 <div class="step-item" v-click="1"><span class="step-no">1</span><div><Latex tex="r>r_0" /> 时，分子力表现为引力；靠近时引力做正功，分子势能减小。</div></div>
 <div class="step-item" v-click="2"><span class="step-no">2</span><div><Latex tex="r=r_0" /> 时，分子力为 0，分子势能减到最小。</div></div>
 <div class="step-item" v-click="3"><span class="step-no">3</span><div><Latex tex="r<r_0" /> 时，分子力表现为斥力；继续靠近时斥力做负功，分子势能增大。</div></div>
+<div class="tip-hint" v-click="3">分子势能在 <Latex tex="r_0" /> 处最小。</div>
 </div>
-<div class="tip-hint" v-click="3">分子势能由分子间的相对位置决定，在 <Latex tex="r_0" /> 处最小。</div>
+</div>
 </div>
 
 ---

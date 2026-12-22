@@ -74,7 +74,7 @@ clickAnimation: none
 # V-T 图像为什么是一条过原点的直线？
 
 <div class="page-grow page-grow-tight">
-<IsobaricExplorer />
+<IsobaricExplorer :step="$clicks" />
 <div class="summary-line" v-click="1">同一条等压线上，<Latex tex="\frac{V}{T}" /> 的比值不变，所以图线过原点。</div>
 </div>
 
@@ -89,19 +89,11 @@ clickAnimation: none
 <div class="page-grow page-grow-tight">
 <div class="gp-split">
 <div class="figure gp-fig">
-<CoordAxes
-  :x-range="[-150, 250]"
-  :y-range="[0, 2e5]"
-  :x-axis="{ quantity: 't', unit: '℃' }"
-  :y-axis="{ quantity: 'p', unit: 'Pa' }"
-  :ticks="{ labels: false }"
-  :curves="[{ formula: (t) => (t + 273.15) * 1e5 / 273.15, color: 'var(--c-accent)', width: 3 }]"
-/>
-<div class="fig-cap">一定质量气体等容变化（示意）</div>
+<IsochoricCelsiusChart :step="$clicks" />
 </div>
 <div class="stack">
 <div class="gp-point">等容变化：体积不变，压强随温度变化。</div>
-<div class="gp-point" v-click="1"><Latex tex="p" /> 与 <Latex tex="t" /> 是<strong>一次函数</strong>关系，图线是一条直线。</div>
+<div class="gp-point" v-click="1"><Latex tex="p" /> 与 <Latex tex="t" /> 成<strong>一次函数</strong>关系，图线是直线。</div>
 <div class="gp-point" v-click="2">但直线<strong>不过原点</strong>，<Latex tex="p" /> 与 <Latex tex="t" /> 不成正比。</div>
 </div>
 </div>
@@ -118,16 +110,7 @@ clickAnimation: none
 <div class="page-grow page-grow-tight">
 <div class="gp-split">
 <div class="figure gp-fig">
-<CoordAxes
-  :x-range="[-300, 250]"
-  :y-range="[0, 2e5]"
-  :x-axis="{ quantity: 't', unit: '℃' }"
-  :y-axis="{ quantity: 'p', unit: 'Pa' }"
-  :ticks="{ labels: false }"
-  :curves="[{ formula: (t) => (t + 273.15) * 1e5 / 273.15, color: 'var(--c-accent)', width: 3 }]"
-  :labels="[{ x: -273.15, y: 0, dot: true, dotColor: 'var(--c-accent)' }]"
-/>
-<div class="fig-cap">等容线与横轴的交点约为 <Latex tex="-273.15\ ^{\circ}\mathrm{C}" />（示意）</div>
+<IsochoricExtrapolationChart :step="$clicks" />
 </div>
 <div class="stack">
 <div class="gp-point" v-click="1">交点温度约 <Latex tex="-273.15\ ^{\circ}\mathrm{C}" />，叫<strong>绝对零度</strong>。</div>
@@ -170,7 +153,7 @@ clickAnimation: none
 # p-T 图像上的点怎样随温度移动？
 
 <div class="page-grow page-grow-tight">
-<IsochoricExplorer />
+<IsochoricExplorer :step="$clicks" />
 <div class="summary-line" v-click="1">同一条等容线上，<Latex tex="\frac{p}{T}" /> 的比值不变，所以图线过原点。</div>
 </div>
 

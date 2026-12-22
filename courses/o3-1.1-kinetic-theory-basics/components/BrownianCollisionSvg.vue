@@ -4,7 +4,7 @@
     <rect x="28" y="24" width="384" height="192" rx="14" fill="rgba(15,23,42,0.42)" stroke="var(--c-border)" stroke-width="1.4" />
     <circle cx="220" cy="120" r="34" fill="var(--c-neutral-500)" opacity="0.8" stroke="var(--c-neutral-300)" stroke-width="1.5" />
     <circle cx="220" cy="120" r="44" fill="none" stroke="var(--c-accent)" stroke-width="1" stroke-dasharray="4 5" opacity="0.6" />
-    <text x="220" y="124" fill="var(--c-text)" font-size="11" font-family="sans-serif" text-anchor="middle">小炭粒</text>
+    <text x="220" y="126" fill="var(--c-text)" font-size="20" font-family="sans-serif" text-anchor="middle">小炭粒</text>
     <g fill="var(--c-accent-2)">
       <circle cx="98" cy="66" r="4" />
       <circle cx="78" cy="156" r="4" />
@@ -21,7 +21,7 @@
     <CourseArrow :from="{ x: 334, y: 68 }" :to="{ x: 252, y: 102 }" stroke="var(--c-accent-2)" :stroke-width="1.8" />
     <CourseArrow :from="{ x: 350, y: 148 }" :to="{ x: 252, y: 130 }" stroke="var(--c-accent-2)" :stroke-width="1.8" />
     <CourseArrow :from="{ x: 294, y: 198 }" :to="{ x: 242, y: 146 }" stroke="var(--c-accent-2)" :stroke-width="1.8" />
-    <text x="96" y="44" fill="var(--c-text-dim)" font-size="11" font-family="sans-serif">液体分子</text>
-    <text x="220" y="232" fill="var(--c-text-mute)" font-size="10" font-family="sans-serif" text-anchor="middle">某一瞬间，某个方向的撞击更强</text>
+    <text x="96" y="44" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif">液体分子</text>
+    <text x="220" y="232" fill="var(--c-text-mute)" font-size="15" font-family="sans-serif" text-anchor="middle">某一瞬间，某个方向的撞击更强</text>
   </svg>
 </template>

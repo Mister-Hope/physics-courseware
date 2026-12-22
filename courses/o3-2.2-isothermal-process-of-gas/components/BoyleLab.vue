@@ -86,11 +86,12 @@ const labels = computed(() => [{ x: volume.value, y: pressure.value, dot: true }
 
 .lab-readout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
   gap: 0.8rem;
 }
 
 .lab-cell {
+  min-width: 0;
   padding: 0.7rem 0.9rem;
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 0.9rem;

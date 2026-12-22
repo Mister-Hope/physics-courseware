@@ -13,7 +13,7 @@ const {
   showPoints?: boolean;
   /** 显示拟合曲线（等温线 / 直线） */
   showFit?: boolean;
-  /** P-V 模式下并排画两条不同温度的等温线 */
+  /** P-V 模式下再画一条温度更高的等温线（点击后才出现） */
   showHigher?: boolean;
 }>();
 
@@ -56,11 +56,10 @@ const curves = computed<IsoCurve[]>(() => {
       },
     ];
   }
-  const list: IsoCurve[] = [
-    { points: isoPoints(showHigher ? 1600 : 2000), color: "#e2a846", width: 2.8 },
-  ];
+  /** 同一份气体、同一质量的等温线：高温线的 pV 更大，整条线离原点更远 */
+  const list: IsoCurve[] = [{ points: isoPoints(2000), color: "#e2a846", width: 2.8 }];
   if (showHigher)
-    list.push({ points: isoPoints(2600), color: "#60a5fa", width: 2.8, dashed: true });
+    list.push({ points: isoPoints(3000), color: "#60a5fa", width: 2.8, dashed: true });
   return list;
 });
 
@@ -70,6 +69,8 @@ interface IsoLabel {
   tex?: string;
   dot?: boolean;
   color?: string;
+  anchor?: "top";
+  size?: number;
 }
 
 const labels = computed<IsoLabel[]>(() => {
@@ -78,8 +79,8 @@ const labels = computed<IsoLabel[]>(() => {
     for (const d of data) list.push({ x: isPv.value ? d.v : 1 / d.v, y: d.p, dot: true });
   if (showHigher) {
     list.push(
-      { x: 12.6, y: 118, tex: "T_1", color: "#e2a846" },
-      { x: 18.6, y: 158, tex: "T_2", color: "#60a5fa" },
+      { x: 15, y: 2000 / 15, tex: "T_1", anchor: "top", color: "#e2a846", size: 18 },
+      { x: 20, y: 3000 / 20, tex: "T_2", anchor: "top", color: "#60a5fa", size: 18 },
     );
   }
   return list;

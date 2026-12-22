@@ -18,9 +18,9 @@
       <circle cx="238" cy="242" r="3.6" />
     </g>
     <path d="M150 250 L326 250 L316 292 L160 292 Z" fill="#0b2b4a" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="238" y="274" fill="#94a3b8" font-size="10" text-anchor="middle">烧杯</text>
-    <text x="196" y="74" fill="#e2a846" font-size="11" text-anchor="end">1 mL 溶液</text>
-    <text x="286" y="74" fill="#e2a846" font-size="11">逐滴数出 100 滴</text>
-    <text x="238" y="306" fill="#94a3b8" font-size="10" text-anchor="middle">一滴溶液 0.010 mL</text>
+    <text x="238" y="274" fill="#94a3b8" font-size="16" text-anchor="middle">烧杯</text>
+    <text x="196" y="74" fill="#e2a846" font-size="18" text-anchor="end">1 mL 溶液</text>
+    <text x="286" y="74" fill="#e2a846" font-size="18">逐滴数出 100 滴</text>
+    <text x="238" y="306" fill="#94a3b8" font-size="16" text-anchor="middle">一滴溶液 0.010 mL</text>
   </svg>
 </template>

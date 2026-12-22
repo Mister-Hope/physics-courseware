@@ -289,14 +289,14 @@
 .temp-thermo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .temp-thermo-card {
   display: flex;
   gap: 0.9rem;
 
-  padding: 0.9rem 1rem;
+  padding: 0.6rem 0.85rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
 
@@ -322,26 +322,32 @@
 /* 温度换算 */
 .temp-converter {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 1.4rem;
+  grid-template-columns: 250px 1fr;
+  gap: 1.5rem;
   align-items: center;
 
   width: 100%;
 }
 
 .temp-thermo {
-  width: 200px;
+  width: 250px;
+}
+
+.temp-thermo svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .temp-conv-readout {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.7rem;
 }
 
 .temp-value-row {
   display: grid;
-  grid-template-columns: 6rem 1fr;
+  grid-template-columns: 7rem 1fr;
   gap: 0.8rem;
   align-items: baseline;
 }
@@ -362,14 +368,14 @@
 }
 
 .temp-conv-formula {
-  padding: 0.45rem;
+  padding: 0.35rem;
   border: 1px solid var(--c-border-glow);
   border-radius: var(--radius-md);
 
   background: rgb(226 168 70 / 8%);
   color: var(--c-accent);
 
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   text-align: center;
 }
 
@@ -378,7 +384,7 @@
   color: var(--c-accent);
 
   font-weight: 700;
-  font-size: 2.2rem;
+  font-size: 2rem;
   letter-spacing: 0.04em;
   text-align: center;
 }
@@ -386,7 +392,7 @@
 .temp-summary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .temp-summary-card {
@@ -394,7 +400,7 @@
   flex-direction: column;
   gap: 0.25rem;
 
-  padding: 0.85rem 1rem;
+  padding: 0.7rem 0.9rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
 
@@ -404,4 +410,67 @@
 .temp-summary-card b {
   color: var(--c-text);
   font-size: 1rem;
+}
+
+.temp-summary-card span {
+  line-height: 1.5;
+}
+
+/* 正比关系与温标：两幅草图并列，点击后再给图与结论 */
+.temp-graph-ask {
+  line-height: 1.55;
+}
+
+.temp-graph-stage {
+  min-height: 0;
+}
+
+.temp-answer-hidden {
+  visibility: hidden;
+}
+
+.temp-graph-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  min-height: 0;
+}
+
+.temp-graph-card {
+  min-width: 0;
+  padding: 0.15rem 0.7rem 0.35rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+}
+
+.temp-graph-card :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.temp-graph-single {
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 0.1rem 0.9rem 0.3rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+}
+
+.temp-graph-single :deep(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.temp-graph-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.temp-graph-answer > div {
+  line-height: 1.55;
 }

@@ -23,10 +23,10 @@
     <path d="M 88 46 L 88 80" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="3 4" />
     <path d="M 82 46 L 94 46" stroke="var(--c-text-dim)" stroke-width="1.4" />
     <circle cx="88" cy="86" r="3" fill="var(--c-accent-2)" />
-    <text x="108" y="42" fill="var(--c-text-dim)" font-size="11" font-family="sans-serif">一滴油酸酒精溶液</text>
-    <text x="60" y="96" fill="var(--c-text-dim)" font-size="11" font-family="sans-serif">水面</text>
-    <text x="260" y="198" fill="var(--c-accent)" font-size="12" font-family="sans-serif" text-anchor="middle">油膜（单分子层）</text>
-    <text x="260" y="220" fill="var(--c-text-mute)" font-size="10" font-family="sans-serif" text-anchor="middle">
+    <text x="108" y="42" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif">一滴油酸酒精溶液</text>
+    <text x="60" y="96" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif">水面</text>
+    <text x="260" y="198" fill="var(--c-accent)" font-size="18" font-family="sans-serif" text-anchor="middle">油膜（单分子层）</text>
+    <text x="260" y="220" fill="var(--c-text-mute)" font-size="15" font-family="sans-serif" text-anchor="middle">
       测出油膜面积 S，再由一滴油酸的体积 V 求厚度 d
     </text>
   </svg>

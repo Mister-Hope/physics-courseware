@@ -31,10 +31,10 @@ const dots = computed(() => {
     <circle :cx="FILM_X" :cy="FILM_Y" :r="FILM_R" fill="#e2a846" fill-opacity="0.16" stroke="#e2a846" stroke-width="1.6" />
     <line x1="260" y1="2" x2="260" y2="42" stroke="#cbd5e1" stroke-width="2.4" />
     <circle cx="260" cy="54" r="6" fill="#e2a846" />
-    <text x="272" y="34" fill="#94a3b8" font-size="10">滴 1 滴溶液</text>
-    <text x="260" y="162" fill="#e2a846" font-size="11" text-anchor="middle">油膜</text>
-    <text x="72" y="268" fill="#94a3b8" font-size="10">爽身粉</text>
-    <text x="430" y="268" fill="#94a3b8" font-size="10">水</text>
-    <text x="48" y="304" fill="#94a3b8" font-size="10">浅盘</text>
+    <text x="272" y="34" fill="#94a3b8" font-size="16">滴 1 滴溶液</text>
+    <text x="260" y="162" fill="#e2a846" font-size="18" text-anchor="middle">油膜</text>
+    <text x="72" y="268" fill="#94a3b8" font-size="16">爽身粉</text>
+    <text x="430" y="268" fill="#94a3b8" font-size="16">水</text>
+    <text x="48" y="304" fill="#94a3b8" font-size="16">浅盘</text>
   </svg>
 </template>

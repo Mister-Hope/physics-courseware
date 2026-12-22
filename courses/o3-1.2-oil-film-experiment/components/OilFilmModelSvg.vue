@@ -33,18 +33,18 @@
       <circle cx="420" cy="143" r="6.5" />
       <circle cx="433" cy="143" r="6.5" />
     </g>
-    <text x="260" y="118" fill="#e2a846" font-size="12" text-anchor="middle">单分子油膜</text>
-    <text x="260" y="212" fill="#94a3b8" font-size="11" text-anchor="middle">水面</text>
+    <text x="260" y="118" fill="#e2a846" font-size="19" text-anchor="middle">单分子油膜</text>
+    <text x="260" y="212" fill="#94a3b8" font-size="18" text-anchor="middle">水面</text>
     <path d="M470 136 L470 152" stroke="#94a3b8" stroke-width="1.2" />
     <path d="M470 136 L466 142 M470 136 L474 142" stroke="#94a3b8" stroke-width="1.2" />
     <path d="M470 152 L466 146 M470 152 L474 146" stroke="#94a3b8" stroke-width="1.2" />
-    <text x="480" y="148" fill="#94a3b8" font-family="KaTeX_Math" font-style="italic" font-size="13">d</text>
+    <text x="480" y="148" fill="#94a3b8" font-family="KaTeX_Math" font-style="italic" font-size="21">d</text>
     <path d="M50 276 L470 276" stroke="#94a3b8" stroke-width="1.2" />
     <path d="M50 276 L58 272 M50 276 L58 280" stroke="#94a3b8" stroke-width="1.2" />
     <path d="M470 276 L462 272 M470 276 L462 280" stroke="#94a3b8" stroke-width="1.2" />
-    <text x="260" y="294" fill="#94a3b8" font-family="KaTeX_Math" font-style="italic" font-size="13" text-anchor="middle">S</text>
+    <text x="260" y="294" fill="#94a3b8" font-family="KaTeX_Math" font-style="italic" font-size="21" text-anchor="middle">S</text>
     <circle cx="112" cy="58" r="11" fill="#e2a846" fill-opacity="0.25" stroke="#e2a846" stroke-width="1.5" />
-    <text x="134" y="63" fill="#94a3b8" font-family="KaTeX_Math" font-style="italic" font-size="13">V</text>
+    <text x="134" y="63" fill="#94a3b8" font-family="KaTeX_Math" font-style="italic" font-size="21">V</text>
     <path d="M112 70 L112 108" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
     <path d="M112 108 L108 100 M112 108 L116 100" stroke="#94a3b8" stroke-width="1" />
   </svg>

@@ -54,42 +54,9 @@
   line-height: 1.55;
 }
 
-/* P4 温度与平均动能 */
+/** P4 温度与平均动能 */
 .pt4 {
-  gap: 0.5rem;
-}
-
-.p4-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem;
-  width: 100%;
-}
-
-.p4-card {
-  padding: 1.15rem 1rem;
-  border: 1px solid var(--c-border);
-  border-radius: 1.2rem;
-
-  background: var(--c-surface);
-
-  text-align: center;
-}
-
-.p4-hot {
-  border-color: var(--c-accent);
-  background: color-mix(in srgb, var(--c-accent) 10%, var(--c-surface));
-}
-
-.p4-label {
-  font-weight: 700;
-  font-size: 1.28rem;
-}
-
-.p4-speed {
-  margin-top: 0.4rem;
-  color: var(--c-text-dim);
-  font-size: 0.94rem;
+  gap: 0.45rem;
 }
 
 .p4-line {
@@ -131,7 +98,7 @@
 
 .p6-fig svg {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   height: auto;
 }
 
@@ -151,14 +118,29 @@
   gap: 0.45rem;
 }
 
+.p7-grid {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.p7-lab {
+  min-width: 0;
+}
+
 .p7-steps {
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .p7-steps .step-item {
-  min-height: 3.2rem;
-  font-size: 0.98rem;
+  min-height: 2.6rem;
+  font-size: 0.92rem;
   line-height: 1.5;
+}
+
+.p7-steps .tip-hint {
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
 }
 
 /* P8 分子势能与体积 */

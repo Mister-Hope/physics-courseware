@@ -27,25 +27,15 @@ subtitle: "从热平衡到温标"
 
 ---
 layout: base-flex
-title: 挡板打开之后
+title: 隔板导热之后
 clicks: 2
 clickAnimation: none
 ---
 
 <div class="page-grow temp-intro">
-<div class="ask">容器被挡板 K 分成 A、B 两部分，气体压强分别为 <Latex tex="p_{\text{A}}" />、<Latex tex="p_{\text{B}}" />，温度分别为 <Latex tex="T_{\text{A}}" />、<Latex tex="T_{\text{B}}" />。打开挡板后，经过一段时间，容器内的气体是什么状态？</div>
-<div class="temp-container">
-<div class="temp-half hot">
-<div class="temp-half-name">A</div>
-<div class="temp-half-params"><Latex tex="p_{\text{A}}" /><Latex tex="T_{\text{A}}" /></div>
-</div>
-<div class="temp-baffle">K</div>
-<div class="temp-half cold">
-<div class="temp-half-name">B</div>
-<div class="temp-half-params"><Latex tex="p_{\text{B}}" /><Latex tex="T_{\text{B}}" /></div>
-</div>
-</div>
-<div v-click="1" class="temp-badge">打开挡板，两部分气体混合、交换热量</div>
+<div class="ask">容器被固定的导热隔板 K 分成 A、B 两部分，温度分别为 <Latex tex="T_{\text{A}}" />、<Latex tex="T_{\text{B}}" />，且 <Latex tex="T_{\text{A}} > T_{\text{B}}" />。经过一段时间，容器内的气体是什么状态？</div>
+<ThermalContactLab :active="$clicks >= 1" />
+<div v-click="1" class="temp-badge">热量由 A 传向 B：A 降温，B 升温</div>
 <div v-click="2" class="tip-hint">经过一段时间，各部分状态参量不再变化，达到热平衡；温度相同。</div>
 </div>
 
@@ -266,22 +256,22 @@ clickAnimation: none
 <div v-click="3" class="tip-hint">热力学温度比摄氏温度大 <Latex tex="273.15\ \text{K}" />；温度差 <Latex tex="1\ \text{°C} = 1\ \text{K}" />。</div>
 
 ---
-layout: exercise-split
+layout: base-flex
 title: 例题：正比关系与温标
 clicks: 3
 clickAnimation: none
 ---
 
-<template v-slot:stem>
-
-物理量 <Latex tex="X" /> 与热力学温度 <Latex tex="T" /> 成正比。写出 <Latex tex="X" /> 与 <Latex tex="T" /> 的关系式；用摄氏温度 <Latex tex="t" /> 表示，关系式又是什么？<br />画出 <Latex tex="X" />-<Latex tex="T" />、<Latex tex="X" />-<Latex tex="t" /> 的草图。
-
-</template>
-
-<div v-click="1">设比例系数为 <Latex tex="k" />，则 <Latex tex="X = kT" />。</div>
-<div v-click="2">由 <Latex tex="T = t + 273.15\ \text{K}" /> 得 <Latex tex="X = k(t + 273.15)" />。</div>
-<div v-click="3"><Latex tex="X" />-<Latex tex="T" /> 图线过原点；<Latex tex="X" />-<Latex tex="t" /> 图线在 <Latex tex="t" /> 轴上的截距为 <Latex tex="-273.15\ \text{°C}" />。</div>
-<div v-click="3" class="tip-hint">截距对应的温度是绝对零度；两种温标的零点不同，但温度差相同。</div>
+<div class="page-grow">
+<div class="ask temp-graph-ask">物理量 <Latex tex="X" /> 与热力学温度 <Latex tex="T" /> 成正比。写出 <Latex tex="X" /> 与 <Latex tex="T" /> 的关系式；用摄氏温度 <Latex tex="t" /> 表示，关系式又是什么？画出 <Latex tex="X" />-<Latex tex="T" />、<Latex tex="X" />-<Latex tex="t" /> 的草图。</div>
+<div class="temp-graph-stage" :class="{ 'temp-answer-hidden': $clicks < 1 }"><TemperatureScaleSketch :step="$clicks" /></div>
+<div class="temp-graph-answer">
+<div :class="{ 'temp-answer-hidden': $clicks < 1 }">设比例系数为 <Latex tex="k" />，则 <Latex tex="X = kT" />。</div>
+<div :class="{ 'temp-answer-hidden': $clicks < 2 }">由 <Latex tex="T = t + 273.15\ \text{K}" /> 得 <Latex tex="X = k(t + 273.15)" />。</div>
+<div :class="{ 'temp-answer-hidden': $clicks < 3 }"><Latex tex="X" />-<Latex tex="T" /> 图线过原点；<Latex tex="X" />-<Latex tex="t" /> 图线在 <Latex tex="t" /> 轴上的截距为 <Latex tex="-273.15\ \text{°C}" />。</div>
+<div class="tip-hint" :class="{ 'temp-answer-hidden': $clicks < 3 }">截距对应的温度是绝对零度；两种温标的零点不同，但温度差相同。</div>
+</div>
+</div>
 
 ---
 layout: exercise-split

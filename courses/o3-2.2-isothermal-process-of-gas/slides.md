@@ -195,7 +195,7 @@ clicks: 2
 <div v-click="1" class="step-line">② 气体的温度不变：变化要缓慢，让它与外界充分交换热量。</div>
 <div v-click="2" class="step-line">温度越高，<Latex tex="pV" /> 越大，等温线离原点越远。</div>
 </div>
-<div style="width:100%"><IsothermGraphs mode="pv" :show-points="false" show-higher /></div>
+<div style="width:100%"><IsothermGraphs mode="pv" :show-points="false" :show-higher="$clicks >= 2" /></div>
 </div>
 </div>
 

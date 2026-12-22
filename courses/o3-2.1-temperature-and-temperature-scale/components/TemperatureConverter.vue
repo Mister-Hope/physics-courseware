@@ -13,54 +13,90 @@ const ticks = [-50, 0, 50, 100].map((v): { v: number; y: number } => ({
 <template>
   <div class="temp-converter">
     <div class="temp-thermo">
-      <svg viewBox="0 0 220 360" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg viewBox="0 0 300 344" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <text
-          x="108"
-          y="24"
+          x="88"
+          y="26"
           text-anchor="middle"
           font-family="KaTeX_Main"
-          font-size="14"
+          font-size="16"
+          fill="var(--c-text-dim)"
+        >
+          K
+        </text>
+        <text
+          x="216"
+          y="26"
+          text-anchor="middle"
+          font-family="KaTeX_Main"
+          font-size="16"
           fill="var(--c-text-dim)"
         >
           °C
         </text>
         <rect
-          x="96"
-          y="34"
-          width="24"
-          height="266"
-          rx="12"
+          x="132"
+          y="42"
+          width="36"
+          height="262"
+          rx="18"
           fill="var(--c-surface)"
           stroke="var(--c-text-dim)"
-          stroke-width="1.4"
+          stroke-width="1.6"
         />
         <circle
-          cx="108"
-          cy="322"
-          r="24"
+          cx="150"
+          cy="311"
+          r="25"
           fill="var(--c-surface)"
           stroke="var(--c-text-dim)"
-          stroke-width="1.4"
+          stroke-width="1.6"
         />
         <rect
-          x="101"
+          x="141"
           :y="mercTop"
-          width="14"
-          :height="300 - mercTop"
-          rx="7"
+          width="18"
+          :height="Math.max(0, 301 - mercTop)"
+          rx="9"
           fill="var(--c-danger)"
         />
-        <circle cx="108" cy="322" r="17" fill="var(--c-danger)" />
+        <circle cx="150" cy="311" r="18" fill="var(--c-danger)" />
         <g v-for="tick in ticks" :key="tick.v">
           <line
-            x1="120"
+            x1="168"
             :y1="tick.y"
-            x2="132"
+            x2="183"
             :y2="tick.y"
-            stroke="var(--c-text-dim)"
-            stroke-width="1"
+            :stroke="tick.v === 0 ? 'var(--c-accent)' : 'var(--c-text-dim)'"
+            stroke-width="1.3"
           />
-          <text x="138" :y="tick.y + 4" font-size="11" fill="var(--c-text-dim)">{{ tick.v }}</text>
+          <line
+            x1="132"
+            :y1="tick.y"
+            x2="117"
+            :y2="tick.y"
+            :stroke="tick.v === 0 ? 'var(--c-accent)' : 'var(--c-text-dim)'"
+            stroke-width="1.3"
+          />
+          <text
+            x="110"
+            :y="tick.y + 5"
+            text-anchor="end"
+            font-family="KaTeX_Main"
+            font-size="14"
+            :fill="tick.v === 0 ? 'var(--c-accent)' : 'var(--c-text-dim)'"
+          >
+            {{ (tick.v + 273.15).toFixed(2) }}
+          </text>
+          <text
+            x="191"
+            :y="tick.y + 5"
+            font-family="KaTeX_Main"
+            font-size="15"
+            :fill="tick.v === 0 ? 'var(--c-accent)' : 'var(--c-text-dim)'"
+          >
+            {{ tick.v }}
+          </text>
         </g>
       </svg>
     </div>

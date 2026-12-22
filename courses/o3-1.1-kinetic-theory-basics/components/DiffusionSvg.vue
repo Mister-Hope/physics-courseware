@@ -11,8 +11,8 @@
       <circle cx="120" cy="128" r="3.8" />
       <circle cx="146" cy="130" r="4" />
     </g>
-    <text x="128" y="212" fill="var(--c-text-dim)" font-size="11" font-family="sans-serif" text-anchor="middle">刚滴入</text>
-    <text x="128" y="34" fill="var(--c-text-mute)" font-size="11" font-family="sans-serif" text-anchor="middle">酱油滴入鸡蛋清</text>
+    <text x="128" y="212" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif" text-anchor="middle">刚滴入</text>
+    <text x="128" y="34" fill="var(--c-text-mute)" font-size="18" font-family="sans-serif" text-anchor="middle">酱油滴入鸡蛋清</text>
     <path d="M 238 120 L 286 120" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" />
     <path d="M 278 112 L 288 120 L 278 128" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     <rect x="298" y="46" width="188" height="146" rx="12" fill="rgba(15,23,42,0.5)" stroke="var(--c-border)" stroke-width="1.6" />
@@ -30,7 +30,7 @@
       <circle cx="442" cy="150" r="4" />
       <circle cx="464" cy="136" r="3.8" />
     </g>
-    <text x="392" y="212" fill="var(--c-text-dim)" font-size="11" font-family="sans-serif" text-anchor="middle">一段时间后</text>
-    <text x="392" y="34" fill="var(--c-text-mute)" font-size="11" font-family="sans-serif" text-anchor="middle">颜色分布逐渐均匀</text>
+    <text x="392" y="212" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif" text-anchor="middle">一段时间后</text>
+    <text x="392" y="34" fill="var(--c-text-mute)" font-size="18" font-family="sans-serif" text-anchor="middle">颜色分布逐渐均匀</text>
   </svg>
 </template>

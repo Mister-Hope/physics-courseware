@@ -37,7 +37,7 @@ clickAnimation: none
 <div class="intro-figure"><MoleculeScaleSvg /></div>
 <div class="intro-ask">
 <div class="ask ask-lead">分子很小，怎样测出它的大小？</div>
-<div class="ask-sub">一滴水的直径约 <Latex tex="10^{-3}\ \text{mm}" />，而分子比它小得多。用尺子量不到，还能怎样测量？</div>
+<div class="ask-sub">一个直径约 <Latex tex="10^{-3}\ \text{mm}" /> 的小水珠，而分子比它小得多。用尺子量不到，还能怎样测量？</div>
 <div class="tip-hint" v-click="1">油膜法：把一滴纯油酸在水面上铺成单分子层，用宏观的 <Latex tex="V" /> 和 <Latex tex="S" /> 算出微观的 <Latex tex="d" />。</div>
 </div>
 </div>
@@ -231,13 +231,14 @@ clickAnimation: none
 
 ---
 title: "油膜面积变了，d 会怎样？"
+clicks: 1
 clickAnimation: none
 ---
 
 <div class="page-grow">
 <div class="mini-title">油膜面积变了，<Latex tex="d" /> 会怎样？</div>
 <AreaDemo />
-<div class="tip-hint">在 <Latex tex="V" /> 一定的条件下，<Latex tex="S" /> 越大，<Latex tex="d" /> 越小；<Latex tex="S" /> 越小，<Latex tex="d" /> 越大。</div>
+<div class="tip-hint" v-click="1">在 <Latex tex="V" /> 一定的条件下，<Latex tex="S" /> 越大，<Latex tex="d" /> 越小；<Latex tex="S" /> 越小，<Latex tex="d" /> 越大。</div>
 </div>
 
 ---
@@ -367,19 +368,5 @@ clickAnimation: none
 <div class="sum-row"><span class="sum-key">模型</span><span>把分子看成小球，紧密排列成单层</span></div>
 <div class="sum-row"><span class="sum-key">测量</span><span>一滴纯油酸的体积 <Latex tex="V" />、油膜面积 <Latex tex="S" /></span></div>
 <div class="sum-row"><span class="sum-key">方法</span><span>用宏观量估测微观量，<Latex tex="d = \dfrac{V}{S}" /></span></div>
-</div>
-</div>
-
----
-clickAnimation: none
----
-
-<div class="page-grow">
-<div class="next-kicker">下一节 · 1.3</div>
-<div class="next-title">分子运动速率分布规律</div>
-<div class="next-grid">
-<div class="next-card"><span class="next-icon icon-lg"><mdi-chart-bell-curve /></span><div class="next-name">统计规律</div><div class="next-text">大量分子的运动遵循统计规律</div></div>
-<div class="next-card"><span class="next-icon icon-lg"><mdi-chart-line /></span><div class="next-name">速率分布</div><div class="next-text">分子速率按一定规律分布</div></div>
-<div class="next-card"><span class="next-icon icon-lg"><mdi-thermometer /></span><div class="next-name">温度</div><div class="next-text">温度越高，分子热运动越剧烈</div></div>
 </div>
 </div>

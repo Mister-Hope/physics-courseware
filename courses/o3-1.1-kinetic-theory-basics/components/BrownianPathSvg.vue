@@ -30,9 +30,9 @@
     </g>
     <circle cx="92" cy="190" r="6" fill="var(--c-physics)" />
     <circle cx="260" cy="164" r="6" fill="var(--c-danger)" />
-    <text x="96" y="216" fill="var(--c-physics)" font-size="11" font-family="sans-serif">开始</text>
-    <text x="268" y="154" fill="var(--c-danger)" font-size="11" font-family="sans-serif">结束</text>
-    <text x="220" y="36" fill="var(--c-text-dim)" font-size="11" font-family="sans-serif" text-anchor="middle">每隔 30 s 记录一次微粒位置</text>
-    <text x="220" y="242" fill="var(--c-text-mute)" font-size="10" font-family="sans-serif" text-anchor="middle">连线只是位置记录，不是微粒的真实路径</text>
+    <text x="98" y="212" fill="var(--c-physics)" font-size="18" font-family="sans-serif">开始</text>
+    <text x="270" y="152" fill="var(--c-danger)" font-size="18" font-family="sans-serif">结束</text>
+    <text x="220" y="36" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif" text-anchor="middle">每隔 30 s 记录一次微粒位置</text>
+    <text x="220" y="242" fill="var(--c-text-mute)" font-size="16" font-family="sans-serif" text-anchor="middle">连线只是位置记录，不是微粒的真实路径</text>
   </svg>
 </template>

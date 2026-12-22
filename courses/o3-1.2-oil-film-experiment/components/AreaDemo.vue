@@ -37,8 +37,8 @@ const dTex = computed(() => {
           stroke="#e2a846"
           stroke-width="2"
         />
-        <text x="230" y="154" fill="#e2a846" font-size="12" text-anchor="middle">油膜</text>
-        <text x="48" y="286" fill="#94a3b8" font-size="10">浅盘</text>
+        <text x="230" y="154" fill="#e2a846" font-size="20" text-anchor="middle">油膜</text>
+        <text x="48" y="286" fill="#94a3b8" font-size="16">浅盘</text>
       </svg>
     </div>
     <div class="area-panel">
@@ -53,18 +53,17 @@ const dTex = computed(() => {
       />
       <div class="area-readouts">
         <div class="area-readout">
-          <span class="area-k">油膜面积 S</span>
+          <span class="area-k">油膜面积 <Latex tex="S" /></span>
           <span class="area-v"><Latex :tex="sTex" /></span>
         </div>
         <div class="area-readout">
-          <span class="area-k">分子直径 d</span>
+          <span class="area-k">分子直径 <Latex tex="d" /></span>
           <span class="area-v"><Latex :tex="dTex" /></span>
         </div>
       </div>
       <div class="area-hint">
         纯油酸体积取
-        <Latex tex="V = 2.0\times10^{-11}\ \text{m}^3" />（某次实验数据）。油膜面积越大，算出的
-        <Latex tex="d" /> 越小。
+        <Latex tex="V = 2.0\times10^{-11}\ \text{m}^3" />（某次实验数据）。
       </div>
     </div>
   </div>

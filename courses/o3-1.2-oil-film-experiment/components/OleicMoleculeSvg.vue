@@ -1,8 +1,8 @@
 <!-- 第 4 页：油酸分子的亲水头与疏水尾，以及它在水面上的直立单分子层。 -->
 <template>
   <svg viewBox="0 0 520 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <text x="140" y="34" fill="#94a3b8" font-size="11" text-anchor="middle">
-      油酸分子 C<tspan baseline-shift="sub" font-size="8">17</tspan>H<tspan baseline-shift="sub" font-size="8">33</tspan>COOH
+    <text x="140" y="34" fill="#94a3b8" font-size="18" text-anchor="middle">
+      油酸分子 C<tspan baseline-shift="sub" font-size="13">17</tspan>H<tspan baseline-shift="sub" font-size="13">33</tspan>COOH
     </text>
     <path
       d="M140 218 L118 201 L140 184 L118 167 L140 150 L118 133 L140 116 L124 102"
@@ -12,9 +12,9 @@
       stroke-linejoin="round"
     />
     <circle cx="140" cy="230" r="13" fill="#e2a846" fill-opacity="0.3" stroke="#e2a846" stroke-width="2" />
-    <text x="160" y="250" fill="#60a5fa" font-size="10">亲水（−COOH）</text>
-    <text x="150" y="96" fill="#94a3b8" font-size="10">
-      疏水（烃基 C<tspan baseline-shift="sub" font-size="8">17</tspan>H<tspan baseline-shift="sub" font-size="8">33</tspan>—）
+    <text x="160" y="250" fill="#60a5fa" font-size="16">亲水（−COOH）</text>
+    <text x="150" y="96" fill="#94a3b8" font-size="16">
+      疏水（烃基 C<tspan baseline-shift="sub" font-size="13">17</tspan>H<tspan baseline-shift="sub" font-size="13">33</tspan>—）
     </text>
     <rect x="290" y="190" width="200" height="80" fill="#0b2b4a" />
     <line x1="290" y1="190" x2="490" y2="190" stroke="#3b82f6" stroke-opacity="0.7" stroke-width="1.6" />
@@ -30,8 +30,8 @@
       <circle cx="422" cy="200" r="7" />
       <circle cx="472" cy="200" r="7" />
     </g>
-    <text x="390" y="92" fill="#e2a846" font-size="11" text-anchor="middle">单分子层</text>
-    <text x="390" y="240" fill="#94a3b8" font-size="11" text-anchor="middle">水</text>
-    <text x="390" y="272" fill="#94a3b8" font-size="10" text-anchor="middle">亲水头插入水中，疏水尾朝上</text>
+    <text x="390" y="92" fill="#e2a846" font-size="18" text-anchor="middle">单分子层</text>
+    <text x="390" y="240" fill="#94a3b8" font-size="18" text-anchor="middle">水</text>
+    <text x="390" y="272" fill="#94a3b8" font-size="16" text-anchor="middle">亲水头插入水中，疏水尾朝上</text>
   </svg>
 </template>

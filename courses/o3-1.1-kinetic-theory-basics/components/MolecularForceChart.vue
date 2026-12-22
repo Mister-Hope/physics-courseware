@@ -22,13 +22,13 @@
         },
       ]"
       :labels="[
-        { x: 1.6, y: 0, tex: 'r_0', anchor: 'top-right', dot: 4, size: 16, showAt: 0 },
+        { x: 1.6, y: 0, tex: 'r_0', anchor: 'top-right', dot: 4, size: 22, showAt: 0 },
         {
           x: 1.05,
           y: 1.9,
           parts: [{ text: '斥力' }],
           anchor: 'top-right',
-          size: 15,
+          size: 20,
           color: 'var(--c-danger)',
           showAt: 1,
         },
@@ -37,7 +37,7 @@
           y: -0.72,
           parts: [{ text: '引力' }],
           anchor: 'bottom-right',
-          size: 15,
+          size: 20,
           color: 'var(--c-physics)',
           showAt: 2,
         },
@@ -46,7 +46,7 @@
           y: 0.3,
           tex: 'F \\to 0',
           anchor: 'top-left',
-          size: 14,
+          size: 19,
           color: 'var(--c-text-mute)',
           showAt: 3,
         },

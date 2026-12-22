@@ -7,11 +7,11 @@
       <line v-for="i in 21" :key="`h${i}`" x1="30" :y1="30 + (i - 1) * 17" x2="370" :y2="30 + (i - 1) * 17" />
     </g>
     <circle cx="200" cy="200" r="95" fill="#e2a846" fill-opacity="0.15" stroke="#e2a846" stroke-width="1.8" />
-    <text x="200" y="196" fill="#e2a846" font-size="11" text-anchor="middle">油膜轮廓</text>
-    <text x="200" y="214" fill="#94a3b8" font-size="9" text-anchor="middle">约 100 格</text>
+    <text x="200" y="196" fill="#e2a846" font-size="18" text-anchor="middle">油膜轮廓</text>
+    <text x="200" y="214" fill="#94a3b8" font-size="14" text-anchor="middle">约 100 格</text>
     <line x1="30" y1="386" x2="47" y2="386" stroke="#94a3b8" stroke-width="1.2" />
     <line x1="30" y1="382" x2="30" y2="390" stroke="#94a3b8" stroke-width="1.2" />
     <line x1="47" y1="382" x2="47" y2="390" stroke="#94a3b8" stroke-width="1.2" />
-    <text x="56" y="390" fill="#94a3b8" font-size="10">1 cm</text>
+    <text x="56" y="390" fill="#94a3b8" font-size="16">1 cm</text>
   </svg>
 </template>

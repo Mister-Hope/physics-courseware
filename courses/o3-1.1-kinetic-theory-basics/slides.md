@@ -48,18 +48,19 @@ clicks: 1
 ---
 layout: base-flex
 title: 物体由大量分子组成
+clicks: 2
 ---
 
 # 物体由大量分子组成
 
 <div class="page-grow pt3">
-<div class="ask">1 mol 水里有多少个水分子？</div>
-<div class="p3-stats">
+<div class="ask"><Latex tex="1\ \text{mol}" /> 水里有多少个水分子？</div>
+<div class="p3-stats" v-click="1">
 <div class="p3-stat"><div class="p3-value"><Latex tex="6.02\times10^{23}" /></div><div class="p3-label"><Latex tex="1\ \text{mol}" /> 水中的水分子数</div></div>
-<div class="p3-stat"><div class="p3-value"><Latex tex="18\ \text{g}" /></div><div class="p3-label"><Latex tex="1\ \text{mol}" /> 水的质量，约 <Latex tex="18\ \text{cm}^3" /></div></div>
+<div class="p3-stat"><div class="p3-value"><Latex tex="18\ \text{g}" /></div><div class="p3-label"><Latex tex="1\ \text{mol}" /> 水的质量约 <Latex tex="18\ \text{g}" />，体积约 <Latex tex="18\ \text{cm}^3" /></div></div>
 <div class="p3-stat"><div class="p3-value"><Latex tex="10^{-10}\ \text{m}" /></div><div class="p3-label">多数分子直径的数量级</div></div>
 </div>
-<div class="summary-line p3-bottom">1 cm³ 水中约含 <Latex tex="3.3\times10^{22}" /> 个水分子。</div>
+<div class="summary-line p3-bottom" v-click="2"><Latex tex="1\ \text{cm}^3" /> 水中约含 <Latex tex="3.3\times10^{22}" /> 个水分子。</div>
 </div>
 
 ---
