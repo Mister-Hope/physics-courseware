@@ -94,6 +94,7 @@ title: 动能的表达式（推导）
 ---
 layout: base-flex
 clicks: 3
+class: ke-tight
 title: 动能（定义）
 ---
 
@@ -425,6 +426,135 @@ title: 课堂小结
 </div>
 
 <div class="tip-hint" v-click="2">动能定理把<b>力做的功</b>与<b>动能的变化</b>联系起来，<b>不涉及加速度和时间</b>，变力做功、曲线运动同样适用。</div>
+</div>
+
+---
+layout: course-cover
+chapter-no: "8.3"
+chapter: "第八章 机械能守恒定律"
+lesson: 第二课时
+title: "动能定理的图像与多过程"
+subtitle: "看图先问斜率与面积 · 全程列式"
+---
+
+<CoverDecorationSvg />
+
+---
+layout: base-flex
+clicks: 3
+title: Ek-x 图像的斜率
+---
+
+<div class="page-grow ke-img-page">
+<div class="ask">物块在粗糙水平面上滑行，<Latex tex="E_k\text{-}x" /> 图像如图。图线的斜率表示什么？</div>
+<div class="ke-img-grid">
+<div><EkXSlopeGraph :step="$clicks" /></div>
+<div class="ke-img-steps">
+<div v-click="1">由 <Latex tex="W=F_{\text{合}}x" /> 与 <Latex tex="W=E_k-E_{k0}" />，得 <Latex tex="E_k=E_{k0}+F_{\text{合}}x" />。</div>
+<div v-click="2">所以 <Latex tex="E_k\text{-}x" /> 图线的斜率就是合力：<Latex tex="F_{\text{合}}=\dfrac{\Delta E_k}{\Delta x}" />。</div>
+<div v-click="3">图中斜率 <Latex tex="\dfrac{0-20}{10}\ \text{N}=-2\ \text{N}" />。若 <Latex tex="m=1\ \text{kg}" />，由 <Latex tex="-\mu mg=-2\ \text{N}" /> 得 <Latex tex="\mu=0.2" />。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+title: F-x 图像围成的面积
+---
+
+<div class="page-grow ke-img-page">
+<div class="ask">物体沿光滑水平面运动，<Latex tex="F\text{-}x" /> 图像如图，<Latex tex="F" /> 沿运动方向。0–4 m 内 <Latex tex="F" /> 做的功是多少？</div>
+<div class="ke-img-grid">
+<div><FxAreaGraph :step="$clicks" /></div>
+<div class="ke-img-steps">
+<div v-click="1">把 0–4 m 分成许多小段，每段内 <Latex tex="F" /> 近似不变，这一小段的功 <Latex tex="F\Delta x" /> 就是一个小矩形的面积；相加得图线与 <Latex tex="x" /> 轴围成的面积等于功。</div>
+<div v-click="2"><Latex tex="W=\dfrac12\times4\times10\ \text{J}=20\ \text{J}" />。</div>
+<div v-click="3">若 <Latex tex="m=2\ \text{kg}" /> 从静止开始：<Latex tex="\dfrac12mv^2=20\ \text{J}" />，<Latex tex="v=\sqrt{20}\approx4.5\ \text{m/s}" />。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+title: 往复运动：总路程
+---
+
+<div class="page-grow ke-img-page">
+<div>物块从倾角 <Latex tex="\theta=37^\circ" />、高 <Latex tex="h=1.2\ \text{m}" /> 的斜面顶端由静止下滑，斜面足够长，物块与斜面间的动摩擦因数 <Latex tex="\mu=0.5" />，<Latex tex="g=10\ \text{m/s}^2" />。斜面底端装有弹性挡板，物块与挡板碰撞时间极短、碰撞前后速率不变。物块在斜面上运动的总路程是多少？</div>
+<div class="ke-img-grid">
+<div><InclineLoopSvg /></div>
+<div class="ke-img-steps">
+<div v-click="1">物块每滑过一段路程，摩擦力都做负功：<Latex tex="W_f=-\mu mg\cos\theta\cdot s" />，大小与路程成正比。</div>
+<div v-click="2">物块经多次往复，最终停在底端。每次碰撞没有机械能损失，对全过程列动能定理：<Latex tex="mgh-\mu mg\cos\theta\cdot s_{\text{总}}=0" />，得 <Latex tex="s_{\text{总}}=\dfrac{h}{\mu\cos\theta}=3\ \text{m}" />。</div>
+<div v-click="3">位移大小 <Latex tex="\dfrac{h}{\sin\theta}=2\ \text{m}" />。位移看初末位置，动能定理里摩擦力的功按路程算。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+title: 多过程：全程列式
+---
+
+<div class="page-grow ke-img-page">
+<div>质量 <Latex tex="m=1\ \text{kg}" /> 的滑块以 <Latex tex="v_0=6\ \text{m/s}" /> 从 A 点沿粗糙水平面滑行，滑行 <Latex tex="L=4\ \text{m}" /> 后冲上光滑斜面（<Latex tex="\theta=30^\circ" />）。滑块与水平面间的动摩擦因数 <Latex tex="\mu=0.25" />，<Latex tex="g=10\ \text{m/s}^2" />。求滑块沿斜面上升的最大高度 <Latex tex="h" />。</div>
+<div class="ke-img-grid">
+<div><SlopeRunSvg /></div>
+<div class="ke-img-steps">
+<div v-click="1">取从 A 到最高点为一个过程：水平段摩擦力做负功 <Latex tex="-\mu mgL" />，斜面段只有重力做负功 <Latex tex="-mgh" />，末动能为零。</div>
+<div v-click="2"><Latex tex="-\mu mgL-mgh=0-\dfrac12mv_0^2" />，<Latex tex="h=\dfrac{v_0^2}{2g}-\mu L=1.8-1\ \text{m}=0.8\ \text{m}" />。</div>
+<div v-click="3">分段列式也能得 <Latex tex="v_B=4\ \text{m/s}" />、<Latex tex="h=0.8\ \text{m}" />；全程列式不用求中间速度。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+title: 当堂检测
+---
+
+<div class="page-grow ke-img-page">
+<div class="ask">质量 <Latex tex="m=1\ \text{kg}" /> 的物块沿 <Latex tex="x" /> 轴运动，<Latex tex="E_k\text{-}x" /> 图像如图。求 0–2 m、2–4 m 内的合力，以及 <Latex tex="x=4\ \text{m}" /> 时的速度。</div>
+<div class="ke-img-grid">
+<div><EkCheckGraph :step="$clicks" /></div>
+<div class="ke-img-steps">
+<div v-click="1">0–2 m：斜率 <Latex tex="\dfrac{4-0}{2}\ \text{J/m}=2\ \text{N}" />，<Latex tex="F_{\text{合}}=2\ \text{N}" />。</div>
+<div v-click="2">2–4 m：斜率为 <Latex tex="0" />，<Latex tex="F_{\text{合}}=0" />，物块做匀速直线运动。</div>
+<div v-click="3"><Latex tex="E_k=4\ \text{J}" />，<Latex tex="v=\sqrt{\dfrac{2E_k}{m}}=\sqrt{8}\approx2.8\ \text{m/s}" />。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 2
+title: 课堂小结
+---
+
+<div class="page-grow">
+<div class="ask">这一课时新增了哪些方法？</div>
+<div class="ke-sum-grid" v-click="1">
+<div class="stack">
+<div class="mini-title">看图像</div>
+<div><Latex tex="E_k\text{-}x" /> 图线斜率 = <Latex tex="F_{\text{合}}" /></div>
+<div><Latex tex="F\text{-}x" /> 图线面积 = <Latex tex="W" /></div>
+</div>
+<div class="stack">
+<div class="mini-title">多过程</div>
+<div>全程列一次 <Latex tex="W_{\text{总}}=\Delta E_k" /></div>
+<div>不需求中间速度</div>
+</div>
+<div class="stack">
+<div class="mini-title">往复运动</div>
+<div>摩擦力做功按总路程 <Latex tex="s_{\text{总}}" /> 算</div>
+<div><Latex tex="W_f=-\mu mg\cos\theta\cdot s_{\text{总}}" /></div>
+</div>
+</div>
+<div class="tip-hint" v-click="2"><Latex tex="v\text{-}t" /> 图斜率是加速度 <Latex tex="a" />，<Latex tex="E_k\text{-}x" /> 图斜率是合力 <Latex tex="F_{\text{合}}" />——斜率的意义由坐标轴的量决定。</div>
 </div>
 
 ---

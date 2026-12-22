@@ -96,7 +96,7 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
       </div>
       <div class="dl-slider-row">
         <span class="dl-label"
-          >轨道高度 <Latex tex="r/R" /> = <b class="dl-num">{{ ratio.toFixed(1) }}</b></span
+          >轨道半径比 <Latex tex="r/R" /> = <b class="dl-num">{{ ratio.toFixed(1) }}</b></span
         >
         <input v-model.number="ratio" class="dl-slider" type="range" min="1" max="3" step="0.1" />
       </div>

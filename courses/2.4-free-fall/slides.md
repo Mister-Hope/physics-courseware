@@ -371,7 +371,7 @@ clicks: 4
 
 ---
 layout: base-flex
-clicks: 4
+clicks: 5
 title: '竖直上抛：定义与公式'
 ---
 
@@ -394,6 +394,8 @@ title: '竖直上抛：定义与公式'
 <div v-click="3">上升时间 <Latex tex="t_1 = \frac{v_0}{g}" />；最大高度 <Latex tex="H = \frac{v_0^2}{2g}" />；回到抛出点用时 <Latex tex="t = \frac{2v_0}{g}" />，速度大小仍为 <Latex tex="v_0" />、方向向下。</div>
 
 <div v-click="4">若改取<b class="text-accent-2">竖直向下为正</b>，同一套式子写成 <Latex tex="v = -v_0 + gt" />、<Latex tex="x = -v_0t + \frac{1}{2}gt^2" />——后面四幅图用的就是这个约定。</div>
+
+<div class="tip-hint" v-click="5">初速度竖直<b>向下</b>时不是自由落体：仍只受重力，<Latex tex="v = v_0 + gt" />、<Latex tex="h = v_0t + \frac{1}{2}gt^2" />。</div>
 </div>
 </div>
 

@@ -200,6 +200,25 @@ title: '临界态：恰好开始相对滑动'
 
 ---
 layout: base-flex
+clicks: 4
+title: '临界态：恰好脱离斜面'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell"><WedgeStringSvg :show-forces="$clicks >= 1" /></div>
+<div class="stack divider-l solution-stack">
+<div class="ask"><b class="ex-no">例题</b>　倾角 <Latex tex="\theta = 53^\circ" /> 的光滑斜面体放在水平面上，物块 <Latex tex="m" /> 用平行于斜面的轻绳拴在顶端。斜面体向右以加速度 <Latex tex="a" /> 运动，<Latex tex="a" /> 多大时物块恰好离开斜面？</div>
+<div v-click="1">"恰好离开"：支持力 <Latex tex="F_N = 0" />。物块只受重力 <Latex tex="mg" /> 和绳的拉力 <Latex tex="F_T" />。</div>
+<div v-click="2">它的加速度沿水平方向，把两个力正交分解：<Latex tex="F_T\sin\theta = mg" />，<Latex tex="F_T\cos\theta = ma" />。</div>
+<div v-click="3">两式相除：<Latex tex="a = g\cot\theta = 10 \times \frac{3}{4} = 7.5\ \text{m/s}^2" />。</div>
+<div class="tip-hint" v-click="4">一般情形 <Latex tex="F_N = mg\cos\theta - ma\sin\theta" />：<Latex tex="a" /> 越大，<Latex tex="F_N" /> 越小，减到零就恰好脱离。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
 ---
 
 # 课堂小结
@@ -213,4 +232,191 @@ layout: base-flex
 </div>
 
 <div class="tip-hint">先看清已知的是受力还是运动，再顺着那条路走到 <Latex tex="a" />。</div>
+</div>
+
+---
+layout: course-cover
+chapter-no: "4.5"
+chapter: 第四章 运动和力的关系
+lesson: 第二课时
+title: "牛顿运动定律的应用"
+subtitle: 传送带、滑块—木板与动力学图像
+---
+
+<CoverDecorationSvg />
+
+---
+layout: base-flex
+clicks: 3
+title: '水平传送带'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell"><BeltHorizontalSvg :show-forces="$clicks >= 1" /></div>
+<div class="stack divider-l solution-stack">
+<div class="ask">物块轻轻放在向右匀速转动的传送带上，它会一直加速吗？</div>
+<div v-click="1">刚放上时物块速度小于带速，相对带向左滑，滑动摩擦力向右：<Latex tex="a = \frac{\mu mg}{m} = \mu g" />。</div>
+<div v-click="2">物块加速到与带同速 <Latex tex="v_0" /> 时，相对带不再滑动，摩擦力消失，二者一起匀速。</div>
+<div class="tip-hint" v-click="3">先匀加速、后匀速。共速是分界点，之后是否还受摩擦力，看是否还有相对滑动。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+title: '水平传送带：算一算'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell"><BeltHorizontalSvg :show-length="true" /></div>
+<div class="stack divider-l solution-stack">
+<div class="ask"><b class="ex-no">例题</b>　水平传送带长 <Latex tex="L = 6\ \text{m}" />，以 <Latex tex="v_0 = 4\ \text{m/s}" /> 向右匀速运行。物块从 <Latex tex="A" /> 端轻放，与带间的动摩擦因数 <Latex tex="\mu = 0.2" />，取 <Latex tex="g = 10\ \text{m/s}^2" />。求物块从 <Latex tex="A" /> 到 <Latex tex="B" /> 的时间。</div>
+<div v-click="1">加速阶段：<Latex tex="a = \mu g = 2\ \text{m/s}^2" />，<Latex tex="t_1 = \frac{v_0}{a} = 2\ \text{s}" />，<Latex tex="x_1 = \frac{v_0^2}{2a} = 4\ \text{m} < L" />——能加速到与带同速。</div>
+<div v-click="2">剩下的 <Latex tex="6 - 4 = 2\ \text{m}" /> 匀速：<Latex tex="t_2 = \frac{2}{4} = 0.5\ \text{s}" />。</div>
+<div v-click="3">总时间 <Latex tex="t = t_1 + t_2 = 2.5\ \text{s}" />。</div>
+<div class="tip-hint" v-click="4">先判断能否共速，再分段算。若带长只有 <Latex tex="3\ \text{m}" />，物块全程加速，<Latex tex="t = \sqrt{\frac{2L}{a}} \approx 1.73\ \text{s}" />。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+title: '倾斜传送带'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell"><BeltInclineSvg /></div>
+<div class="stack divider-l solution-stack">
+<div class="ask"><b class="ex-no">例题</b>　传送带与水平面成 <Latex tex="\theta = 30^\circ" />，以 <Latex tex="v_0 = 5\ \text{m/s}" /> 沿斜面向上匀速运行。物块轻放在底端，<Latex tex="\mu = \frac{\sqrt{3}}{2}" />，<Latex tex="g = 10\ \text{m/s}^2" />，带足够长。物块怎样运动？</div>
+<div v-click="1">放上后物块相对带向下滑，摩擦力沿斜面向上：<Latex tex="a_1 = g(\mu\cos\theta - \sin\theta) = 2.5\ \text{m/s}^2" />。</div>
+<div v-click="2">加速到 <Latex tex="v_0" />：<Latex tex="t_1 = \frac{v_0}{a_1} = 2\ \text{s}" />，<Latex tex="x_1 = \frac{v_0^2}{2a_1} = 5\ \text{m}" />。</div>
+<div v-click="3">共速后 <Latex tex="mg\sin\theta = 5m" />，<Latex tex="\mu mg\cos\theta = 7.5m" />：最大静摩擦足以平衡重力沿斜面的分量，物块随带匀速。</div>
+<div class="tip-hint" v-click="4">若 <Latex tex="\mu < \tan\theta" />，传送带带不动它——物块会沿斜面加速下滑。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+title: '滑块—木板模型'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell"><BlockBoardSvg :show-forces="$clicks >= 1" /></div>
+<div class="stack divider-l solution-stack">
+<div class="ask"><b class="ex-no">例题</b>　光滑水平面上放长木板 <Latex tex="M = 2\ \text{kg}" />，物块 <Latex tex="m = 1\ \text{kg}" /> 以 <Latex tex="v_0 = 6\ \text{m/s}" /> 从木板左端滑上。两者间 <Latex tex="\mu = 0.2" />，<Latex tex="g = 10\ \text{m/s}^2" />，木板足够长。物块会滑出木板吗？</div>
+<div v-click="1">物块减速：<Latex tex="a_1 = \mu g = 2\ \text{m/s}^2" />；木板加速：<Latex tex="a_2 = \frac{\mu mg}{M} = 1\ \text{m/s}^2" />。</div>
+<div v-click="2">共速时 <Latex tex="6 - 2t = t" />，得 <Latex tex="t = 2\ \text{s}" />，<Latex tex="v_{\text{共}} = 2\ \text{m/s}" />。</div>
+<div v-click="3">相对位移 <Latex tex="\Delta x = \frac{6 + 2}{2}\times 2 - \frac{2}{2}\times 2 = 6\ \text{m}" />。</div>
+<div v-click="4">共速后不再相对滑动，二者一起以 <Latex tex="2\ \text{m/s}" /> 匀速。木板至少长 <Latex tex="6\ \text{m}" />。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+title: '滑块—木板的 v-t 图'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell"><SlipBoardVt :step="$clicks" /></div>
+<div class="stack divider-l solution-stack">
+<div class="ask">两条 <Latex tex="v\text{-}t" /> 图线围成的面积表示什么？</div>
+<div v-click="1">物块：<Latex tex="6 \to 2\ \text{m/s}" /> 匀减速；木板：<Latex tex="0 \to 2\ \text{m/s}" /> 匀加速。</div>
+<div v-click="2">交点：<Latex tex="t = 2\ \text{s}" /> 时二者共速 <Latex tex="2\ \text{m/s}" />。</div>
+<div v-click="3">两条线之间的面积 = 相对位移 <Latex tex="\Delta x = \frac{1}{2}\times 6\times 2 = 6\ \text{m}" />。</div>
+<div class="tip-hint" v-click="4">木板至少 <Latex tex="6\ \text{m}" /> 长；只有 <Latex tex="4\ \text{m}" /> 的话，物块在共速前就滑出去了。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+title: '从 v-t 图求受力'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell">
+
+```comp CoordAxes
+x-range: [0, 8.8]
+y-range: [0, 5.2]
+x-axis: { quantity: 't', unit: 's' }
+y-axis: { quantity: 'v', unit: 'm/s' }
+view: { width: 640, height: 400 }
+ticks: { x: [2, 4, 6, 8], y: [2, 4] }
+curves:
+  - { points: [{ x: 0, y: 0 }, { x: 2, y: 4 }, { x: 4, y: 4 }, { x: 8, y: 0 }], color: 'var(--c-accent)', width: 3.6 }
+```
+
+</div>
+<div class="stack divider-l solution-stack">
+<div class="ask"><b class="ex-no">例题</b>　质量 <Latex tex="m = 2\ \text{kg}" /> 的物块在水平面上受水平拉力 <Latex tex="F" />，<Latex tex="v\text{-}t" /> 图如图。动摩擦因数 <Latex tex="\mu = 0.1" />，取 <Latex tex="g = 10\ \text{m/s}^2" />。求各段的拉力 <Latex tex="F" />。</div>
+<div v-click="1">0–2 s：<Latex tex="a = \frac{\Delta v}{\Delta t} = 2\ \text{m/s}^2" />，<Latex tex="F - \mu mg = ma" />，得 <Latex tex="F = 6\ \text{N}" />。</div>
+<div v-click="2">2–4 s：<Latex tex="a = 0" />，<Latex tex="F = \mu mg = 2\ \text{N}" />。</div>
+<div v-click="3">4–8 s：<Latex tex="a = \frac{0 - 4}{4} = -1\ \text{m/s}^2" />，<Latex tex="F - \mu mg = ma" />，得 <Latex tex="F = 0" />——只靠摩擦力减速。</div>
+<div class="tip-hint" v-click="4"><Latex tex="v\text{-}t" /> 图的斜率给出 <Latex tex="a" />，再由 <Latex tex="F_{\text{合}} = ma" /> 反求力。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+title: '从 F-t 图求运动'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell">
+
+```comp CoordAxes
+x-range: [0, 4.4]
+y-range: [0, 5.2]
+x-axis: { quantity: 't', unit: 's' }
+y-axis: { quantity: 'F', unit: 'N' }
+view: { width: 640, height: 400 }
+ticks: { x: [1, 2, 3, 4], y: [2, 4] }
+curves:
+  - { points: [{ x: 0, y: 4 }, { x: 2, y: 4 }], color: 'var(--c-accent)', width: 3.6 }
+  - { points: [{ x: 2, y: 0 }, { x: 4, y: 0 }], color: 'var(--c-accent)', width: 3.6 }
+  - { points: [{ x: 2, y: 0 }, { x: 2, y: 4 }], color: 'var(--c-text-dim)', width: 1.6, dashed: true }
+```
+
+</div>
+<div class="stack divider-l solution-stack">
+<div class="ask"><b class="ex-no">例题</b>　光滑水平面上，质量 <Latex tex="m = 2\ \text{kg}" /> 的物块从静止开始受水平拉力 <Latex tex="F" />，<Latex tex="F\text{-}t" /> 图如图。求 <Latex tex="4\ \text{s}" /> 末的速度和 <Latex tex="4\ \text{s}" /> 内的位移。</div>
+<div v-click="1">0–2 s：<Latex tex="a_1 = \frac{F_1}{m} = 2\ \text{m/s}^2" />；2–4 s：<Latex tex="F = 0" />，<Latex tex="a_2 = 0" />。</div>
+<div v-click="2">2 s 末 <Latex tex="v = a_1 t_1 = 4\ \text{m/s}" />，<Latex tex="x_1 = \frac{1}{2}a_1 t_1^2 = 4\ \text{m}" />；后 2 s 匀速，<Latex tex="x_2 = v t_2 = 8\ \text{m}" />，总位移 <Latex tex="x = 12\ \text{m}" />。</div>
+<div v-click="3">把 0–2 s 分成很多小段：每段内 <Latex tex="a" /> 近似不变，<Latex tex="\Delta v = a\Delta t" />；全部加起来，<Latex tex="a\text{-}t" /> 图线与 <Latex tex="t" /> 轴围成的面积就等于 <Latex tex="\Delta v = 4\ \text{m/s}" />。</div>
+<div class="tip-hint" v-click="4"><Latex tex="v\text{-}t" /> 图的面积是位移，<Latex tex="a\text{-}t" /> 图的面积是速度变化——看面积前先看纵轴。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+---
+
+# 课堂小结
+
+<div class="page-grow">
+<div class="stack">
+<div class="summary-line"><mdi-truck-fast-outline class="text-lg inline-block align-middle mr-1" /><b>传送带</b>——先算能否共速（<Latex tex="a" />、<Latex tex="t" />、<Latex tex="x" />），共速后再判断摩擦力：水平带一起匀速，倾斜带比较 <Latex tex="mg\sin\theta" /> 与 <Latex tex="\mu mg\cos\theta" />。</div>
+<div class="summary-line"><mdi-layers-outline class="text-lg inline-block align-middle mr-1" /><b>滑块—木板</b>——分别列 <Latex tex="a" />，找共速时刻，<Latex tex="v\text{-}t" /> 图线间面积 = 相对位移。</div>
+<div class="summary-line"><mdi-chart-line class="text-lg inline-block align-middle mr-1" /><b>动力学图像</b>——<Latex tex="v\text{-}t" /> 斜率给 <Latex tex="a" />、面积给位移；<Latex tex="a\text{-}t" /> 面积给 <Latex tex="\Delta v" />，再用 <Latex tex="F = ma" /> 把力和运动连起来。</div>
+</div>
+
+<div class="tip-hint">受力与运动的两条路，在图像上也是同一件事：斜率、面积，各读各的。</div>
 </div>

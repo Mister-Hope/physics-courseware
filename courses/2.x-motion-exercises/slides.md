@@ -331,3 +331,109 @@ clicks: 1
 
 <div class="important-hint" v-click="1">审题先问三句话：谁相对谁？临界在哪一刻？它停了吗？</div>
 </div>
+
+---
+layout: course-cover
+chapter: 第二章 匀变速直线运动的研究
+lesson: 第二课时
+title: "运动学综合应用"
+subtitle: 运动图像的综合应用
+---
+
+<CoverDecorationSvg />
+
+---
+layout: base-flex
+clicks: 3
+title: 'x-t 图：斜率和交点'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell">
+
+```comp CoordAxes
+x-range: [0, 4.6]
+y-range: [0, 9.5]
+x-axis: { quantity: 't', unit: 's' }
+y-axis: { quantity: 'x', unit: 'm' }
+view: { width: 640, height: 430 }
+ticks: { x: [1, 2, 3, 4], y: [2, 4, 6, 8] }
+curves:
+  - { points: [{ x: 0, y: 0 }, { x: 4, y: 8 }], color: 'var(--c-accent)', width: 3.6 }
+  - { points: [{ x: 0, y: 8 }, { x: 4, y: 0 }], color: 'var(--c-accent-2)', width: 3.6 }
+labels:
+  - { x: 3.55, y: 7.85, tex: '甲', anchor: 'left', size: 20, color: 'var(--c-accent)' }
+  - { x: 3.55, y: 0.55, tex: '乙', anchor: 'left', size: 20, color: 'var(--c-accent-2)' }
+```
+
+</div>
+<div class="stack divider-l solution-stack">
+<div class="ask">甲、乙两物体沿同一直线运动，<Latex tex="x\text{-}t" /> 图如图。图线能读出什么？</div>
+<div v-click="1">斜率是速度：甲的 <Latex tex="v = \frac{8}{4} = 2\ \text{m/s}" />，乙的 <Latex tex="v = \frac{0 - 8}{4} = -2\ \text{m/s}" />，方向相反。</div>
+<div v-click="2">交点：<Latex tex="t = 2\ \text{s}" /> 时二者都在 <Latex tex="x = 4\ \text{m}" /> 处——相遇。</div>
+<div class="tip-hint" v-click="3">图线是位置随时间的变化，不是运动的轨迹；两图线相交，就是同一时刻在同一位置。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+title: 'v-t 图：斜率和面积'
+---
+
+<div class="page-grow">
+<div class="half-grid half-grid-text">
+<div class="figure-cell">
+
+```comp CoordAxes
+x-range: [0, 6.6]
+y-range: [0, 5.2]
+x-axis: { quantity: 't', unit: 's' }
+y-axis: { quantity: 'v', unit: 'm/s' }
+view: { width: 640, height: 430 }
+ticks: { x: [2, 4, 6], y: [2, 4] }
+curves:
+  - { points: [{ x: 0, y: 0 }, { x: 2, y: 4 }, { x: 4, y: 4 }, { x: 6, y: 0 }], color: 'var(--c-accent)', width: 3.6 }
+```
+
+</div>
+<div class="stack divider-l solution-stack">
+<div class="ask">一条 <Latex tex="v\text{-}t" /> 图线，斜率和面积各表示什么？</div>
+<div v-click="1">斜率 = 加速度：0–2 s 的 <Latex tex="a = \frac{4}{2} = 2\ \text{m/s}^2" />；4–6 s 的 <Latex tex="a = \frac{0 - 4}{2} = -2\ \text{m/s}^2" />。</div>
+<div v-click="2">面积 = 位移：0–6 s 的位移 <Latex tex="x = 4 + 8 + 4 = 16\ \text{m}" />。</div>
+<div v-click="3">把时间分成很多小段，每段内 <Latex tex="v" /> 近似不变，位移 <Latex tex="\Delta x = v\Delta t" />；全部加起来，就是图线与 <Latex tex="t" /> 轴围成的面积。</div>
+<div class="tip-hint" v-click="4">两条 <Latex tex="v\text{-}t" /> 图线的交点表示速度相同（共速），不是相遇。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+<div class="page-grow">
+<div class="ask">把左边的 <Latex tex="x\text{-}t" /> 图改画成 <Latex tex="v\text{-}t" /> 图。</div>
+<XtVtConvert :step="$clicks" />
+<div v-click="1">0–2 s：斜率 <Latex tex="\frac{4}{2} = 2" />，<Latex tex="v = 2\ \text{m/s}" />。</div>
+<div v-click="2">2–4 s：斜率为 0，<Latex tex="v = 0" />。</div>
+<div v-click="3">4–6 s：斜率 <Latex tex="\frac{0 - 4}{2} = -2" />，<Latex tex="v = -2\ \text{m/s}" />。</div>
+</div>
+
+---
+layout: base-flex
+---
+
+# 课堂小结：两类图像
+
+<div class="page-grow">
+<div class="stack">
+<div class="step-item"><b><Latex tex="x\text{-}t" /> 图</b>——纵坐标是位置，斜率是速度，交点表示相遇。</div>
+<div class="step-item"><b><Latex tex="v\text{-}t" /> 图</b>——纵坐标是速度，斜率是加速度，面积是位移，交点表示共速。</div>
+<div class="step-item"><b>互转</b>——<Latex tex="x\text{-}t" /> 图每一段的斜率，逐段写成 <Latex tex="v\text{-}t" /> 图的纵坐标。</div>
+</div>
+
+<div class="tip-hint">读图先看纵轴：同样的直线，纵轴不同，物理意义就不同。</div>
+</div>

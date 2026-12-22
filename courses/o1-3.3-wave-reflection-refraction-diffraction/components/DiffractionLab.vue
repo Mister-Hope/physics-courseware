@@ -15,6 +15,10 @@ const H = 240;
 const SLIT_X = 74;
 const LAMBDA = 22;
 const OMEGA = 8.4;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
+const SW = W * PIXEL_SCALE;
+const SH = H * PIXEL_SCALE;
+const SLIT_PX = SLIT_X * PIXEL_SCALE;
 
 const root = ref<HTMLElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
@@ -51,7 +55,7 @@ const render = (now: number): void => {
   if (visible) {
     if (cachedRatio !== ratio.value || !buffers) {
       cachedRatio = ratio.value;
-      buffers = buildDiffractionBuffers(W, H, SLIT_X, LAMBDA, ratio.value);
+      buffers = buildDiffractionBuffers(SW, SH, SLIT_PX, LAMBDA * PIXEL_SCALE, ratio.value);
       // 换缝宽时保留当前相位，波场重新求和即可
     }
     phase = (phase + dt * OMEGA) % (2 * Math.PI);
@@ -59,16 +63,16 @@ const render = (now: number): void => {
     const sinT = Math.sin(phase);
     const { data } = imageData;
     const { cosBasis, sinBasis, k } = buffers;
-    const rightWidth = W - SLIT_X;
+    const rightWidth = SW - SLIT_PX;
 
-    for (let y = 0; y < H; y += 1) {
-      const row = y * W;
-      for (let x = 0; x < W; x += 1) {
+    for (let y = 0; y < SH; y += 1) {
+      const row = y * SW;
+      for (let x = 0; x < SW; x += 1) {
         let field: number;
-        if (x < SLIT_X) {
-          field = Math.cos(k * (x - SLIT_X) - phase);
+        if (x < SLIT_PX) {
+          field = Math.cos(k * (x - SLIT_PX) - phase);
         } else {
-          const index = y * rightWidth + (x - SLIT_X);
+          const index = y * rightWidth + (x - SLIT_PX);
           field = (cosBasis[index] ?? 0) * cosT + (sinBasis[index] ?? 0) * sinT;
         }
         writeWaveColor(data, (row + x) * 4, field, DIFFRACTION_PALETTE);
@@ -84,7 +88,7 @@ onMounted(() => {
   const el = canvas.value;
   if (el) {
     context = el.getContext("2d");
-    imageData = context?.createImageData(W, H) ?? null;
+    imageData = context?.createImageData(SW, SH) ?? null;
   }
   raf = requestAnimationFrame(render);
 });
@@ -94,7 +98,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 <template>
   <div ref="root" class="diff-lab">
     <div class="diff-lab-stage">
-      <canvas ref="canvas" :width="W" :height="H" class="diff-lab-canvas" aria-hidden="true" />
+      <canvas ref="canvas" :width="SW" :height="SH" class="diff-lab-canvas" aria-hidden="true" />
       <svg
         class="diff-lab-wall"
         :viewBox="`0 0 ${W} ${H}`"

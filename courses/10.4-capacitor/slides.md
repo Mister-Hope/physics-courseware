@@ -27,7 +27,6 @@ chapter: 第十章 静电场中的能量
 ---
 layout: base-flex
 ---
-
 ## 我们学过哪些起电方式？
 
 <div class="page-grow">
@@ -73,12 +72,10 @@ layout: base-flex
 </v-click>
 
 </div>
-
 ---
 layout: base-flex
 class: title-ask
 ---
-
 # 哪些东西可以看成电容器？
 
 <DefinitionBox term="电容器">
@@ -114,11 +111,9 @@ class: title-ask
 </v-clicks>
 
 </div>
-
 ---
 layout: base-flex
 ---
-
 # 常见电容器
 
 <div class="page-grow">
@@ -146,19 +141,15 @@ layout: base-flex
 </div>
 
 </div>
-
 ---
 layout: base-flex
 ---
-
 # 充电与放电
 
 <CapacitorCircuit />
-
 ---
 layout: base-flex
 ---
-
 # 充放电过程
 
 <div class="page-grow">
@@ -198,11 +189,9 @@ layout: base-flex
 </v-click>
 
 </div>
-
 ---
 layout: base-flex
 ---
-
 # 电容器能较好地储存电荷么？
 
 <div class="page-grow">
@@ -225,11 +214,9 @@ layout: base-flex
 </v-clicks>
 
 </div>
-
 ---
 layout: base-flex
 ---
-
 # 电容器的带电量
 
 <div class="page-grow">
@@ -256,11 +243,9 @@ layout: base-flex
 </v-click>
 
 </div>
-
 ---
 layout: base-flex
 ---
-
 # 充电与放电中的能量转化
 
 <div class="page-grow">
@@ -302,12 +287,9 @@ layout: base-flex
 </v-click>
 
 </div>
-
-
 ---
 layout: base-flex
 ---
-
 <div class="flex flex-col gap-4">
 
 <div class="chat-msg chat-left">
@@ -330,11 +312,9 @@ layout: base-flex
 </div>
 
 </div>
-
 ---
 layout: base-flex
 ---
-
 # 工作电压与击穿电压
 
 <div class="font-bold text-xl mt-2">1. 额定工作电压</div>
@@ -364,140 +344,37 @@ layout: base-flex
 </div>
 
 </v-clicks>
-
 ---
 layout: base-flex
+title: 从 I–t 图像求电荷量
+clicks: 3
 ---
-
-<div class="half-grid mt-2">
-
-<div>
-  <div class="ask"><mdi-help-circle-outline class="text-xl" />质量是什么的本领？</div>
-  <div v-click class="text-sm opacity-80 mt-2">
-
-改变物体运动状态<span class="text-accent">难易</span>的本领
-
-$m = \dfrac{F}{a}$
-
-衡量产生单位加速度的受力大小
-
-  </div>
-</div>
-
-<div class="divider-l">
-  <div class="ask"><mdi-help-circle-outline class="text-xl" />电阻是什么的本领？</div>
-  <div v-click class="text-sm opacity-80 mt-2">
-
-阻碍电流通过<span class="text-accent">难易</span>的本领
-
-$R = \dfrac{U}{I}$
-
-衡量单位电流通过时电阻两端的电压
-
-  </div>
-</div>
-
-</div>
-
-<v-click>
-
-<div class="ask ask-lead mt-2 text-center"><mdi-help-circle-outline class="text-2xl" />那么，电容器的本领是什么？</div>
-
-</v-click>
-
-<v-click>
-
-<div class="tip-hint"><span class="text-accent">储存电荷</span>的能力</div>
-
-</v-click>
-
----
-layout: base-flex
-transition: slide-left
-preload: false
----
-
-<div class="text-center mt-10">
-
-<div
-  v-motion
-  :initial="{ opacity: 0, scale: 0.8, y: 40 }"
-  :enter="{ opacity: 1, scale: 1, y: 0 }"
->
-
-<mdi-help-circle-outline class="text-accent icon-2xl mb-4" />
-
-</div>
-
-<div
-  v-motion
-  :initial="{ opacity: 0, y: 30 }"
-  :enter="{ opacity: 1, y: 0, transition: { delay: 200 } }"
-  class="text-4xl font-bold leading-relaxed mt-4"
->如何衡量各电容器的本领？</div>
-
-<div
-  v-motion
-  :initial="{ opacity: 0, y: 20 }"
-  :enter="{ opacity: 1, y: 0, transition: { delay: 400 } }"
-  class="mt-6 text-lg opacity-60"
->
-
-<mdi-account-group-outline class="text-accent-2 text-xl mr-1" /> 请根据充放电过程的分析，讨论并尝试设计一个衡量思路。
-
-</div>
-
-</div>
-
----
-layout: base-flex
----
-
-<ChargeSharingCircuit />
-
----
-layout: base-flex
-title: 实验结论
----
-
 <div class="page-grow">
-
-<div class="ask ask-lead">
-
-<mdi-head-question-outline class="text-3xl" /> <span>从充放电实验中，你能发现 $Q$ 与 $U$ 的什么规律？</span>
-
-</div>
-
-<div class="half-grid mt-4">
-
-<v-clicks>
-
-<div class="text-center">
-  <div class="text-xl font-semibold opacity-70">同一个电容器</div>
-  <div class="mt-2 text-2xl font-bold text-accent">
-
-$Q / U$ 是定值
-
+  <div class="ask ask-lead">
+    <mdi-head-question-outline class="text-2xl" />
+    <span>放电电流不断减小，怎样由 <Latex tex="I\text{-}t" /> 图像求出释放的总电荷量 <Latex tex="Q" />？</span>
   </div>
+  <DischargeAreaLab :step="$clicks" />
 </div>
-
-<div class="divider-l text-center">
-  <div class="text-xl font-semibold opacity-70">不同电容器</div>
-  <div class="mt-2 text-2xl font-bold text-accent-2">
-    这个比值通常不相同
+---
+layout: base-flex
+title: 多组数据寻找不变量
+clicks: 3
+---
+<div class="page-grow">
+  <div class="ask">
+    <mdi-head-question-outline class="text-2xl" />
+    <span>同一电容器分别充到不同电压再放电，由每组图像的面积求出 <Latex tex="Q" />。比较各组的 <Latex tex="Q/U" />，能发现什么？</span>
   </div>
+  <ChargeVoltageEvidence :step="$clicks" />
 </div>
-
-</v-clicks>
-
-</div>
-
-</div>
-
 ---
 layout: base-flex
 ---
-
+<ChargeSharingCircuit />
+---
+layout: base-flex
+---
 <WaterBucketAnalogy />
 
 <v-click>
@@ -519,11 +396,9 @@ $Q = ? \cdot U$
 </div>
 
 </v-click>
-
 ---
 layout: base-flex
 ---
-
 # 电容
 
 <div class="font-bold text-xl mt-2">1. 定义</div>
@@ -570,12 +445,10 @@ layout: base-flex
 </div>
 
 </v-click>
-
 ---
 layout: base-flex
 title: 课堂练习
 ---
-
 <div class="text-xl font-semibold mt-4">
 
 一个电容器的某一极板带电量为 $-2\times10^{-4}\,\text{C}$，两极板间电势差为 $10\,\text{V}$，它的电容是多少？
@@ -597,55 +470,13 @@ $C = \dfrac{2\times10^{-4}}{10} = 2\times10^{-5}\,\text{F} = 20\,\mu\text{F}$
 </div>
 
 </v-click>
-
----
-layout: base-flex
-transition: slide-left
-preload: false
----
-
-<div class="text-center mt-10">
-
-<div
-  v-motion
-  :initial="{ opacity: 0, scale: 0.8, y: 40 }"
-  :enter="{ opacity: 1, scale: 1, y: 0 }"
->
-
-<mdi-lightbulb-on-outline class="text-accent icon-2xl mb-4" />
-
-</div>
-
-<div
-  v-motion
-  :initial="{ opacity: 0, y: 30 }"
-  :enter="{ opacity: 1, y: 0, transition: { delay: 200 } }"
-  class="text-3xl font-bold leading-relaxed mt-4"
->电容——电容器的储存本领——<br/>和什么有关？</div>
-
-<div
-  v-motion
-  :initial="{ opacity: 0, y: 20 }"
-  :enter="{ opacity: 1, y: 0, transition: { delay: 400 } }"
-  class="mt-6 text-lg opacity-60"
->
-
-<mdi-account-group-outline class="text-accent-2 text-xl mr-1" /> 以最简单的平行板电容器为例，展开小组讨论。
-
-</div>
-
-</div>
-
 ---
 layout: base-flex
 ---
-
 <ParallelPlateCapacitor />
-
 ---
 layout: base-flex
 ---
-
 # 平行板电容器的电容
 
 <div>
@@ -699,15 +530,35 @@ $\varepsilon_r$ <mdi-arrow-up-bold class="text-accent inline-block text-base" st
 </div>
 
 </v-click>
-
-
-
+---
+layout: base-flex
+title: 接电源时的动态变化
+clicks: 4
+---
+<div class="page-grow">
+  <div class="ask">
+    <mdi-head-question-outline class="text-2xl" />
+    <span>电容器始终接电源，保持 <Latex tex="S" /> 不变，增大 <Latex tex="d" />。判断 <Latex tex="C" />、<Latex tex="Q" />、<Latex tex="E" />、<Latex tex="E_p" />（储存的电场能）的变化。</span>
+  </div>
+  <CapacitorDynamicReasoning mode="U" :step="$clicks" />
+</div>
+---
+layout: base-flex
+title: 断开电源后的动态变化
+clicks: 4
+---
+<div class="page-grow">
+  <div class="ask">
+    <mdi-head-question-outline class="text-2xl" />
+    <span>电容器充电后断开电源，保持 <Latex tex="S" /> 不变，增大 <Latex tex="d" />。判断 <Latex tex="C" />、<Latex tex="U" />、<Latex tex="E" />、<Latex tex="E_p" />（储存的电场能）的变化。</span>
+  </div>
+  <CapacitorDynamicReasoning mode="q" :step="$clicks" />
+</div>
 ---
 layout: center
 class: text-center
 title: 课堂小结
 ---
-
 <div class="grid grid-cols-2 gap-4 mt-1 text-left leading-snug">
 
 <div>
@@ -752,35 +603,7 @@ $$C = \frac{\varepsilon_r S}{4\pi k d}$$
 </div>
 
 </div>
----
-layout: base-flex
-title: 课后作业
----
 
-<div class="grid grid-cols-2 gap-4 mt-2 text-[0.65rem]">
-
-<div>
-
-**平行板电容器连接电源时（U 不变）**：
-
-| | $C$ | $Q$ | $\varphi$ | $E_p$ | $E$ |
-|---|---|---|---|---|---|
-| $S \uparrow$ | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="opacity-40">—</span> | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="opacity-40">—</span> |
-| $d \uparrow$ | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="opacity-40">—</span> | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-velocity font-bold">↓</span> |
-| $\varepsilon_r \uparrow$ | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="opacity-40">—</span> | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="opacity-40">—</span> |
-
-</div>
-
-<div>
-
-**已经充电的平行板电容器（Q 不变）**：
-
-| | $C$ | $U$ | $\varphi$ | $E_p$ | $E$ |
-|---|---|---|---|---|---|
-| $S \uparrow$ | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-velocity font-bold">↓</span> |
-| $d \uparrow$ | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="opacity-40">—</span> |
-| $\varepsilon_r \uparrow$ | <span v-click class="text-danger font-bold">↑</span> | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-velocity font-bold">↓</span> | <span v-click class="text-velocity font-bold">↓</span> |
-
-</div>
-
+<div class="tip-hint mt-2">
+  两类动态问题：接电源时 <Latex tex="U" /> 不变，断开电源后 <Latex tex="Q" /> 不变；先找不变量，再由 <Latex tex="C=\frac{\varepsilon_r S}{4\pi kd}" />、<Latex tex="C=\frac{Q}{U}" />、<Latex tex="E=\frac{U}{d}" /> 逐步判断。
 </div>

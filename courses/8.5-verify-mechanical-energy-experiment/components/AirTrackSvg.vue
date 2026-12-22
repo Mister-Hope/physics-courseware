@@ -21,16 +21,16 @@
       stroke-linejoin="round"
     />
     <rect x="428" y="76" width="9" height="34" rx="2" fill="var(--c-danger)" fill-opacity="0.8" stroke="var(--c-danger)" stroke-width="2" />
-    <text x="442" y="70" font-size="13" fill="var(--c-danger)" font-family="KaTeX_Main" font-style="italic">d</text>
+    <text x="442" y="68" font-size="20" fill="var(--c-danger)" font-family="KaTeX_Main" font-style="italic">d</text>
     <path d="M505 103 V64 H545 V96" stroke="var(--c-neutral-500)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="525" y="54" font-size="11" fill="var(--c-text-dim)" font-family="system-ui" text-anchor="middle">光电门</text>
+    <text x="525" y="52" font-size="18" fill="var(--c-text-dim)" font-family="system-ui" text-anchor="middle">光电门</text>
     <CourseArrow :from="{ x: 610, y: 94 }" :to="{ x: 700, y: 86 }" stroke="var(--c-accent-2)" :stroke-width="3.2" />
-    <text x="650" y="80" font-size="15" fill="var(--c-accent-2)" font-family="KaTeX_Math" font-style="italic">v</text>
+    <text x="650" y="78" font-size="20" fill="var(--c-accent-2)" font-family="KaTeX_Math" font-style="italic">v</text>
     <g stroke="var(--c-ok)" stroke-width="2">
       <line x1="855" y1="78" x2="855" y2="150" />
       <path d="M849 88 l6 -10 l6 10" fill="none" />
       <path d="M849 140 l6 10 l6 -10" fill="none" />
     </g>
-    <text x="845" y="120" font-size="14" fill="var(--c-ok)" font-family="KaTeX_Math" font-style="italic" text-anchor="end">Δh</text>
+    <text x="845" y="122" font-size="20" fill="var(--c-ok)" font-family="KaTeX_Math" font-style="italic" text-anchor="end">Δh</text>
   </svg>
 </template>

@@ -12,6 +12,7 @@ const LAMBDA = 48;
 const CX = 270;
 const SY = 200;
 const PROBE_Y = 50;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
 
 const ratio = ref(3);
 const probeX = ref(212);
@@ -108,7 +109,14 @@ const updateBuffers = (): void => {
   if (cachedRatio === ratio.value) return;
   cachedRatio = ratio.value;
   const { s1x, s2x } = sources.value;
-  buffers = buildInterferenceBuffers(W, H, LAMBDA, s1x, s2x, SY);
+  buffers = buildInterferenceBuffers(
+    W * PIXEL_SCALE,
+    H * PIXEL_SCALE,
+    LAMBDA * PIXEL_SCALE,
+    s1x * PIXEL_SCALE,
+    s2x * PIXEL_SCALE,
+    SY * PIXEL_SCALE,
+  );
 };
 
 const draw = (): void => {
@@ -143,7 +151,7 @@ onMounted(() => {
   if (!target || !el) return;
   ctx = el.getContext("2d");
   if (!ctx) return;
-  image = ctx.createImageData(W, H);
+  image = ctx.createImageData(W * PIXEL_SCALE, H * PIXEL_SCALE);
   cachedRatio = -1;
   updateBuffers();
   draw();
@@ -168,14 +176,13 @@ defineExpose({ probe });
 <template>
   <div ref="root" class="wi-pd-lab">
     <div class="wi-pd-stage">
-      <canvas ref="canvas" :width="W" :height="H" class="wi-pd-canvas" />
+      <canvas
+        ref="canvas"
+        :width="W * PIXEL_SCALE"
+        :height="H * PIXEL_SCALE"
+        class="wi-pd-canvas"
+      />
       <svg class="wi-pd-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
-        <defs>
-          <radialGradient id="wi-pd-source-glow">
-            <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.5" />
-            <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
-          </radialGradient>
-        </defs>
         <g class="wi-pd-rays">
           <line :x1="sources.s1x" :y1="SY" :x2="probe.x" :y2="probe.y" stroke="#e2a846" />
           <line :x1="sources.s2x" :y1="SY" :x2="probe.x" :y2="probe.y" stroke="#60a5fa" />
@@ -189,25 +196,37 @@ defineExpose({ probe });
             class="wi-curve-strong"
           />
         </g>
-        <circle :cx="sources.s1x" :cy="SY" r="12" fill="url(#wi-pd-source-glow)" />
-        <circle :cx="sources.s2x" :cy="SY" r="12" fill="url(#wi-pd-source-glow)" />
-        <circle :cx="sources.s1x" :cy="SY" r="4" fill="var(--c-accent)" />
-        <circle :cx="sources.s2x" :cy="SY" r="4" fill="var(--c-accent)" />
+        <circle
+          :cx="sources.s1x"
+          :cy="SY"
+          r="6"
+          fill="var(--c-accent)"
+          stroke="#fff4d4"
+          stroke-width="1.6"
+        />
+        <circle
+          :cx="sources.s2x"
+          :cy="SY"
+          r="6"
+          fill="var(--c-accent)"
+          stroke="#fff4d4"
+          stroke-width="1.6"
+        />
         <circle
           :cx="probe.x"
           :cy="probe.y"
           r="8"
           fill="#0a1324"
           stroke="#eef4ff"
-          stroke-width="2"
+          stroke-width="2.6"
         />
         <circle :cx="probe.x" :cy="probe.y" r="2.6" fill="#eef4ff" />
         <text
           :x="probe.x + 10"
-          :y="probe.y - 10"
+          :y="probe.y - 12"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="19"
+          font-size="24"
           fill="#eef4ff"
         >
           P
@@ -306,15 +325,15 @@ defineExpose({ probe });
 
 .wi-pd-rays line {
   stroke-dasharray: 3 4;
-  stroke-opacity: 0.5;
-  stroke-width: 1.4;
+  stroke-opacity: 0.8;
+  stroke-width: 2;
 }
 
 .wi-curve-strong {
   fill: none;
   stroke: #ffdf9c;
   stroke-opacity: 0.92;
-  stroke-width: 1.7;
+  stroke-width: 2.8;
 }
 
 .wi-curve-weak {
@@ -322,7 +341,7 @@ defineExpose({ probe });
   stroke: #a9c7ff;
   stroke-dasharray: 5 5;
   stroke-opacity: 0.9;
-  stroke-width: 1.6;
+  stroke-width: 2.4;
 }
 
 .wi-pd-legend {
@@ -340,7 +359,7 @@ defineExpose({ probe });
   background: rgb(8 13 28 / 75%);
   color: var(--c-text-dim);
 
-  font-size: 0.62rem;
+  font-size: 0.72rem;
 
   transition: opacity 180ms ease;
 }

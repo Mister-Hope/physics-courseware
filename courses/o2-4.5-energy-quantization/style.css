@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════
+   o2-4.5 能量量子化 — 课程特有样式
+   通用设计系统由共享 addon 注入，本文件只放本课版面补充
+   ═══════════════════════════════════════════ */
+
+.o145-observations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.o145-observation {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+
+  min-width: 0;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+
+  background: var(--c-surface);
+  color: var(--c-text);
+
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.o145-observation > svg {
+  flex: none;
+  color: var(--c-accent);
+}
+
+.o145-eqband {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.35rem 1rem;
+
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.o145-eqband .katex-display {
+  margin: 0;
+}
+
+.o145-constant {
+  color: var(--c-text-dim);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.o145-equation-note {
+  color: var(--c-text-dim);
+  font-size: 0.92rem;
+}
+
+.o145-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.o145-summary-line {
+  padding: 0.72rem 1rem 0.72rem 1.1rem;
+
+  border-left: 4px solid var(--c-accent);
+  border-radius: 0 0.8rem 0.8rem 0;
+
+  background: var(--c-surface);
+
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.o145-summary-line:nth-child(2) {
+  border-left-color: var(--c-physics);
+}
+
+.o145-summary-line:nth-child(3) {
+  border-left-color: var(--c-accent-2);
+}
+
+.o145-summary-line:nth-child(4) {
+  border-left-color: var(--c-accent);
+}
+
+.o145-summary-title {
+  display: inline-block;
+  margin-right: 0.55rem;
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.o145-summary-line:nth-child(2) .o145-summary-title {
+  color: var(--c-physics);
+}
+
+.o145-summary-line:nth-child(3) .o145-summary-title {
+  color: var(--c-accent-2);
+}

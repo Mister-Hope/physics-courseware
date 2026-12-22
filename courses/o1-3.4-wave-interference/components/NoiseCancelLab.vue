@@ -8,6 +8,7 @@ const AMP = 19;
 const WAVELENGTH = 160;
 const OMEGA = 2.35;
 const START_X = 108;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
 
 const root = ref<HTMLElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
@@ -29,7 +30,7 @@ const strokeWave = (level: number, color: string, sign: number): void => {
     else ctx.lineTo(x, y);
   }
   ctx.strokeStyle = color;
-  ctx.lineWidth = 2.7;
+  ctx.lineWidth = 3.2;
   ctx.lineJoin = "round";
   ctx.stroke();
 };
@@ -41,7 +42,7 @@ const draw = (): void => {
   ctx.fillRect(0, 0, W, H);
 
   ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 1.3;
   for (const y of [70, 140]) {
     ctx.beginPath();
     ctx.moveTo(84, y);
@@ -66,7 +67,7 @@ const draw = (): void => {
   ctx.moveTo(START_X, LANES[2]);
   ctx.lineTo(W, LANES[2]);
   ctx.strokeStyle = "#eef4ff";
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 3.8;
   ctx.stroke();
 };
 
@@ -95,6 +96,7 @@ onMounted(() => {
   if (!target || !el) return;
   ctx = el.getContext("2d");
   if (!ctx) return;
+  ctx.setTransform(PIXEL_SCALE, 0, 0, PIXEL_SCALE, 0, 0);
   draw();
   resizeObserver = new ResizeObserver(ensureLoop);
   resizeObserver.observe(target);
@@ -114,15 +116,15 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="wi-anc-lab">
-    <canvas ref="canvas" :width="W" :height="H" class="wi-anc-canvas" />
+    <canvas ref="canvas" :width="W * PIXEL_SCALE" :height="H * PIXEL_SCALE" class="wi-anc-canvas" />
     <svg class="wi-anc-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
-      <text x="12" y="41" font-size="15" fill="#e2a846" font-family="system-ui, sans-serif">
+      <text x="12" y="45" font-size="24" fill="#e2a846" font-family="system-ui, sans-serif">
         噪声
       </text>
-      <text x="12" y="111" font-size="15" fill="#60a5fa" font-family="system-ui, sans-serif">
+      <text x="12" y="115" font-size="24" fill="#60a5fa" font-family="system-ui, sans-serif">
         反相波
       </text>
-      <text x="12" y="181" font-size="15" fill="#eef4ff" font-family="system-ui, sans-serif">
+      <text x="12" y="185" font-size="24" fill="#eef4ff" font-family="system-ui, sans-serif">
         合成
       </text>
     </svg>

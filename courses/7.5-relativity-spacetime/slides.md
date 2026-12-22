@@ -163,7 +163,7 @@ clicks: 2
 
 <MuonLifetimeLab />
 
-<div v-click="1">选 <Latex tex="\mu" /> 子为参考系：它的平均寿命仍是 <Latex tex="2.2\ \mu\text{s}" />。</div>
+<div v-click="1">选 <Latex tex="\mu" /> 子为参考系：寿命仍为 <Latex tex="2.2\ \mu\text{s}" />；大气层沿运动方向收缩为 <Latex tex="h/\gamma" />，路程也变短。</div>
 
 <div class="tip-hint" v-click="2">选地面为参考系：算得它的寿命约 <Latex tex="15.6\ \mu\text{s}" />、平均飞约 <Latex tex="4.6\ \text{km}" /> ⇒ 到达地面的 <Latex tex="\mu" /> 子数远多于经典预言——这是相对论时空观最早的证据。</div>
 </div>

@@ -3,3 +3,34 @@
    通用设计系统已提取到 workspace/shared/styles/common.css，
    由共享 addon（../workspace/shared）自动注入，此处仅放本课特有样式
    ═══════════════════════════════════════════════ */
+
+/* 第 16 / 18 页：感抗、容抗对照表与四值表 */
+.o132-reactance-table,
+.o132-four-table {
+  width: 100%;
+  margin: 0 auto;
+  font-size: 0.82rem;
+}
+
+.o132-reactance-table th:first-child,
+.o132-reactance-table td:first-child {
+  width: 10%;
+  white-space: nowrap;
+}
+
+.o132-reactance-table th:nth-child(2) {
+  width: 13%;
+}
+
+.o132-reactance-table th:nth-child(3) {
+  width: 39%;
+}
+
+.o132-four-table th:first-child {
+  width: 23%;
+  white-space: nowrap;
+}
+
+.o132-four-table th:nth-child(2) {
+  width: 57%;
+}

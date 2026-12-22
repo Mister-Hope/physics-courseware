@@ -512,7 +512,7 @@ clicks: 2
 
 <div class="ask">纸带上只有位移和时间，速度从哪里来？</div>
 
-<div v-click="1">速度是<span class="text-accent">比值定义</span>出来的：<Latex tex="v = \frac{\Delta x}{\Delta t}" />（位移 ÷ 时间）。</div>
+<div v-click="1">速度是<span class="text-accent">比值定义</span>出来的：<Latex tex="v = \frac{\Delta x}{\Delta t}" />（位移 ÷ 时间）。用两个物理量的比定义新物理量，叫<span class="text-accent">比值定义法</span>——这个比值不随所取的 <Latex tex="\Delta x" />、<Latex tex="\Delta t" /> 的大小而改变。</div>
 
 <div class="tip-hint" v-click="2">可我们要的是<span class="text-accent">某一点（某一时刻）</span>的速度——它没法直接测出来，只能用<span class="text-accent-2">包含这一点的一小段时间的平均速度</span>去代替它。</div>
 

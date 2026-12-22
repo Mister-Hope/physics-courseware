@@ -22,3 +22,183 @@
   font-size: 1rem;
   line-height: 1.55;
 }
+
+/* ── 第二课时：系统的机械能守恒 ───────────────────────────── */
+.ce-page {
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.ce-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.ce-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.ce-steps > div {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--c-border);
+}
+
+.sys-method {
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.8rem;
+}
+
+.method-item {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.85rem;
+  background: rgb(148 163 184 / 6%);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.method-item > div {
+  min-width: 0;
+}
+
+.method-no {
+  display: grid;
+  flex: none;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── 第三课时：功能关系与摩擦生热 ─────────────────────────── */
+.fb-page {
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.fb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 1rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.fb-figure,
+.fb-steps {
+  min-width: 0;
+}
+
+.fb-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.fb-steps > div {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--c-border);
+}
+
+.fb-table-page {
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.fb-table-wrap {
+  min-width: 0;
+}
+
+.fb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.fb-table th,
+.fb-table td {
+  padding: 0.27rem 0.55rem;
+  border-bottom: 1px solid var(--c-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.fb-table th {
+  color: var(--c-accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fb-table th:nth-child(1) {
+  width: 45%;
+}
+
+.fb-table th:nth-child(2) {
+  width: 19%;
+}
+
+.fb-table th:nth-child(3) {
+  width: 36%;
+}
+
+.fb-table tbody tr:nth-child(even) {
+  background: rgb(148 163 184 / 5%);
+}
+
+.fb-table .katex {
+  font-size: 1em;
+}
+
+/* ── 第二课时题目页：解析文字多，解析栏会被上下顶出 ──
+   实测 `.ex-analysis` 里的 `<p>` 自带 1em 上下外边距（22px），三块就是 132px；
+   它和 `gap` 叠加后把解析栏撑高 80–150px。这里把段间距归零、交给 gap 控制，
+   字号不动（题干和解析同为 1rem）。页面 frontmatter 写 `class: ce-tight`。 */
+.slidev-layout.exercise-split.ce-tight {
+  --page-gap: 0.6rem;
+}
+
+.slidev-layout.exercise-split.ce-tight .ex-analysis p {
+  margin: 0;
+}
+
+/* 既有题目页（单摆 / 弹簧弹起的小球）：同样的原因，只差 2.5–13.5px。 */
+.slidev-layout.exercise-split.gap-tight {
+  --page-gap: 0.5rem;
+}
+
+.slidev-layout.exercise-split.gap-tight .ex-analysis p {
+  margin: 0;
+}
+
+/* 第 21 页：`.ce-steps` 的 `<p>` 也有 1em 上下外边距（4 块 = 176px），
+   把这一列撑得比左边实验图还高，`.ce-page-grid` 顶出 `.page-grow` 47px。
+   归零后由 `.ce-steps` 自己的 gap 控制块间距。 */
+.ce-steps p {
+  margin: 0;
+}

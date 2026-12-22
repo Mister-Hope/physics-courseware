@@ -507,13 +507,13 @@ title: 平均功率与瞬时功率
 ---
 
 <div class="page-grow page-grow-tight">
-<div class="ask">同一个力，什么时候算出来的是平均功率、什么时候是瞬时功率？</div>
+<div class="ask">质量 <Latex tex="m=3.0\ \text{kg}" /> 的物块在光滑水平面上受水平恒力 <Latex tex="F=6.0\ \text{N}" />，由静止开始运动。经过时间 <Latex tex="t" />，力在这段时间内的平均功率、这一时刻的瞬时功率各是多少？</div>
 
-<div class="summary-line" v-click="1"><b>平均功率</b>：<Latex tex="P = \frac{W}{t}" />，对应一段时间；恒力时也等于 <Latex tex="F \bar{v} \cos\alpha" />（力乘平均速度）。</div>
+<div v-click="1">
+<AveragePowerLab />
+</div>
 
-<div class="summary-line" v-click="2"><b>瞬时功率</b>：<Latex tex="P = Fv\cos\alpha" /> 中的 <Latex tex="v" /> 取瞬时速度，对应某一时刻。</div>
-
-<div class="tip-hint" v-click="2">力与速度垂直（<Latex tex="\alpha = \frac{\pi}{2}" />）时 <Latex tex="P = 0" />——这个力不做功。功率也是<b>标量</b>，有正负：正负只说能量流向，比大小时比绝对值。</div>
+<div class="tip-hint" v-click="2">平均功率对应一段时间，瞬时功率对应一个时刻。匀加速时 <Latex tex="\bar P=F\bar v" />，<Latex tex="P=Fv" />，而 <Latex tex="\bar v=\frac{v}{2}" />，所以 <Latex tex="P=2\bar P" />；功率是标量，正负只表示能量流向。</div>
 </div>
 
 ---
@@ -780,4 +780,3 @@ title: 课堂小结
 
 <div class="tip-hint" v-click="1">功率一定时牵引力与速度成反比；真实车辆的最高速度由牵引力与阻力相等决定。</div>
 </div>
-

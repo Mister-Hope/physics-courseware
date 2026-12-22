@@ -68,3 +68,47 @@
 
   transform: translateX(-50%);
 }
+
+/* ── 第二课时：图像与多过程 ── */
+.ke-img-page {
+  gap: 0.6rem;
+}
+
+.ke-img-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 0.9rem;
+  align-items: center;
+
+  min-height: 0;
+}
+
+.ke-img-grid > * {
+  min-width: 0;
+}
+
+.ke-img-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.ke-sum-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+
+  margin-top: 0.8rem;
+}
+
+.ke-sum-grid > * {
+  min-width: 0;
+}
+
+.ke-tight {
+  --page-gap: 0.6rem;
+}

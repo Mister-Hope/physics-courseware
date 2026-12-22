@@ -114,6 +114,7 @@
       <tspan font-family="KaTeX_Main" font-style="normal" font-size="18" dy="6">2</tspan>
     </text>
     <text
+      v-click="1"
       x="310"
       y="398"
       font-family="KaTeX_Main"

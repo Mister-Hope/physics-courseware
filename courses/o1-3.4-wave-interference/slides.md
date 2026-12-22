@@ -53,12 +53,12 @@ clicks: 1
 
 <div class="page-grow wi-field-page">
 <div class="ask ask-lead">两个同频、同相的水波源一起振动，水面会出现什么？</div>
-<div class="wi-wide-figure wi-field-figure"><InterferenceWaveScene /></div>
+<div class="wi-wide-figure wi-field-figure"><InterferenceWater3DLab /></div>
 <div class="wi-observation-row" v-click="1">
 <div class="wi-observation"><span class="wi-obs-dot wi-obs-strong"></span>有些区域始终加强</div>
 <div class="wi-observation"><span class="wi-obs-dot wi-obs-weak"></span>有些区域始终减弱</div>
 <div class="wi-observation">位置不随时间改变</div>
-<div class="wi-observation">亮暗表示合振幅</div>
+<div class="wi-observation">亮度表示合振幅</div>
 </div>
 </div>
 

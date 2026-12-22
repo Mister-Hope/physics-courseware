@@ -243,6 +243,24 @@ title: 改变外电阻，路端电压怎样变
 
 ---
 layout: base-flex
+clicks: 2
+title: 电源的输出功率与效率
+---
+
+<div class="page-grow" style="--page-gap: .45rem">
+
+<div class="ask">外电阻 <Latex tex="R" /> 增大时，电源的输出功率一定增大吗？效率呢？</div>
+
+<PowerEfficiencyLab :reveal="$clicks >= 1" />
+
+<div v-click="1" class="pe-conclusion"><Latex tex="P_{\text{出}}=I^2R=\dfrac{E^2R}{(R+r)^2}" />：<Latex tex="R" /> 增大时先增后减；<Latex tex="R=r" /> 时最大，<Latex tex="P_{\max}=\dfrac{E^2}{4r}=4.50\ \text{W}" />。</div>
+
+<div v-click="2" class="pe-conclusion"><Latex tex="\eta=\dfrac{P_{\text{出}}}{P_{\text{总}}}=\dfrac{R}{R+r}" /> 随 <Latex tex="R" /> 增大而升高；输出最大时 <Latex tex="\eta=50\%" />。</div>
+
+</div>
+
+---
+layout: base-flex
 clicks: 4
 title: 路端电压与电流的关系图像
 ---

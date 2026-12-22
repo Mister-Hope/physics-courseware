@@ -10,6 +10,7 @@ const SPEED = 90;
 const CYCLE = 4.8;
 const FADE_IN = 0.45;
 const FADE_OUT = 0.6;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
 
 const root = ref<HTMLElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
@@ -38,7 +39,7 @@ const draw = (t: number): void => {
   ctx.fillRect(0, 0, W, H);
 
   ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 1.3;
   for (const y of LANES) {
     ctx.beginPath();
     ctx.moveTo(0, y);
@@ -71,7 +72,7 @@ const draw = (t: number): void => {
       else ctx.lineTo(x, y);
     }
     ctx.strokeStyle = lane.color;
-    ctx.lineWidth = lane.value === lanes[2].value ? 3 : 2.6;
+    ctx.lineWidth = lane.value === lanes[2].value ? 4 : 3.2;
     ctx.lineJoin = "round";
     ctx.stroke();
   }
@@ -103,6 +104,7 @@ onMounted(() => {
   if (!target || !el) return;
   ctx = el.getContext("2d");
   if (!ctx) return;
+  ctx.setTransform(PIXEL_SCALE, 0, 0, PIXEL_SCALE, 0, 0);
   draw(elapsed);
   resizeObserver = new ResizeObserver(ensureLoop);
   resizeObserver.observe(target);
@@ -122,15 +124,15 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="wi-meet-lab">
-    <canvas ref="canvas" :width="W" :height="H" class="wi-meet-canvas" />
+    <canvas ref="canvas" :width="W * PIXEL_SCALE" :height="H * PIXEL_SCALE" class="wi-meet-canvas" />
     <svg class="wi-meet-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
-      <text x="12" y="28" font-size="15" fill="#e2a846" font-family="system-ui, sans-serif">
+      <text x="12" y="32" font-size="24" fill="#e2a846" font-family="system-ui, sans-serif">
         波 1
       </text>
-      <text x="12" y="118" font-size="15" fill="#60a5fa" font-family="system-ui, sans-serif">
+      <text x="12" y="122" font-size="24" fill="#60a5fa" font-family="system-ui, sans-serif">
         波 2
       </text>
-      <text x="12" y="208" font-size="15" fill="#eef4ff" font-family="system-ui, sans-serif">
+      <text x="12" y="212" font-size="24" fill="#eef4ff" font-family="system-ui, sans-serif">
         合成
       </text>
     </svg>

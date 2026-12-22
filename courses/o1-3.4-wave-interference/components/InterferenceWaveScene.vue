@@ -12,6 +12,7 @@ const SY = 210;
 const D = 150;
 const S1X = CX - D / 2;
 const S2X = CX + D / 2;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
 
 const root = ref<HTMLElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
@@ -52,8 +53,15 @@ onMounted(() => {
   if (!target || !el) return;
   ctx = el.getContext("2d");
   if (!ctx) return;
-  buffers = buildInterferenceBuffers(W, H, LAMBDA, S1X, S2X, SY);
-  frame = ctx.createImageData(W, H);
+  buffers = buildInterferenceBuffers(
+    W * PIXEL_SCALE,
+    H * PIXEL_SCALE,
+    LAMBDA * PIXEL_SCALE,
+    S1X * PIXEL_SCALE,
+    S2X * PIXEL_SCALE,
+    SY * PIXEL_SCALE,
+  );
+  frame = ctx.createImageData(W * PIXEL_SCALE, H * PIXEL_SCALE);
   resizeObserver = new ResizeObserver(ensureLoop);
   resizeObserver.observe(target);
   resumeTimer = globalThis.setInterval(ensureLoop, 400);
@@ -72,38 +80,49 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="wi-field-scene">
-    <canvas ref="canvas" :width="W" :height="H" class="wi-field-canvas" />
+    <canvas
+      ref="canvas"
+      :width="W * PIXEL_SCALE"
+      :height="H * PIXEL_SCALE"
+      class="wi-field-canvas"
+    />
     <svg class="wi-field-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
-      <defs>
-        <radialGradient :id="'wi-scene-source-glow'">
-          <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <circle :cx="S1X" :cy="SY" r="13" fill="url(#wi-scene-source-glow)" />
-      <circle :cx="S2X" :cy="SY" r="13" fill="url(#wi-scene-source-glow)" />
-      <circle :cx="S1X" :cy="SY" r="4.5" fill="var(--c-accent)" />
-      <circle :cx="S2X" :cy="SY" r="4.5" fill="var(--c-accent)" />
+      <circle
+        :cx="S1X"
+        :cy="SY"
+        r="6"
+        fill="var(--c-accent)"
+        stroke="#fff4d4"
+        stroke-width="1.6"
+      />
+      <circle
+        :cx="S2X"
+        :cy="SY"
+        r="6"
+        fill="var(--c-accent)"
+        stroke="#fff4d4"
+        stroke-width="1.6"
+      />
       <text
-        :x="S1X - 10"
-        :y="SY + 30"
+        :x="S1X - 12"
+        :y="SY + 38"
         text-anchor="end"
-        font-size="15"
+        font-size="24"
         font-family="KaTeX_Math"
         font-style="italic"
         fill="var(--c-accent)"
       >
-        S<tspan dy="4" font-size="10">1</tspan>
+        S<tspan dy="4" font-size="15">1</tspan>
       </text>
       <text
-        :x="S2X + 10"
-        :y="SY + 30"
+        :x="S2X + 12"
+        :y="SY + 38"
         font-family="KaTeX_Math"
         font-style="italic"
-        font-size="15"
+        font-size="24"
         fill="var(--c-accent)"
       >
-        S<tspan dy="4" font-size="10">2</tspan>
+        S<tspan dy="4" font-size="15">2</tspan>
       </text>
     </svg>
   </div>

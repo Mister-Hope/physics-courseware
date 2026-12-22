@@ -490,6 +490,9 @@ const main = async (): Promise<void> => {
 
       /** 回退到 HEAD —— **旧图必须渲染 HEAD 的内容**。 （曾漏掉这一步：旧图直接用当前工作区导出，结果旧图 = 新图。） */
       const reverted = (): void => {
+        // 新增文件已在索引里；先取消暂存，checkout 后才能靠删除新增文件把工作区收回 HEAD。
+        // （只 checkout 会留下 `AD <新文件>`，紧接的零差异断言会误判“回退失败”。）
+        git(["reset", "--quiet", "HEAD", "--", coursePrefix]);
         execFileSync("git", ["checkout", "HEAD", "--", coursePrefix], { cwd: ROOT });
 
         for (const file of addedFiles) rmSync(path.join(ROOT, file), { force: true });

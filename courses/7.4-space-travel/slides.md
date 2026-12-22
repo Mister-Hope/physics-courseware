@@ -151,6 +151,7 @@ clicks: 3
 </div>
 
 ---
+
 # 课堂小结
 
 <div class="page-grow">
@@ -159,4 +160,142 @@ clicks: 3
 <div class="summary-line"><mdi-rocket-launch-outline /> 发射速度决定轨道：等于 <Latex tex="7.9\ \text{km/s}" /> 是圆，<Latex tex="7.9 \sim 11.2\ \text{km/s}" /> 是椭圆，达到 <Latex tex="11.2\ \text{km/s}" /> 就永远离开地球。</div>
 <div class="tip-hint">万有引力提供向心力 <Latex tex="G\dfrac{m m_{\text{地}}}{r^2} = m\dfrac{v^2}{r}" />——这是“天上”和“地上”共用的规律。</div>
 <div class="mini-note">“地球是人类的摇篮，但是人类不会永远生活在摇篮里。”</div>
+</div>
+
+---
+layout: course-cover
+chapter-no: "7.4"
+chapter: 第七章 万有引力与宇宙航行
+lesson: 第二课时
+title: 天体运动中的四类问题
+subtitle: 变轨 · 追及 · 双星 · 三类物体比较
+---
+
+<CoverDecorationSvg />
+
+---
+clicks: 3
+---
+
+# 变轨：为什么“加速”反而跑得更远？
+
+<div class="page-grow orbit-burn">
+<div class="ask">圆轨道上点火加速，卫星需要的向心力变大。万有引力还够吗？</div>
+<div class="split-wide" style="--cols: minmax(0, 0.85fr) minmax(0, 1.2fr)">
+<div class="figure"><OrbitTransferSvg :focus="$clicks" /></div>
+<div class="stack stack-dense">
+<div v-click="1">圆轨道上 <Latex tex="G\frac{m m_{\text{地}}}{r_1^2}=m\frac{v_1^2}{r_1}" />。P 点加速后 <Latex tex="v" /> 变大，需要的向心力大于万有引力，卫星做<b>离心运动</b>，进入椭圆轨道。</div>
+<div v-click="2">到远地点 Q，速度已小于当地圆轨道所需速度；再加速一次，才能进入半径 <Latex tex="r_2" /> 的圆轨道。</div>
+<div class="tip-hint" v-click="3">变轨只在 P、Q 瞬间点火；同一点的万有引力不变，加速度不变。从高轨回低轨，则在 Q、P 两次减速。</div>
+</div>
+</div>
+</div>
+
+---
+clicks: 3
+---
+
+# 变轨后的速度，究竟谁大？
+
+<div class="page-grow">
+<div class="ask">加速后速度变大，为什么到远地点又变小了？</div>
+<div class="stack">
+<div v-click="1">低圆轨道 <Latex tex="v_1=\sqrt{\dfrac{Gm_{\text{地}}}{r_1}}" />。P 点加速后，进入椭圆轨道，<Latex tex="v_P>v_1" />。</div>
+<div v-click="2">到远地点 Q，若仍按半径 <Latex tex="r_2" /> 做圆周运动，需要 <Latex tex="v_2=\sqrt{\dfrac{Gm_{\text{地}}}{r_2}}" />；而此时 <Latex tex="v_Q<v_2" />，所以要再加速。</div>
+<div class="tip-hint" v-click="3">由 <Latex tex="v\propto\dfrac{1}{\sqrt r}" /> 知 <Latex tex="v_2<v_1" />，合起来：<Latex tex="v_Q<v_2<v_1<v_P" />。在椭圆轨道上只有万有引力做功，机械能守恒；两次点火使它增大。</div>
+</div>
+</div>
+
+---
+clicks: 3
+---
+
+# 追及：什么时候相距最近、最远？
+
+<div class="page-grow">
+<div class="ask">同一轨道平面内，<Latex tex="a" />、<Latex tex="b" /> 同向绕地球，<Latex tex="r_a<r_b" />。从最近开始计时，何时再次最近、何时最远？</div>
+<div v-click="1">内圈快：<Latex tex="\omega_a=\sqrt{\frac{Gm_{\text{地}}}{r_a^3}}" />，<Latex tex="\omega_b=\sqrt{\frac{Gm_{\text{地}}}{r_b^3}}" />，所以 <Latex tex="\omega_a>\omega_b" />。相对角速度 <Latex tex="\Delta\omega=\omega_a-\omega_b" />。</div>
+<div class="three-col" v-click="2">
+<div class="stack-tight">
+<div class="mini-title">同向 · 再次最近</div>
+<div class="text-xl"><Latex tex="t=\frac{2\pi}{\omega_a-\omega_b}" /></div>
+<div class="mini-note">相差 <Latex tex="\Delta\theta=2\pi" /></div>
+</div>
+<div class="stack-tight">
+<div class="mini-title">同向 · 相距最远</div>
+<div class="text-xl"><Latex tex="t=\frac{\pi}{\omega_a-\omega_b}" /></div>
+<div class="mini-note">相差 <Latex tex="\Delta\theta=\pi" /></div>
+</div>
+<div class="stack-tight">
+<div class="mini-title">反向 · 再次最近</div>
+<div class="text-xl"><Latex tex="t=\frac{2\pi}{\omega_a+\omega_b}" /></div>
+<div class="mini-note">相对角速度相加</div>
+</div>
+</div>
+<div class="tip-hint" v-click="3">不能用线速度差除以弧长：“追上”比的是扫过的角度。若从最远开始，到再次最近需 <Latex tex="\frac{\pi}{\omega_a-\omega_b}" />。</div>
+</div>
+
+---
+clicks: 3
+---
+
+# 双星：共同圆心在哪里？
+
+<div class="page-grow">
+<div class="ask">两颗恒星只受彼此的万有引力。它们绕各自的中点转，还是绕同一个点转？</div>
+<div class="half-grid">
+<div class="figure"><BinaryStarSvg /></div>
+<div class="stack">
+<div v-click="1">引力是一对相互作用力，大小相等，分别提供各自的向心力。两星始终与 <Latex tex="O" /> 共线，绕共同圆心转动，所以 <Latex tex="\omega" />、<Latex tex="T" /> 相同。</div>
+<div v-click="2">设两星间距为 <Latex tex="L" />，轨道半径为 <Latex tex="r_1" />、<Latex tex="r_2" />。由 <Latex tex="m_1r_1=m_2r_2" />、<Latex tex="r_1+r_2=L" /> 得 <Latex tex="r_1=\frac{m_2L}{m_1+m_2}" />，<Latex tex="r_2=\frac{m_1L}{m_1+m_2}" />。</div>
+<div class="tip-hint" v-click="3">质量大的星，轨道半径小、线速度小。<Latex tex="L" /> 是两星间距，不是任一颗星的轨道半径。</div>
+</div>
+</div>
+</div>
+
+---
+clicks: 3
+---
+
+# 双星：周期由什么决定？
+
+<div class="page-grow">
+<div class="ask">用向心力的方程联立，为什么周期只由总质量和间距决定？</div>
+<div v-click="1">对 <Latex tex="m_1" />：<Latex tex="G\frac{m_1m_2}{L^2}=m_1\omega^2r_1" />；对 <Latex tex="m_2" />：<Latex tex="G\frac{m_1m_2}{L^2}=m_2\omega^2r_2" />。两者的向心力大小相等、<Latex tex="\omega" /> 相同。</div>
+<div v-click="2">代入 <Latex tex="r_1+r_2=L" />：<Latex tex="\omega=\sqrt{\frac{G(m_1+m_2)}{L^3}}" />，<Latex tex="T=2\pi\sqrt{\frac{L^3}{G(m_1+m_2)}}" />。</div>
+<div class="tip-hint" v-click="3">双星间距 <Latex tex="L" /> 不变时，总质量 <Latex tex="m_1+m_2" /> 越大，周期越小。只看一颗星的质量，不能决定周期。</div>
+</div>
+
+---
+clicks: 3
+---
+
+# 近地卫星、同步卫星、赤道物体：不能一律当卫星
+
+<div class="page-grow object-compare">
+<div class="ask">同步卫星和赤道上的物体周期相同，线速度、向心加速度也相同吗？</div>
+<div class="split-wide" style="--cols: minmax(0, 0.82fr) minmax(0, 1.2fr)">
+<div class="figure"><ThreeObjectOrbitSvg /></div>
+<div class="stack stack-dense">
+<div v-click="1">同步卫星与赤道上的物体都随地球自转：<Latex tex="\omega" />、<Latex tex="T" /> 相同。由 <Latex tex="v=\omega r" />、<Latex tex="a=\omega^2r" />，同步卫星的 <Latex tex="r" /> 更大，所以 <Latex tex="v_{\text{同}}>v_{\text{赤}}" />、<Latex tex="a_{\text{同}}>a_{\text{赤}}" />。</div>
+<div v-click="2">近地卫星、同步卫星都由万有引力提供向心力：<Latex tex="G\frac{m m_{\text{地}}}{r^2}=m\frac{v^2}{r}=m\omega^2r=ma_n" />。半径越小，<Latex tex="v" />、<Latex tex="\omega" />、<Latex tex="a_n" /> 越大，周期越小。</div>
+<div class="tip-hint" v-click="3">所以 <Latex tex="v_{\text{近}}>v_{\text{同}}>v_{\text{赤}}" />，<Latex tex="a_{\text{近}}>a_{\text{同}}>a_{\text{赤}}" />，<Latex tex="\omega_{\text{近}}>\omega_{\text{同}}=\omega_{\text{赤}}" />，<Latex tex="T_{\text{近}}<T_{\text{同}}=T_{\text{赤}}" />。赤道物体不是卫星，不能写 <Latex tex="G\frac{m m_{\text{地}}}{r^2}=m\frac{v^2}{r}" />。</div>
+</div>
+</div>
+</div>
+
+---
+clicks: 1
+---
+
+# 天体运动四类问题：先分清对象，再选规律
+
+<div class="page-grow">
+<div class="review-grid">
+<div class="summary-line"><mdi-orbit /> <b>变轨</b>：比较“需要的向心力”和万有引力；上高轨两次加速，同一点的 <Latex tex="a" /> 不变。</div>
+<div class="summary-line"><mdi-satellite-variant /> <b>追及</b>：比较角速度；同向最近 <Latex tex="\frac{2\pi}{\Delta\omega}" />，<span style="white-space: nowrap">最远 <Latex tex="\frac{\pi}{\Delta\omega}" />；</span>反向用 <Latex tex="\omega_a+\omega_b" />。</div>
+<div class="summary-line"><mdi-star-four-points-outline /> <b>双星</b>：同圆心、同 <Latex tex="\omega" />；<Latex tex="m_1r_1=m_2r_2" />，<Latex tex="L=r_1+r_2" />；<Latex tex="T=2\pi\sqrt{\frac{L^3}{G(m_1+m_2)}}" />。</div>
+<div class="summary-line"><mdi-earth /> <b>三类物体</b>：赤道物体与同步卫星同 <Latex tex="\omega" />，都有 <Latex tex="v=\omega r" />；卫星由万有引力提供向心力。</div>
+</div>
+<div class="tip-hint" v-click="1">四类问题的共同语言都是万有引力提供向心力。先问：谁和谁比？哪些量相同？</div>
 </div>

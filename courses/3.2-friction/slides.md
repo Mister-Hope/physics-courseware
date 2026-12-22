@@ -328,7 +328,7 @@ clicks: 4
 
 # 静摩擦力
 
-<div class="page-grow" style="--page-gap:.3rem;--stack-gap:.5rem;--hint-pad-y:.5rem;--def-pad-y:.7rem">
+<div class="page-grow" style="--page-gap:.3rem;--stack-gap:.35rem;--hint-pad-y:.5rem;--def-pad-y:.7rem">
 <div class="ask">相对静止的两个物体之间，什么时候有静摩擦力、什么时候没有？</div>
 
 <div class="stack">
@@ -340,7 +340,7 @@ clicks: 4
 
 <div v-click="2">产生条件：接触且相互挤压、接触面粗糙、有<b class="text-accent-2">相对运动趋势</b></div>
 
-<div v-click="3">判断有无的关键就在最后一条：<b class="text-accent">有相对运动趋势才有静摩擦力</b>——水平桌面上静止的书，水平方向没有运动趋势，就没有静摩擦力</div>
+<div v-click="3">判断有无的关键就在最后一条：<b class="text-accent">有相对运动趋势才有静摩擦力</b>——水平桌面上静止的书，水平方向没有运动趋势，就没有静摩擦力。判断有无用<b class="text-accent">假设法</b>：假设接触面光滑，看它还能否保持原状态。</div>
 
 <div v-click="4" class="tip-hint">只要还没有发生相对滑动，静摩擦力的大小就随推力增大而增大，并与推力大小相等。</div>
 </div>

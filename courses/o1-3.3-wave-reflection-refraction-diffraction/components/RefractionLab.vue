@@ -17,6 +17,11 @@ const LAMBDA2 = LAMBDA1 * RATIO;
 const K1 = (2 * Math.PI) / LAMBDA1;
 const K2 = (2 * Math.PI) / LAMBDA2;
 const OMEGA = 4;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
+const PW = W * PIXEL_SCALE;
+const PH = H * PIXEL_SCALE;
+const PYB = YB * PIXEL_SCALE;
+const PIXEL_X0 = X0 * PIXEL_SCALE;
 
 const root = ref<HTMLElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
@@ -61,12 +66,12 @@ let phase = 0;
 let context: CanvasRenderingContext2D | null = null;
 let imageData: ImageData | null = null;
 let cachedAngle = Number.NaN;
-let cosTopY = new Float32Array(YB);
-let sinTopY = new Float32Array(YB);
-let cosBottomY = new Float32Array(H - YB);
-let sinBottomY = new Float32Array(H - YB);
-let cosX = new Float32Array(W);
-let sinX = new Float32Array(W);
+let cosTopY = new Float32Array(PYB);
+let sinTopY = new Float32Array(PYB);
+let cosBottomY = new Float32Array(PH - PYB);
+let sinBottomY = new Float32Array(PH - PYB);
+let cosX = new Float32Array(PW);
+let sinX = new Float32Array(PW);
 
 // oxlint-disable-next-line max-statements, complexity -- 逐像素波场渲染：两种介质共用同一帧缓冲，拆分会打散相位匹配与配色
 const render = (now: number): void => {
@@ -86,45 +91,45 @@ const render = (now: number): void => {
       const th2 = Math.asin(sin2);
       const ky1 = K1 * Math.cos(th1);
       const ky2 = K2 * Math.cos(th2);
-      for (let y = 0; y < YB; y += 1) {
-        const a = ky1 * (y - YB);
+      for (let y = 0; y < PYB; y += 1) {
+        const a = ky1 * (y / PIXEL_SCALE - YB);
         cosTopY[y] = Math.cos(a);
         sinTopY[y] = Math.sin(a);
       }
-      for (let y = YB; y < H; y += 1) {
-        const a = ky2 * (y - YB);
-        cosBottomY[y - YB] = Math.cos(a);
-        sinBottomY[y - YB] = Math.sin(a);
+      for (let y = PYB; y < PH; y += 1) {
+        const a = ky2 * (y / PIXEL_SCALE - YB);
+        cosBottomY[y - PYB] = Math.cos(a);
+        sinBottomY[y - PYB] = Math.sin(a);
       }
     }
 
     // 界面处相位匹配：k1 sinθ1 = k2 sinθ2（正是折射定律）
     const th1 = (angle.value * Math.PI) / 180;
     const kx = K1 * Math.sin(th1);
-    for (let x = 0; x < W; x += 1) {
-      const a = kx * (x - X0) - phase;
+    for (let x = 0; x < PW; x += 1) {
+      const a = kx * (x / PIXEL_SCALE - X0) - phase;
       cosX[x] = Math.cos(a);
       sinX[x] = Math.sin(a);
     }
 
     const { data } = imageData;
     const showRefracted = step >= 1;
-    for (let y = 0; y < H; y += 1) {
-      const top = y < YB;
-      for (let x = 0; x < W; x += 1) {
+    for (let y = 0; y < PH; y += 1) {
+      const top = y < PYB;
+      for (let x = 0; x < PW; x += 1) {
         if (!top && !showRefracted) {
-          const index = (y * W + x) * 4;
+          const index = (y * PW + x) * 4;
           data[index] = 12;
           data[index + 1] = 18;
           data[index + 2] = 34;
           data[index + 3] = 255;
         }
       }
-      const cy = top ? (cosTopY[y] ?? 0) : (cosBottomY[y - YB] ?? 0);
-      const sy = top ? (sinTopY[y] ?? 0) : (sinBottomY[y - YB] ?? 0);
+      const cy = top ? (cosTopY[y] ?? 0) : (cosBottomY[y - PYB] ?? 0);
+      const sy = top ? (sinTopY[y] ?? 0) : (sinBottomY[y - PYB] ?? 0);
       if (!top && !showRefracted) continue;
-      const rowStart = y * W;
-      for (let x = 0; x < W; x += 1) {
+      const rowStart = y * PW;
+      for (let x = 0; x < PW; x += 1) {
         const field = (cosX[x] ?? 0) * cy - (sinX[x] ?? 0) * sy;
         const index = (rowStart + x) * 4;
         const k = Math.abs(field);
@@ -163,7 +168,7 @@ onMounted(() => {
   const el = canvas.value;
   if (el) {
     context = el.getContext("2d");
-    imageData = context?.createImageData(W, H) ?? null;
+    imageData = context?.createImageData(PW, PH) ?? null;
   }
   raf = requestAnimationFrame(render);
 });
@@ -173,7 +178,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 <template>
   <div ref="root" class="refract-lab">
     <div class="refract-stage">
-      <canvas ref="canvas" :width="W" :height="H" class="refract-canvas" aria-hidden="true" />
+      <canvas ref="canvas" :width="PW" :height="PH" class="refract-canvas" aria-hidden="true" />
       <svg
         class="refract-overlay"
         :viewBox="`0 0 ${W} ${H}`"

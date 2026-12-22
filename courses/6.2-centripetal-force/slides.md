@@ -385,3 +385,102 @@ layout: base-flex
 <div class="summary-line"><mdi-vector-polyline class="text-lg inline-block align-middle mr-1" />一般曲线运动：看成一段段的圆周运动，用<b>曲率半径</b> <Latex tex="\rho" /> 按圆周运动的规律处理</div>
 </div>
 </div>
+
+---
+layout: course-cover
+chapter-no: "6.2"
+chapter: 第六章 圆周运动
+lesson: 第三课时
+title: 圆周运动的临界问题
+subtitle: 水平转盘 · 圆锥摆
+---
+
+<CoverDecorationSvg />
+
+---
+layout: base-flex
+clicks: 4
+---
+
+# 水平转盘：静摩擦力的极限
+
+<div class="page-grow">
+<div class="ask">物块随转盘一起转动。转速不断增大，物块会一直跟住转盘吗？</div>
+<div class="half-grid">
+<div class="figure-cell"><DiscFrictionSvg :show-forces="$clicks >= 1" /></div>
+<div class="stack divider-l" :class="{ 'divider-off': $clicks < 1 }">
+<div v-click="1">物块随盘做匀速圆周运动，静摩擦力指向圆心并提供向心力：<Latex tex="F_f = F_n = m\omega^2 r" />。</div>
+<div v-click="2">转速越大，所需的 <Latex tex="F_n" /> 越大；静摩擦力有上限 <Latex tex="F_{f\max} = \mu mg" />。</div>
+<div class="tip-hint" v-click="3">能跟住圆盘的条件：<Latex tex="m\omega^2 r \le \mu mg" />，即 <Latex tex="\omega \le \sqrt{\frac{\mu g}{r}}" />。</div>
+<div v-click="4">当 <Latex tex="\omega = \sqrt{\frac{\mu g}{r}}" /> 时静摩擦力达到最大值；转速再增大，物块开始向外滑。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 同一转盘上，谁先滑？
+
+<div class="page-grow">
+<div class="ask">质量相同的 <Latex tex="A" />、<Latex tex="B" /> 两物块与转盘的最大静摩擦力均为 <Latex tex="\mu mg" />。他们随盘一起转，转速增大时谁先滑？</div>
+<div class="half-grid">
+<div class="figure-cell"><TurntableCompareSvg :show-forces="$clicks >= 1" /></div>
+<div class="stack divider-l" :class="{ 'divider-off': $clicks < 1 }">
+<div v-click="1">两者角速度相同，所需向心力 <Latex tex="F_n = m\omega^2 r" />：半径较大的 <Latex tex="B" /> 需要更大的向心力。</div>
+<div v-click="2">最大静摩擦力相同，各自能承受的最大角速度 <Latex tex="\omega_{\max} = \sqrt{\frac{\mu g}{r}}" /> 却随半径增大而减小。</div>
+<div class="tip-hint" v-click="3"><Latex tex="r_B > r_A" />，所以 <Latex tex="\omega_{\max,B} < \omega_{\max,A}" />；转速增大时 <b>B 先滑</b>。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 2
+---
+
+# 圆锥摆：向心力从哪里来？
+
+<div class="page-grow">
+<div class="ask">小球在水平面内做匀速圆周运动，悬线与竖直方向的夹角为 <Latex tex="\theta" />。谁提供向心力？</div>
+<div class="half-grid">
+<div class="figure-cell"><ConicalPendulumSvg :show-forces="$clicks >= 1" /></div>
+<div class="stack divider-l" :class="{ 'divider-off': $clicks < 1 }">
+<div v-click="1">竖直方向平衡：<Latex tex="F_T\cos\theta = mg" />。水平方向指向圆心：<Latex tex="F_T\sin\theta = F_n" />。</div>
+<div class="tip-hint" v-click="2">重力与拉力的合力沿水平方向指向圆心：<Latex tex="F_n = mg\tan\theta" />。向心力是效果力，不是新的性质力。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 转得越快，摆角怎样变？
+
+<div class="page-grow">
+<div class="ask">保持绳长 <Latex tex="L" /> 不变，增大角速度 <Latex tex="\omega" />，摆角 <Latex tex="\theta" /> 与绳的拉力怎样变化？</div>
+<div class="stack">
+<div v-click="1">轨道半径 <Latex tex="r = L\sin\theta" />。把 <Latex tex="F_T\sin\theta = m\omega^2 r" /> 中的 <Latex tex="r" /> 代入，得 <Latex tex="F_T = m\omega^2 L" />。</div>
+<div v-click="2">结合竖直方向的 <Latex tex="F_T\cos\theta = mg" />：<Latex display tex="\cos\theta = \frac{g}{\omega^2 L}" /></div>
+<div class="tip-hint" v-click="3"><Latex tex="\omega" /> 增大 ⇒ <Latex tex="\cos\theta" /> 减小 ⇒ <Latex tex="\theta" /> 增大；同时 <Latex tex="F_T = \frac{mg}{\cos\theta}" /> 也增大。</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 小结：找圆心，找向心力
+
+<div class="page-grow">
+<div class="stack">
+<div class="step-item" v-click="1"><span class="text-accent">①</span><span>先确定圆周的<b>圆心和半径</b>：水平转盘的半径是物块到轴的距离 <Latex tex="r" />；圆锥摆的半径是 <Latex tex="r = L\sin\theta" />。</span></div>
+<div class="step-item" v-click="2"><span class="text-accent">②</span><span>再找<b>指向圆心的合力</b>：转盘上是静摩擦力；圆锥摆中是重力与拉力的合力 <Latex tex="mg\tan\theta" />。</span></div>
+<div class="tip-hint" v-click="3">列 <Latex tex="F_n = m\omega^2 r" /> 后，别忘了检查限制条件：静摩擦不超过 <Latex tex="\mu mg" />，绳的拉力有能承受的最大值。</div>
+</div>
+</div>

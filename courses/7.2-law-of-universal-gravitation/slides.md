@@ -34,7 +34,7 @@ clicks: 2
 <div class="half-grid">
 <div class="stack">
 <div class="ask ask-lead">苹果熟了，为什么总是落向地面？</div>
-<div v-click="1">牛顿在苹果树下读书时，一个熟透的苹果落下来砸中了他 —— 这个人人见过的现象让他想到：苹果落地，是因为地球在吸引它。</div>
+<div v-click="1">相传牛顿从苹果落地受到启发：苹果总是落向地面，是因为地球在吸引它。</div>
 <div v-click="2">可月亮也在天上，它为什么不会落下来？让苹果落地的力，和让月亮绕地球转的力，会不会是同一种力？</div>
 </div>
 <div class="figure"><AppleStorySvg /></div>

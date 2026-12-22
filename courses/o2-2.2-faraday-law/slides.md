@@ -255,6 +255,160 @@ title: 导线切割磁感线时的感应电动势
 </div>
 
 ---
+clicks: 2
+title: 平均电动势与瞬时电动势
+---
+
+<div class="ask">用 <Latex tex="E = n\dfrac{\Delta\Phi}{\Delta t}" /> 求出的，是一段时间的电动势还是某一时刻的电动势？</div>
+
+<div class="page-grow">
+
+<div class="half-grid fl-fill fl-split-wide items-start">
+
+<div>
+
+<CoordAxes
+  :x-range="[0, 6.4]"
+  :y-range="[0, 8]"
+  :x-axis="{ quantity: 't', unit: 's' }"
+  :y-axis="{ quantity: 'Φ', unit: 'Wb' }"
+  :curves="[{ formula: t => 1 + 3 * t - 0.4 * t * t, color: 'var(--c-accent)', width: 3.2 }, { points: [{ x: 0, y: 2.4 }, { x: 6, y: 6.6 }], color: 'var(--c-velocity)', width: 2.4, dashed: true, showAt: 1 }, { points: [{ x: 0, y: 1.4 }, { x: 3, y: 8 }], color: 'var(--c-danger)', width: 2.4, showAt: 2 }]"
+  :ticks="{ x: [], y: [] }"
+  :step="$clicks"
+  :view="{ width: 520, height: 380 }"
+/>
+
+<div class="fl-legend">
+<span><i style="background: var(--c-velocity)" />割线：一段时间的平均快慢</span>
+<span><i style="background: var(--c-danger)" />切线：某一时刻的快慢</span>
+</div>
+
+</div>
+
+<div class="stack fl-text fl-steps">
+
+<div v-click="1">一段 <Latex tex="\Delta t" /> 内，磁通量变化的平均快慢对应割线斜率，得到<span style="color: var(--c-velocity)">平均电动势</span>。</div>
+
+<div v-click="2">让 <Latex tex="\Delta t \to 0" />，割线趋于切线，平均值趋于该时刻的<span style="color: var(--c-danger)">瞬时电动势</span>。</div>
+
+<div v-click="2" class="tip-hint">求一段时间内通过的电荷量，用平均电动势；判断某一时刻的电流、安培力，用瞬时电动势。</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
+clicks: 3
+title: 绕端点转动的导体棒
+---
+
+<div class="ask">导体棒绕一端 <Latex tex="O" /> 在匀强磁场中匀速转动，产生的电动势有多大？</div>
+
+<div class="page-grow">
+
+<div class="half-grid fl-fill fl-split-wide items-center">
+
+<div>
+
+<RotatingRodSvg pivot="end" :step="$clicks" />
+
+</div>
+
+<div class="stack fl-text fl-steps">
+
+<div v-click="1">距 <Latex tex="O" /> 为 <Latex tex="r" /> 的点，线速度 <Latex tex="v=\omega r" />，沿棒线性增大。</div>
+
+<div v-click="2">全棒的平均线速度等于中点速度：<Latex tex="\bar v=\dfrac{\omega l}{2}" />。</div>
+
+<div v-click="3" class="text-center"><Latex tex="E=B l\,\bar v=\dfrac{1}{2}B\omega l^2" display /></div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="fl-hint-slot">
+
+<div v-click="3" class="info-hint">各点瞬时速度不同，不能直接用 <Latex tex="E=Blv" />；用全棒的平均线速度（或看成小段求和）得到结果。</div>
+
+</div>
+
+---
+clicks: 4
+title: 转轴不在端点
+---
+
+<div class="ask">转轴 <Latex tex="O" /> 把棒分成 <Latex tex="l_1" />、<Latex tex="l_2" /> 两段，两边的电动势怎样合成？</div>
+
+<div class="page-grow">
+
+<div class="half-grid fl-fill fl-split-wide items-center">
+
+<div>
+
+<RotatingRodSvg pivot="general" :step="$clicks" />
+
+</div>
+
+<div class="stack fl-text fl-text-dense fl-steps">
+
+<div v-click="1">右侧 <Latex tex="l_1" />：平均速度 <Latex tex="\dfrac{\omega l_1}{2}" />，得 <Latex tex="E_1=\dfrac{1}{2}B\omega l_1^2" />。</div>
+
+<div v-click="2">左侧 <Latex tex="l_2" />：平均速度 <Latex tex="\dfrac{\omega l_2}{2}" />，得 <Latex tex="E_2=\dfrac{1}{2}B\omega l_2^2" />。</div>
+
+<div v-click="3">由右手定则，两侧电动势方向相反，总电动势为两者之差。</div>
+
+<div v-click="4" class="text-center"><Latex tex="E=\dfrac{1}{2}B\omega(l_1^2-l_2^2)\quad(l_1>l_2)" display /></div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="fl-hint-slot">
+
+<div v-click="4" class="info-hint">若转轴在棒的中点，<Latex tex="l_1=l_2" />，总电动势为零；圆盘可看成许多根辐条并联，每根辐条的电动势为 <Latex tex="\dfrac{1}{2}B\omega R^2" />。</div>
+
+</div>
+
+---
+clicks: 3
+title: 通过导体横截面的电荷量
+---
+
+<div class="ask">磁通量变化 <Latex tex="\Delta\Phi" /> 时，通过回路某一截面的电荷量是多少？</div>
+
+<div class="page-grow">
+
+<div class="half-grid fl-fill fl-split-wide items-center">
+
+<div class="stack fl-text fl-steps">
+
+<div v-click="1">先用平均电动势：<Latex tex="\bar E=n\dfrac{\Delta\Phi}{\Delta t}" /></div>
+
+<div v-click="2">回路总电阻为 <Latex tex="R" />，平均电流：<Latex tex="\bar I=\dfrac{\bar E}{R}" /></div>
+
+<div v-click="3">通过的电荷量：<Latex tex="q=\bar I\Delta t" /></div>
+
+<div v-click="3" class="tip-hint">只由匝数、磁通量变化量和回路总电阻决定，与磁通量变化的快慢无关。</div>
+
+</div>
+
+<div v-click="3" class="fl-result">
+<div class="fl-result-label">合并三式</div>
+<div class="fl-result-main"><Latex tex="q=n\dfrac{\Delta\Phi}{R}" display /></div>
+<div class="fl-result-sub"><Latex tex="R" /> 为回路总电阻（含电源内阻）</div>
+</div>
+
+</div>
+
+</div>
+
+---
 clicks: 1
 title: v 与 B 不垂直时
 ---

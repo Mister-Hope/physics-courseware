@@ -224,6 +224,27 @@ clicks: 1
 
 ---
 layout: base-flex
+clicks: 4
+---
+
+# 再次相遇：周期为什么不止一个？
+
+<div class="page-grow">
+<div class="split-wide" style="--cols: minmax(0, 1.9fr) minmax(0, 1fr)">
+<div class="stack" style="--stack-gap: 0.5rem; font-size: 1rem; line-height: 1.45">
+<div class="ask"><Latex tex="A" /> 沿圆轨道从 <Latex tex="a" /> 点出发，做匀速圆周运动；同时 <Latex tex="B" /> 从 <Latex tex="a" /> 正上方高 <Latex tex="h" /> 处由静止下落。若 <Latex tex="B" /> 恰好落在 <Latex tex="a" />，<Latex tex="A" /> 的周期可能是多少？</div>
+<div v-click="1"><Latex tex="B" /> 自由下落：<Latex tex="h=\frac{1}{2}gt_B^2\ \Rightarrow\ t_B=\sqrt{\frac{2h}{g}}" />。</div>
+<div v-click="2"><Latex tex="B" /> 到 <Latex tex="a" /> 共用时 <Latex tex="t_B" />；<Latex tex="A" /> 同时回到 <Latex tex="a" />，须转整数圈：<Latex tex="t_B=nT" />（<Latex tex="n=1,2,3,\cdots" />）。</div>
+<div v-click="3"><Latex tex="T=\frac{t_B}{n}=\frac{1}{n}\sqrt{\frac{2h}{g}}" />（<Latex tex="n=1,2,3,\cdots" />）</div>
+<div class="tip-hint" v-click="4">每个正整数 <Latex tex="n" /> 都对应一个周期。取 <Latex tex="h=0.80\ \text{m}" />、<Latex tex="g=10\ \text{m/s}^2" />，则 <Latex tex="t_B=0.40\ \text{s}" />，<Latex tex="T" /> 可为 <Latex tex="0.40\ \text{s}" />、<Latex tex="0.20\ \text{s}" />、<Latex tex="0.133\ \text{s}" />、…</div>
+</div>
+
+<div class="figure"><PeriodicMeetSvg :show-turns="$clicks >= 2" /></div>
+</div>
+</div>
+
+---
+layout: base-flex
 clicks: 1
 title: 例题：旋转木马的角速度与周期
 ---

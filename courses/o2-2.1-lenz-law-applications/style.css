@@ -1,0 +1,275 @@
+/* ═══════════════════════════════════════════════
+   楞次定律的应用 — 课程特有样式
+   通用设计系统已提取到 workspace/shared/styles/common.css，
+   由共享 addon（../workspace/shared）自动注入，此处仅放本课特有样式
+   ═══════════════════════════════════════════════ */
+
+.page-grow.o121-map,
+.page-grow.o121-loop-page,
+.page-grow.o121-ring-page,
+.page-grow.o121-stretch-page,
+.page-grow.o121-rules-page,
+.page-grow.o121-wire-page,
+.page-grow.o121-check-page,
+.page-grow.o121-sum-page {
+  gap: 0.85rem;
+}
+
+.o121-map .ask-lead {
+  text-align: center;
+}
+
+.o121-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.o121-method-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.85rem 0.8rem 0.95rem;
+  border: 1px solid var(--c-border);
+  border-radius: 1.15rem;
+  background: var(--c-surface);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.o121-method-name {
+  color: var(--c-accent);
+  font-size: 1.13rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.o121-method-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.o121-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.o121-split > * {
+  min-width: 0;
+}
+
+.o121-figure {
+  min-width: 0;
+}
+
+.o121-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.o121-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.o121-evidence-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.o121-step-tag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.02rem;
+  border-radius: 50%;
+  background: var(--c-accent-2);
+  color: var(--c-text);
+  font-size: 0.76rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.o121-ring-grid,
+.o121-stretch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.o121-ring-panel,
+.o121-stretch-panel {
+  min-width: 0;
+  text-align: center;
+}
+
+.o121-ring-label,
+.o121-stretch-label {
+  margin-bottom: 0.2rem;
+  color: var(--c-text-dim);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.o121-ring-panel svg {
+  display: block;
+  width: 100%;
+  max-width: 370px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.o121-stretch-panel svg {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.o121-rules-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.o121-rules-row {
+  display: grid;
+  grid-template-columns: 1.05fr 1.8fr 2fr;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.75rem;
+  background: var(--c-surface);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.o121-rules-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.o121-rules-head {
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-text-dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.o121-rule-name {
+  color: var(--c-accent);
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.o121-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.o121-check-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--c-border);
+  border-radius: 1rem;
+  background: var(--c-surface);
+  min-height: 6.3rem;
+}
+
+.o121-check-text {
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.o121-check-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--c-accent-2);
+  color: var(--c-text);
+  font-size: 0.76rem;
+  line-height: 1;
+  font-weight: 800;
+  vertical-align: 0.08em;
+}
+
+.o121-check-answer {
+  min-height: 1.55rem;
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--c-border);
+  color: var(--c-accent);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.o121-sum-page .ask-lead {
+  text-align: center;
+}
+
+.o121-sum-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.o121-sum-card {
+  min-width: 0;
+  padding: 0.25rem 0 0.25rem 0.85rem;
+  border-left: 3px solid var(--c-accent);
+  overflow-wrap: anywhere;
+}
+
+.o121-sum-name {
+  margin-bottom: 0.25rem;
+  color: var(--c-accent);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.o121-sum-text {
+  font-size: 0.87rem;
+  line-height: 1.5;
+}

@@ -484,7 +484,7 @@ class: title-ask
 <ElasticForceJudge />
 </div>
 
-<div class="tip-hint" v-click="2">接触只是条件之一：还要发生弹性形变。常用<b class="text-accent">假设法</b>——假设撤去那个接触面，看物体的运动状态会不会改变；不变就说明这里没有弹力。</div>
+<div class="tip-hint" v-click="2">接触只是条件之一：还要发生弹性形变。常用<b class="text-accent">假设法</b>——假设撤去那个接触面，看运动状态是否改变；<b class="text-accent">替换法</b>——换成软物体，看是否形变；<b class="text-accent">状态法</b>——由平衡或运动状态反推。</div>
 </div>
 
 ---

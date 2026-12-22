@@ -1,23 +1,129 @@
-/* ═══════════════════════════════════════════════
-   曲线运动 — 课程特有样式
-   通用设计系统已在 workspace/shared（共享 addon）里，这里只放本课特有样式
+/* 曲线运动 — 本课特有样式
+   通用原子（ask / tip-hint / half-grid / stack 等）沿用 workspace/shared。
+   这里只放本课版式与局部文字层级。 */
 
-   自造类只有两个概念前缀（同一概念只有一套名字）：
-   · sim-  交互演示的页面容器宽度（组件内部的面板与读数定义在各组件 \3c style scoped> 里，本文件不抄）
-   · fig-  示意图内的文字标注（定义在 PathBendSvg.vue 的 \3c style scoped> 里）
-   提问 / 结论 / 定义 / 双栏一律走共享原子：
-   .ask · .key · .card · .half-grid · .divider-l · .mini-title · .mini-note · .tag-icon
-   字号走共享阶梯（.text-2xl / .text-3xl），色值一律 var(--c-*)。
-   ═══════════════════════════════════════════════ */
+/* ── 引课：五种抛法配两栏结论 ── */
+.o51-throw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
+  gap: 1.2rem;
+  align-items: center;
+  min-width: 0;
+}
 
-/* ── 交互演示：下面还要放说明文字，图宽收一档才装得进正文区 ── */
+.o51-throw-figure,
+.o51-throw-side {
+  min-width: 0;
+}
+
+.o51-class-line {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.o51-chip {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--c-border-glow);
+  border-radius: 0.55rem;
+  color: var(--c-accent);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.o51-chip-accent {
+  border-color: color-mix(in srgb, var(--c-velocity) 45%, transparent);
+  color: var(--c-velocity);
+}
+
+/* ── 本课的落点句：左侧一条金线，不套卡片 ── */
+.o51-key {
+  padding-left: 1rem;
+  border-left: 3px solid var(--c-accent);
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+/* ── 割线→切线：演示已居中，结论跟上 ── */
+.o51-secant-notes {
+  align-items: center;
+  text-align: center;
+}
+
+/* ── 力与速度夹角：三条并排的小结 ── */
+.o51-angle-grid {
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.o51-angle-case {
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border-left: 2px solid var(--c-border-glow);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--c-text) 4%, transparent);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.o51-angle-range {
+  margin-bottom: 0.18rem;
+  color: var(--c-accent);
+  font-size: 0.98rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* ── 匀变速：共线 / 不共线 ── */
+.o51-uniform-grid {
+  gap: 1.2rem;
+}
+
+.o51-uniform-item {
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--c-border-glow);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--c-text) 4%, transparent);
+}
+
+.o51-uniform-item .mini-title {
+  margin-bottom: 0.25rem;
+}
+
+/* ── 小结：四块内容，不用大卡片 ── */
+.o51-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem 1.7rem;
+}
+
+.o51-summary-item {
+  min-width: 0;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--c-border-glow);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.o51-summary-label {
+  margin-bottom: 0.15rem;
+  color: var(--c-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* ── 演示组件在正文中的宽度（页面还有文字要放）── */
 .sim-wrap {
   width: min(66%, 38rem);
   min-width: 0;
   margin: 0 auto;
 }
 
-/* 文字更多一行的演示页（牛二 → 分解 a）再收一档 */
 .sim-wrap-md {
   width: min(60%, 34rem);
   min-width: 0;

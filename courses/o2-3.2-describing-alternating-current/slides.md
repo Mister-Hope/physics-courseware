@@ -235,7 +235,7 @@ clicks: 4
 
 ---
 layout: base-flex
-clicks: 3
+clicks: 4
 ---
 
 # 电感对交流的阻碍
@@ -248,13 +248,14 @@ clicks: 3
 <div class="step-item" v-click="1"><span class="step-no">1</span><div>电流变化时，电感产生自感电动势，阻碍电流变化。</div></div>
 <div class="step-item" v-click="2"><span class="step-no">2</span><div>频率越高，电流变化越快，阻碍越强，所以“通低频、阻高频”。</div></div>
 <div class="step-item" v-click="3"><span class="step-no">3</span><div>直流电流不变化，电感不产生自感电动势，所以“通直流”。</div></div>
+<div class="step-item" v-click="4"><span class="step-no">4</span><div>这种阻碍叫<strong>感抗</strong>：频率 <Latex tex="f" /> 越大、自感系数 <Latex tex="L" /> 越大，感抗越大。</div></div>
 </div>
 </div>
 </div>
 
 ---
 layout: base-flex
-clicks: 3
+clicks: 4
 ---
 
 # 电容对交流的阻碍
@@ -267,6 +268,7 @@ clicks: 3
 <div class="step-item" v-click="1"><span class="step-no">1</span><div>电容两端电压变化时，电容器交替充放电，回路中有电流。</div></div>
 <div class="step-item" v-click="2"><span class="step-no">2</span><div>频率越高，充放电越快，电流越大，所以“通高频、阻低频”。</div></div>
 <div class="step-item" v-click="3"><span class="step-no">3</span><div>直流电压不变，充电完成后没有电流，所以“隔直流”。</div></div>
+<div class="step-item" v-click="4"><span class="step-no">4</span><div>这种阻碍叫<strong>容抗</strong>：频率 <Latex tex="f" /> 越大、电容 <Latex tex="C" /> 越大，容抗越小。</div></div>
 </div>
 </div>
 </div>
@@ -276,24 +278,19 @@ layout: base-flex
 clicks: 1
 ---
 
-# 电感与电容
+# 感抗与容抗
 
 <div class="page-grow page-around">
-<div class="ask">它们在电路中的作用有什么不同？</div>
-<div class="half-grid">
-<div class="stack">
-<div class="mini-title">电感</div>
-<div class="summary-line">通直流，阻交流。</div>
-<div class="summary-line">通低频，阻高频。</div>
-<div class="mini-note">扼流圈、滤波。</div>
-</div>
-<div class="divider-l stack">
-<div class="mini-title">电容</div>
-<div class="summary-line">通交流，隔直流。</div>
-<div class="summary-line">通高频，阻低频。</div>
-<div class="mini-note">隔直电容、高频旁路。</div>
-</div>
-</div>
+<div class="ask">阻碍可是有大小之分：谁决定感抗和容抗？</div>
+<table class="data-table o132-reactance-table">
+<thead>
+<tr><th>元件</th><th>阻碍的名称</th><th>由什么决定</th><th>作用</th></tr>
+</thead>
+<tbody>
+<tr><th>电感</th><td>感抗</td><td>频率 <Latex tex="f" /> 越大、自感系数 <Latex tex="L" /> 越大，感抗越大</td><td>通直流、阻交流；通低频、阻高频</td></tr>
+<tr><th>电容</th><td>容抗</td><td>频率 <Latex tex="f" /> 越大、电容 <Latex tex="C" /> 越大，容抗越小</td><td>通交流、隔直流；通高频、阻低频</td></tr>
+</tbody>
+</table>
 <div class="tip-hint" v-click="1">看“变化”：电感阻碍电流变化，电容靠电压变化充放电。</div>
 </div>
 
@@ -311,6 +308,28 @@ clicks: 3
 <div class="step-item" v-click="1"><span class="step-no">1</span><div>峰值 <Latex tex="U_m=311\ \text{V}" />，有效值 <Latex tex="U=\frac{U_m}{\sqrt 2}\approx220\ \text{V}" />。</div></div>
 <div class="step-item" v-click="2"><span class="step-no">2</span><div><Latex tex="P=\frac{U^2}{R}=\frac{220^2}{50}=968\ \text{W}" />。</div></div>
 <div class="step-item" v-click="3"><span class="step-no">3</span><div>功率、热量都用有效值；不能用峰值直接算。</div></div>
+</div>
+
+---
+layout: base-flex
+clicks: 1
+---
+
+# 交变电流的四值
+
+<div class="page-grow page-around">
+<table class="data-table o132-four-table">
+<thead>
+<tr><th>名称</th><th>怎样算 / 含义</th><th>用在哪里</th></tr>
+</thead>
+<tbody>
+<tr><th>峰值 <Latex tex="I_m,U_m" /></th><td>最大的瞬时值；正弦式 <Latex tex="I_m=\sqrt{2}I" />。</td><td>电容器耐压、元件击穿</td></tr>
+<tr><th>瞬时值 <Latex tex="i,u" /></th><td>某一时刻的值；正弦式 <Latex tex="i=I_m\sin\omega t" />。</td><td>某时刻的电流、电压</td></tr>
+<tr><th>有效值 <Latex tex="I,U" /></th><td>让交流与恒定电流通过同一电阻，一个周期内产生相同热量；正弦式 <Latex tex="I=\frac{I_m}{\sqrt{2}}" />。</td><td>铭牌、电表、电热、电功率</td></tr>
+<tr><th>平均值 <Latex tex="\bar I" /></th><td>一段时间内的平均电流；<Latex tex="q=\bar I\Delta t" />。</td><td>求通过导体的电荷量</td></tr>
+</tbody>
+</table>
+<div class="tip-hint" v-click="1">看到“耐压”想峰值；看到“电热、功率、铭牌”想有效值；求电荷量用平均电流。</div>
 </div>
 
 ---

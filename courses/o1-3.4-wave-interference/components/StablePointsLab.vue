@@ -14,6 +14,7 @@ const SY = 145;
 const D = 2 * LAMBDA;
 const S1X = CX - D / 2;
 const S2X = CX + D / 2;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
 
 const M = { x: 203.45, y: 58 };
 const N = { x: 285.95, y: 58 };
@@ -46,7 +47,7 @@ const drawTrace = (ctx: CanvasRenderingContext2D, kind: "M" | "N", currentPhase:
 
   const mid = TRACE_H / 2;
   ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(0, mid);
   ctx.lineTo(TRACE_W, mid);
@@ -58,9 +59,9 @@ const drawTrace = (ctx: CanvasRenderingContext2D, kind: "M" | "N", currentPhase:
   };
 
   const strokes: { color: string; width: number; dash: number[]; pick: "w1" | "w2" | "sum" }[] = [
-    { color: "#e2a846", width: 1.5, dash: [], pick: "w1" },
-    { color: "#60a5fa", width: 1.5, dash: kind === "N" ? [4, 4] : [], pick: "w2" },
-    { color: "#eef4ff", width: 2.3, dash: [], pick: "sum" },
+    { color: "#e2a846", width: 2.2, dash: [], pick: "w1" },
+    { color: "#60a5fa", width: 2.2, dash: kind === "N" ? [4, 4] : [], pick: "w2" },
+    { color: "#eef4ff", width: 3.2, dash: [], pick: "sum" },
   ];
 
   for (const stroke of strokes) {
@@ -81,7 +82,7 @@ const drawTrace = (ctx: CanvasRenderingContext2D, kind: "M" | "N", currentPhase:
 
   const cursorX = (currentPhase / (Math.PI * 2)) * TRACE_W;
   ctx.strokeStyle = "rgba(238, 244, 255, 0.28)";
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(cursorX, 0);
   ctx.lineTo(cursorX, TRACE_H);
@@ -89,7 +90,7 @@ const drawTrace = (ctx: CanvasRenderingContext2D, kind: "M" | "N", currentPhase:
 
   const { sum } = valueAt(currentPhase);
   ctx.beginPath();
-  ctx.arc(cursorX, mid - sum * TRACE_AMP, 4.2, 0, Math.PI * 2);
+  ctx.arc(cursorX, mid - sum * TRACE_AMP, 5, 0, Math.PI * 2);
   ctx.fillStyle = "#eef4ff";
   ctx.fill();
 };
@@ -127,12 +128,19 @@ onMounted(() => {
   fieldCtx = fieldCanvas.value?.getContext("2d") ?? null;
   ctxM = traceM.value?.getContext("2d") ?? null;
   ctxN = traceN.value?.getContext("2d") ?? null;
-  ctxM?.setTransform(2, 0, 0, 2, 0, 0);
-  ctxN?.setTransform(2, 0, 0, 2, 0, 0);
+  ctxM?.setTransform(PIXEL_SCALE, 0, 0, PIXEL_SCALE, 0, 0);
+  ctxN?.setTransform(PIXEL_SCALE, 0, 0, PIXEL_SCALE, 0, 0);
   if (!fieldCtx) return;
 
-  buffers = buildInterferenceBuffers(W, H, LAMBDA, S1X, S2X, SY);
-  frame = fieldCtx.createImageData(W, H);
+  buffers = buildInterferenceBuffers(
+    W * PIXEL_SCALE,
+    H * PIXEL_SCALE,
+    LAMBDA * PIXEL_SCALE,
+    S1X * PIXEL_SCALE,
+    S2X * PIXEL_SCALE,
+    SY * PIXEL_SCALE,
+  );
+  frame = fieldCtx.createImageData(W * PIXEL_SCALE, H * PIXEL_SCALE);
   draw(phase);
 
   resizeObserver = new ResizeObserver(ensureLoop);
@@ -154,60 +162,71 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" class="wi-stable-lab">
     <div class="wi-stable-field-wrap">
-      <canvas ref="fieldCanvas" :width="W" :height="H" class="wi-stable-field" />
+      <canvas
+        ref="fieldCanvas"
+        :width="W * PIXEL_SCALE"
+        :height="H * PIXEL_SCALE"
+        class="wi-stable-field"
+      />
       <svg class="wi-stable-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
-        <defs>
-          <radialGradient id="wi-stable-source-glow">
-            <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.5" />
-            <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <circle :cx="S1X" :cy="SY" r="12" fill="url(#wi-stable-source-glow)" />
-        <circle :cx="S2X" :cy="SY" r="12" fill="url(#wi-stable-source-glow)" />
-        <circle :cx="S1X" :cy="SY" r="4" fill="var(--c-accent)" />
-        <circle :cx="S2X" :cy="SY" r="4" fill="var(--c-accent)" />
+        <circle
+          :cx="S1X"
+          :cy="SY"
+          r="6"
+          fill="var(--c-accent)"
+          stroke="#fff4d4"
+          stroke-width="1.6"
+        />
+        <circle
+          :cx="S2X"
+          :cy="SY"
+          r="6"
+          fill="var(--c-accent)"
+          stroke="#fff4d4"
+          stroke-width="1.6"
+        />
         <text
-          :x="S1X - 9"
-          :y="SY + 27"
+          :x="S1X - 12"
+          :y="SY + 35"
           text-anchor="end"
-          font-size="14"
+          font-size="24"
           font-family="KaTeX_Math"
           font-style="italic"
           fill="var(--c-accent)"
         >
-          S<tspan dy="3" font-size="9">1</tspan>
+          S<tspan dy="4" font-size="15">1</tspan>
         </text>
         <text
-          :x="S2X + 9"
-          :y="SY + 27"
-          font-size="14"
+          :x="S2X + 12"
+          :y="SY + 35"
+          font-size="24"
           font-family="KaTeX_Math"
           font-style="italic"
           fill="var(--c-accent)"
         >
-          S<tspan dy="3" font-size="9">2</tspan>
+          S<tspan dy="4" font-size="15">2</tspan>
         </text>
 
-        <circle :cx="M.x" :cy="M.y" r="8.5" fill="none" stroke="#eef4ff" stroke-width="1.8" />
-        <circle :cx="M.x" :cy="M.y" r="2.6" fill="#eef4ff" />
+        <circle :cx="M.x" :cy="M.y" r="10" fill="none" stroke="#eef4ff" stroke-width="2.6" />
+        <circle :cx="M.x" :cy="M.y" r="3.2" fill="#eef4ff" />
         <text
-          :x="M.x - 3"
-          :y="M.y - 15"
+          :x="M.x - 4"
+          :y="M.y - 18"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="19"
+          font-size="26"
           fill="#eef4ff"
         >
           M
         </text>
-        <circle :cx="N.x" :cy="N.y" r="8.5" fill="none" stroke="#eef4ff" stroke-width="1.8" />
-        <circle :cx="N.x" :cy="N.y" r="2.6" fill="#eef4ff" />
+        <circle :cx="N.x" :cy="N.y" r="10" fill="none" stroke="#eef4ff" stroke-width="2.6" />
+        <circle :cx="N.x" :cy="N.y" r="3.2" fill="#eef4ff" />
         <text
-          :x="N.x + 7"
-          :y="N.y - 15"
+          :x="N.x + 8"
+          :y="N.y - 18"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="19"
+          font-size="26"
           fill="#eef4ff"
         >
           N
@@ -228,7 +247,7 @@ onBeforeUnmount(() => {
         >
       </div>
       <div class="wi-trace-frame" :class="{ 'is-shown': showM }">
-        <canvas ref="traceM" :width="TRACE_W * 2" :height="TRACE_H * 2" />
+        <canvas ref="traceM" :width="TRACE_W * PIXEL_SCALE" :height="TRACE_H * PIXEL_SCALE" />
       </div>
       <div class="wi-trace-head">
         <span class="wi-trace-point"><Latex tex="N" /></span>
@@ -237,7 +256,7 @@ onBeforeUnmount(() => {
         >
       </div>
       <div class="wi-trace-frame" :class="{ 'is-shown': showN }">
-        <canvas ref="traceN" :width="TRACE_W * 2" :height="TRACE_H * 2" />
+        <canvas ref="traceN" :width="TRACE_W * PIXEL_SCALE" :height="TRACE_H * PIXEL_SCALE" />
       </div>
     </div>
   </div>

@@ -933,3 +933,22 @@ title: '例题：只知道两段的位移和时间'
 </div>
 </div>
 
+---
+layout: base-flex
+clicks: 3
+title: '逐差法：一条纸带求加速度'
+---
+
+<div class="page-grow">
+<div style="max-width:34rem;margin-inline:auto">
+<TapeSixSegments />
+</div>
+
+<div class="ask">每段历时 <Latex tex="T" />，量得 <Latex tex="x_1,\dots,x_6" />。怎样用这 6 段数据求加速度 <Latex tex="a" />？</div>
+
+<div v-click="1">隔 3 段作差：<Latex tex="x_4 - x_1 = (x_4-x_3)+(x_3-x_2)+(x_2-x_1) = 3aT^2" />，同理 <Latex tex="x_5 - x_2 = 3aT^2" />，<Latex tex="x_6 - x_3 = 3aT^2" />。</div>
+
+<div v-click="2">三式相加：<Latex tex="a = \frac{(x_4+x_5+x_6) - (x_1+x_2+x_3)}{9T^2}" display /></div>
+
+<div class="tip-hint" v-click="3">6 段数据全用上，正、负各 3 个；纸带只有偶数段时，从正中间一分为二。</div>
+</div>

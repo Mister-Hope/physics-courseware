@@ -16,6 +16,12 @@ const SPEED = 21;
 const K = (2 * Math.PI) / LAMBDA;
 const RATIO_WIDE = 6;
 const RATIO_NARROW = 0.65;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
+const SW = W * PIXEL_SCALE;
+const SH = H * PIXEL_SCALE;
+const SLIT_PX = SLIT_X * PIXEL_SCALE;
+const LAMBDA_PX = LAMBDA * PIXEL_SCALE;
+const K_SCALED = (2 * Math.PI) / LAMBDA_PX;
 
 const root = ref<HTMLElement | null>(null);
 const wideCanvas = ref<HTMLCanvasElement | null>(null);
@@ -47,26 +53,26 @@ const makePanel = (el: HTMLCanvasElement | null, ratio: number): PanelState | nu
   if (!ctx) return null;
   return {
     ctx,
-    image: ctx.createImageData(W, H),
-    buffers: buildDiffractionBuffers(W, H, SLIT_X, LAMBDA, ratio),
+    image: ctx.createImageData(SW, SH),
+    buffers: buildDiffractionBuffers(SW, SH, SLIT_PX, LAMBDA_PX, ratio),
   };
 };
 
 const paint = (panel: PanelState, theta: number): void => {
   const { data } = panel.image;
   const { cosBasis, sinBasis } = panel.buffers;
-  const rightWidth = W - SLIT_X;
+  const rightWidth = SW - SLIT_PX;
   const cosT = Math.cos(theta);
   const sinT = Math.sin(theta);
 
-  for (let y = 0; y < H; y += 1) {
-    const row = y * W;
-    for (let x = 0; x < W; x += 1) {
+  for (let y = 0; y < SH; y += 1) {
+    const row = y * SW;
+    for (let x = 0; x < SW; x += 1) {
       let field: number;
-      if (x < SLIT_X) {
-        field = Math.cos(K * (x - SLIT_X) - theta);
+      if (x < SLIT_PX) {
+        field = Math.cos(K_SCALED * (x - SLIT_PX) - theta);
       } else {
-        const index = y * rightWidth + (x - SLIT_X);
+        const index = y * rightWidth + (x - SLIT_PX);
         field = (cosBasis[index] ?? 0) * cosT + (sinBasis[index] ?? 0) * sinT;
       }
       writeWaveColor(data, (row + x) * 4, field, DIFFRACTION_PALETTE);
@@ -104,7 +110,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
   <div ref="root" class="diff-compare">
     <div class="diff-panel">
       <div class="diff-stage">
-        <canvas ref="wideCanvas" :width="W" :height="H" class="diff-canvas" aria-hidden="true" />
+        <canvas ref="wideCanvas" :width="SW" :height="SH" class="diff-canvas" aria-hidden="true" />
         <svg class="diff-wall" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
           <rect :x="SLIT_X - 4" y="0" width="7" :height="gapWide.top" rx="2" fill="#8fa2bb" />
           <rect
@@ -121,7 +127,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
     </div>
     <div class="diff-panel">
       <div class="diff-stage">
-        <canvas ref="narrowCanvas" :width="W" :height="H" class="diff-canvas" aria-hidden="true" />
+        <canvas ref="narrowCanvas" :width="SW" :height="SH" class="diff-canvas" aria-hidden="true" />
         <svg class="diff-wall" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
           <rect :x="SLIT_X - 4" y="0" width="7" :height="gapNarrow.top" rx="2" fill="#8fa2bb" />
           <rect

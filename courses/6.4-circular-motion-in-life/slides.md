@@ -298,3 +298,196 @@ clicks: 4
 <div class="tip-hint" v-click="4">贯穿全课的一条线：向心力不是新的力，而是物体<b>实际受力</b>在指向圆心方向上的效果。</div>
 </div>
 </div>
+
+---
+layout: course-cover
+chapter-no: "6.4"
+chapter: 第六章 圆周运动
+lesson: 第二课时
+title: 竖直平面内的圆周运动
+subtitle: 绳 · 杆 · 圆管
+---
+
+<CoverDecorationSvg />
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 最高点：绳、杆、圆管有什么不同？
+
+<div class="page-grow">
+<div class="ask">小球在竖直平面内做圆周运动。过最高点时，三种约束对小球的弹力有什么不同？</div>
+<div class="vc-models">
+<div class="vc-model">
+<div class="vc-figure" data-name="rope"><VerticalCircleModelSvg model="rope" force="down" :show-gravity="$clicks >= 1" /></div>
+<div class="vc-model-name">绳—球</div>
+<div class="vc-model-cond" v-click="1">只能拉：<Latex tex="F_T \ge 0" /></div>
+</div>
+<div class="vc-model">
+<div class="vc-figure" data-name="rod"><VerticalCircleModelSvg model="rod" force="up" :show-gravity="$clicks >= 2" /></div>
+<div class="vc-model-name">杆—球</div>
+<div class="vc-model-cond" v-click="2">可支持，也可拉</div>
+</div>
+<div class="vc-model">
+<div class="vc-figure" data-name="tube"><VerticalCircleModelSvg model="tube" force="up" :show-gravity="$clicks >= 3" /></div>
+<div class="vc-model-name">圆管</div>
+<div class="vc-model-cond" v-click="3">可压上壁，也可托下壁</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 2
+---
+
+# 绳—球：最高点最少多快？
+
+<div class="page-grow">
+<div class="ask">轻绳长为 <Latex tex="L" />，小球在竖直平面内做圆周运动。要通过最高点，速度至少多大？</div>
+<div class="half-grid">
+<div class="figure-cell"><VerticalCircleModelSvg model="rope" force="down" :show-gravity="$clicks >= 1" /></div>
+<div class="stack divider-l" :class="{ 'divider-off': $clicks < 1 }">
+<div v-click="1">最高点，重力与绳的拉力都向下：<Latex tex="mg + F_T = m\frac{v^2}{L}" />。绳只能拉，<Latex tex="F_T \ge 0" />。</div>
+<div class="tip-hint" v-click="2">临界时 <Latex tex="F_T = 0" />，重力恰好提供向心力：<Latex tex="mg = m\frac{v^2}{L}" />，得 <Latex tex="v_{\min} = \sqrt{gL}" />。</div>
+<div v-click="2">速度小于 <Latex tex="\sqrt{gL}" />，绳会松弛，小球不能保持圆周运动。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 杆—球：最高点速度能为 0 吗？
+
+<div class="page-grow">
+<div class="ask">轻杆既可以拉小球，也可以支持小球。它在最高点的临界条件与绳相同吗？</div>
+<div class="half-grid">
+<div class="figure-cell"><VerticalCircleModelSvg model="rod" force="up" :show-gravity="$clicks >= 1" /></div>
+<div class="stack divider-l" :class="{ 'divider-off': $clicks < 1 }">
+<div v-click="1">取杆的支持力 <Latex tex="F_N" /> 向上：<Latex tex="mg - F_N = m\frac{v^2}{L}" />，所以 <Latex tex="F_N = mg - m\frac{v^2}{L}" />。</div>
+<div v-click="2"><Latex tex="v = 0" /> 时 <Latex tex="F_N = mg" />；<Latex tex="v = \sqrt{gL}" /> 时 <Latex tex="F_N = 0" />；<Latex tex="v > \sqrt{gL}" /> 时杆向下拉球。</div>
+<div class="tip-hint" v-click="3">杆能提供双向约束，所以最高点的最小速度是 <Latex tex="v_{\min} = 0" />；杆的作用力随速度改变方向。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 圆管：为什么和杆一样？
+
+<div class="page-grow">
+<div class="ask">小球在内壁光滑的圆管内做圆周运动。它在最高点受到的弹力，可以朝哪边？</div>
+<div class="half-grid">
+<div class="figure-cell"><VerticalCircleModelSvg model="tube" force="up" :show-gravity="$clicks >= 1" /></div>
+<div class="stack divider-l" :class="{ 'divider-off': $clicks < 1 }">
+<div v-click="1">圆管内壁可对球施加向上或向下的弹力，和杆一样属于双向约束。</div>
+<div v-click="2"><Latex tex="v = \sqrt{gR}" /> 时弹力为 0；<Latex tex="v > \sqrt{gR}" /> 时压上壁；<Latex tex="0 < v < \sqrt{gR}" /> 时压下壁。</div>
+<div class="tip-hint" v-click="3">圆管模型最高点的最小速度也是 <Latex tex="v_{\min} = 0" />；弹力方向由最高点的向心力方程决定。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+---
+
+# 最高点与最低点：径向方程怎么列？
+
+<div class="page-grow page-grow-tight">
+<div class="ask">同一小球、同一半径 <Latex tex="R" />，经过最高点和最低点时，向心力的来源有什么不同？</div>
+<div class="vc-equations">
+<div class="vc-equation" v-click="1"><div class="vc-equation-label">最高点</div><Latex display tex="mg + F_T = m\frac{v_1^2}{R}" /></div>
+<div class="vc-equation" v-click="2"><div class="vc-equation-label">最低点</div><Latex display tex="F_T - mg = m\frac{v_2^2}{R}" /></div>
+</div>
+<div class="tip-hint" v-click="3">最高点绳的拉力可能为 0；最低点绳的拉力一定大于 <Latex tex="mg" />。同一速率下，最低点的拉力比最高点多 <Latex tex="2mg" />。</div>
+<div class="tip-hint" v-click="4">恰好过最高点：<Latex tex="mg = m\frac{v_1^2}{R} \Rightarrow v_1^2 = gR" />；最高点到最低点机械能守恒：<Latex tex="\frac12 mv_2^2 = \frac12 mv_1^2 + 2mgR \Rightarrow v_2^2 = 5gR" />。代入最低点：<Latex tex="F_T = mg + m\frac{v_2^2}{R} = 6mg" />。</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 竖直圆周模型小结
+
+<div class="page-grow">
+<div class="stack">
+<div class="step-item" v-click="1"><span class="text-accent">①</span><span><b>绳、内轨</b>（单向约束）：最高点只能提供向下的拉力或压力，<Latex tex="F \ge 0" />，所以 <Latex tex="v_{\min} = \sqrt{gR}" />。</span></div>
+<div class="step-item" v-click="2"><span class="text-accent">②</span><span><b>杆、圆管</b>（双向约束）：最高点弹力可向上或向下，最小速度 <Latex tex="v_{\min} = 0" />。</span></div>
+<div class="tip-hint" v-click="3">最高点列 <Latex tex="mg + F = m\frac{v^2}{R}" />（约束力向下），最低点列 <Latex tex="F - mg = m\frac{v^2}{R}" />（约束力向上）；先用方向判断符号，再求临界。</div>
+</div>
+</div>
+
+---
+layout: course-cover
+chapter-no: "6.4"
+chapter: 第六章 圆周运动
+lesson: 第三课时
+title: 水平面内的圆周运动
+subtitle: 转台 · 圆锥筒
+---
+
+<CoverDecorationSvg />
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 转台上的物块拴了绳：向心力由谁提供？
+
+<div class="page-grow page-grow-tight">
+<div class="ask">转台上的物块拴着细绳。转速增大时，谁提供向心力？</div>
+<div class="half-grid">
+<div class="figure-cell"><TetherDiscSvg :show-forces="$clicks >= 1" /></div>
+<div class="stack stack-dense divider-l" :class="{ 'divider-off': $clicks < 1 }">
+<div v-click="1">绳恰好伸直、尚无拉力，即 <Latex tex="F_T = 0" /> 时，静摩擦力提供向心力：<Latex tex="F_f = m\omega^2 r" />，此处 <Latex tex="r" /> 为绳长。</div>
+<div v-click="2">当 <Latex tex="\omega_0 = \sqrt{\frac{\mu g}{r}}" /> 时 <Latex tex="F_f = \mu mg" />；转速再增大：<span style="white-space: nowrap"><Latex tex="F_f + F_T = m\omega^2 r" />。</span></div>
+<div class="tip-hint" v-click="3">刚要向外滑时 <Latex tex="F_f = \mu mg" />；绳绷紧后补足：<Latex tex="F_T = m\omega^2 r - \mu mg" />。取绳的最大拉力 <Latex tex="F_{T\max}" />，则 <Latex tex="\omega_{\max} = \sqrt{\frac{\mu mg + F_{T\max}}{mr}}" />。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 圆锥筒：越高转得越慢，线速度却越大？
+
+<div class="page-grow">
+<div class="ask">光滑圆锥筒内，<Latex tex="a" />、<Latex tex="b" /> 两球在不同高度做水平圆周运动。筒壁与水平面的夹角为 <Latex tex="\alpha" />。</div>
+<div class="half-grid">
+<div class="figure-cell"><ConeBarrelSvg :show-forces="$clicks >= 1" /></div>
+<div class="stack divider-l" :class="{ 'divider-off': $clicks < 1 }">
+<div v-click="1">小球受重力 <Latex tex="G" /> 和内壁支持力 <Latex tex="F_N" />，两者的合力水平指向圆心。</div>
+<div v-click="2">竖直方向：<Latex tex="F_N\cos\alpha = mg" />；水平方向：<Latex tex="F_N\sin\alpha = m\omega^2 r" />；几何关系：<span style="white-space: nowrap"><Latex tex="r = \frac{h}{\tan\alpha}" />。</span></div>
+<div class="tip-hint" v-click="3">解得 <Latex tex="F_N = \frac{mg}{\cos\alpha}" />，<Latex tex="\omega = \tan\alpha\sqrt{\frac{g}{h}}" />，<Latex tex="v = \sqrt{gh}" />。所以 <Latex tex="h" /> 越大：<Latex tex="\omega" /> 越小，<Latex tex="v" /> 越大。</div>
+</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 4
+---
+
+# 水平面圆周运动：临界条件从哪里来？
+
+<div class="page-grow">
+<div class="stack">
+<div class="step-item" v-click="1"><span class="text-accent">①</span><span><b>恰好滑动</b>：静摩擦力达到最大值，<Latex tex="F_f = \mu mg" />。</span></div>
+<div class="step-item" v-click="2"><span class="text-accent">②</span><span><b>绳刚好拉直</b>：绳的拉力恰好为 0；<b>绳刚好断裂</b>：<Latex tex="F_T = F_{T\max}" />。</span></div>
+<div class="step-item" v-click="3"><span class="text-accent">③</span><span><b>恰好离开接触面</b>：支持力 <Latex tex="F_N = 0" />；圆锥筒中 <Latex tex="F_N = \frac{mg}{\cos\alpha}" />。</span></div>
+<div class="tip-hint" v-click="4">不论哪种装置，都先定圆心、半径，再看“谁提供向心力”，最后把临界条件代入 <Latex tex="F_n = m\omega^2 r" />。</div>
+</div>
+</div>

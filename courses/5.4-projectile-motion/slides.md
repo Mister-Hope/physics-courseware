@@ -797,6 +797,67 @@ clicks: 2
 </div>
 
 ---
+layout: course-cover
+title: 类平抛运动
+chapter-no: 5.4
+chapter: 第五章 抛体运动
+lesson: 第三课时
+subtitle: 初速度与恒力垂直的匀变速曲线运动
+---
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 只是把"重力"换个方向？
+
+<div class="page-grow">
+<div class="split-wide">
+<div class="stack">
+<div class="ask">光滑水平面上，小球以 <Latex tex="v_0" /> 沿 <Latex tex="x" /> 方向运动，同时受到沿 <Latex tex="y" /> 方向、大小不变的力 <Latex tex="F" />。它做什么运动？</div>
+<div v-click="1">初速度与恒力垂直，轨迹是曲线；力的大小、方向都不变，所以加速度 <Latex tex="a=\frac{F}{m}" /> 恒定。</div>
+<div v-click="2">沿 <Latex tex="v_0" /> 的方向：<Latex tex="F_x=0" />，<Latex tex="x=v_0t" />。沿 <Latex tex="F" /> 的方向：初速度为零，<Latex tex="y=\frac{1}{2}at^2" />。</div>
+<div class="tip-hint" v-click="3">两个方向分别是一个匀速、一个初速为零的匀加速——所以把它叫作<b>类平抛运动</b>。</div>
+</div>
+
+<div class="figure"><ClassProjectileSvg :show-forces="$clicks >= 1" /></div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 消去时间，轨迹仍是抛物线
+
+<div class="page-grow">
+<div class="stack">
+<div class="ask">已知 <Latex tex="x=v_0t" />、<Latex tex="y=\frac{1}{2}at^2" />，怎样得到轨迹方程？</div>
+<div v-click="1">由 <Latex tex="x=v_0t" /> 得 <Latex tex="t=\frac{x}{v_0}" />，代入受力方向：</div>
+<div v-click="2"><Latex tex="y=\frac{1}{2}a\left(\frac{x}{v_0}\right)^2=\frac{F}{2mv_0^2}x^2" /></div>
+<div class="tip-hint" v-click="3">坐标中 <Latex tex="y\propto x^2" />，轨迹是抛物线。类平抛与平抛的规律同构：把 <Latex tex="g" /> 换成 <Latex tex="a=\frac{F}{m}" /> 即可。</div>
+</div>
+</div>
+
+---
+layout: base-flex
+clicks: 3
+---
+
+# 例题：求 2.0 s 后的位移和速度
+
+<div class="page-grow">
+<div class="stack">
+<div>质量 <Latex tex="m=1.0\ \text{kg}" /> 的小球在光滑水平面上以 <Latex tex="v_0=4.0\ \text{m/s}" /> 沿 <Latex tex="x" /> 方向运动，同时受到沿 <Latex tex="y" /> 方向的恒力 <Latex tex="F=2.0\ \text{N}" />。求 <Latex tex="t=2.0\ \text{s}" /> 时：（1）位移的大小和方向；（2）速度的大小和方向。</div>
+<div v-click="1"><Latex tex="a=\frac{F}{m}=2.0\ \text{m/s}^2" />，<Latex tex="x=v_0t=8.0\ \text{m}" />，<Latex tex="y=\frac{1}{2}at^2=4.0\ \text{m}" />。<br /><Latex tex="s=\sqrt{x^2+y^2}=4\sqrt{5}\ \text{m}\approx8.94\ \text{m}" />，<Latex tex="\tan\alpha=\frac{y}{x}=0.5" />，<Latex tex="\alpha\approx26.6^\circ" />。</div>
+<div v-click="2"><Latex tex="v_x=4.0\ \text{m/s}" />，<Latex tex="v_y=at=4.0\ \text{m/s}" />。<br /><Latex tex="v=\sqrt{v_x^2+v_y^2}=4\sqrt{2}\ \text{m/s}\approx5.66\ \text{m/s}" />，<Latex tex="\tan\beta=\frac{v_y}{v_x}=1" />，<Latex tex="\beta=45^\circ" />。</div>
+<div class="tip-hint" v-click="3">位移与速度都用同一个 <Latex tex="t" />；位移沿合位移方向，速度沿轨迹切线方向，两者不重合。</div>
+</div>
+</div>
+
+---
 layout: base-flex
 clicks: 0
 ---
@@ -807,9 +868,9 @@ clicks: 0
 <div class="stack">
 <div class="half-grid gap-x-6">
 <div>
-<div class="mini-title"><mdi-arrow-right-bold class="text-xl" />平抛运动</div>
+<div class="mini-title"><mdi-arrow-right-bold class="text-xl" />平抛 / 类平抛运动</div>
 <div><Latex tex="v_x = v_0" />，<Latex tex="v_y = gt" />，<Latex tex="x = v_0t" />，<Latex tex="y = \frac{1}{2}gt^2" /></div>
-<div><Latex tex="y = \frac{g}{2v_0^2}x^2" />，<Latex tex="\Delta v = g\Delta t" /></div>
+<div>类平抛：<Latex tex="a=\frac{F}{m}" />，<Latex tex="y=\frac{F}{2mv_0^2}x^2" /></div>
 </div>
 <div>
 <div class="mini-title"><mdi-arrow-top-right-bold-outline class="text-xl" />斜抛运动</div>

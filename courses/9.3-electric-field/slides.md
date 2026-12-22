@@ -315,6 +315,35 @@ title: 电场线的特点
 </div>
 
 ---
+layout: base-flex
+clicks: 3
+title: 等量点电荷的电场线对比
+---
+
+<div class="page-grow" style="--page-gap: .4rem">
+
+<div class="ask">两图中，连线和中垂线上的场强怎样变化？特殊点在哪？</div>
+
+<EqualChargesFieldLab :show-analysis="$clicks >= 1" />
+
+<div class="ec-captions"><div>等量异种：<Latex tex="+q" /> 与 <Latex tex="-q" /></div><div>等量同种：<Latex tex="+q" /> 与 <Latex tex="+q" /></div></div>
+
+<div class="ec-compare">
+<div class="ec-summary" :class="{ 'ec-hidden': $clicks < 2 }">
+<div><b>连线</b>：<Latex tex="O" /> 点最小，向两侧增大；方向由 <Latex tex="+q" /> 指向 <Latex tex="-q" />。</div>
+<div><b>中垂线</b>：<Latex tex="O" /> 点最大，向外减小；方向与连线平行。</div>
+<div><b>对称点</b>：场强等大、同向。</div>
+</div>
+<div class="ec-summary" :class="{ 'ec-hidden': $clicks < 3 }">
+<div><b>连线</b>：<Latex tex="O" /> 点为零，向两侧增大；方向都指向 <Latex tex="O" />。</div>
+<div><b>中垂线</b>：<Latex tex="O" /> 点为零，向外先增后减；方向背离 <Latex tex="O" /> 点。</div>
+<div><b>对称点</b>：场强等大、反向。</div>
+</div>
+</div>
+
+</div>
+
+---
 clicks: 1
 title: 模拟电场线
 ---

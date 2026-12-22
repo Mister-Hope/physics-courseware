@@ -11,6 +11,10 @@ const X0 = 280;
 const LAMBDA = 30;
 const K = (2 * Math.PI) / LAMBDA;
 const OMEGA = 4.2;
+const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRatio ?? 1) * 2)));
+const PW = W * PIXEL_SCALE;
+const PH = H * PIXEL_SCALE;
+const PIXEL_X0 = X0 * PIXEL_SCALE;
 
 const root = ref<HTMLElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
@@ -63,10 +67,10 @@ let phase = 0;
 let context: CanvasRenderingContext2D | null = null;
 let imageData: ImageData | null = null;
 let cachedAngle = Number.NaN;
-let cosY = new Float32Array(H);
-let sinY = new Float32Array(H);
-let cosX = new Float32Array(W);
-let sinX = new Float32Array(W);
+let cosY = new Float32Array(PH);
+let sinY = new Float32Array(PH);
+let cosX = new Float32Array(PW);
+let sinX = new Float32Array(PW);
 
 /* oxlint-disable-next-line max-statements, complexity -- 逐像素波场渲染：波前、入射/反射配色共用同一帧缓冲，拆分不改变逻辑但更易错 */
 const render = (now: number): void => {
@@ -83,8 +87,8 @@ const render = (now: number): void => {
       cachedAngle = angle.value;
       const th = (angle.value * Math.PI) / 180;
       const ky = K * Math.cos(th);
-      for (let y = 0; y < H; y += 1) {
-        const a = ky * (y - YB);
+      for (let y = 0; y < PH; y += 1) {
+        const a = ky * (y / PIXEL_SCALE - YB);
         cosY[y] = Math.cos(a);
         sinY[y] = Math.sin(a);
       }
@@ -92,18 +96,18 @@ const render = (now: number): void => {
 
     const th = (angle.value * Math.PI) / 180;
     const kx = K * Math.sin(th);
-    for (let x = 0; x < W; x += 1) {
-      const a = kx * (x - X0) - phase;
+    for (let x = 0; x < PW; x += 1) {
+      const a = kx * (x / PIXEL_SCALE - X0) - phase;
       cosX[x] = Math.cos(a);
       sinX[x] = Math.sin(a);
     }
 
     const { data } = imageData;
-    for (let y = 0; y < H; y += 1) {
+    for (let y = 0; y < PH; y += 1) {
       const cy = cosY[y] ?? 0;
       const sy = sinY[y] ?? 0;
-      const rowStart = y * W;
-      for (let x = 0; x < W; x += 1) {
+      const rowStart = y * PW;
+      for (let x = 0; x < PW; x += 1) {
         const cx = cosX[x] ?? 0;
         const sx = sinX[x] ?? 0;
         const index = (rowStart + x) * 4;
@@ -111,7 +115,7 @@ const render = (now: number): void => {
         const baseG = 18;
         const baseB = 34;
         // 反射波第一次点击后才出现，符合“先预测后观察”
-        if (x >= X0 && step < 1) {
+        if (x >= PIXEL_X0 && step < 1) {
           data[index] = baseR;
           data[index + 1] = baseG;
           data[index + 2] = baseB;
@@ -119,10 +123,10 @@ const render = (now: number): void => {
           continue;
         }
         // 入射：cos(A + B)；反射：cos(A − B)，界面 y=YB 上两者相位相同
-        const field = x < X0 ? cx * cy - sx * sy : cx * cy + sx * sy;
+        const field = x < PIXEL_X0 ? cx * cy - sx * sy : cx * cy + sx * sy;
         if (field >= 0) {
           // oxlint-disable-next-line max-depth -- 入射/反射各两种符号，四种配色共用同一个像素循环
-          if (x < X0) {
+          if (x < PIXEL_X0) {
             data[index] = baseR + 228 * field;
             data[index + 1] = baseG + 156 * field;
             data[index + 2] = baseB + 38 * field;
@@ -131,7 +135,7 @@ const render = (now: number): void => {
             data[index + 1] = baseG + 145 * field;
             data[index + 2] = baseB + 212 * field;
           }
-        } else if (x < X0) {
+        } else if (x < PIXEL_X0) {
           const k = -field;
           data[index] = baseR + 20 * k;
           data[index + 1] = baseG + 30 * k;
@@ -155,7 +159,7 @@ onMounted(() => {
   const el = canvas.value;
   if (el) {
     context = el.getContext("2d");
-    imageData = context?.createImageData(W, H) ?? null;
+    imageData = context?.createImageData(PW, PH) ?? null;
   }
   raf = requestAnimationFrame(render);
 });
@@ -165,7 +169,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 <template>
   <div ref="root" class="reflect-lab">
     <div class="reflect-stage">
-      <canvas ref="canvas" :width="W" :height="H" class="reflect-canvas" aria-hidden="true" />
+      <canvas ref="canvas" :width="PW" :height="PH" class="reflect-canvas" aria-hidden="true" />
       <svg
         class="reflect-overlay"
         :viewBox="`0 0 ${W} 306`"

@@ -348,6 +348,7 @@ D：小球与弹簧组成系统，只有弹力做功。
 title: 例题 单摆
 clicks: 3
 layout: exercise-split
+class: gap-tight
 ---
 <template v-slot:stem>
 
@@ -441,6 +442,7 @@ layout: exercise-split
 title: 练习 弹簧弹起的小球
 clicks: 3
 layout: exercise-split
+class: gap-tight
 ---
 <template v-slot:stem>
 
@@ -531,5 +533,306 @@ clicks: 3
 
 <div class="important-hint" v-click="3">
 下一节用打点计时器和气垫导轨，亲手验证机械能守恒定律。
+</div>
+</div>
+
+---
+layout: course-cover
+chapter-no: "8.4"
+chapter: 第八章 机械能守恒定律
+lesson: 第二课时
+title: 系统机械能守恒
+subtitle: 选对系统 · 找速度关系 · 看能量转移
+---
+
+<CoverDecorationSvg />
+
+---
+title: 用绳连接的两物体
+clicks: 3
+layout: exercise-split
+class: ce-tight
+---
+<template v-slot:stem>
+
+A、B 用轻绳跨过光滑定滑轮连接，<Latex tex="m_A=2\ \text{kg}" />、<Latex tex="m_B=1\ \text{kg}" />。由静止释放，A 下降、B 上升，阻力不计。单独看 A，A 的机械能守恒吗？把 A、B 看成系统呢？
+
+</template>
+
+<template v-slot:fig>
+
+<PulleySystemSvg />
+
+</template>
+
+<div v-click="1">
+
+绳不可伸长：<Latex tex="v_A=v_B=v" />。绳对 A 做负功、对 B 做正功。
+
+</div>
+
+<div v-click="2">
+
+单独看 A（或 B）：有绳的拉力做功，A（或 B）的机械能变化。
+
+</div>
+
+<div v-click="3">
+
+系统：两段绳的拉力做功之和为零，只有重力做功，系统机械能守恒；A 减少的机械能等于 B 增加的机械能。
+
+</div>
+
+---
+title: 连接体的机械能账
+clicks: 4
+---
+<div class="page-grow ce-page">
+<div class="ask">
+
+A 质量为 2 kg、B 质量为 1 kg，从静止释放。A 下降 0.20 m 时，速度多大？系统的机械能怎样变化？
+
+</div>
+<div class="ce-page-grid">
+<ConnectedEnergyLab :play="$clicks >= 1" :reveal="$clicks >= 4" />
+<div class="ce-steps">
+<div v-click="1">
+
+绳不可伸长：<Latex tex="v_A=v_B=v" />。
+
+</div>
+<div v-click="2">
+
+以 A、B 为系统，只有重力做功：<Latex tex="(m_A-m_B)gh=\dfrac{1}{2}(m_A+m_B)v^2" />。
+
+</div>
+<div v-click="3">
+
+代入得 <Latex tex="v\approx1.15\ \text{m/s}" />。
+
+</div>
+<div v-click="4">
+
+系统机械能不变；A 的机械能减少、B 的机械能增加，能量在两者之间转移。
+
+</div>
+</div>
+</div>
+</div>
+
+---
+title: 轻杆连接的两球
+clicks: 3
+layout: exercise-split
+class: ce-tight
+---
+<template v-slot:stem>
+
+质量分别为 <Latex tex="m_A=1\ \text{kg}" />、<Latex tex="m_B=3\ \text{kg}" /> 的 A、B 两球固定在轻杆两端，杆可绕中点 <Latex tex="O" /> 在竖直平面内无摩擦转动，球到 <Latex tex="O" /> 的距离 <Latex tex="r=0.2\ \text{m}" />。杆从水平位置由静止释放，转到竖直位置时，两球速度多大？
+
+</template>
+
+<template v-slot:fig>
+
+<RodSystemSvg :show-end="$clicks >= 1" />
+
+</template>
+
+<div v-click="1">
+
+同轴转动、半径相等：<Latex tex="v_A=v_B=v" />；杆对两球做功的代数和为零。
+
+</div>
+
+<div v-click="2">
+
+系统只有重力做功：<Latex tex="\Delta E_{p\text{减}}=(m_B-m_A)gr=4\ \text{J}" />，<Latex tex="\Delta E_k=\dfrac{1}{2}(m_A+m_B)v^2" />。
+
+</div>
+
+<div v-click="3">
+
+得 <Latex tex="v=\sqrt{2}\ \text{m/s}\approx1.41\ \text{m/s}" />；<Latex tex="\Delta E_A=+3\ \text{J}" />，<Latex tex="\Delta E_B=-3\ \text{J}" />。
+
+</div>
+
+---
+title: 弹簧连接的系统
+clicks: 3
+layout: exercise-split
+class: ce-tight
+---
+<template v-slot:stem>
+
+A、B 质量均为 1 kg，轻弹簧两端分别与 A、B 相连，放在光滑水平面上。压缩弹簧后由静止释放，弹簧恢复原长时，A、B 的动能怎样变化？系统的机械能守恒吗？
+
+</template>
+
+<template v-slot:fig>
+
+<SpringSystemSvg />
+
+</template>
+
+<div v-click="1">
+
+系统 = A + B + 弹簧；压缩时，弹性势能属于系统。
+
+</div>
+
+<div v-click="2">
+
+系统内只有弹簧弹力做功：<Latex tex="E_{kA}+E_{kB}+E_{p\text{弹}}=\text{常量}" />。
+
+</div>
+
+<div v-click="3">
+
+恢复原长时 <Latex tex="E_{p\text{弹}}" /> 最小，A、B 的动能最大；两球质量相等，速度大小相等。
+
+</div>
+
+---
+title: 系统机械能守恒的解题顺序
+clicks: 5
+---
+<div class="page-grow sys-method">
+<div class="ask">
+
+列系统机械能守恒式，先干什么？
+
+</div>
+<div class="method-grid">
+<div class="method-item" v-click="1">
+<span class="method-no">1</span>
+<div><b>选系统</b>：把发生能量转化的物体都纳入；弹簧也属于系统。</div>
+</div>
+<div class="method-item" v-click="2">
+<span class="method-no">2</span>
+<div><b>判条件</b>：只有重力、系统内弹力做功，其他力做功为零。</div>
+</div>
+<div class="method-item" v-click="3">
+<span class="method-no">3</span>
+<div><b>找联系</b>：绳不可伸长，两端沿绳速度相等；同轴转动，角速度相等。</div>
+</div>
+<div class="method-item" v-click="4">
+<span class="method-no">4</span>
+<div><b>列等式</b>：<Latex tex="E_{k1}+E_{p1}=E_{k2}+E_{p2}" /> 或 <Latex tex="\Delta E_k=-\Delta E_p" />。</div>
+</div>
+</div>
+<div class="warn-hint" v-click="5">
+
+单独看 A，A 的机械能减少，不代表系统机械能不守恒；轻杆、绳的力做功之和为 0，弹簧的势能也属于系统。
+
+</div>
+</div>
+
+---
+layout: course-cover
+chapter-no: "8.4"
+chapter: 第八章 机械能守恒定律
+lesson: 第三课时
+title: 功能关系与摩擦生热
+subtitle: 功是能量转化的量度 · 摩擦生热算相对位移
+---
+
+<CoverDecorationSvg />
+
+---
+title: 传送带上的摩擦生热
+clicks: 3
+---
+<div class="page-grow fb-page">
+<div class="ask">
+
+传送带以 <Latex tex="u=2\ \text{m/s}" /> 向右匀速运动。把 <Latex tex="m=1\ \text{kg}" /> 的物块轻放在带上，<Latex tex="\mu=0.2" />，<Latex tex="g=10\ \text{m/s}^2" />。共速前摩擦生热多少？
+
+</div>
+<div class="fb-grid">
+<div class="fb-figure">
+<BeltHeatLab
+  :play="$clicks >= 1"
+  :show-displacements="$clicks >= 2"
+  :show-heat="$clicks >= 3"
+/>
+</div>
+<div class="fb-steps">
+<div v-click="1">
+
+物块受滑动摩擦力 <Latex tex="f=\mu mg=2\ \text{N}" />，<Latex tex="a=\mu g=2\ \text{m/s}^2" />，<Latex tex="t=u/a=1\ \text{s}" />。
+
+</div>
+<div v-click="2">
+
+<Latex tex="s_{\text{物}}=\tfrac{1}{2}at^2=1\ \text{m}" />，<Latex tex="s_{\text{带}}=ut=2\ \text{m}" />，相对位移 <Latex tex="\Delta s_{\text{相对}}=1\ \text{m}" />。
+
+</div>
+<div v-click="3">
+
+<Latex tex="Q=f\Delta s_{\text{相对}}=2\ \text{J}" />。一对摩擦力做功代数和为 <Latex tex="-2\ \text{J}" />；物块增动能 <Latex tex="2\ \text{J}" />，电动机输入 <Latex tex="4\ \text{J}" />＝物块动能 <Latex tex="2\ \text{J}" />＋内能 <Latex tex="2\ \text{J}" />。
+
+</div>
+</div>
+</div>
+</div>
+
+---
+title: 功与能量变化的对应关系
+clicks: 2
+---
+<div class="page-grow fb-table-page">
+<div class="ask">
+
+力做的功，分别对应哪种能量变化？
+
+</div>
+<div class="fb-table-wrap" v-click="1">
+<table class="fb-table">
+<thead><tr><th>做功的过程</th><th>能量变化</th><th>关系式</th></tr></thead>
+<tbody>
+<tr><td>重力做功</td><td>重力势能</td><td><Latex tex="W_G=-\Delta E_p" /></td></tr>
+<tr><td>弹簧弹力做功</td><td>弹性势能</td><td><Latex tex="W_{\text{弹}}=-\Delta E_{p\text{弹}}" /></td></tr>
+<tr><td>合力做功</td><td>动能</td><td><Latex tex="W_{\text{合}}=\Delta E_k" /></td></tr>
+<tr><td>除重力、系统内弹力外的其他力做功</td><td>机械能</td><td><Latex tex="W_{\text{其他}}=\Delta E" /></td></tr>
+<tr><td>一对滑动摩擦力做功的代数和</td><td>内能</td><td><Latex tex="Q=-W_{f\text{总}}=f\Delta s_{\text{相对}}" /></td></tr>
+</tbody>
+</table>
+</div>
+<div class="tip-hint" v-click="2">
+
+功是能量转化的量度。列式前先分清：哪个力做功，改变哪种能。
+
+</div>
+</div>
+
+---
+title: 两本能量账
+clicks: 3
+---
+<div class="page-grow flex flex-col">
+<div class="ask">
+
+系统机械能守恒与功能关系，各回答什么问题？
+
+</div>
+<div class="half-grid" v-click="1">
+<div>
+<div class="mini-title">系统机械能守恒</div>
+<div>选系统 → 判条件 → 找速度关系 → 列初末等式。</div>
+</div>
+<div>
+<div class="mini-title">功能关系</div>
+<div>其他力做功等于机械能的变化；一对滑动摩擦力做功的代数和为 <Latex tex="-Q" />。</div>
+</div>
+</div>
+<div v-click="2">
+
+摩擦生热：<Latex tex="Q=f\Delta s_{\text{相对}}" />。相对位移是两个接触面之间相对滑动的距离。
+
+</div>
+<div class="tip-hint" v-click="3">
+
+机械能守恒看系统，摩擦生热看相对位移。
+
 </div>
 </div>

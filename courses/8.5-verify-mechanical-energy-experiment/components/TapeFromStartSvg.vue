@@ -17,33 +17,33 @@
       <circle cx="450" cy="51" r="6" />
       <circle cx="630" cy="51" r="6" />
     </g>
-    <g font-size="14" fill="var(--c-text-dim)" font-family="KaTeX_Main" font-style="italic" text-anchor="middle">
-      <text x="90" y="20">O</text>
-      <text x="180" y="20">A</text>
-      <text x="300" y="20">B</text>
-      <text x="450" y="20">C</text>
-      <text x="630" y="20">D</text>
+    <g font-size="20" fill="var(--c-text-dim)" font-family="KaTeX_Main" font-style="italic" text-anchor="middle">
+      <text x="90" y="22">O</text>
+      <text x="180" y="22">A</text>
+      <text x="300" y="22">B</text>
+      <text x="450" y="22">C</text>
+      <text x="630" y="22">D</text>
     </g>
     <g stroke="var(--c-ok)" stroke-width="2">
       <line x1="90" y1="88" x2="180" y2="88" />
       <path d="M96 82 l-6 6 l6 6" fill="none" />
       <path d="M174 82 l6 6 l-6 6" fill="none" />
     </g>
-    <text x="126" y="108" font-size="14" fill="var(--c-ok)" font-family="KaTeX_Math" font-style="italic">h</text>
-    <text x="135" y="112" font-size="10" fill="var(--c-ok)" font-family="KaTeX_Math" font-style="italic">A</text>
+    <text x="120" y="108" font-size="20" fill="var(--c-ok)" font-family="KaTeX_Math" font-style="italic">h</text>
+    <text x="133" y="112" font-size="13" fill="var(--c-ok)" font-family="KaTeX_Math" font-style="italic">A</text>
     <g stroke="var(--c-accent)" stroke-width="2">
       <line x1="90" y1="112" x2="300" y2="112" />
       <path d="M96 106 l-6 6 l6 6" fill="none" />
       <path d="M294 106 l6 6 l-6 6" fill="none" />
     </g>
-    <text x="186" y="132" font-size="14" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">h</text>
-    <text x="195" y="136" font-size="10" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">B</text>
+    <text x="180" y="132" font-size="20" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">h</text>
+    <text x="193" y="136" font-size="13" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic">B</text>
     <g stroke="var(--c-accent-2)" stroke-width="2">
       <line x1="90" y1="136" x2="450" y2="136" />
       <path d="M96 130 l-6 6 l6 6" fill="none" />
       <path d="M444 130 l6 6 l-6 6" fill="none" />
     </g>
-    <text x="261" y="156" font-size="14" fill="var(--c-accent-2)" font-family="KaTeX_Math" font-style="italic">h</text>
-    <text x="270" y="160" font-size="10" fill="var(--c-accent-2)" font-family="KaTeX_Math" font-style="italic">C</text>
+    <text x="255" y="156" font-size="20" fill="var(--c-accent-2)" font-family="KaTeX_Math" font-style="italic">h</text>
+    <text x="268" y="160" font-size="13" fill="var(--c-accent-2)" font-family="KaTeX_Math" font-style="italic">C</text>
   </svg>
 </template>
