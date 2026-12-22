@@ -99,7 +99,7 @@ layout: base-flex
 
 <div v-click="2" class="stack">
 <div class="mini-title"><span class="ok-line"><mdi-check-circle-outline class="text-3xl" /></span> 正确做法</div>
-<div>先接通电源，<b>等振针振动稳定、打点稳定之后，再释放小车</b>；同时用手挡在滑轮处，防止小车掉落。</div>
+<div>先接通电源，<b>等振针振动稳定、打点稳定之后，再释放小车</b>；<br>同时用手挡在滑轮处，防止小车掉落。</div>
 <div class="info-hint" style="--hint-pad-y:.75rem">电磁式打点计时器使用振针，刚接通电源时，还没有稳定振动起来——这时候放车，纸带开头的几个点打不准。</div>
 </div>
 </div>
@@ -276,7 +276,7 @@ layout: base-flex
 <div v-click="2" class="fit-reason">先用<b>十字线</b>画出每一个数据点。</div>
 <div v-click="3" class="fit-reason">这些点大致排在<b>一条直线</b>上——<Latex tex="v" /> 随 <Latex tex="t" /> 均匀增大。</div>
 <div v-click="4" class="fit-reason">既然近似是一条直线，就应该用<b>直线拟合</b>，而不是把点连成折线。</div>
-<div v-click="5" class="tip-hint" style="--hint-pad-y:.6rem">直线拟合的要求：让<b>更多的点落在直线上</b>；同时使<b>直线两侧的点数一样</b>。</div>
+<div v-click="5" class="tip-hint" style="--hint-pad-y:.6rem">直线拟合的要求：让<b>更多的点落在直线上</b>；<br>同时使<b>直线两侧的点数一样</b>。</div>
 </div>
 <div v-click="1" class="divider-l stack">
 <div class="mini-title"><mdi-chart-scatter-plot /> 拟合一条直线</div>
@@ -366,6 +366,6 @@ layout: base-flex
 
 <div class="think-body text-4xl">
 <div>这种<b>加速度不变</b>的运动，是什么运动？</div>
-<div v-click="1">它在不同时间下的<b>速度</b>和<b>位移</b>，又有什么规律？</div>
+<div v-click="1">它在不同时间下的<b>速度</b>和<b>位移</b>，<br>又有什么规律？</div>
 </div>
 </div>

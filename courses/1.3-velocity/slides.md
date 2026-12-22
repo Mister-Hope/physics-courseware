@@ -84,7 +84,7 @@ title: 换一个角度：从结果（位移）看
 </div>
 
 <div class="stack divider-l">
-<div class="ask">那么，位置变化的快慢，两次相同吗？</div>
+<div class="ask">那么，位置变化的快慢，<br>两次相同吗？</div>
 <v-click>
 <div class="tip-hint" style="--hint-pad-y:1rem">相同。描述位置变化的是<span class="text-accent-2">位移</span>——既然位移和用时都一样，位置变化的快慢自然一样。</div>
 </v-click>
@@ -563,7 +563,7 @@ clicks: 3
 title: 辨析：$\Delta t$ 越小越好吗？
 ---
 
-<div class="page-grow">
+<div class="page-grow page-around">
 
 <div class="ask">既然 <Latex tex="\Delta t" />  越小越接近瞬时速度，那把它取得越小越好？</div>
 
@@ -607,7 +607,7 @@ layout: base-flex
 title: 假设这有一条纸带，你怎么画出它的 v-t 图像？
 ---
 
-<div class="page-grow">
+<div class="page-grow page-around">
 
 <div class="mini-note">每 5 个点取一个计数点（相邻计数点之间 <Latex tex="\Delta t = 0.1\ \text{s}" />），量出每个计数点到起点 0 的距离：</div>
 
@@ -732,7 +732,7 @@ clicks: 2
 title: 应该怎样连线？
 ---
 
-<div class="page-grow">
+<div class="page-grow page-around">
 
 <div class="ask">折线连法和平滑直线连法，哪一种更能真实反映小车的运动？</div>
 

@@ -79,7 +79,7 @@ clicks: 2
 </div>
 
 <div class="stack divider-l">
-<div class="ask">那百公里加速这个指标，反映的是什么？</div>
+<div class="ask">那百公里加速这个指标，<br>反映的是什么？</div>
 <div v-click="1">反映的是<span class="text-accent">速度变化的快慢</span>——不是速度大，而是速度变化得快。</div>
 <div class="tip-hint" v-click="2">物理学中用来描述速度变化快慢的物理量，叫<span class="text-accent-2">加速度</span>。</div>
 </div>
@@ -251,7 +251,7 @@ clicks: 3
 
 </div>
 
-<div class="tip-hint" style="--hint-pad-y:.65rem" v-click="2">物理学中把<span class="text-accent">速度的变化量</span>与<span class="text-accent">发生这一变化所用时间</span>之比，叫作<strong>加速度</strong>，通常用 <Latex tex="a" /> 表示。</div>
+<div class="tip-hint" style="--hint-pad-y:.65rem" v-click="2">物理学中把<span class="text-accent">速度的变化量</span>与<span class="text-accent">发生这一变化所用时间</span>之比，叫作<strong>加速度</strong>，<br>通常用 <Latex tex="a" /> 表示。</div>
 
 <div class="mini-note" v-click="3">物理学常用方法：<span class="text-accent-2">比值定义法</span>，即<span class="text-accent-2">用两个物理量之比定义一个新的物理量</span>——速度是这样来的，加速度也是这样来的。</div>
 
@@ -326,7 +326,7 @@ clicks: 3
 
 # 两种情形：加速与减速
 
-<div class="page-grow">
+<div class="page-grow" style="--page-gap:.8rem">
 
 <div class="half-grid">
 
@@ -478,7 +478,7 @@ labels:
 </div>
 
 <div class="stack">
-<div class="ask">在 v-t 图像里，图线的倾斜程度代表什么？</div>
+<div class="ask">在 v-t 图像里，<br>图线的倾斜程度代表什么？</div>
 <div v-click="2">取一小段图线：<Latex tex="\frac{\Delta v}{\Delta t}" /> 正是这条直线的<span class="text-accent">斜率</span>——它就是<strong>加速度</strong>。</div>
 <div v-click="3">同样取 <Latex tex="\Delta t = 2\ \text{s}" />：线 <Latex tex="a" /> 的 <Latex tex="\Delta v" /> 更大、斜率更大，所以它的加速度更大。</div>
 <div class="tip-hint" style="--hint-pad-y:.6rem" v-click="3">斜率<strong>为正</strong> → a 沿正方向；斜率<strong>为负</strong> → a 沿负方向。</div>

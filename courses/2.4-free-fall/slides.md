@@ -148,7 +148,7 @@ clicks: 4
 
 # 测出下落加速度
 
-<div class="page-grow" style="--page-gap:.5rem;--stack-gap:.6rem;--def-pad-y:.65rem">
+<div class="page-grow" style="--page-gap:.25rem;--stack-gap:.4rem;--def-pad-y:.5rem">
 <div class="ask">不同物体自由下落的加速度，真的完全一样吗？</div>
 
 <div class="half-grid">
@@ -286,7 +286,7 @@ clicks: 2
 <div class="fig-box" v-click="1"><FreeFallGraphs chart="v²-h" /></div>
 
 <div class="stack">
-<div class="ask"><Latex tex="v^2" /> 与下落高度 <Latex tex="h" /> 是什么关系？</div>
+<div class="ask"><Latex tex="v^2" /> 与下落高度 <Latex tex="h" /><br>是什么关系？</div>
 
 <div class="tip-hint" v-click="2"><Latex tex="v^2 = 2gh" />：过原点的直线，<b>斜率是 <Latex tex="2g" /></b>。</div>
 </div>
@@ -320,7 +320,7 @@ clicks: 2
 <div class="fig-box" v-click="1"><FreeFallGraphs chart="v-h" /></div>
 
 <div class="stack">
-<div class="ask">速度与下落高度成正比吗？</div>
+<div class="ask">速度与下落高度<br>成正比吗？</div>
 
 <div class="tip-hint" v-click="2"><Latex tex="v = \sqrt{2gh}" />：是<b>曲线</b>不是直线——<Latex tex="h" /> 越大，<Latex tex="v" /> 增长越慢。</div>
 </div>

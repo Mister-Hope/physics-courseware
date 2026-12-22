@@ -238,7 +238,7 @@ title: '梯形的面积，凭什么也是位移？'
 ---
 
 <div class="page-grow page-grow-tight">
-<div class="ask">匀速的矩形好办。可匀变速的图线是斜的，图下是一个梯形——凭什么说"面积还是位移"？</div>
+<div class="ask">匀速的矩形好办。可匀变速的图线是斜的，图下是一个梯形——<br>凭什么说"面积还是位移"？</div>
 
 <VtAreaRiemann />
 

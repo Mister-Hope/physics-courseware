@@ -400,7 +400,7 @@ curves:
 
 </div>
 <div class="stack divider-l solution-stack">
-<div class="ask">一条 <Latex tex="v\text{-}t" /> 图线，斜率和面积各表示什么？</div>
+<div class="ask">一条 <Latex tex="v\text{-}t" /> 图线，<br>斜率和面积各表示什么？</div>
 <div v-click="1">斜率 = 加速度：0–2 s 的 <Latex tex="a = \frac{4}{2} = 2\ \text{m/s}^2" />；4–6 s 的 <Latex tex="a = \frac{0 - 4}{2} = -2\ \text{m/s}^2" />。</div>
 <div v-click="2">面积 = 位移：0–6 s 的位移 <Latex tex="x = 4 + 8 + 4 = 16\ \text{m}" />。</div>
 <div v-click="3">把时间分成很多小段，每段内 <Latex tex="v" /> 近似不变，位移 <Latex tex="\Delta x = v\Delta t" />；全部加起来，就是图线与 <Latex tex="t" /> 轴围成的面积。</div>
