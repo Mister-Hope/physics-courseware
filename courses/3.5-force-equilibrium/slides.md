@@ -333,7 +333,7 @@ clicks: 2
 
 <MinForceSwing />
 
-<div class="tip-hint" v-click="2">几何法：<Latex tex="G" /> 和拉力 <Latex tex="F_T" /> 的方向都确定，力的三角形第三个顶点只能沿一条定直线移动，而 <Latex tex="F" /> 就是这个定点到该直线的连线 —— <b>垂线段最短</b>，所以 <Latex tex="F" /> 垂直于悬线时最小：<Latex tex="F_{\min} = G\sin\theta" />。</div>
+<div class="tip-hint" v-click="2">几何法：<Latex tex="G" /> 和拉力 <Latex tex="F_T" /> 的方向都确定，力的三角形第三个顶点只能沿一条定直线<span class="whitespace-nowrap">移动</span>，而 <Latex tex="F" /> 就是这个定点到该直线的连线 —— <b>垂线段最短</b>，所以 <Latex tex="F" /> 垂直于悬线时<span class="whitespace-nowrap">最小：</span><Latex tex="F_{\min} = G\sin\theta" />。</div>
 </div>
 
 ---
@@ -353,7 +353,7 @@ clicks: 3
 ---
 
 <div class="page-grow">
-<div class="ask">两只手各拉一根绳提着水桶，两绳的夹角保持不变。把两只手一起移动（这一对绳整体转动），两根绳的拉力怎么变？</div>
+<div class="ask">两只手各拉一根绳提着水桶，两绳的夹角保持不变。把两只手一起移动（这一对绳<span class="whitespace-nowrap">整体转动</span>），两根绳的拉力怎么变？</div>
 
 <div class="p18-split">
 <AuxiliaryCircle />
@@ -568,9 +568,9 @@ clicks: 3
 <PictureFrameRopeSvg />
 </div>
 <div class="stack">
-<div v-click="1">绳对称，两段张力相等：<Latex tex="2T\cos\theta = G" /> ⇒ <Latex tex="T = G/(2\cos\theta)" /> —— 绳越短，<Latex tex="\theta" /> 越大、<Latex tex="T" /> 越大。</div>
-<div v-click="2">不断裂要求 <Latex tex="T \le 10\ \text{N}" /> ⇒ <Latex tex="\cos\theta \ge 10/(2 \times 10) = 0.5" /> ⇒ <Latex tex="\theta \le 60^\circ" />。</div>
-<div v-click="3">由几何 <Latex tex="(L/2)\sin\theta = d/2" /> ⇒ <Latex tex="L = d/\sin\theta \ge 0.5\ \text{m}/\sin 60^\circ \approx 0.58\ \text{m}" />。</div>
+<div v-click="1">绳对称，两段张力相等：<Latex tex="2T\cos\theta = G" /> ⇒ <Latex tex="T = G/(2\cos\theta)" /> —— 绳越短，<Latex tex="\theta" /> 越大、<span class="whitespace-nowrap"><Latex tex="T" /> 越大。</span></div>
+<div v-click="2">不断裂要求 <Latex tex="T \le 10\ \text{N}" /> ⇒ <span class="whitespace-nowrap"><Latex tex="\cos\theta \ge 10/(2 \times 10) = 0.5" /></span> ⇒ <Latex tex="\theta \le 60^\circ" />。</div>
+<div v-click="3">由几何 <Latex tex="(L/2)\sin\theta = d/2" /> ⇒ <span class="whitespace-nowrap"><Latex tex="L = d/\sin\theta \ge 0.5\ \text{m}/\sin 60^\circ \approx 0.58\ \text{m}" /></span>。</div>
 </div>
 </div>
 
@@ -588,8 +588,8 @@ title: 课堂小结
 <tbody>
 <tr><th>方法</th><th>什么时候用</th><th>关键式子</th></tr>
 <tr><td>几何法（力的三角形）</td><td>3 个力</td><td>三个力首尾相接成闭合三角形，用边、角关系求力</td></tr>
-<tr><td>正交分解</td><td>4 个及以上</td><td><Latex tex="F_x = 0" />、<Latex tex="F_y = 0" />（少分力、避免分未知力）</td></tr>
-<tr v-click="1"><td>动态矢量三角形</td><td>一力恒定、一力方向不变、第三个力方向变</td><td>看边长随方向的变化</td></tr>
+<tr><td>正交分解</td><td>4 个及以上</td><td><Latex tex="F_x = 0" />、<Latex tex="F_y = 0" />（少分力、<span class="whitespace-nowrap">避免分未知力）</span></td></tr>
+<tr v-click="1"><td>动态矢量三角形</td><td>一力恒定、一力方向不变、<span class="whitespace-nowrap">第三个力方向变</span></td><td>看边长随方向的变化</td></tr>
 <tr v-click="1"><td>辅助圆</td><td>两个力的夹角不变</td><td>圆周角不变，弦长 ≤ 直径 <Latex tex="2R = \dfrac{G}{\sin\theta}" /></td></tr>
 <tr v-click="1"><td>相似三角形</td><td>力的三角形与几何三角形相似</td><td><Latex tex="\dfrac{F_1}{L_1} = \dfrac{F_2}{L_2} = \dfrac{F_3}{L_3}" /></td></tr>
 <tr v-click="1"><td>临界与极值</td><td>出现最大、最小、刚好这类字眼</td><td>找临界条件（如 <Latex tex="F_f = \mu F_{\text{N}}" />）列不等式</td></tr>
@@ -605,7 +605,7 @@ clicks: 2
 <div class="page-grow">
 <div class="ask">物体在五个共点力作用下保持平衡。如果撤去力 <Latex tex="F_1" />，而保持其余四个力不变，这四个力的合力是多大？方向如何？</div>
 
-<div class="tip-hint" v-click="1">与 <Latex tex="F_1" /> <b class="text-accent">等大反向</b> —— 原来五个力的合力为零，撤去 <Latex tex="F_1" /> 后，其余四个力必须补上 <Latex tex="F_1" /> 才能继续平衡。</div>
+<div class="tip-hint" v-click="1">与 <Latex tex="F_1" /> <b class="text-accent">等大反向</b> —— 原来五个力的合力为零，撤去 <Latex tex="F_1" /> 后，其余四个力必须补上 <Latex tex="F_1" /> <span class="whitespace-nowrap">才能继续平衡。</span></div>
 
 <div class="ask" v-click="2">两人用同样大小的力共提一桶水，手臂间的夹角大些省力，还是小些省力？</div>
 

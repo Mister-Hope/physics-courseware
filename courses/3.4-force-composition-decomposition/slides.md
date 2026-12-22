@@ -210,7 +210,7 @@ clicks: 4
 
 <div class="stack" v-click="1">
 <div class="mini-title">③ 不系绳结、细线直接穿过橡皮条<span class="inline-flex items-center gap-1.5 ml-1 text-lg bad-line" v-click="4"><mdi-close-circle-outline class="icon-md" /> 有影响</span></div>
-<div class="mini-note" v-click="4">同一根细线两端的拉力必然相等，每次只能得到 <Latex tex="F_1 = F_2" /> 这一种情形；系上绳结，结处的摩擦才允许 <Latex tex="F_1 \ne F_2" />。</div>
+<div class="mini-note" v-click="4">同一根细线两端的拉力必然相等，每次只能得到 <Latex tex="F_1 = F_2" /> 这一种情形；系上绳结，结处的摩擦才允许 <span class="whitespace-nowrap"><Latex tex="F_1 \ne F_2" /></span>。</div>
 </div>
 </div>
 

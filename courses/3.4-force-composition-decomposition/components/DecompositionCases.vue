@@ -79,7 +79,7 @@ const C_P1 = {
       <div class="dec-cond-title" :class="{ 'demo-hidden': step < 1 }">
         <mdi-numeric-1-circle-outline
           class="text-xl inline-block align-middle mr-1"
-        />已知两个分力的方向，解有几个？
+        />已知两个分力的<span class="whitespace-nowrap">方向</span>，解有几个？
       </div>
       <div class="figure relative min-w-0" :class="{ 'demo-hidden': step < 2 }">
         <svg viewBox="0 0 260 200">
@@ -181,7 +181,7 @@ const C_P1 = {
       <div class="dec-cond-title" :class="{ 'demo-hidden': step < 1 }">
         <mdi-numeric-2-circle-outline
           class="text-xl inline-block align-middle mr-1"
-        />已知两个分力的大小，解有几个？
+        />已知两个分力的<span class="whitespace-nowrap">大小</span>，解有几个？
       </div>
       <div class="figure relative min-w-0" :class="{ 'demo-hidden': step < 2 }">
         <svg viewBox="0 0 260 200">
