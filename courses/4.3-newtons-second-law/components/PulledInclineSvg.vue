@@ -8,12 +8,25 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
        外移同样的距离后平行于斜面画出（两支到斜面的垂直距离相等），受 showForces 控制（默认不显示）
        带下角标的标签写成「字母紧跟 <tspan>」的同一行，并用 prettier-ignore 挡住 oxfmt 的换行（换行会在字母与角标之间渲染出一个空格）。 -->
   <svg viewBox="0 0 380 270" width="100%" style="max-width: 420px" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="pi-wedge" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--c-velocity)" stop-opacity="0.42" />
+        <stop offset="0.55" stop-color="var(--c-velocity)" stop-opacity="0.16" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.2" />
+      </linearGradient>
+      <linearGradient id="pi-block" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.68" />
+        <stop offset="0.5" stop-color="var(--c-accent)" stop-opacity="0.32" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.12" />
+      </linearGradient>
+    </defs>
     <path
       d="M 60 220 L 340 220 L 340 70 Z"
-      fill="color-mix(in srgb, var(--c-text-dim) 14%, transparent)"
-      stroke="color-mix(in srgb, var(--c-text-dim) 50%, transparent)"
-      stroke-width="1.6"
+      fill="url(#pi-wedge)"
+      stroke="color-mix(in srgb, var(--c-velocity) 55%, transparent)"
+      stroke-width="1.8"
     />
+    <line x1="96" y1="215" x2="334" y2="87" stroke="var(--c-neutral-200)" stroke-width="1" stroke-linecap="round" opacity="0.16" />
     <SurfaceHatch :from="{ x: 52, y: 220 }" :to="{ x: 348, y: 220 }" side="below" color="#64748b" :line-width="2" :thickness="10" :gap="18" />
     <path d="M 105 220 A 45 45 0 0 0 99.7 198.7" fill="none" stroke="var(--c-text-dim)" stroke-width="1.6" />
     <text x="100" y="209" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-neutral-200)" text-anchor="middle">θ</text>
@@ -24,9 +37,9 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
         width="46"
         height="30"
         rx="4"
-        fill="color-mix(in srgb, var(--c-surface-solid) 85%, transparent)"
+        fill="url(#pi-block)"
         stroke="var(--c-accent)"
-        stroke-width="2"
+        stroke-width="2.2"
       />
       <rect
         x="177"
@@ -34,9 +47,9 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
         width="46"
         height="30"
         rx="4"
-        fill="color-mix(in srgb, var(--c-surface-solid) 85%, transparent)"
+        fill="url(#pi-block)"
         stroke="var(--c-accent)"
-        stroke-width="2"
+        stroke-width="2.2"
       />
       <line x1="153" y1="-15" x2="177" y2="-15" stroke="var(--c-neutral-300)" stroke-width="1.6" />
     </g>

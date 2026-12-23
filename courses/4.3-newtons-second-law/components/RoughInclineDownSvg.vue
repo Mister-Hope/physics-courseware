@@ -5,12 +5,25 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
 <template>
   <!-- 第 12 页 物块沿粗糙斜面下滑的受力图：速度 v 沿斜面向下、画在物块旁侧；点击后从物块几何中心 (184,124) 画出重力 G（竖直向下）、支持力 F_N（垂直斜面向上）、滑动摩擦力 F_f（沿斜面向上，与下滑方向相反），以及青色虚线的重力分力 mg sinθ（沿斜面向下）、mg cosθ（垂直斜面向下） -->
   <svg viewBox="0 0 380 250" width="100%" style="max-width: 420px" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="rid-wedge" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--c-velocity)" stop-opacity="0.42" />
+        <stop offset="0.55" stop-color="var(--c-velocity)" stop-opacity="0.17" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.22" />
+      </linearGradient>
+      <linearGradient id="rid-block" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.7" />
+        <stop offset="0.5" stop-color="var(--c-accent)" stop-opacity="0.34" />
+        <stop offset="1" stop-color="var(--c-velocity)" stop-opacity="0.22" />
+      </linearGradient>
+    </defs>
     <path
       d="M 60 210 L 340 210 L 340 60 Z"
-      fill="color-mix(in srgb, var(--c-text-dim) 14%, transparent)"
-      stroke="color-mix(in srgb, var(--c-text-dim) 50%, transparent)"
-      stroke-width="1.6"
+      fill="url(#rid-wedge)"
+      stroke="color-mix(in srgb, var(--c-velocity) 55%, transparent)"
+      stroke-width="1.8"
     />
+    <line x1="96" y1="205" x2="334" y2="77" stroke="var(--c-neutral-200)" stroke-width="1" stroke-linecap="round" opacity="0.16" />
     <SurfaceHatch :from="{ x: 52, y: 210 }" :to="{ x: 348, y: 210 }" side="below" color="#64748b" :line-width="2" :thickness="10" :gap="18" />
     <g transform="translate(60,210) rotate(-28.2)">
       <SurfaceHatch :from="{ x: 0, y: 0 }" :to="{ x: 317, y: 0 }" side="below" color="#64748b" :line-width="1.6" :thickness="7" :gap="20" />
@@ -24,9 +37,9 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
         width="46"
         height="34"
         rx="4"
-        fill="color-mix(in srgb, var(--c-surface-solid) 85%, transparent)"
+        fill="url(#rid-block)"
         stroke="var(--c-accent)"
-        stroke-width="2"
+        stroke-width="2.2"
       />
     </g>
     <text x="188" y="106" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-text)" text-anchor="middle">M</text>
