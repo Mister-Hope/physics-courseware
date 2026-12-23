@@ -13,8 +13,12 @@ const C = { x: A.x + (340 * 2) / 3, y: 94 };
       <g v-if="step >= 2">
         <CourseArrow :from="A" :to="{ x: 44, y: 94 }" stroke="var(--c-force)" :stroke-width="2.4" />
         <CourseArrow :from="A" :to="{ x: 158, y: 94 }" stroke="var(--c-force)" :stroke-width="2.4" />
-        <text x="66" y="76" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-force)">F<tspan font-size="10" dy="3">BA</tspan></text>
-        <text x="136" y="76" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-force)">F<tspan font-size="10" dy="3">CA</tspan></text>
+        <text x="66" y="76" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-force)">
+          F<tspan font-size="10" dy="3">BA</tspan>
+        </text>
+        <text x="136" y="76" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-force)">
+          F<tspan font-size="10" dy="3">CA</tspan>
+        </text>
       </g>
       <g v-if="step >= 1">
         <line x1="100" y1="136" x2="326.67" y2="136" stroke="var(--c-accent)" stroke-width="1.2" stroke-dasharray="4 4" />
@@ -29,15 +33,48 @@ const C = { x: A.x + (340 * 2) / 3, y: 94 };
       <text :x="A.x" :y="A.y + 1" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="20" fill="var(--c-bg)">+</text>
       <text :x="B.x" :y="B.y + 1" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="18" fill="var(--c-bg)">+</text>
       <g v-if="step >= 1">
-        <circle :cx="C.x" :cy="C.y" r="16" :fill="step >= 2 ? 'var(--c-velocity)' : 'var(--c-surface-solid)'" :stroke="step >= 2 ? 'var(--c-velocity)' : 'var(--c-accent)'" stroke-width="2" :stroke-dasharray="step >= 2 ? undefined : '4 3'" />
-        <text v-if="step >= 2" :x="C.x" :y="C.y + 1" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="20" fill="var(--c-bg)">−</text>
-        <text v-else :x="C.x" :y="C.y + 1" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="var(--c-accent)">?</text>
+        <circle
+          :cx="C.x"
+          :cy="C.y"
+          r="16"
+          :fill="step >= 2 ? 'var(--c-velocity)' : 'var(--c-surface-solid)'"
+          :stroke="step >= 2 ? 'var(--c-velocity)' : 'var(--c-accent)'"
+          stroke-width="2"
+          :stroke-dasharray="step >= 2 ? undefined : '4 3'"
+        />
+        <text
+          v-if="step >= 2"
+          :x="C.x"
+          :y="C.y + 1"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-family="KaTeX_Main"
+          font-size="20"
+          fill="var(--c-bg)"
+        >
+          −
+        </text>
+        <text
+          v-else
+          :x="C.x"
+          :y="C.y + 1"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-family="KaTeX_Math"
+          font-style="italic"
+          font-size="18"
+          fill="var(--c-accent)"
+        >
+          ?
+        </text>
       </g>
       <text :x="A.x" y="46" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="19" fill="var(--c-text)">A</text>
       <text :x="B.x" y="46" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="19" fill="var(--c-text)">B</text>
       <text :x="A.x" y="126" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-danger)">+4q</text>
       <text :x="B.x" y="126" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-danger)">+q</text>
-      <text v-if="step >= 2" :x="C.x" y="46" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-velocity)">−4q/9</text>
+      <text v-if="step >= 2" :x="C.x" y="46" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-velocity)">
+        −4q/9
+      </text>
       <text v-if="step >= 1" :x="C.x" y="126" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-text)">C</text>
       <text x="270" y="24" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-text-dim)">L</text>
       <line x1="100" y1="18" x2="440" y2="18" stroke="var(--c-text-dim)" stroke-width="1.2" />

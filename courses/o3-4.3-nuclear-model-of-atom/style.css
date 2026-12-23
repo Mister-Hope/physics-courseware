@@ -31,20 +31,23 @@
 .nu-case {
   display: grid;
   gap: 0.1rem;
+
   min-width: 0;
   padding: 0.4rem 0.7rem;
   border-left: 3px solid var(--c-border);
   border-radius: 0.55rem;
+
   background: var(--c-surface);
 
-  visibility: hidden;
   opacity: 0;
+  visibility: hidden;
+
   transition: opacity 0.25s ease;
 }
 
 .nu-case.nu-on {
-  visibility: visible;
   opacity: 1;
+  visibility: visible;
 }
 
 .nu-case-blue {
@@ -61,9 +64,10 @@
 
 .nu-case-head {
   display: flex;
+  gap: 0.5rem;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+
   font-weight: 700;
   line-height: 1.4;
 }
@@ -72,9 +76,11 @@
   padding: 0.05rem 0.55rem;
   border: 1px solid var(--c-border);
   border-radius: 999px;
+
   color: var(--c-text-dim);
-  font-size: 0.68rem;
+
   font-weight: 400;
+  font-size: 0.68rem;
   white-space: nowrap;
 }
 
@@ -89,14 +95,14 @@
 }
 
 .nu-split .tip-hint {
-  visibility: hidden;
   opacity: 0;
+  visibility: hidden;
   transition: opacity 0.25s ease;
 }
 
 .nu-split .tip-hint.nu-on {
-  visibility: visible;
   opacity: 1;
+  visibility: visible;
 }
 
 /* ── 时间线（第 15 页）── */

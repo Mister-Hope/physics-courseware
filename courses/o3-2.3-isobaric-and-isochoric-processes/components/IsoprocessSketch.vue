@@ -54,13 +54,34 @@ const ticks = computed(() =>
     role="img"
     aria-label="等压过程示意：活塞可自由移动、外压不变，气体体积随温度变化"
   >
-    <rect x="20" y="24" width="320" height="68" rx="10" fill="var(--c-surface)" stroke="var(--c-text-dim)" stroke-width="2.2" />
-    <rect :width="gasWidth" x="25" y="29" height="58" rx="3" fill="var(--c-accent)" fill-opacity=".24" />
+    <rect
+      x="20"
+      y="24"
+      width="320"
+      height="68"
+      rx="10"
+      fill="var(--c-surface)"
+      stroke="var(--c-text-dim)"
+      stroke-width="2.2"
+    />
+    <rect
+      :width="gasWidth"
+      x="25"
+      y="29"
+      height="58"
+      rx="3"
+      fill="var(--c-accent)"
+      fill-opacity=".24"
+    />
     <rect :x="pistonX" y="24" width="9" height="68" rx="2" fill="var(--c-text-dim)" />
     <line :x1="pistonX + 9" y1="58" x2="392" y2="58" stroke="var(--c-text-dim)" stroke-width="3" />
     <rect x="385" y="48" width="8" height="20" rx="2" fill="var(--c-text-dim)" />
-    <text :x="GAS_X + gasWidth / 2" y="65" font-size="12" text-anchor="middle" fill="var(--c-text)">气体</text>
-    <text x="20" y="112" font-size="11" fill="var(--c-text-dim)">等压：活塞可自由移动，外压不变</text>
+    <text :x="GAS_X + gasWidth / 2" y="65" font-size="12" text-anchor="middle" fill="var(--c-text)">
+      气体
+    </text>
+    <text x="20" y="112" font-size="11" fill="var(--c-text-dim)">
+      等压：活塞可自由移动，外压不变
+    </text>
   </svg>
   <svg
     v-else
@@ -69,10 +90,27 @@ const ticks = computed(() =>
     role="img"
     aria-label="等容过程示意：容器容积不变，压强计指针随压强变化"
   >
-    <rect x="20" y="26" width="196" height="64" rx="14" fill="var(--c-velocity)" fill-opacity=".13" stroke="var(--c-text-dim)" stroke-width="2.4" />
+    <rect
+      x="20"
+      y="26"
+      width="196"
+      height="64"
+      rx="14"
+      fill="var(--c-velocity)"
+      fill-opacity=".13"
+      stroke="var(--c-text-dim)"
+      stroke-width="2.4"
+    />
     <text x="118" y="66" font-size="12" text-anchor="middle" fill="var(--c-text)">气体</text>
     <line x1="216" y1="58" x2="282" y2="58" stroke="var(--c-text-dim)" stroke-width="2.6" />
-    <circle :cx="CX" :cy="CY" :r="R" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="2.2" />
+    <circle
+      :cx="CX"
+      :cy="CY"
+      :r="R"
+      fill="var(--c-surface-solid)"
+      stroke="var(--c-text-dim)"
+      stroke-width="2.2"
+    />
     <line
       v-for="(tick, i) in ticks"
       :key="i"
@@ -84,7 +122,15 @@ const ticks = computed(() =>
       stroke-width="1.6"
       stroke-linecap="round"
     />
-    <line :x1="CX" :y1="CY" :x2="needleEnd.x" :y2="needleEnd.y" stroke="var(--c-velocity)" stroke-width="3.2" stroke-linecap="round" />
+    <line
+      :x1="CX"
+      :y1="CY"
+      :x2="needleEnd.x"
+      :y2="needleEnd.y"
+      stroke="var(--c-velocity)"
+      stroke-width="3.2"
+      stroke-linecap="round"
+    />
     <circle :cx="CX" :cy="CY" r="4" fill="var(--c-velocity)" />
     <text x="20" y="112" font-size="11" fill="var(--c-text-dim)">等容：容器容积不变</text>
   </svg>

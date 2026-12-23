@@ -1,6 +1,7 @@
 <!-- 第 8 页交互：等容变化 p-T 图。滑块改变 T，状态点沿过原点的直线移动，p/T 始终不变 -->
 <script setup lang="ts">
 import { computed, ref } from "vue";
+
 import IsoprocessSketch from "./IsoprocessSketch.vue";
 
 const { step = 0 } = defineProps<{ step?: number }>();
@@ -27,7 +28,9 @@ const ratioTex = computed<string>(
         :x-axis="{ quantity: 'T', unit: ' / K' }"
         :y-axis="{ quantity: 'p', unit: ' / Pa' }"
         :ticks="{ labels: false }"
-        :curves="[{ formula: (t: number) => constant * t, color: 'var(--c-velocity)', width: 3, showAt: 1 }]"
+        :curves="[
+          { formula: (t: number) => constant * t, color: 'var(--c-velocity)', width: 3, showAt: 1 },
+        ]"
         :labels="[{ x: temperature, y: pressure, dot: true, dotColor: 'var(--c-velocity)' }]"
         :step="step"
       />
@@ -38,7 +41,9 @@ const ratioTex = computed<string>(
       </div>
       <div class="iso-read"><Latex :tex="temperatureTex" /></div>
       <div class="iso-read"><Latex :tex="pressureTex" /></div>
-      <div class="iso-read iso-constant" :class="{ 'iso-ratio-wait': step < 1 }"><Latex :tex="ratioTex" /></div>
+      <div class="iso-read iso-constant" :class="{ 'iso-ratio-wait': step < 1 }">
+        <Latex :tex="ratioTex" />
+      </div>
       <CourseSlider
         v-model="temperature"
         :min="150"

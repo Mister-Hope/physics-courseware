@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
-/** r 以 r0 为单位；u=1 是平衡距离 */
+/** R 以 r0 为单位；u=1 是平衡距离 */
 const u = ref(2.4);
 
 /** 归一化势能（只用它的形态与导数，不给学生数值） */
@@ -68,11 +68,14 @@ const labels = computed(() => [
     x: u.value,
     y: energy.value,
     dot: 6,
-    dotColor: isZero.value ? "var(--c-accent)" : isRepulsion.value ? "var(--c-danger)" : "var(--c-physics)",
+    dotColor: isZero.value
+      ? "var(--c-accent)"
+      : isRepulsion.value
+        ? "var(--c-danger)"
+        : "var(--c-physics)",
   },
   { x: 1, y: 0.06, tex: "r_0", anchor: "top" as const, size: 15 },
 ]);
-
 </script>
 
 <template>
@@ -85,11 +88,57 @@ const labels = computed(() => [
         role="img"
         aria-label="两个分子间的距离、作用力与势能"
       >
-        <line x1="24" y1="56" x2="356" y2="56" stroke="var(--c-border)" stroke-width="1.2" stroke-dasharray="4 5" />
-        <circle :cx="aX" cy="56" r="18" fill="var(--c-physics)" fill-opacity="0.22" stroke="var(--c-physics)" stroke-width="1.6" />
-        <text :x="aX" y="56" text-anchor="middle" dominant-baseline="central" fill="var(--c-text)" font-size="15" font-family="KaTeX_Math" font-style="italic">A</text>
-        <circle :cx="bX" cy="56" r="18" fill="var(--c-accent)" fill-opacity="0.22" stroke="var(--c-accent)" stroke-width="1.6" />
-        <text :x="bX" y="56" text-anchor="middle" dominant-baseline="central" fill="var(--c-text)" font-size="15" font-family="KaTeX_Math" font-style="italic">B</text>
+        <line
+          x1="24"
+          y1="56"
+          x2="356"
+          y2="56"
+          stroke="var(--c-border)"
+          stroke-width="1.2"
+          stroke-dasharray="4 5"
+        />
+        <circle
+          :cx="aX"
+          cy="56"
+          r="18"
+          fill="var(--c-physics)"
+          fill-opacity="0.22"
+          stroke="var(--c-physics)"
+          stroke-width="1.6"
+        />
+        <text
+          :x="aX"
+          y="56"
+          text-anchor="middle"
+          dominant-baseline="central"
+          fill="var(--c-text)"
+          font-size="15"
+          font-family="KaTeX_Math"
+          font-style="italic"
+        >
+          A
+        </text>
+        <circle
+          :cx="bX"
+          cy="56"
+          r="18"
+          fill="var(--c-accent)"
+          fill-opacity="0.22"
+          stroke="var(--c-accent)"
+          stroke-width="1.6"
+        />
+        <text
+          :x="bX"
+          y="56"
+          text-anchor="middle"
+          dominant-baseline="central"
+          fill="var(--c-text)"
+          font-size="15"
+          font-family="KaTeX_Math"
+          font-style="italic"
+        >
+          B
+        </text>
         <CourseArrow
           v-for="arrow in arrows"
           :key="arrow.key"
@@ -103,7 +152,9 @@ const labels = computed(() => [
           :x="centerX"
           y="14"
           text-anchor="middle"
-          :fill="isZero ? 'var(--c-text-dim)' : isRepulsion ? 'var(--c-danger)' : 'var(--c-physics)'"
+          :fill="
+            isZero ? 'var(--c-text-dim)' : isRepulsion ? 'var(--c-danger)' : 'var(--c-physics)'
+          "
           font-size="15"
           font-family="sans-serif"
         >
@@ -146,6 +197,7 @@ const labels = computed(() => [
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+
   width: 100%;
   min-width: 0;
 }
@@ -171,8 +223,4 @@ const labels = computed(() => [
   width: 100%;
   height: auto;
 }
-
-
-
-
 </style>

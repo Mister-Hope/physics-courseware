@@ -22,7 +22,12 @@ const pct = (v: number): string => `${(v / E0) * 100}%`;
 const spokes = computed(() =>
   Array.from({ length: 8 }, (_, i) => {
     const a = (i * Math.PI) / 4;
-    return { x1: CX + 14 * Math.cos(a), y1: CY + 14 * Math.sin(a), x2: CX + R * Math.cos(a), y2: CY + R * Math.sin(a) };
+    return {
+      x1: CX + 14 * Math.cos(a),
+      y1: CY + 14 * Math.sin(a),
+      x2: CX + R * Math.cos(a),
+      y2: CY + R * Math.sin(a),
+    };
   }),
 );
 
@@ -66,19 +71,77 @@ const reset = (): void => {
   <div class="pm-lab">
     <div class="pm-top">
       <svg class="pm-wheel" viewBox="0 0 226 212" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <line x1="14" y1="196" x2="206" y2="196" stroke="var(--c-text-dim)" stroke-width="1.4" opacity="0.5" />
-        <path :d="`M ${CX - 30} 196 L ${CX} ${CY + 28} L ${CX + 30} 196`" fill="none" stroke="var(--c-text-dim)" stroke-width="1.8" stroke-linejoin="round" />
+        <line
+          x1="14"
+          y1="196"
+          x2="206"
+          y2="196"
+          stroke="var(--c-text-dim)"
+          stroke-width="1.4"
+          opacity="0.5"
+        />
+        <path
+          :d="`M ${CX - 30} 196 L ${CX} ${CY + 28} L ${CX + 30} 196`"
+          fill="none"
+          stroke="var(--c-text-dim)"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
         <g :transform="`rotate(${angle} ${CX} ${CY})`">
-          <circle :cx="CX" :cy="CY" :r="R" fill="none" stroke="var(--c-velocity)" stroke-width="3" />
-          <line v-for="(s, i) in spokes" :key="`s${i}`" :x1="s.x1" :y1="s.y1" :x2="s.x2" :y2="s.y2" stroke="var(--c-velocity)" stroke-width="1.6" opacity="0.8" />
+          <circle
+            :cx="CX"
+            :cy="CY"
+            :r="R"
+            fill="none"
+            stroke="var(--c-velocity)"
+            stroke-width="3"
+          />
+          <line
+            v-for="(s, i) in spokes"
+            :key="`s${i}`"
+            :x1="s.x1"
+            :y1="s.y1"
+            :x2="s.x2"
+            :y2="s.y2"
+            stroke="var(--c-velocity)"
+            stroke-width="1.6"
+            opacity="0.8"
+          />
           <g v-for="(w, i) in weights" :key="`w${i}`">
-            <line :x1="w.x1" :y1="w.y1" :x2="w.x2" :y2="w.y2" stroke="var(--c-accent)" stroke-width="12" stroke-linecap="round" />
-            <circle :cx="w.hx" :cy="w.hy" r="3" fill="var(--c-bg)" stroke="var(--c-accent)" stroke-width="1.4" />
+            <line
+              :x1="w.x1"
+              :y1="w.y1"
+              :x2="w.x2"
+              :y2="w.y2"
+              stroke="var(--c-accent)"
+              stroke-width="12"
+              stroke-linecap="round"
+            />
+            <circle
+              :cx="w.hx"
+              :cy="w.hy"
+              r="3"
+              fill="var(--c-bg)"
+              stroke="var(--c-accent)"
+              stroke-width="1.4"
+            />
           </g>
         </g>
-        <circle :cx="CX" :cy="CY" r="11" fill="var(--c-bg)" stroke="var(--c-velocity)" stroke-width="2.4" />
+        <circle
+          :cx="CX"
+          :cy="CY"
+          r="11"
+          fill="var(--c-bg)"
+          stroke="var(--c-velocity)"
+          stroke-width="2.4"
+        />
         <circle :cx="CX" :cy="CY" r="3.6" fill="var(--c-text-dim)" />
-        <CourseArrow :from="{ x: CX + R + 10, y: CY }" :to="{ x: CX + R + 58, y: CY }" stroke="var(--c-physics)" :stroke-width="2" />
+        <CourseArrow
+          :from="{ x: CX + R + 10, y: CY }"
+          :to="{ x: CX + R + 58, y: CY }"
+          stroke="var(--c-physics)"
+          :stroke-width="2"
+        />
         <text :x="CX + R + 6" :y="CY - 12" font-size="15" fill="var(--c-physics)">对外做功</text>
       </svg>
       <div class="pm-ledger">
@@ -88,9 +151,18 @@ const reset = (): void => {
           <div class="pm-seg is-heat" :style="{ width: pct(qHeat) }" />
         </div>
         <div class="pm-rows">
-          <div class="pm-row"><span class="pm-key is-mech">机械能（可用）</span><span class="pm-val">{{ eMech.toFixed(1) }} J</span></div>
-          <div class="pm-row"><span class="pm-key is-work">已对外做功</span><span class="pm-val">{{ wOut.toFixed(1) }} J</span></div>
-          <div class="pm-row"><span class="pm-key is-heat">摩擦产生的内能</span><span class="pm-val">{{ qHeat.toFixed(1) }} J</span></div>
+          <div class="pm-row">
+            <span class="pm-key is-mech">机械能（可用）</span
+            ><span class="pm-val">{{ eMech.toFixed(1) }} J</span>
+          </div>
+          <div class="pm-row">
+            <span class="pm-key is-work">已对外做功</span
+            ><span class="pm-val">{{ wOut.toFixed(1) }} J</span>
+          </div>
+          <div class="pm-row">
+            <span class="pm-key is-heat">摩擦产生的内能</span
+            ><span class="pm-val">{{ qHeat.toFixed(1) }} J</span>
+          </div>
         </div>
         <div class="pm-total">三者之和 <span class="pm-val">{{ total.toFixed(1) }} J</span></div>
       </div>
@@ -98,14 +170,29 @@ const reset = (): void => {
     <div class="pm-controls" @click.stop>
       <div class="pm-slider">
         <span class="pm-slider-label">对外做功占比 <Latex tex="\eta" /></span>
-        <CourseSlider v-model="eta" layout="bare" :min="0.2" :max="0.9" :step="0.1" aria-label="对外做功占比" />
+        <CourseSlider
+          v-model="eta"
+          layout="bare"
+          :min="0.2"
+          :max="0.9"
+          :step="0.1"
+          aria-label="对外做功占比"
+        />
         <span class="pm-slider-value">{{ (eta * 100).toFixed(0) }}%</span>
       </div>
       <div class="pm-btns">
-        <button class="pm-btn" type="button" :disabled="stops" @click.stop="stepOnce">{{ stops ? "轮子已停" : "转一步（耗 10 J）" }}</button>
+        <button class="pm-btn" type="button" :disabled="stops" @click.stop="stepOnce">
+          {{ stops ? "轮子已停" : "转一步（耗 10 J）" }}
+        </button>
         <button class="pm-btn is-ghost" type="button" @click.stop="reset">重置</button>
       </div>
     </div>
-    <div class="pm-status">{{ stops ? "机械能耗尽，轮子停下：没有能量输入，就不可能永远对外做功。" : "初始机械能 100 J，没有燃料、没有电源输入。" }}</div>
+    <div class="pm-status">
+      {{
+        stops
+          ? "机械能耗尽，轮子停下：没有能量输入，就不可能永远对外做功。"
+          : "初始机械能 100 J，没有燃料、没有电源输入。"
+      }}
+    </div>
   </div>
 </template>

@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
-withDefaults(defineProps<{ reveal?: boolean }>(), { reveal: false });
+const { reveal = false } = defineProps<{ reveal?: boolean }>();
 
 const E = 3;
 const r = 0.5;
@@ -18,7 +18,7 @@ const efficiency = computed(() => (R.value / (R.value + r)) * 100);
 const pMax = E ** 2 / (4 * r);
 
 const pOutCurve = {
-  formula: (R: number) => (E ** 2 * R) / (R + r) ** 2,
+  formula: (resistance: number): number => (E ** 2 * resistance) / (resistance + r) ** 2,
   samples: 160,
   color: "var(--c-accent-2)",
   width: 3.5,
@@ -86,9 +86,25 @@ const region = computed(() => {
 
       <div class="pel-note" :class="`pel-${region}`">
         <template v-if="reveal">
-          <template v-if="region === 'small'"><Latex tex="R<r" />：<Latex tex="R" /> 增大，<Latex tex="P_{\text{出}}" /> 增大，<Latex tex="\eta" /> 也增大。</template>
-          <template v-else-if="region === 'equal'"><Latex tex="R=r" />：<Latex tex="P_{\text{出}}" /> 最大，<Latex tex="P_{\max}=\dfrac{E^2}{4r}" /> <Latex :tex="`= ${pMax.toFixed(2)}\\ \\text{W}`" />；<Latex tex="\eta=50\%" />。</template>
-          <template v-else><Latex tex="R>r" />：<Latex tex="R" /> 增大，<Latex tex="P_{\text{出}}" /> 减小，<Latex tex="\eta" /> 仍增大。</template>
+          <template v-if="region === 'small'"
+            ><Latex tex="R<r" />：<Latex tex="R" /> 增大，<Latex tex="P_{\text{出}}" /> 增大，<Latex
+              tex="\eta"
+            />
+            也增大。</template
+          >
+          <template v-else-if="region === 'equal'"
+            ><Latex tex="R=r" />：<Latex tex="P_{\text{出}}" /> 最大，<Latex
+              tex="P_{\max}=\dfrac{E^2}{4r}"
+            /> <Latex :tex="`= ${pMax.toFixed(2)}\\ \\text{W}`" />；<Latex
+              tex="\eta=50\%"
+            />。</template
+          >
+          <template v-else
+            ><Latex tex="R>r" />：<Latex tex="R" /> 增大，<Latex tex="P_{\text{出}}" /> 减小，<Latex
+              tex="\eta"
+            />
+            仍增大。</template
+          >
         </template>
       </div>
     </div>
@@ -101,94 +117,118 @@ const region = computed(() => {
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   gap: 1.25rem;
   align-items: start;
+
   width: 100%;
-  margin-top: 0;
   min-width: 0;
+  margin-top: 0;
 }
+
 .pel-graph {
   min-width: 0;
   padding: 0.35rem 0.3rem 0.15rem;
-  border-radius: 1rem;
   border: 1px solid color-mix(in srgb, var(--c-neutral-700) 55%, transparent);
+  border-radius: 1rem;
+
   background: color-mix(in srgb, var(--c-neutral-900) 24%, transparent);
 }
+
 .pel-graph :deep(svg) {
   display: block;
   width: 100%;
   height: auto;
 }
+
 .pel-panel {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+
   min-width: 0;
+
   font-size: 0.86rem;
 }
+
 .pel-conds {
   color: var(--c-text-dim);
   font-size: 0.82rem;
 }
+
 .pel-grid {
   display: grid;
   grid-template-columns: 5.1rem minmax(0, 1fr) 4.7rem;
   gap: 0.2rem 0.45rem;
   align-items: center;
+
   padding: 0.32rem 0.58rem;
   border-radius: 0.65rem;
+
   background: color-mix(in srgb, var(--c-neutral-900) 28%, transparent);
 }
+
 .pel-k {
   color: var(--c-text-dim);
   white-space: nowrap;
 }
+
 .pel-formula {
   min-width: 0;
 }
+
 .pel-v {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
 }
+
 .pel-v-out {
   color: var(--c-accent-2);
 }
+
 .pel-eta {
   display: flex;
   flex-direction: column;
   gap: 0.26rem;
 }
+
 .pel-eta-head {
   display: flex;
+  gap: 0.5rem;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
 }
+
 .pel-eta-head b {
   flex: none;
   color: var(--c-accent);
   font-variant-numeric: tabular-nums;
 }
+
 .pel-track {
-  height: 0.48rem;
   overflow: hidden;
+  height: 0.48rem;
   border-radius: 0.22rem;
   background: color-mix(in srgb, var(--c-text) 14%, transparent);
 }
+
 .pel-fill {
   height: 100%;
   border-radius: 0.22rem;
   background: var(--c-accent);
   transition: width 0.18s ease;
 }
+
 .pel-note {
   min-height: 3.05rem;
   padding: 0.36rem 0.58rem;
   border-left: 3px solid var(--c-accent-2);
   border-radius: 0.25rem 0.65rem 0.65rem 0.25rem;
+
   background: color-mix(in srgb, var(--c-neutral-900) 30%, transparent);
+
   line-height: 1.45;
 }
+
 .pel-equal {
   border-left-color: var(--c-accent);
 }

@@ -1,8 +1,5 @@
 <script setup lang="ts">
-/**
- * 第 12 页：一根均匀电阻丝拉长 n 倍（体积不变）的几何示意。
- * step ≥ 1 出现拉长后的细丝；标注 l→nl、S→S/n，与页面上的 R'=n²R 推导对应。
- */
+/** 第 12 页：一根均匀电阻丝拉长 n 倍（体积不变）的几何示意。 step ≥ 1 出现拉长后的细丝；标注 l→nl、S→S/n，与页面上的 R'=n²R 推导对应。 */
 const { step = 0 } = defineProps<{ step?: number }>();
 </script>
 

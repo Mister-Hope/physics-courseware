@@ -11,28 +11,30 @@ const tip = 430;
 const rodY = 180;
 const oX = pivot === "end" ? 110 : 250;
 // 从 O 到右端为 l1，从 O 到左端为 l2；逆时针时右侧向上、左侧向下
-const rightArrows = pivot === "end"
-  ? [
-      { x: 190, len: 26 },
-      { x: 270, len: 52 },
-      { x: 350, len: 78 },
-      { x: 430, len: 100 },
-    ]
-  : [
-      { x: 290, len: 24 },
-      { x: 330, len: 46 },
-      { x: 370, len: 68 },
-      { x: 410, len: 92 },
-      { x: 430, len: 100 },
-    ];
-const leftArrows = pivot === "general"
-  ? [
-      { x: 210, len: 22 },
-      { x: 170, len: 44 },
-      { x: 130, len: 66 },
-      { x: 110, len: 78 },
-    ]
-  : [];
+const rightArrows =
+  pivot === "end"
+    ? [
+        { x: 190, len: 26 },
+        { x: 270, len: 52 },
+        { x: 350, len: 78 },
+        { x: 430, len: 100 },
+      ]
+    : [
+        { x: 290, len: 24 },
+        { x: 330, len: 46 },
+        { x: 370, len: 68 },
+        { x: 410, len: 92 },
+        { x: 430, len: 100 },
+      ];
+const leftArrows =
+  pivot === "general"
+    ? [
+        { x: 210, len: 22 },
+        { x: 170, len: 44 },
+        { x: 130, len: 66 },
+        { x: 110, len: 78 },
+      ]
+    : [];
 const rodStart = pivot === "general" ? 110 : oX;
 </script>
 
@@ -53,7 +55,9 @@ const rodStart = pivot === "general" ? 110 : oX;
         <CourseArrow :from="{ x: a.x, y: rodY + 10 }" :to="{ x: a.x, y: rodY + 10 + a.len }" stroke="var(--c-velocity)" :stroke-width="2.4" />
       </g>
     </template>
-    <text v-if="pivot === 'end'" :x="tip + 10" :y="rodY - 92" font-family="KaTeX_Math, serif" font-style="italic" font-size="21" fill="var(--c-velocity)">v</text>
+    <text v-if="pivot === 'end'" :x="tip + 10" :y="rodY - 92" font-family="KaTeX_Math, serif" font-style="italic" font-size="21" fill="var(--c-velocity)">
+      v
+    </text>
     <template v-if="pivot === 'end'">
       <!-- 棒长 l -->
       <g stroke="var(--c-text-dim)" stroke-width="1.3">

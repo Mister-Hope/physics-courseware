@@ -1,15 +1,18 @@
 <script setup lang="ts">
 /**
- * 第 15 页：电流表外接与内接的对比电路。
- * 左：电压表只并在 R 两端，电流表在电压表支路之外（外接，测小电阻）。
- * 右：电压表并在 R 与电流表串联的整体两端（内接，测大电阻）。
- * 用共享 CircuitMeter / CircuitResistor 画元件，导线手画并止于元件两端。
+ * 第 15 页：电流表外接与内接的对比电路。 左：电压表只并在 R 两端，电流表在电压表支路之外（外接，测小电阻）。 右：电压表并在 R 与电流表串联的整体两端（内接，测大电阻）。 用共享
+ * CircuitMeter / CircuitResistor 画元件，导线手画并止于元件两端。
  */
 </script>
 
 <template>
   <div class="figure">
-    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电流表外接与内接两种电路">
+    <svg
+      viewBox="0 0 760 190"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="电流表外接与内接两种电路"
+    >
       <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
         <!-- 外接：A 在干路，V 只与 R 并联 -->
         <path d="M 20 62 H 43" />
@@ -40,10 +43,32 @@
       <CircuitMeter :x="538" :y="62" kind="a" :r="14" />
       <CircuitMeter :x="533" :y="132" kind="v" :r="14" />
 
-      <text x="156" y="28" text-anchor="middle" font-size="17" font-weight="600" fill="var(--c-accent-2)">外接</text>
-      <text x="160" y="176" text-anchor="middle" font-size="16" fill="var(--c-text-dim)">V 只测 R 两端电压</text>
-      <text x="550" y="28" text-anchor="middle" font-size="17" font-weight="600" fill="var(--c-accent)">内接</text>
-      <text x="550" y="176" text-anchor="middle" font-size="16" fill="var(--c-text-dim)">V 测 R 与 A 的总电压</text>
+      <text
+        x="156"
+        y="28"
+        text-anchor="middle"
+        font-size="17"
+        font-weight="600"
+        fill="var(--c-accent-2)"
+      >
+        外接
+      </text>
+      <text x="160" y="176" text-anchor="middle" font-size="16" fill="var(--c-text-dim)">
+        V 只测 R 两端电压
+      </text>
+      <text
+        x="550"
+        y="28"
+        text-anchor="middle"
+        font-size="17"
+        font-weight="600"
+        fill="var(--c-accent)"
+      >
+        内接
+      </text>
+      <text x="550" y="176" text-anchor="middle" font-size="16" fill="var(--c-text-dim)">
+        V 测 R 与 A 的总电压
+      </text>
     </svg>
   </div>
 </template>

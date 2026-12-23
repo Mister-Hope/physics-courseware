@@ -383,6 +383,7 @@ const drawProbeAndSources = (): void => {
   const secondColor = "rgb(133 215 245)";
 
   const drawPath = (source: [number, number], color: string): void => {
+    if (!ctx) return;
     ctx.beginPath();
     ctx.moveTo(source[0], source[1]);
     ctx.lineTo(planeProbe[0], planeProbe[1]);
@@ -704,8 +705,8 @@ onBeforeUnmount(() => {
   align-items: stretch;
 
   width: 100%;
-  max-width: 880px;
   min-width: 0;
+  max-width: 880px;
   margin: 0 auto;
 }
 
@@ -713,12 +714,12 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 0.28rem;
-
   min-width: 0;
 }
 
 .wi-water-stage {
   position: relative;
+
   overflow: hidden;
 
   width: 100%;
@@ -736,9 +737,10 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
 
+  outline: none;
+
   cursor: grab;
   touch-action: none;
-  outline: none;
 }
 
 .wi-water-canvas:focus-visible {
@@ -829,8 +831,8 @@ onBeforeUnmount(() => {
 
   color: var(--c-text);
 
-  font-size: 0.74rem;
   font-weight: 700;
+  font-size: 0.74rem;
 }
 
 .wi-water-values {
@@ -853,15 +855,12 @@ onBeforeUnmount(() => {
 
 .wi-water-value-label {
   min-width: 0;
-
   color: var(--c-text-dim);
-
   font-size: 0.72rem;
 }
 
 .wi-water-value-number {
   color: var(--c-text);
-
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -874,8 +873,8 @@ onBeforeUnmount(() => {
   border: 1px solid transparent;
   border-radius: 0.45rem;
 
-  font-size: 0.76rem;
   font-weight: 700;
+  font-size: 0.76rem;
   line-height: 1.35;
 }
 
@@ -901,6 +900,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+
   min-width: 0;
   margin-top: 0.05rem;
 }
@@ -937,6 +937,7 @@ onBeforeUnmount(() => {
   font: inherit;
   font-size: 0.68rem;
   line-height: 1.3;
+
   cursor: pointer;
 }
 

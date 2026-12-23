@@ -19,9 +19,9 @@
 }
 
 .review-grid .summary-line {
+  min-width: 0;
   font-size: 1rem;
   line-height: 1.65;
-  min-width: 0;
   overflow-wrap: anywhere;
 }
 

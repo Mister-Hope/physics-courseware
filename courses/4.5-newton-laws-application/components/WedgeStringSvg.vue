@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { showForces = false } = defineProps<{
-  showForces?: boolean
-}>()
+  showForces?: boolean;
+}>();
 </script>
 
 <template>
@@ -11,7 +11,16 @@ const { showForces = false } = defineProps<{
     <polygon points="60,260 210,260 210,60" fill="color-mix(in srgb, var(--c-accent) 12%, transparent)" stroke="var(--c-accent)" stroke-width="2.4" />
     <line x1="102" y1="140" x2="210" y2="60" stroke="var(--c-text)" stroke-width="2" />
     <g transform="translate(120 180) rotate(-53.13)">
-      <rect x="-28" y="-44" width="56" height="44" rx="4" fill="color-mix(in srgb, var(--c-surface-solid) 88%, transparent)" stroke="var(--c-accent-2)" stroke-width="2.2" />
+      <rect
+        x="-28"
+        y="-44"
+        width="56"
+        height="44"
+        rx="4"
+        fill="color-mix(in srgb, var(--c-surface-solid) 88%, transparent)"
+        stroke="var(--c-accent-2)"
+        stroke-width="2.2"
+      />
     </g>
     <text x="103" y="172" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-neutral-200)">m</text>
     <text x="100" y="247" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-text-dim)">θ</text>

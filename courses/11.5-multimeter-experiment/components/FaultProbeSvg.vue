@@ -1,9 +1,5 @@
 <script setup lang="ts">
-/**
- * 用电压挡逐段查找串联电路断路。
- * step 1：电压表并在电源两端；step 2：并在 L1 两端；step 3：并在 L2 两端。
- * 电压表用共享 CircuitMeter（kind="v"），导线止于表盘圆周。
- */
+/** 用电压挡逐段查找串联电路断路。 step 1：电压表并在电源两端；step 2：并在 L1 两端；step 3：并在 L2 两端。 电压表用共享 CircuitMeter（kind="v"），导线止于表盘圆周。 */
 const { step = 0 } = defineProps<{ step?: number }>();
 </script>
 

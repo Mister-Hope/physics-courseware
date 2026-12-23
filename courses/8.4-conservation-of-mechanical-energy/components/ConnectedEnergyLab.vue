@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
-const props = withDefaults(
-  defineProps<{
-    play?: boolean;
-    reveal?: boolean;
-  }>(),
-  { play: false, reveal: false },
-);
+const { play = false, reveal = false } = defineProps<{
+  play?: boolean;
+  reveal?: boolean;
+}>();
 
 const MASS_A = 2;
 const MASS_B = 1;
@@ -45,8 +42,8 @@ const esysTex = computed(() => `\\Delta E_{\\text{系统}}=0.00\\ \\text{J}`);
 
 let raf = 0;
 let last = 0;
-let resumeTimer = 0;
-let resizeObserver: ResizeObserver | undefined;
+let resizeObserver: ResizeObserver | undefined,
+  resumeTimer: ReturnType<typeof globalThis.setInterval> | undefined;
 
 const isVisible = (): boolean => {
   const element = root.value;
@@ -64,7 +61,7 @@ const tick = (now: number): void => {
 };
 
 const ensureLoop = (): void => {
-  if (raf || !props.play || elapsed.value >= DISPLAY_TIME || !isVisible()) return;
+  if (raf || !play || elapsed.value >= DISPLAY_TIME || !isVisible()) return;
   last = performance.now();
   raf = requestAnimationFrame(tick);
 };
@@ -77,10 +74,11 @@ const restart = (): void => {
 };
 
 watch(
-  () => props.play,
+  () => play,
   (playing) => {
-    if (playing) restart();
-    else {
+    if (playing) {
+      restart();
+    } else {
       cancelAnimationFrame(raf);
       raf = 0;
       elapsed.value = 0;
@@ -95,12 +93,12 @@ onMounted(() => {
   resizeObserver.observe(element);
   resumeTimer = globalThis.setInterval(ensureLoop, 400);
   document.addEventListener("visibilitychange", ensureLoop);
-  if (props.play) restart();
+  if (play) restart();
 });
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf);
-  clearInterval(resumeTimer);
+  if (resumeTimer) clearInterval(resumeTimer);
   resizeObserver?.disconnect();
   document.removeEventListener("visibilitychange", ensureLoop);
 });
@@ -208,8 +206,9 @@ onBeforeUnmount(() => {
 .ce-lab {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 0.25rem;
+  align-items: center;
+
   width: 100%;
   min-width: 0;
 }
@@ -230,6 +229,7 @@ onBeforeUnmount(() => {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.12rem 0.7rem;
   align-items: center;
+
   width: 100%;
   max-width: 300px;
 }
@@ -265,13 +265,17 @@ onBeforeUnmount(() => {
 .ce-replay {
   grid-column: 1 / -1;
   justify-self: center;
+
   padding: 0.1rem 0.6rem;
   border: 1px solid var(--c-border);
   border-radius: 999px;
-  color: var(--c-text-dim);
+
   background: transparent;
+  color: var(--c-text-dim);
+
   font-size: 0.7rem;
   line-height: 1.4;
+
   cursor: pointer;
 }
 </style>

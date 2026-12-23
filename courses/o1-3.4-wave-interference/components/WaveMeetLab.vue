@@ -124,7 +124,12 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="wi-meet-lab">
-    <canvas ref="canvas" :width="W * PIXEL_SCALE" :height="H * PIXEL_SCALE" class="wi-meet-canvas" />
+    <canvas
+      ref="canvas"
+      :width="W * PIXEL_SCALE"
+      :height="H * PIXEL_SCALE"
+      class="wi-meet-canvas"
+    />
     <svg class="wi-meet-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
       <text x="12" y="32" font-size="24" fill="#e2a846" font-family="system-ui, sans-serif">
         波 1

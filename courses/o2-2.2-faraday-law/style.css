@@ -231,28 +231,30 @@
 .fl-result {
   display: flex;
   flex-direction: column;
+  gap: 0.55rem;
   align-items: center;
   justify-content: center;
+
   min-width: 0;
-  gap: 0.55rem;
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--c-border-glow);
   border-radius: var(--radius-lg);
+
   background: var(--c-surface);
 }
 
 .fl-result-label {
+  color: var(--c-text-dim);
   font-size: 0.78rem;
   letter-spacing: 0.08em;
-  color: var(--c-text-dim);
 }
 
 .fl-result-main {
-  font-size: 1.55rem;
   color: var(--c-accent);
+  font-size: 1.55rem;
 }
 
 .fl-result-sub {
-  font-size: 0.74rem;
   color: var(--c-text-dim);
+  font-size: 0.74rem;
 }

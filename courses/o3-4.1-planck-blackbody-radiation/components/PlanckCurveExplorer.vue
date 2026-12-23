@@ -57,9 +57,7 @@ const marks = computed(() =>
     : [],
 );
 
-const peakTex = computed<string>(
-  () => `\\approx ${peakLambda.value.toFixed(2)}\\ \\mu\\text{m}`,
-);
+const peakTex = computed<string>(() => `\\approx ${peakLambda.value.toFixed(2)}\\ \\mu\\text{m}`);
 const tempTex = computed<string>(() => `${temp.value}\\ \\text{K}`);
 </script>
 
@@ -98,7 +96,9 @@ const tempTex = computed<string>(() => `${temp.value}\\ \\text{K}`);
         label-width="4.6rem"
         accent="gold"
       />
-      <div class="mini-note" :class="{ 'pk-hidden': step < 1 }">虚线为 4000 K 与 6000 K 的参考曲线。</div>
+      <div class="mini-note" :class="{ 'pk-hidden': step < 1 }">
+        虚线为 4000 K 与 6000 K 的参考曲线。
+      </div>
     </div>
   </div>
 </template>

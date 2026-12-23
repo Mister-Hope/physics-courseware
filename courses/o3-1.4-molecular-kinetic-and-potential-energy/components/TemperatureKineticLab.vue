@@ -169,7 +169,9 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         <template #value>{{ temperature }}<Latex tex="\ \text{K}" /></template>
       </CourseSlider>
       <div class="tkl-meter">
-        <div class="tkl-meter-head"><Latex tex="\overline{E_{\mathrm{k}}}" /><span>平均动能</span></div>
+        <div class="tkl-meter-head">
+          <Latex tex="\overline{E_{\mathrm{k}}}" /><span>平均动能</span>
+        </div>
         <div class="tkl-track">
           <div class="tkl-fill" :style="{ width: kePercent + '%' }" />
         </div>
@@ -195,9 +197,11 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 
 .tkl-canvas {
   display: block;
+
   width: 100%;
   height: auto;
   border-radius: 1rem;
+
   background: color-mix(in srgb, var(--c-surface) 55%, transparent);
 }
 
@@ -228,10 +232,12 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 }
 
 .tkl-track {
+  overflow: hidden;
+
   height: 0.62rem;
   margin-top: 0.45rem;
-  overflow: hidden;
   border-radius: 999px;
+
   background: rgb(255 255 255 / 10%);
 }
 

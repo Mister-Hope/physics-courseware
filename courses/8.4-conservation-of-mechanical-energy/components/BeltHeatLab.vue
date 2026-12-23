@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
-const props = withDefaults(
-  defineProps<{
-    play?: boolean;
-    showDisplacements?: boolean;
-    showHeat?: boolean;
-  }>(),
-  { play: false, showDisplacements: false, showHeat: false },
-);
+const {
+  play = false,
+  showDisplacements = false,
+  showHeat = false,
+} = defineProps<{
+  play?: boolean;
+  showDisplacements?: boolean;
+  showHeat?: boolean;
+}>();
 
 const MASS = 1;
 const MU = 0.2;
@@ -57,8 +58,8 @@ const beltTicks = computed(() =>
 
 let raf = 0;
 let last = 0;
-let resumeTimer = 0;
-let resizeObserver: ResizeObserver | undefined;
+let resizeObserver: ResizeObserver | undefined,
+  resumeTimer: ReturnType<typeof globalThis.setInterval> | undefined;
 
 const isVisible = (): boolean => {
   const element = root.value;
@@ -76,13 +77,13 @@ const tick = (now: number): void => {
 };
 
 const ensureLoop = (): void => {
-  if (raf || !props.play || elapsed.value >= END_TIME || !isVisible()) return;
+  if (raf || !play || elapsed.value >= END_TIME || !isVisible()) return;
   last = performance.now();
   raf = requestAnimationFrame(tick);
 };
 
 watch(
-  () => props.play,
+  () => play,
   (playing) => {
     cancelAnimationFrame(raf);
     raf = 0;
@@ -98,12 +99,12 @@ onMounted(() => {
   resizeObserver.observe(element);
   resumeTimer = globalThis.setInterval(ensureLoop, 400);
   document.addEventListener("visibilitychange", ensureLoop);
-  if (props.play) ensureLoop();
+  if (play) ensureLoop();
 });
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf);
-  clearInterval(resumeTimer);
+  if (resumeTimer) clearInterval(resumeTimer);
   resizeObserver?.disconnect();
   document.removeEventListener("visibilitychange", ensureLoop);
 });

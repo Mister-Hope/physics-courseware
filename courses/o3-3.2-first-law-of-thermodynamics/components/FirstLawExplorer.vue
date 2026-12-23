@@ -131,8 +131,8 @@ const wLabel = (value: number): string =>
 
 .flx-btn {
   flex: 1;
-  min-width: 0;
 
+  min-width: 0;
   padding: 0.44rem 0.12rem;
   border: 1px solid var(--c-border);
   border-radius: 0.6rem;
@@ -143,6 +143,7 @@ const wLabel = (value: number): string =>
   font-size: 0.78rem;
   line-height: 1.3;
   white-space: nowrap;
+
   cursor: pointer;
 
   transition: 0.15s;
@@ -165,6 +166,7 @@ const wLabel = (value: number): string =>
   display: flex;
   gap: 0.3rem;
   align-items: baseline;
+
   font-size: 0.94rem;
   white-space: nowrap;
 }
@@ -196,9 +198,12 @@ const wLabel = (value: number): string =>
 
 .flx-track {
   position: relative;
+
   overflow: hidden;
+
   height: 11px;
   border-radius: 6px;
+
   background: var(--c-surface-solid);
 }
 
@@ -207,8 +212,11 @@ const wLabel = (value: number): string =>
   top: 0;
   bottom: 0;
   left: 50%;
+
   width: 2px;
+
   background: var(--c-border-glow);
+
   transform: translateX(-50%);
 }
 
@@ -216,8 +224,11 @@ const wLabel = (value: number): string =>
   position: absolute;
   top: 2px;
   bottom: 2px;
+
   border-radius: 4px;
+
   background: var(--c-ok);
+
   transition: width 0.2s;
 }
 
@@ -228,8 +239,11 @@ const wLabel = (value: number): string =>
 .flx-scale {
   display: flex;
   justify-content: space-between;
+
   margin-top: -0.55rem;
+
   color: var(--c-text-dim);
+
   font-size: 0.72rem;
 }
 </style>

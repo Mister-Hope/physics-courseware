@@ -95,6 +95,7 @@ const labels = computed(() => [{ x: volume.value, y: pressure.value, dot: true }
   padding: 0.7rem 0.9rem;
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 0.9rem;
+
   background: rgb(255 255 255 / 5%);
 }
 

@@ -283,7 +283,6 @@ const choose = (item: JudgeItem, index: number): void => {
 
 .ef-judge-btn {
   padding: 0.16rem 0.55rem;
-  white-space: nowrap;
   border: 1px solid color-mix(in srgb, var(--c-ok) 45%, transparent);
   border-radius: 2rem;
 
@@ -291,6 +290,7 @@ const choose = (item: JudgeItem, index: number): void => {
   color: var(--c-ok);
 
   font-size: 0.72rem;
+  white-space: nowrap;
 
   cursor: pointer;
 

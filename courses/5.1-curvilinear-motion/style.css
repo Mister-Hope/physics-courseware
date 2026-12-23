@@ -8,6 +8,7 @@
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
   gap: 1.2rem;
   align-items: center;
+
   min-width: 0;
 }
 
@@ -18,18 +19,22 @@
 
 .o51-class-line {
   display: flex;
-  align-items: center;
   gap: 0.55rem;
+  align-items: center;
+
   font-size: 1rem;
   line-height: 1.45;
 }
 
 .o51-chip {
   flex: none;
+
   padding: 0.05rem 0.45rem;
   border: 1px solid var(--c-border-glow);
   border-radius: 0.55rem;
+
   color: var(--c-accent);
+
   font-size: 0.8rem;
   line-height: 1.5;
   white-space: nowrap;
@@ -65,14 +70,18 @@
   padding: 0.7rem 0.85rem;
   border-left: 2px solid var(--c-border-glow);
   border-radius: 0.7rem;
+
   background: color-mix(in srgb, var(--c-text) 4%, transparent);
+
   font-size: 0.84rem;
   line-height: 1.5;
 }
 
 .o51-angle-range {
   margin-bottom: 0.18rem;
+
   color: var(--c-accent);
+
   font-size: 0.98rem;
   line-height: 1.35;
   white-space: nowrap;
@@ -105,15 +114,18 @@
   min-width: 0;
   padding-left: 0.95rem;
   border-left: 2px solid var(--c-border-glow);
+
   font-size: 1rem;
   line-height: 1.55;
 }
 
 .o51-summary-label {
   margin-bottom: 0.15rem;
+
   color: var(--c-accent);
-  font-size: 0.82rem;
+
   font-weight: 700;
+  font-size: 0.82rem;
   letter-spacing: 0.06em;
 }
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { step = 0 } = defineProps<{
-  step?: number
-}>()
+  step?: number;
+}>();
 </script>
 
 <template>
@@ -16,7 +16,18 @@ const { step = 0 } = defineProps<{
         :y-axis="{ quantity: 'x', unit: 'm' }"
         :view="{ width: 600, height: 260 }"
         :ticks="{ x: [2, 4, 6], y: [2, 4] }"
-        :curves="[{ points: [{ x: 0, y: 0 }, { x: 2, y: 4 }, { x: 4, y: 4 }, { x: 6, y: 0 }], color: 'var(--c-accent)', width: 3.4 }]"
+        :curves="[
+          {
+            points: [
+              { x: 0, y: 0 },
+              { x: 2, y: 4 },
+              { x: 4, y: 4 },
+              { x: 6, y: 0 },
+            ],
+            color: 'var(--c-accent)',
+            width: 3.4,
+          },
+        ]"
       />
     </div>
     <div class="xt-vt-graph">
@@ -29,9 +40,33 @@ const { step = 0 } = defineProps<{
         :view="{ width: 600, height: 260 }"
         :ticks="{ x: [2, 4, 6], y: [-2, 2] }"
         :curves="[
-          { points: [{ x: 0, y: 2 }, { x: 2, y: 2 }], color: 'var(--c-accent-2)', width: 3.4, showAt: 1 },
-          { points: [{ x: 2, y: 0 }, { x: 4, y: 0 }], color: 'var(--c-accent-2)', width: 3.4, showAt: 2 },
-          { points: [{ x: 4, y: -2 }, { x: 6, y: -2 }], color: 'var(--c-accent-2)', width: 3.4, showAt: 3 },
+          {
+            points: [
+              { x: 0, y: 2 },
+              { x: 2, y: 2 },
+            ],
+            color: 'var(--c-accent-2)',
+            width: 3.4,
+            showAt: 1,
+          },
+          {
+            points: [
+              { x: 2, y: 0 },
+              { x: 4, y: 0 },
+            ],
+            color: 'var(--c-accent-2)',
+            width: 3.4,
+            showAt: 2,
+          },
+          {
+            points: [
+              { x: 4, y: -2 },
+              { x: 6, y: -2 },
+            ],
+            color: 'var(--c-accent-2)',
+            width: 3.4,
+            showAt: 3,
+          },
         ]"
         :step="step"
       />

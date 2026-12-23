@@ -38,7 +38,6 @@
   justify-content: center;
 
   padding: 0.35rem 1rem;
-
   border-top: 1px solid var(--c-border);
   border-bottom: 1px solid var(--c-border);
 }
@@ -66,7 +65,6 @@
 
 .o145-summary-line {
   padding: 0.72rem 1rem 0.72rem 1.1rem;
-
   border-left: 4px solid var(--c-accent);
   border-radius: 0 0.8rem 0.8rem 0;
 

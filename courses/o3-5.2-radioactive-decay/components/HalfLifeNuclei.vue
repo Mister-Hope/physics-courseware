@@ -1,6 +1,6 @@
 <!-- 第 9 页：16 个氡 222 原子核逐轮衰变的统计示意——每点一次只让约一半核“衰变”，计数与图形同步 -->
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed } from "vue";
 
 const { step = 0 } = defineProps<{ step?: number }>();
 
@@ -48,6 +48,7 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   flex-direction: column;
   gap: 0.55rem;
   align-items: center;
+
   width: 100%;
 }
 
@@ -55,8 +56,10 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   display: flex;
   gap: 1rem;
   align-items: center;
-  font-size: 0.78rem;
+
   color: var(--c-text-dim);
+
+  font-size: 0.78rem;
 }
 
 .hl-legend-item {
@@ -71,9 +74,11 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
 
 .hl-swatch {
   display: inline-block;
+
   width: 0.7rem;
   height: 0.7rem;
   border-radius: 50%;
+
   background: var(--c-accent);
 }
 
@@ -94,19 +99,23 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   height: 2.1rem;
   border: 2px solid transparent;
   border-radius: 50%;
+
   background: var(--c-accent);
   box-shadow: 0 0 0.65rem color-mix(in srgb, var(--c-accent) 35%, transparent);
+
   transition:
     background-color 0.25s,
     border-color 0.25s,
     opacity 0.25s;
 }
 
-.hl-nucleus[data-state='decayed'] {
-  border-color: color-mix(in srgb, var(--c-text-dim) 70%, transparent);
+.hl-nucleus[data-state="decayed"] {
   border-style: dashed;
+  border-color: color-mix(in srgb, var(--c-text-dim) 70%, transparent);
+
   background: transparent;
   box-shadow: none;
+
   opacity: 0.6;
 }
 
@@ -121,8 +130,10 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   padding: 0.28rem 0.3rem 0.36rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
-  text-align: center;
+
   background: var(--c-surface);
+
+  text-align: center;
 }
 
 .hl-stop.is-pending {
@@ -130,26 +141,29 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
 }
 
 .hl-when {
+  color: var(--c-text-dim);
   font-size: 0.82rem;
   line-height: 1.4;
-  color: var(--c-text-dim);
 }
 
 .hl-left {
+  color: var(--c-text-dim);
   font-size: 0.82rem;
   line-height: 1.4;
-  color: var(--c-text-dim);
 }
 
 .hl-count {
   display: inline-block;
+
   width: 1.55em;
   margin-right: 0.2em;
-  font-size: 1.35rem;
+
+  color: var(--c-accent);
+
   font-weight: 700;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1.2;
   text-align: right;
-  color: var(--c-accent);
-  font-variant-numeric: tabular-nums;
 }
 </style>
