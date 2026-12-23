@@ -1,19 +1,46 @@
 <!-- 第 4/5 页：热传导方向（高温→低温，反向不能自发）与冰箱的热量搬运（Q_h=Q_c+W） -->
 <script setup lang="ts">
+import { useId } from "vue";
+
 const { mode = "flow", step = 0 } = defineProps<{
   mode?: "flow" | "fridge";
   step?: number;
 }>();
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 </script>
 
 <template>
   <svg viewBox="0 0 840 300" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient :id="`${uid}-hot`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f87171" stop-opacity="0.3" />
+        <stop offset="1" stop-color="#f87171" stop-opacity="0.08" />
+      </linearGradient>
+      <linearGradient :id="`${uid}-cold`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.24" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0.07" />
+      </linearGradient>
+      <linearGradient :id="`${uid}-room`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f87171" stop-opacity="0.12" />
+        <stop offset="1" stop-color="#f87171" stop-opacity="0.02" />
+      </linearGradient>
+      <linearGradient :id="`${uid}-metal`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#334155" />
+        <stop offset="1" stop-color="#0f172a" />
+      </linearGradient>
+      <radialGradient :id="`${uid}-glow`">
+        <stop offset="0" stop-color="#e2a846" stop-opacity="0.2" />
+        <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+      </radialGradient>
+    </defs>
     <g v-if="mode === 'flow'">
-      <rect x="70" y="95" width="220" height="110" rx="14" fill="rgba(248,113,113,0.12)" stroke="var(--c-danger)" stroke-width="2" />
-      <rect x="550" y="95" width="220" height="110" rx="14" fill="rgba(96,165,250,0.12)" stroke="var(--c-velocity)" stroke-width="2" />
+      <rect x="70" y="95" width="220" height="110" rx="14" :fill="paint('hot')" stroke="var(--c-danger)" stroke-width="2" />
+      <rect x="550" y="95" width="220" height="110" rx="14" :fill="paint('cold')" stroke="var(--c-velocity)" stroke-width="2" />
       <text x="180" y="155" text-anchor="middle" font-size="16" fill="var(--c-text)">高温物体</text>
       <text x="660" y="155" text-anchor="middle" font-size="16" fill="var(--c-text)">低温物体</text>
       <g v-if="step >= 1">
+        <ellipse cx="420" cy="150" rx="94" ry="37" :fill="paint('glow')" />
         <CourseArrow :from="{ x: 300, y: 150 }" :to="{ x: 540, y: 150 }" stroke="var(--c-accent)" :stroke-width="3" :head-size="11" />
         <text x="420" y="128" text-anchor="middle" font-size="15" fill="var(--c-accent)">热量</text>
       </g>
@@ -25,14 +52,14 @@ const { mode = "flow", step = 0 } = defineProps<{
       </g>
     </g>
     <g v-else>
-      <rect x="40" y="30" width="760" height="240" rx="18" fill="rgba(248,113,113,0.05)" stroke="var(--c-line)" stroke-width="1.6" stroke-dasharray="7 6" />
+      <rect x="40" y="30" width="760" height="240" rx="18" :fill="paint('room')" stroke="var(--c-line)" stroke-width="1.6" stroke-dasharray="7 6" />
       <text x="62" y="60" font-size="15" fill="var(--c-text-dim)">房间（高温）</text>
-      <rect x="90" y="95" width="270" height="145" rx="12" fill="rgba(96,165,250,0.10)" stroke="var(--c-velocity)" stroke-width="2" />
+      <rect x="90" y="95" width="270" height="145" rx="12" :fill="paint('cold')" stroke="var(--c-velocity)" stroke-width="2" />
       <text x="112" y="124" font-size="15" fill="var(--c-text)">冰箱内（低温）</text>
       <line x1="112" y1="150" x2="338" y2="150" stroke="var(--c-line)" stroke-width="1.2" />
       <line x1="112" y1="180" x2="338" y2="180" stroke="var(--c-line)" stroke-width="1.2" />
       <g v-if="step >= 1">
-        <rect x="430" y="160" width="100" height="78" rx="10" fill="var(--c-surface)" stroke="var(--c-text-dim)" stroke-width="1.6" />
+        <rect x="430" y="160" width="100" height="78" rx="10" :fill="paint('metal')" stroke="var(--c-text-dim)" stroke-width="1.6" />
         <text x="480" y="205" text-anchor="middle" font-size="14" fill="var(--c-text)">压缩机</text>
         <CourseArrow :from="{ x: 358, y: 150 }" :to="{ x: 430, y: 185 }" stroke="var(--c-velocity)" :stroke-width="2.6" :head-size="9" />
         <text x="384" y="140" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-velocity)">

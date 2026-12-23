@@ -1,19 +1,42 @@
 <!-- 第 6/9 页：热机从高温热库吸热、向低温热库放热（W<Q）；或“单一热库”的第二类永动机（不可能） -->
 <script setup lang="ts">
+import { useId } from "vue";
+
 const { mode = "engine", step = 0 } = defineProps<{
   mode?: "engine" | "perpetual";
   step?: number;
 }>();
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 </script>
 
 <template>
   <svg viewBox="0 0 840 340" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient :id="`${uid}-hot`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f87171" stop-opacity="0.3" />
+        <stop offset="1" stop-color="#f87171" stop-opacity="0.08" />
+      </linearGradient>
+      <linearGradient :id="`${uid}-cold`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.24" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0.07" />
+      </linearGradient>
+      <linearGradient :id="`${uid}-body`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e293b" stop-opacity="0.95" />
+        <stop offset="1" stop-color="#0c1122" stop-opacity="0.92" />
+      </linearGradient>
+      <radialGradient :id="`${uid}-halo`">
+        <stop offset="0" stop-color="#e2a846" stop-opacity="0.18" />
+        <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+      </radialGradient>
+    </defs>
     <g v-if="mode === 'engine'">
-      <rect x="300" y="28" width="240" height="58" rx="10" fill="rgba(248,113,113,0.12)" stroke="var(--c-danger)" stroke-width="2" />
+      <circle cx="420" cy="177" r="150" :fill="paint('halo')" />
+      <rect x="300" y="28" width="240" height="58" rx="10" :fill="paint('hot')" stroke="var(--c-danger)" stroke-width="2" />
       <text x="420" y="64" text-anchor="middle" font-size="16" fill="var(--c-text)">高温热库</text>
-      <rect x="300" y="256" width="240" height="56" rx="10" fill="rgba(96,165,250,0.12)" stroke="var(--c-velocity)" stroke-width="2" />
+      <rect x="300" y="256" width="240" height="56" rx="10" :fill="paint('cold')" stroke="var(--c-velocity)" stroke-width="2" />
       <text x="420" y="290" text-anchor="middle" font-size="16" fill="var(--c-text)">低温热库</text>
-      <rect x="330" y="130" width="180" height="94" rx="12" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2" />
+      <rect x="330" y="130" width="180" height="94" rx="12" :fill="paint('body')" stroke="var(--c-accent)" stroke-width="2" />
       <text x="420" y="182" text-anchor="middle" font-size="16" fill="var(--c-text)">热机</text>
       <g v-if="step >= 1">
         <CourseArrow :from="{ x: 420, y: 88 }" :to="{ x: 420, y: 126 }" stroke="var(--c-accent)" :stroke-width="2.8" :head-size="10" />
@@ -28,9 +51,10 @@ const { mode = "engine", step = 0 } = defineProps<{
       </g>
     </g>
     <g v-else>
-      <rect x="300" y="28" width="240" height="58" rx="10" fill="rgba(248,113,113,0.12)" stroke="var(--c-danger)" stroke-width="2" />
+      <circle cx="420" cy="177" r="150" :fill="paint('halo')" />
+      <rect x="300" y="28" width="240" height="58" rx="10" :fill="paint('hot')" stroke="var(--c-danger)" stroke-width="2" />
       <text x="420" y="64" text-anchor="middle" font-size="16" fill="var(--c-text)">单一热库</text>
-      <rect x="330" y="130" width="180" height="94" rx="12" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2" />
+      <rect x="330" y="130" width="180" height="94" rx="12" :fill="paint('body')" stroke="var(--c-accent)" stroke-width="2" />
       <text x="420" y="182" text-anchor="middle" font-size="16" fill="var(--c-text)">热机</text>
       <g v-if="step >= 1">
         <CourseArrow :from="{ x: 420, y: 88 }" :to="{ x: 420, y: 126 }" stroke="var(--c-accent)" :stroke-width="2.8" :head-size="10" />
