@@ -38,17 +38,27 @@ const POINTER_Y = CASE.y + 0.8 * CASE_W + 0.7 * CASE_W + (FORCE_N / MAX_FORCE) *
 <template>
   <svg viewBox="0 0 190 360" style="width: auto; max-width: 100%; height: 285px" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <radialGradient :id="uid + '-ssBackGlow'" cx="50%" cy="46%" r="54%">
+        <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.12" />
+        <stop offset="55%" stop-color="var(--c-velocity)" stop-opacity="0.055" />
+        <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0" />
+      </radialGradient>
       <!-- 钩码金属圆柱的体积感渐变 -->
       <linearGradient :id="uid + '-ssWeightGrad'" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="var(--c-neutral-600)" />
-        <stop offset="40%" stop-color="var(--c-neutral-200)" />
-        <stop offset="100%" stop-color="var(--c-neutral-500)" />
+        <stop offset="26%" stop-color="var(--c-neutral-300)" />
+        <stop offset="43%" stop-color="var(--c-neutral-50)" />
+        <stop offset="64%" stop-color="var(--c-neutral-300)" />
+        <stop offset="100%" stop-color="var(--c-neutral-600)" />
       </linearGradient>
       <linearGradient :id="uid + '-ssWeightTopGrad'" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="var(--c-neutral-200)" />
+        <stop offset="0%" stop-color="var(--c-neutral-50)" />
+        <stop offset="55%" stop-color="var(--c-neutral-300)" />
         <stop offset="100%" stop-color="var(--c-neutral-500)" />
       </linearGradient>
     </defs>
+    <!-- 轻微暖冷径向聚光，把细长的测力计与钩码托在同一视觉焦点上；只是氛围层，不改几何 -->
+    <ellipse cx="96" cy="176" rx="92" ry="154" :fill="'url(#' + uid + '-ssBackGlow)'" />
 
     <!-- ==================== 1. 天花板（悬挂点） ==================== -->
     <SurfaceHatch :from="{ x: 14, y: 16 }" :to="{ x: 146, y: 16 }" side="above" :thickness="9" :gap="14" color="var(--c-text-dim)" :line-width="2" />

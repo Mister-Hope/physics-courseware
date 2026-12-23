@@ -12,8 +12,9 @@
       d="M 17 2 C 9 2 11 16 11 26 L 11 42 C 11 48 5 50 2 50 C 5 50 11 52 11 58 L 11 74 C 11 84 9 98 17 98"
       fill="none"
       stroke="currentColor"
-      stroke-width="2"
+      stroke-width="2.4"
       stroke-linecap="round"
+      stroke-linejoin="round"
     />
   </svg>
 </template>
@@ -26,6 +27,7 @@
   width: 14px;
   min-height: 4.5rem;
 
-  color: var(--c-neutral-500);
+  /* 与橙色分组标题同一暖色系，但压一档明度，让括号读得清又不抢过程名称 */
+  color: color-mix(in srgb, var(--c-accent-light) 42%, var(--c-neutral-300));
 }
 </style>
