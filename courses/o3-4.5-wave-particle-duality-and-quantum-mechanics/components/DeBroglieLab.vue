@@ -38,6 +38,29 @@
       </div>
       <div class="lab-screen">
         <svg viewBox="0 0 220 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient :id="`${uid}-screen`" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#60a5fa" stop-opacity="0.16" />
+              <stop offset="0.62" stop-color="#3b82f6" stop-opacity="0.06" />
+              <stop offset="1" stop-color="#3b82f6" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient :id="`${uid}-dot`" cx="0.36" cy="0.3" r="0.78">
+              <stop offset="0" stop-color="#fff7d6" />
+              <stop offset="0.55" stop-color="#e2a846" />
+              <stop offset="1" stop-color="#b45309" />
+            </radialGradient>
+            <radialGradient :id="`${uid}-dot-halo`">
+              <stop offset="0" stop-color="#e2a846" stop-opacity="0.4" />
+              <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+            </radialGradient>
+            <filter :id="`${uid}-ring-glow`" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="1.9" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
           <circle
             cx="110"
             cy="110"
@@ -47,25 +70,46 @@
             stroke="var(--c-border)"
             stroke-width="1.2"
           />
+          <circle cx="110" cy="110" r="95" :fill="paint('screen')" />
+          <g stroke="var(--c-border)" stroke-width="1" opacity="0.3">
+            <line x1="110" y1="8" x2="110" y2="18" />
+            <line x1="110" y1="202" x2="110" y2="212" />
+            <line x1="8" y1="110" x2="18" y2="110" />
+            <line x1="202" y1="110" x2="212" y2="110" />
+          </g>
+          <g :filter="paint('ring-glow')">
+            <circle
+              cx="110"
+              cy="110"
+              :r="ring2"
+              fill="none"
+              stroke="var(--c-physics)"
+              stroke-width="1.6"
+              opacity="0.55"
+              style="transition: r 0.28s ease"
+            />
+            <circle
+              cx="110"
+              cy="110"
+              :r="ring1"
+              fill="none"
+              stroke="var(--c-physics)"
+              stroke-width="2"
+              opacity="0.9"
+              style="transition: r 0.28s ease"
+            />
+          </g>
+          <circle cx="110" cy="110" r="20" :fill="paint('dot-halo')" />
+          <circle cx="110" cy="110" r="6" :fill="paint('dot')" />
           <circle
             cx="110"
             cy="110"
-            :r="ring2"
+            r="9.5"
             fill="none"
-            stroke="var(--c-physics)"
-            stroke-width="1.6"
-            opacity="0.55"
+            stroke="#fff7d6"
+            stroke-width="0.8"
+            opacity="0.5"
           />
-          <circle
-            cx="110"
-            cy="110"
-            :r="ring1"
-            fill="none"
-            stroke="var(--c-physics)"
-            stroke-width="2"
-            opacity="0.9"
-          />
-          <circle cx="110" cy="110" r="6" fill="var(--c-accent)" opacity="0.9" />
         </svg>
         <span class="mini-note">衍射环（示意）</span>
       </div>
@@ -75,7 +119,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
+
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 
 /** 普朗克常量（J·s） */
 const H = 6.63e-34;
