@@ -11,10 +11,15 @@
         <stop offset="0.5" stop-color="#60a5fa" />
         <stop offset="1" stop-color="#60a5fa" stop-opacity="0.28" />
       </linearGradient>
+      <filter id="fr-bar-glow" x="-100%" y="-20%" width="300%" height="140%">
+        <feGaussianBlur stdDeviation="5" result="blur" />
+        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
     </defs>
 
     <rect x="34" y="44" width="692" height="112" rx="12" fill="url(#fr-glass)" stroke="var(--c-border)" stroke-width="1.8" />
-    <g v-for="bar in bars" :key="bar.k">
+    <line x1="54" y1="50" x2="706" y2="50" stroke="#e2a846" stroke-width="1.4" opacity="0.24" />
+    <g v-for="bar in bars" :key="bar.k" filter="url(#fr-bar-glow)">
       <rect :x="bar.x - 8" y="54" width="16" height="92" rx="4" fill="var(--c-accent)" :opacity="bar.edge ? 0.48 : 0.95" />
       <rect :x="bar.x - 2" y="54" width="4" height="92" rx="2" fill="var(--c-accent-light)" :opacity="bar.edge ? 0.26 : 0.64" />
     </g>

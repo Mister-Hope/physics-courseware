@@ -1,7 +1,20 @@
 <!-- 第 7 页：把入射振幅 E0 沿检偏器 Q 的透振方向分解；只有平行分量 E0 cosθ 通过，光强与振幅平方成正比 -->
 <template>
   <svg viewBox="0 0 440 288" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="pz-malus-origin" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fff3c4" stop-opacity="0.55" />
+        <stop offset="0.3" stop-color="#e2a846" stop-opacity="0.24" />
+        <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="pz-malus-axis" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.16" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle :cx="cx" :cy="cy" r="42" fill="url(#pz-malus-origin)" />
     <g v-if="step >= 1">
+      <circle :cx="axisForward.x" :cy="axisForward.y" r="32" fill="url(#pz-malus-axis)" />
       <CourseArrow :from="{ x: cx, y: cy }" :to="axisForward" stroke="var(--c-physics)" :stroke-width="3" />
       <CourseArrow :from="{ x: cx, y: cy }" :to="axisBackward" stroke="var(--c-physics)" :stroke-width="3" opacity="0.7" />
       <path :d="angleArc" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" />
@@ -21,7 +34,8 @@
       </text>
     </g>
     <CourseArrow :from="{ x: cx, y: cy }" :to="tip" stroke="var(--c-accent)" :stroke-width="4.8" />
-    <circle :cx="cx" :cy="cy" r="5.5" fill="var(--c-accent)" />
+    <CourseArrow :from="{ x: cx, y: cy }" :to="tip" stroke="#fbbf24" :stroke-width="12" opacity="0.12" />
+    <circle :cx="cx" :cy="cy" r="5.5" fill="#fbbf24" stroke="#fff3c4" stroke-width="1" />
     <text x="164" y="116" text-anchor="end" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-accent)">
       E<tspan baseline-shift="sub" font-size="16">0</tspan>
     </text>
