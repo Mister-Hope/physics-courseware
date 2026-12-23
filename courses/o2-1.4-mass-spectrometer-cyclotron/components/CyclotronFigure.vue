@@ -8,7 +8,9 @@
   题目页第一眼必须是「干净题干 + 干净题目图」：不画受力、不画速度箭头、不铺磁场记号、不标 B。
 -->
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useId } from "vue";
+
+const uid = useId().replaceAll(":", "");
 
 /* ── 画布几何（俯视，x 向右、y 向下）── */
 const CX = 220;
@@ -102,10 +104,47 @@ const rArrow = computed(() => dblArrow({ x: CX, y: CY }, { x: CX + RP, y: CY }))
 
 <template>
   <div class="cf-wrap">
-    <svg class="cf-svg" viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
-      <path class="cf-dee" :d="DEE_LEFT" />
-      <path class="cf-dee" :d="DEE_RIGHT" />
-      <path class="cf-trail" :d="spiralPath" />
+    <svg class="cf-svg" viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="回旋加速器俯视图：D 形盒与由内向外逐圈扩大的螺旋轨迹">
+      <defs>
+        <linearGradient :id="`cf-${uid}-bg`" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#16233f" />
+          <stop offset="55%" stop-color="var(--c-bg-soft)" />
+          <stop offset="100%" stop-color="#0a1122" />
+        </linearGradient>
+        <radialGradient :id="`cf-${uid}-field`" cx="50%" cy="50%" r="52%">
+          <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.2" />
+          <stop offset="65%" stop-color="var(--c-accent-2)" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="var(--c-accent-2)" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient :id="`cf-${uid}-dee`" x1="0" y1="0" x2="0.25" y2="1">
+          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.26" />
+          <stop offset="42%" stop-color="#3b82f6" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="#10213d" stop-opacity="0.72" />
+        </linearGradient>
+        <linearGradient :id="`cf-${uid}-trail`" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#93c5fd" />
+          <stop offset="48%" stop-color="#60a5fa" />
+          <stop offset="100%" stop-color="#dbeafe" />
+        </linearGradient>
+        <filter :id="`cf-${uid}-glow`" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="380">
+          <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#60a5fa" flood-opacity="0.7" />
+        </filter>
+        <filter :id="`cf-${uid}-gold`" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="380">
+          <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="var(--c-accent)" flood-opacity="0.6" />
+        </filter>
+      </defs>
+      <rect x="6" y="6" width="428" height="368" rx="24" fill="var(--c-bg-soft)" fill-opacity="0.55" />
+      <rect x="10" y="10" width="420" height="360" rx="21" :fill="`url(#cf-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1.2" />
+      <circle :cx="CX" :cy="CY" :r="RP + 4" :fill="`url(#cf-${uid}-field)`" />
+      <path :d="DEE_LEFT" :fill="`url(#cf-${uid}-dee)`" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="9" />
+      <path :d="DEE_RIGHT" :fill="`url(#cf-${uid}-dee)`" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="9" />
+      <path :d="DEE_LEFT" fill="none" stroke="#9bd7f8" stroke-opacity="0.7" stroke-width="2.2" />
+      <path :d="DEE_RIGHT" fill="none" stroke="#9bd7f8" stroke-opacity="0.7" stroke-width="2.2" />
+      <path class="cf-trail-wide" :d="spiralPath" />
+      <g :filter="`url(#cf-${uid}-glow)`">
+        <path class="cf-trail" :d="spiralPath" :stroke="`url(#cf-${uid}-trail)`" />
+        <path class="cf-trail-flow" :d="spiralPath" />
+      </g>
       <line class="cf-r-halo" :x1="CX" :y1="CY" :x2="CX + RP" :y2="CY" :stroke-width="9" />
       <line
         class="cf-r-shaft"
@@ -119,13 +158,16 @@ const rArrow = computed(() => dblArrow({ x: CX, y: CY }, { x: CX + RP, y: CY }))
       <text class="cf-rlabel" :x="CX + RP / 2" :y="CY - 16">
         <tspan class="cf-math">R</tspan>
       </text>
-      <CourseArrow
-        :from="{ x: CX, y: exitY }"
-        :to="{ x: 134, y: exitY }"
-        stroke="var(--c-accent)"
-        :stroke-width="3.2"
-      />
-      <circle class="cf-source" :cx="CX" :cy="sourceY" r="5" />
+      <g :filter="`url(#cf-${uid}-gold)`">
+        <CourseArrow
+          :from="{ x: CX, y: exitY }"
+          :to="{ x: 134, y: exitY }"
+          stroke="var(--c-accent)"
+          :stroke-width="3.2"
+        />
+      </g>
+      <circle class="cf-source-halo" :cx="CX" :cy="sourceY" r="12" />
+      <circle class="cf-source" :cx="CX" :cy="sourceY" r="5.4" />
       <text class="cf-tag" :x="CX + 14" :y="sourceY + 26">A</text>
     </svg>
   </div>
@@ -155,11 +197,54 @@ const rArrow = computed(() => dblArrow({ x: CX, y: CY }, { x: CX + RP, y: CY }))
   stroke-width: 2;
 }
 
+.cf-trail-wide {
+  fill: none;
+  stroke: #60a5fa;
+  stroke-opacity: 0.2;
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+
 .cf-trail {
   fill: none;
-  stroke: var(--c-velocity);
   stroke-linecap: round;
-  stroke-width: 2.6;
+  stroke-width: 3;
+}
+
+.cf-trail-flow {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: 0.85;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 5 31;
+  animation: cf-flow 2.6s linear infinite;
+}
+
+@keyframes cf-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.cf-source-halo {
+  fill: #60a5fa;
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cf-pulse 2.2s ease-out infinite;
+}
+
+@keyframes cf-pulse {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.65);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
 }
 
 .cf-r-halo {

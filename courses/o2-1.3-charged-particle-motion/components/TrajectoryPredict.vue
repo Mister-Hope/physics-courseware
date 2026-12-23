@@ -9,6 +9,9 @@
             解释小字保持暗灰（那是讲解，不整段飘红）。点击前后只换颜色、不增删元素，避免位移。
 -->
 <script setup>
+import { useId } from "vue";
+
+const uid = useId().replaceAll(":", "");
 const { step = 0 } = defineProps({
   step: { type: Number, default: 0 },
 });
@@ -20,6 +23,18 @@ const options = [
   { key: "line", label: "直线" },
   { key: "parabola", label: "抛物线" },
   { key: "circle", label: "圆周" },
+];
+
+/** 磁场符号阵列（⊙ 垂直纸面向外） */
+const fieldDots = [
+  { x: 70, y: 34 },
+  { x: 170, y: 34 },
+  { x: 256, y: 34 },
+  { x: 70, y: 140 },
+  { x: 170, y: 140 },
+  { x: 256, y: 140 },
+  { x: 120, y: 140 },
+  { x: 210, y: 34 },
 ];
 </script>
 
@@ -41,54 +56,67 @@ const options = [
             : { borderColor: 'color-mix(in srgb, var(--c-danger) 60%, transparent)' }
       "
     >
-      <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" class="w-full">
-        <!-- 磁场区（垂直纸面向外）：⊙ 记号 -->
-        <g stroke="var(--c-accent)" fill="none" stroke-width="1.8" style="opacity: 0.55">
-          <circle cx="70" cy="34" r="8" />
-          <circle cx="170" cy="34" r="8" />
-          <circle cx="256" cy="34" r="8" />
-          <circle cx="70" cy="140" r="8" />
-          <circle cx="170" cy="140" r="8" />
-          <circle cx="256" cy="140" r="8" />
+      <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" class="w-full tp-svg" role="img" :aria-label="`候选轨迹：${opt.label}`">
+        <defs>
+          <radialGradient :id="`tp-${uid}-${opt.key}-field`" cx="50%" cy="46%" r="72%">
+            <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.13" />
+            <stop offset="58%" stop-color="var(--c-velocity)" stop-opacity="0.07" />
+            <stop offset="100%" stop-color="var(--c-neutral-900)" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient :id="`tp-${uid}-${opt.key}-trail`" x1="0" y1="0" x2="1" y2="0.2">
+            <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.25" />
+            <stop offset="45%" stop-color="#60a5fa" />
+            <stop offset="100%" stop-color="#bfdbfe" />
+          </linearGradient>
+          <linearGradient :id="`tp-${uid}-${opt.key}-gold`" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.1" />
+          </linearGradient>
+          <pattern :id="`tp-${uid}-${opt.key}-grid`" width="18" height="18" patternUnits="userSpaceOnUse">
+            <path d="M 18 0 L 0 0 0 18" fill="none" stroke="var(--c-border)" stroke-width="0.6" />
+          </pattern>
+          <filter :id="`tp-${uid}-${opt.key}-glow`" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.6" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter :id="`tp-${uid}-${opt.key}-dot`" x="-80%" y="-80%" width="260%" height="260%">
+            <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="var(--c-accent)" flood-opacity="0.55" />
+          </filter>
+        </defs>
+        <rect x="0" y="0" width="300" height="170" :fill="`url(#tp-${uid}-${opt.key}-field)`" />
+        <rect x="0" y="0" width="300" height="170" :fill="`url(#tp-${uid}-${opt.key}-grid)`" opacity="0.5" />
+        <g stroke="var(--c-accent)" fill="none" stroke-width="1.8" style="opacity: 0.58">
+          <circle v-for="d in fieldDots" :key="`r${d.x}-${d.y}`" :cx="d.x" :cy="d.y" r="7.5" />
         </g>
-        <g fill="var(--c-accent)" style="opacity: 0.55">
-          <circle cx="70" cy="34" r="2.4" />
-          <circle cx="170" cy="34" r="2.4" />
-          <circle cx="256" cy="34" r="2.4" />
-          <circle cx="70" cy="140" r="2.4" />
-          <circle cx="170" cy="140" r="2.4" />
-          <circle cx="256" cy="140" r="2.4" />
+        <g fill="var(--c-accent)" style="opacity: 0.8">
+          <circle v-for="d in fieldDots" :key="`d${d.x}-${d.y}`" :cx="d.x" :cy="d.y" r="2.2" :filter="`url(#tp-${uid}-${opt.key}-dot)`" />
         </g>
-
-        <!-- 候选一：直线 -->
         <template v-if="opt.key === 'line'">
-          <line x1="14" y1="87" x2="286" y2="87" stroke="var(--c-velocity)" stroke-width="3.4" />
-          <circle cx="52" cy="87" r="6" fill="var(--c-velocity)" />
+          <line x1="14" y1="87" x2="286" y2="87" stroke="var(--c-velocity)" stroke-opacity="0.18" stroke-width="13" stroke-linecap="round" />
+          <line x1="18" y1="87" x2="282" y2="87" stroke="var(--c-velocity)" stroke-width="5" stroke-linecap="round" opacity="0.35" />
+          <line x1="18" y1="87" x2="282" y2="87" stroke="var(--c-velocity)" stroke-width="2.6" stroke-linecap="round" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
+          <g :filter="`url(#tp-${uid}-${opt.key}-glow)`">
+            <circle cx="52" cy="87" r="8" fill="var(--c-velocity)" fill-opacity="0.28" />
+            <circle cx="52" cy="87" r="5.2" fill="#dbeafe" />
+          </g>
         </template>
-
-        <!-- 候选二：抛物线 -->
         <template v-else-if="opt.key === 'parabola'">
-          <path
-            d="M 14 60 Q 150 60 286 148"
-            fill="none"
-            stroke="var(--c-velocity)"
-            stroke-width="3.4"
-            stroke-linecap="round"
-          />
-          <circle cx="52" cy="62" r="6" fill="var(--c-velocity)" />
+          <path d="M 14 60 Q 150 60 286 148" fill="none" stroke="var(--c-velocity)" stroke-opacity="0.16" stroke-width="14" stroke-linecap="round" />
+          <path d="M 14 60 Q 150 60 286 148" fill="none" stroke="var(--c-velocity)" stroke-width="4" stroke-linecap="round" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
+          <path d="M 14 60 Q 150 60 286 148" fill="none" :stroke="`url(#tp-${uid}-${opt.key}-trail)`" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="52" cy="62" r="8" fill="var(--c-velocity)" fill-opacity="0.28" />
+          <circle cx="52" cy="62" r="5.2" fill="#dbeafe" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
         </template>
-
-        <!-- 候选三：圆周 -->
         <template v-else>
-          <circle
-            cx="150"
-            cy="87"
-            r="46"
-            fill="none"
-            stroke="var(--c-velocity)"
-            stroke-width="3.4"
-          />
-          <circle cx="104" cy="87" r="6" fill="var(--c-velocity)" />
+          <circle cx="150" cy="87" r="46" fill="none" stroke="var(--c-velocity)" stroke-opacity="0.18" stroke-width="14" />
+          <circle cx="150" cy="87" r="46" fill="none" :stroke="`url(#tp-${uid}-${opt.key}-gold)`" />
+          <circle class="tp-orbit" cx="150" cy="87" r="46" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="206 83" />
+          <circle cx="150" cy="87" r="46" fill="none" stroke="var(--c-velocity)" stroke-width="4" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
+          <circle cx="104" cy="87" r="10" fill="var(--c-velocity)" fill-opacity="0.22" />
+          <circle cx="104" cy="87" r="5.6" fill="#dbeafe" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
         </template>
       </svg>
 
@@ -126,3 +154,21 @@ const options = [
     </div>
   </div>
 </template>
+
+<style scoped>
+.tp-svg {
+  display: block;
+}
+
+.tp-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tp-orbit 4s linear infinite;
+}
+
+@keyframes tp-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
