@@ -120,13 +120,17 @@ const ratio = computed(() => {
 }
 
 .medium-btn {
+  display: inline-flex;
   flex: 1;
+  gap: 0.32rem;
+  align-items: center;
+  justify-content: center;
 
   padding: 0.34rem 0.5rem;
   border: 1px solid var(--c-border);
   border-radius: 0.75rem;
 
-  background: rgb(15 23 42 / 48%);
+  background: linear-gradient(180deg, rgb(30 41 59 / 58%), rgb(15 23 42 / 46%));
   color: var(--c-text-dim);
 
   font-size: 0.76rem;
@@ -136,13 +140,40 @@ const ratio = computed(() => {
   transition:
     color 0.2s,
     border-color 0.2s,
-    background 0.2s;
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.medium-btn::before {
+  content: "";
+  flex: none;
+
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+
+  background: radial-gradient(circle at 35% 30%, #f0f9ff, #7dd3fc 42%, #3b82f6 85%);
+  box-shadow: 0 0 8px rgb(125 211 252 / 45%);
+  opacity: 0.7;
+}
+
+.medium-btn:last-child::before {
+  background: radial-gradient(circle at 35% 30%, #ecfeff, #67e8f9 45%, #0ea5e9 85%);
+  box-shadow: 0 0 8px rgb(103 232 249 / 40%);
+}
+
+.medium-btn.active::before {
+  opacity: 1;
+  box-shadow: 0 0 10px rgb(251 191 36 / 55%);
 }
 
 .medium-btn.active {
   border-color: rgb(226 168 70 / 55%);
-  background: rgb(226 168 70 / 10%);
+  background: linear-gradient(180deg, rgb(226 168 70 / 20%), rgb(226 168 70 / 7%));
   color: var(--c-accent);
+  box-shadow:
+    0 0 18px rgb(226 168 70 / 10%),
+    inset 0 1px 0 rgb(255 255 255 / 12%);
 }
 
 .lab-readouts {
@@ -154,7 +185,8 @@ const ratio = computed(() => {
   border: 1px solid var(--c-border);
   border-radius: 0.85rem;
 
-  background: rgb(15 23 42 / 42%);
+  background: linear-gradient(160deg, rgb(30 41 59 / 52%), rgb(15 23 42 / 42%) 58%);
+  box-shadow: inset 0 1px 0 rgb(148 163 184 / 8%);
 }
 
 .readout-row {
@@ -180,6 +212,7 @@ const ratio = computed(() => {
 
 .readout-value.accent {
   color: var(--c-accent-2);
+  text-shadow: 0 0 16px rgb(96 165 250 / 35%);
 }
 
 .lab-conclusion {

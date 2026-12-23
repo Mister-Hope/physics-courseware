@@ -16,19 +16,42 @@
         <stop offset="0.5" stop-color="#cbd5e1" />
         <stop offset="1" stop-color="#64748b" />
       </radialGradient>
+      <radialGradient id="rr-flare">
+        <stop offset="0" stop-color="#fff7d6" stop-opacity="0.42" />
+        <stop offset="0.42" stop-color="#fde68a" stop-opacity="0.15" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="rr-interface" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="480" y2="160">
+        <stop offset="0" stop-color="#cbd5e1" stop-opacity="0.42" />
+        <stop offset="0.42" stop-color="#7dd3fc" stop-opacity="0.5" />
+        <stop offset="0.5" stop-color="#f8fafc" stop-opacity="0.95" />
+        <stop offset="0.58" stop-color="#7dd3fc" stop-opacity="0.5" />
+        <stop offset="1" stop-color="#cbd5e1" stop-opacity="0.42" />
+      </linearGradient>
     </defs>
     <rect x="0" y="160" width="480" height="160" fill="url(#rr-medium)" />
     <rect x="0" y="160" width="480" height="160" fill="url(#rr-sheen)" />
     <path d="M 18 164 q 20 -6 40 0 t 40 0 M 354 164 q 22 -6 44 0 t 44 0" fill="none" stroke="#7dd3fc" stroke-width="1.3" opacity="0.32" />
     <ellipse cx="240" cy="304" rx="150" ry="8" fill="#3b82f6" opacity="0.12" />
-    <line x1="0" y1="160" x2="480" y2="160" stroke="var(--c-neutral-300)" stroke-width="1.8" opacity="0.7" />
+    <line x1="0" y1="160" x2="480" y2="160" stroke="url(#rr-interface)" stroke-width="1.8" />
+    <circle cx="240" cy="160" r="44" fill="url(#rr-flare)" />
     <line x1="0" y1="162.5" x2="480" y2="162.5" stroke="#7dd3fc" stroke-width="1.1" opacity="0.28" />
     <line x1="240" y1="18" x2="240" y2="302" stroke="var(--c-text-mute)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.9" />
     <text x="18" y="34" fill="var(--c-text-dim)" font-size="20">空气</text>
     <text x="18" y="188" fill="var(--c-text-dim)" font-size="20">{{ mediumLabel }}</text>
     <text v-if="showRayLabels" x="250" y="34" fill="var(--c-text-dim)" font-size="19">法线</text>
     <line :x1="incidentStart.x" :y1="incidentStart.y" :x2="O.x" :y2="O.y" stroke="#e2a846" stroke-width="9" stroke-linecap="round" opacity="0.12" />
-    <line v-if="showRefracted" :x1="O.x" :y1="O.y" :x2="refractedEnd.x" :y2="refractedEnd.y" stroke="#60a5fa" stroke-width="9" stroke-linecap="round" opacity="0.13" />
+    <line
+      v-if="showRefracted"
+      :x1="O.x"
+      :y1="O.y"
+      :x2="refractedEnd.x"
+      :y2="refractedEnd.y"
+      stroke="#60a5fa"
+      stroke-width="9"
+      stroke-linecap="round"
+      opacity="0.13"
+    />
     <path :d="arcIncident" fill="none" stroke="var(--c-accent)" stroke-width="2.2" />
     <path v-if="showRefracted" :d="arcRefracted" fill="none" stroke="var(--c-accent-2)" stroke-width="2.2" />
     <g v-if="showRefracted">
