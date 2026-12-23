@@ -83,6 +83,19 @@ const labels = [
     showAt: 1,
   },
 ];
+
+/** 曲线下的微弱面积与外侧柔光：数据与折线本身保持原样 */
+const curves = [
+  { points: POINTS, color: "var(--c-accent)", width: 11, opacity: 0.12 },
+  { points: POINTS, color: "var(--c-accent)", width: 3.2 },
+];
+const areas = [
+  {
+    points: [...POINTS, { x: 238, y: 0 }, { x: 2, y: 0 }],
+    fill: "var(--c-accent)",
+    fillOpacity: 0.07,
+  },
+];
 </script>
 
 <template>
@@ -93,7 +106,8 @@ const labels = [
       :x-axis="{ quantity: 'A' }"
       :y-axis="{ quantity: '比结合能', unit: 'MeV' }"
       :ticks="{ x: [50, 100, 150, 200, 250], y: [2, 4, 6, 8] }"
-      :curves="[{ points: POINTS, color: 'var(--c-accent)', width: 3.2 }]"
+      :curves="curves"
+      :areas="areas"
       :labels="labels"
       :view="{ width: 880, height: 278 }"
       :font-scale="1.1"
@@ -101,6 +115,7 @@ const labels = [
     >
       <template #overlay="{ x, y, px2user }">
         <g v-if="mode === 'trend' && step >= 1">
+          <animate attributeName="opacity" values="0.62;1;0.62" dur="3.4s" repeatCount="indefinite" />
           <CourseArrow
             :from="{ x: x(20), y: y(5.1) }"
             :to="{ x: x(56), y: y(5.1) }"

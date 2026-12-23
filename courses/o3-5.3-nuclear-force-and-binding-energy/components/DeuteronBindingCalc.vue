@@ -108,6 +108,7 @@ const rows: CalcRow[] = [
 .nb-calc-row--last {
   border-color: var(--c-border-glow);
   background: var(--c-accent-soft);
+  box-shadow: 0 0 1.4rem color-mix(in srgb, var(--c-accent) 12%, transparent);
 }
 
 .nb-calc-row--hidden {
@@ -123,8 +124,14 @@ const rows: CalcRow[] = [
   height: 1.5rem;
   border-radius: 50%;
 
-  background: var(--c-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 28%, transparent);
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--c-accent) 30%, transparent),
+    var(--c-accent-soft) 72%
+  );
   color: var(--c-accent);
+  box-shadow: 0 0 0.55rem color-mix(in srgb, var(--c-accent) 16%, transparent);
 
   font-weight: 700;
   font-size: 0.78rem;
