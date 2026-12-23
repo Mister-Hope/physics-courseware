@@ -86,6 +86,18 @@ const pctY = (value: number): number => (value / VIEW.height) * 100;
 <template>
   <div class="figure relative min-w-0">
     <svg :viewBox="`0 0 ${VIEW.width} ${VIEW.height}`">
+      <defs>
+        <linearGradient id="iaf-slope" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.26" />
+          <stop offset="0.55" stop-color="var(--c-accent-2)" stop-opacity="0.09" />
+          <stop offset="1" stop-color="var(--c-accent-2)" stop-opacity="0.03" />
+        </linearGradient>
+        <linearGradient id="iaf-block" x1="0" y1="0" x2="0.6" y2="1">
+          <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.5" />
+          <stop offset="0.5" stop-color="var(--c-accent)" stop-opacity="0.22" />
+          <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
       <!-- 地面与斜面 -->
       <SurfaceHatch
         :from="{ x: 20, y: SLOPE_BASE.y }"
@@ -96,9 +108,10 @@ const pctY = (value: number): number => (value / VIEW.height) * 100;
       />
       <polygon
         :points="`${SLOPE_BASE.x},${SLOPE_BASE.y} ${slopeTop.x},${slopeTop.y} ${slopeTop.x},${SLOPE_BASE.y}`"
-        fill="var(--c-accent-2)"
-        fill-opacity="0.08"
-        stroke="none"
+        fill="url(#iaf-slope)"
+        stroke="var(--c-accent-2)"
+        stroke-opacity="0.28"
+        stroke-width="1"
       />
       <line
         :x1="SLOPE_BASE.x"
@@ -107,6 +120,15 @@ const pctY = (value: number): number => (value / VIEW.height) * 100;
         :y2="slopeTop.y"
         stroke="var(--c-text-dim)"
         stroke-width="2.4"
+      />
+      <line
+        :x1="SLOPE_BASE.x"
+        :y1="SLOPE_BASE.y"
+        :x2="slopeTop.x"
+        :y2="slopeTop.y"
+        stroke="var(--c-accent-2)"
+        stroke-width="1.1"
+        opacity="0.6"
       />
       <line
         :x1="slopeTop.x"
@@ -120,9 +142,9 @@ const pctY = (value: number): number => (value / VIEW.height) * 100;
       <!-- 物块 -->
       <polygon
         :points="blockPoints.map((p) => `${p.x},${p.y}`).join(' ')"
-        fill="var(--c-surface-solid)"
-        stroke="var(--c-text)"
-        stroke-width="2.2"
+        fill="url(#iaf-block)"
+        stroke="color-mix(in srgb, var(--c-accent) 70%, var(--c-text))"
+        stroke-width="2"
       />
       <!-- 两个平行四边形：F_N、F_f 合成 F；G∥、G⊥ 合成 G -->
       <line

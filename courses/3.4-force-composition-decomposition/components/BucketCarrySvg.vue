@@ -88,6 +88,17 @@ const kidsArrows = computed(() => {
 
 <template>
   <svg :viewBox="`0 0 ${VIEW.width} ${VIEW.height}`" class="select-none overflow-visible">
+    <defs>
+      <linearGradient id="bc-body" x1="0" y1="0" x2="1" y2="0.3">
+        <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.46" />
+        <stop offset="0.45" stop-color="var(--c-accent-2)" stop-opacity="0.2" />
+        <stop offset="1" stop-color="var(--c-accent-2)" stop-opacity="0.34" />
+      </linearGradient>
+      <linearGradient id="bc-water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.72" />
+        <stop offset="1" stop-color="var(--c-physics)" stop-opacity="0.5" />
+      </linearGradient>
+    </defs>
     <!-- 地面 -->
     <SurfaceHatch :from="{ x: 18, y: GROUND_Y }" :to="{ x: VIEW.width - 18, y: GROUND_Y }" side="below" :thickness="10" :gap="28" />
 
@@ -152,14 +163,22 @@ const kidsArrows = computed(() => {
     </g>
 
     <!-- 水桶（规范简洁实物示意，无多余复杂装饰） -->
-    <path :d="bucketBody" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="2.4" />
+    <path :d="bucketBody" fill="url(#bc-body)" stroke="color-mix(in srgb, var(--c-accent-2) 42%, var(--c-text-dim))" stroke-width="2.4" />
+    <path
+      :d="`M ${BUCKET.cx - BUCKET.rimRx + 7} ${BUCKET.rimY + 9} L ${BUCKET.cx - BUCKET.bottomHalf + 6} ${BUCKET.bottomY - 5}`"
+      fill="none"
+      stroke="var(--c-text)"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      opacity="0.28"
+    />
     <ellipse
       :cx="BUCKET.cx"
       :cy="BUCKET.rimY"
       :rx="BUCKET.rimRx"
       :ry="BUCKET.rimRy"
       fill="var(--c-surface-solid)"
-      stroke="var(--c-text-dim)"
+      stroke="color-mix(in srgb, var(--c-accent-2) 42%, var(--c-text-dim))"
       stroke-width="2.4"
     />
     <ellipse
@@ -167,7 +186,15 @@ const kidsArrows = computed(() => {
       :cy="BUCKET.rimY + 2"
       :rx="BUCKET.rimRx - 6"
       :ry="BUCKET.rimRy - 2.5"
-      fill="color-mix(in srgb, var(--c-accent-2) 38%, transparent)"
+      fill="url(#bc-water)"
+    />
+    <ellipse
+      :cx="BUCKET.cx - 7"
+      :cy="BUCKET.rimY + 1.6"
+      :rx="BUCKET.rimRx - 15"
+      :ry="1.2"
+      fill="var(--c-text)"
+      opacity="0.4"
     />
     <path :d="bucketHandle" fill="none" stroke="var(--c-text-dim)" stroke-width="3" stroke-linecap="round" />
 

@@ -124,13 +124,26 @@ const pctY = (value: number): number => (value / VIEW.height) * 100;
 <template>
   <div class="figure relative min-w-0">
     <svg :viewBox="`0 0 ${VIEW.width} ${VIEW.height}`">
+      <defs>
+        <linearGradient id="sd-slope" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.28" />
+          <stop offset="0.6" stop-color="var(--c-accent-2)" stop-opacity="0.1" />
+          <stop offset="1" stop-color="var(--c-accent-2)" stop-opacity="0.03" />
+        </linearGradient>
+        <linearGradient id="sd-block" x1="0.1" y1="0" x2="0.9" y2="1">
+          <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.52" />
+          <stop offset="0.5" stop-color="var(--c-accent)" stop-opacity="0.24" />
+          <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.11" />
+        </linearGradient>
+      </defs>
       <!-- 地面：斜线只画在表面下方 -->
       <SurfaceHatch :from="{ x: 10, y: GROUND_Y }" :to="{ x: VIEW.width - 10, y: GROUND_Y }" side="below" :thickness="13" :gap="30" />
-      <polygon :points="`${BASE.x},${BASE.y} ${TOP.x},${TOP.y} ${TOP.x},${GROUND_Y}`" fill="var(--c-accent-2)" fill-opacity="0.07" stroke="none" />
+      <polygon :points="`${BASE.x},${BASE.y} ${TOP.x},${TOP.y} ${TOP.x},${GROUND_Y}`" fill="url(#sd-slope)" stroke="var(--c-accent-2)" stroke-opacity="0.28" stroke-width="1" />
       <line :x1="BASE.x" :y1="BASE.y" :x2="TOP.x" :y2="TOP.y" stroke="var(--c-text-dim)" stroke-width="2.4" />
+      <line :x1="BASE.x" :y1="BASE.y" :x2="TOP.x" :y2="TOP.y" stroke="var(--c-accent-2)" stroke-width="1.1" opacity="0.6" />
       <line :x1="TOP.x" :y1="TOP.y" :x2="TOP.x" :y2="GROUND_Y" stroke="var(--c-text-dim)" stroke-width="1.6" opacity="0.55" />
       <!-- 物块：坐在斜面上，8 个方向从它的中心引出 -->
-      <polygon :points="BLOCK_POINTS.map((p) => `${p.x},${p.y}`).join(' ')" fill="var(--c-surface-solid)" stroke="var(--c-text)" stroke-width="2.2" />
+      <polygon :points="BLOCK_POINTS.map((p) => `${p.x},${p.y}`).join(' ')" fill="url(#sd-block)" stroke="color-mix(in srgb, var(--c-accent) 70%, var(--c-text))" stroke-width="2" />
       <CourseArrow v-for="dir in dirs" :key="dir.text" :from="ORIGIN" :to="dir.tip" :stroke="dir.color" stroke-width="3.2" pointer-events="none" />
       <circle :cx="ORIGIN.x" :cy="ORIGIN.y" r="4.5" fill="var(--c-text)" />
     </svg>

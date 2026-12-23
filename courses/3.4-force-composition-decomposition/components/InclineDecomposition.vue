@@ -109,6 +109,18 @@ const pressTex = computed(() => `G_\\perp = G\\cos\\theta = ${fmt(pressForce.val
   <div class="split-wide" style="--cols: minmax(0, 1.35fr) minmax(0, 1fr)">
     <div class="figure relative min-w-0">
       <svg :viewBox="`${VIEW.minX} ${VIEW.minY} ${VIEW.width} ${VIEW.height}`">
+        <defs>
+          <linearGradient id="idc-slope" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.28" />
+            <stop offset="0.6" stop-color="var(--c-accent-2)" stop-opacity="0.1" />
+            <stop offset="1" stop-color="var(--c-accent-2)" stop-opacity="0.03" />
+          </linearGradient>
+          <linearGradient id="idc-block" x1="0.1" y1="0" x2="0.9" y2="1">
+            <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.52" />
+            <stop offset="0.5" stop-color="var(--c-accent)" stop-opacity="0.24" />
+            <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.11" />
+          </linearGradient>
+        </defs>
         <!-- 地面用共享接触面组件：斜线只画在表面下方 -->
         <SurfaceHatch
           :from="{ x: 40, y: slopeBase.y }"
@@ -119,9 +131,10 @@ const pressTex = computed(() => `G_\\perp = G\\cos\\theta = ${fmt(pressForce.val
         />
         <polygon
           :points="`${slopeBase.x},${slopeBase.y} ${top.x},${top.y} ${top.x},${slopeBase.y}`"
-          fill="var(--c-accent-2)"
-          fill-opacity="0.08"
-          stroke="none"
+          fill="url(#idc-slope)"
+          stroke="var(--c-accent-2)"
+          stroke-opacity="0.28"
+          stroke-width="1"
         />
         <line
           :x1="slopeBase.x"
@@ -130,6 +143,15 @@ const pressTex = computed(() => `G_\\perp = G\\cos\\theta = ${fmt(pressForce.val
           :y2="top.y"
           stroke="var(--c-text-dim)"
           stroke-width="2.4"
+        />
+        <line
+          :x1="slopeBase.x"
+          :y1="slopeBase.y"
+          :x2="top.x"
+          :y2="top.y"
+          stroke="var(--c-accent-2)"
+          stroke-width="1.1"
+          opacity="0.6"
         />
         <line
           :x1="top.x"
@@ -148,8 +170,8 @@ const pressTex = computed(() => `G_\\perp = G\\cos\\theta = ${fmt(pressForce.val
         />
         <polygon
           :points="blockPoints.map((p) => `${p.x},${p.y}`).join(' ')"
-          fill="var(--c-surface-solid)"
-          stroke="var(--c-text)"
+          fill="url(#idc-block)"
+          stroke="color-mix(in srgb, var(--c-accent) 70%, var(--c-text))"
           stroke-width="2"
         />
         <line
