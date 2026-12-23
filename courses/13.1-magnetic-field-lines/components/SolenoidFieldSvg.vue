@@ -44,6 +44,12 @@ const coilTurns = [1, 2, 3, 4, 5, 6, 7];
 <template>
   <div class="mf-solenoid">
     <svg :viewBox="`0 0 ${W} ${H}`" width="100%" xmlns="http://www.w3.org/2000/svg" class="mf-fig">
+      <defs>
+        <filter id="sf-glow" x="-50%" y="-80%" width="200%" height="260%">
+          <feGaussianBlur stdDeviation="16" />
+        </filter>
+      </defs>
+      <ellipse cx="272" :cy="CY" rx="205" ry="80" fill="var(--c-field)" opacity="0.08" filter="url(#sf-glow)" />
       <!-- 外部磁感线 -->
       <g v-if="step >= 1" fill="none" stroke="var(--c-field)" stroke-width="1.7" opacity="0.8">
         <path v-for="(l, i) in outer" :key="i" :d="l.d" />
@@ -81,6 +87,17 @@ const coilTurns = [1, 2, 3, 4, 5, 6, 7];
         </g>
       </g>
 
+      <g v-if="step >= 2" class="sf-flow" fill="none" stroke="var(--c-field)" stroke-width="4.4" stroke-linecap="round" opacity="0.6">
+        <line
+          v-for="(y, i) in innerYs"
+          :key="`ff${i}`"
+          :x1="reverse ? 452 : 128"
+          :y1="CY + y"
+          :x2="reverse ? 128 : 452"
+          :y2="CY + y"
+          stroke-dasharray="1 26"
+        />
+      </g>
       <!-- N / S 极 -->
       <g v-if="step >= 2">
         <text :x="nX" :y="CY - 74" text-anchor="middle" font-size="19" font-weight="700" fill="var(--c-danger)" font-family="KaTeX_Main">N</text>
@@ -118,5 +135,21 @@ const coilTurns = [1, 2, 3, 4, 5, 6, 7];
   display: flex;
   gap: 0.5rem;
   align-items: center;
+}
+</style>
+
+<style scoped>
+.sf-flow line {
+  animation: sf-flow 1.6s linear infinite;
+}
+
+@keyframes sf-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -27;
+  }
 }
 </style>

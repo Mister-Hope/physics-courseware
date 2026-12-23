@@ -11,6 +11,9 @@
         <path v-for="(ln, i) in LINES" :key="`d${i}`" :d="ln.d" fill="none" stroke="var(--c-accent)" stroke-width="2.2" opacity="0.8" />
         <CourseArrow v-for="(ln, i) in LINES" :key="`t${i}`" :from="ln.tailFrom" :to="ln.tailTo" stroke="var(--c-accent)" :stroke-width="2.2" :opacity="0.8" />
       </g>
+      <g class="ftb-flow" fill="none" stroke="var(--c-accent)" stroke-width="3.2" stroke-linecap="round" opacity="0.85">
+        <path v-for="(ln, i) in LINES" :key="`f${i}`" :d="ln.d" stroke-dasharray="2 26" />
+      </g>
       <!-- 面 S₁（小，位于密处；4 条线全穿过） -->
       <polygon :points="sheet(S1)" fill="var(--c-accent-soft)" stroke="var(--c-physics)" stroke-width="2" />
       <!-- 面 S₂（第 1 击后放大，4 条线全穿过） -->
@@ -67,6 +70,20 @@ const pct = (s: { x: number; y1: number; y2: number }): { x: number; y: number }
 </script>
 
 <style scoped>
+.ftb-flow path {
+  animation: ftb-flow 1.7s linear infinite;
+}
+
+@keyframes ftb-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
 .ftb {
   position: relative;
   width: 100%;

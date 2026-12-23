@@ -39,10 +39,16 @@ const visibleLines = computed(() => SPEC_LINES.filter((line) => step >= line.sho
 <template>
   <div class="es">
     <svg viewBox="0 0 900 170" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="原子的发射光谱：暗色背景上只有几条分立的亮线">
+      <defs>
+        <filter id="es-glow" x="-300%" y="-40%" width="700%" height="180%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
       <rect x="40" :y="STRIP_Y" width="820" :height="STRIP_H" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.4" />
       <g v-for="line in SPEC_LINES" :key="line.tex">
+        <rect v-if="step >= line.showAt" :x="lineX(line.gap) - 9" :y="STRIP_Y" width="18" :height="STRIP_H" rx="9" :fill="line.color" opacity="0.8" filter="url(#es-glow)" />
         <rect v-if="step >= line.showAt" :x="lineX(line.gap) - 7" :y="STRIP_Y + 4" width="14" :height="STRIP_H - 8" rx="7" :fill="line.color" opacity="0.22" />
-        <rect v-if="step >= line.showAt" :x="lineX(line.gap) - 2.5" :y="STRIP_Y + 4" width="5" :height="STRIP_H - 8" rx="2.5" :fill="line.color" />
+        <rect v-if="step >= line.showAt" class="es-line" :x="lineX(line.gap) - 2.5" :y="STRIP_Y + 4" width="5" :height="STRIP_H - 8" rx="2.5" :fill="line.color" />
       </g>
       <CourseArrow :from="{ x: 40, y: 146 }" :to="{ x: 800, y: 146 }" stroke="var(--c-text-dim)" stroke-width="1.8" />
       <text x="812" y="152" font-size="16" fill="var(--c-text-dim)">波长增大</text>
@@ -61,6 +67,21 @@ const visibleLines = computed(() => SPEC_LINES.filter((line) => step >= line.sho
 </template>
 
 <style scoped>
+.es-line {
+  animation: es-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes es-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.72;
+  }
+}
+
 .es {
   position: relative;
   width: 100%;

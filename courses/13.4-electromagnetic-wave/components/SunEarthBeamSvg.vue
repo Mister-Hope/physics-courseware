@@ -22,8 +22,29 @@ const waves = [wavePath(106), wavePath(141), wavePath(176)];
       <path :d="waves[1]" />
       <path :d="waves[2]" />
     </g>
+    <g class="se-flow" fill="none" stroke="var(--c-accent)" stroke-width="2.8" stroke-linecap="round" opacity="0.9" stroke-dasharray="2 28">
+      <path :d="waves[0]" />
+      <path :d="waves[1]" />
+      <path :d="waves[2]" />
+    </g>
     <text x="440" y="72" text-anchor="middle" font-size="17" fill="var(--c-accent)">电磁波（光）穿过真空</text>
     <CourseArrow :from="{ x: 520, y: 252 }" :to="{ x: 680, y: 252 }" stroke="var(--c-accent)" stroke-width="2.6" />
     <text x="508" y="257" text-anchor="end" font-size="15" fill="var(--c-text-dim)">传播方向</text>
   </svg>
 </template>
+
+<style scoped>
+.se-flow path {
+  animation: se-flow 1.7s linear infinite;
+}
+
+@keyframes se-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+</style>

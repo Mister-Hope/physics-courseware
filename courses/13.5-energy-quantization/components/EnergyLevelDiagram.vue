@@ -36,6 +36,11 @@ const MID_21 = (LEVEL_Y[1] + LEVEL_Y[0]) / 2;
     role="img"
     aria-label="原子的能级图：能量最低的能级最稳定；原子被高速电子撞击后跃迁到较高能级，再自发向较低能级跃迁并放出光子"
   >
+    <defs>
+      <filter id="eld-glow" x="-20%" y="-80%" width="140%" height="260%">
+        <feGaussianBlur stdDeviation="9" />
+      </filter>
+    </defs>
     <CourseArrow
       :from="{ x: 54, y: 272 }"
       :to="{ x: 54, y: 26 }"
@@ -84,6 +89,17 @@ const MID_21 = (LEVEL_Y[1] + LEVEL_Y[0]) / 2;
         :x2="572"
         :y2="LEVEL_Y[0]"
         stroke="var(--c-accent)"
+        stroke-width="14"
+        opacity="0.35"
+        stroke-linecap="round"
+        filter="url(#eld-glow)"
+      />
+      <line
+        :x1="112"
+        :y1="LEVEL_Y[0]"
+        :x2="572"
+        :y2="LEVEL_Y[0]"
+        stroke="var(--c-accent)"
         stroke-width="5"
         stroke-linecap="round"
       />
@@ -109,6 +125,8 @@ const MID_21 = (LEVEL_Y[1] + LEVEL_Y[0]) / 2;
       />
       <path
         :d="photonPath(MID_32)"
+        class="eld-photon"
+        stroke-dasharray="4 7"
         fill="none"
         stroke="var(--c-physics)"
         stroke-width="2.2"
@@ -125,6 +143,8 @@ const MID_21 = (LEVEL_Y[1] + LEVEL_Y[0]) / 2;
       />
       <path
         :d="photonPath(MID_21)"
+        class="eld-photon"
+        stroke-dasharray="4 7"
         fill="none"
         stroke="var(--c-physics)"
         stroke-width="2.2"
@@ -134,3 +154,19 @@ const MID_21 = (LEVEL_Y[1] + LEVEL_Y[0]) / 2;
     </g>
   </svg>
 </template>
+
+<style scoped>
+.eld-photon {
+  animation: eld-photon 0.9s linear infinite;
+}
+
+@keyframes eld-photon {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+</style>

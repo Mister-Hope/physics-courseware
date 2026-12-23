@@ -13,8 +13,15 @@ const wave = `M ${pts.join(" L ")}`;
 
 <template>
   <svg viewBox="0 0 860 235" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="wp-glow" x="-10%" y="-60%" width="120%" height="220%">
+        <feGaussianBlur stdDeviation="7" />
+      </filter>
+    </defs>
     <line x1="40" y1="120" x2="820" y2="120" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="7 6" />
+    <path :d="wave" fill="none" stroke="var(--c-physics)" stroke-width="9" opacity="0.2" filter="url(#wp-glow)" />
     <path :d="wave" fill="none" stroke="var(--c-physics)" stroke-width="3.2" stroke-linecap="round" />
+    <path class="wp-flow" :d="wave" fill="none" stroke="var(--c-accent)" stroke-width="3.4" stroke-linecap="round" opacity="0.85" stroke-dasharray="2 30" />
     <g v-if="(step ?? 0) >= 1">
       <circle cx="105" cy="80" r="5" fill="var(--c-accent)" />
       <circle cx="365" cy="80" r="5" fill="var(--c-accent)" />
@@ -38,3 +45,19 @@ const wave = `M ${pts.join(" L ")}`;
     </g>
   </svg>
 </template>
+
+<style scoped>
+.wp-flow {
+  animation: wp-flow 1.6s linear infinite;
+}
+
+@keyframes wp-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+</style>

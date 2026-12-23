@@ -75,6 +75,13 @@ const needles = computed(() => needleSpots.value.map((s) => ({ x: s.x, y: s.y, s
 
 <template>
   <svg :viewBox="`0 0 ${W} ${H}`" width="100%" xmlns="http://www.w3.org/2000/svg" class="mf-fig">
+    <defs>
+      <filter id="bmf-glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="14" />
+      </filter>
+    </defs>
+    <ellipse :cx="CX + A / 2" :cy="CY" rx="56" ry="48" fill="var(--c-danger)" opacity="0.16" filter="url(#bmf-glow)" />
+    <ellipse :cx="CX - A / 2" :cy="CY" rx="56" ry="48" fill="var(--c-velocity)" opacity="0.16" filter="url(#bmf-glow)" />
     <!-- 磁体：左 S（蓝）右 N（红） -->
     <rect :x="CX - A" :y="CY - BW" :width="A" :height="BW * 2" rx="7" fill="var(--c-velocity)" opacity="0.9" />
     <rect :x="CX" :y="CY - BW" :width="A" :height="BW * 2" rx="7" fill="var(--c-danger)" opacity="0.9" />
@@ -87,6 +94,9 @@ const needles = computed(() => needleSpots.value.map((s) => ({ x: s.x, y: s.y, s
       </g>
       <g v-if="step >= 1" fill="var(--c-field)">
         <path v-for="(group, i) in lineArrows" :key="i" :d="group[0].d" />
+      </g>
+      <g v-if="step >= 1" class="bmf-flow" fill="none" stroke="var(--c-field)" stroke-width="2.6" stroke-linecap="round" opacity="0.8">
+        <path v-for="(line, i) in lines" :key="`fl${i}`" :d="line.d" stroke-dasharray="1 30" />
       </g>
       <g v-if="step >= 2 && tangent">
         <line
@@ -138,5 +148,21 @@ const needles = computed(() => needleSpots.value.map((s) => ({ x: s.x, y: s.y, s
 .mf-fig {
   display: block;
   margin: 0 auto;
+}
+</style>
+
+<style scoped>
+.bmf-flow {
+  animation: bmf-flow 2.2s linear infinite;
+}
+
+@keyframes bmf-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -31;
+  }
 }
 </style>

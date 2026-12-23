@@ -11,6 +11,37 @@ const { step = 0 } = defineProps<{ step?: number }>();
 <template>
   <div class="figure">
     <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="vai-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+        <path d="M 80 60 H 114" />
+        <path d="M 146 60 H 400" />
+        <path d="M 400 60 V 116" />
+        <path d="M 400 164 V 220" />
+        <path d="M 400 220 H 140" />
+        <path d="M 100 220 H 80" />
+        <path d="M 80 60 V 132" />
+        <path d="M 80 148 V 220" />
+        <path d="M 250 60 V 124" />
+        <path d="M 250 156 V 220" />
+        <path d="M 424 128 V 108 H 400" />
+      </g>
+      <circle cx="130" cy="60" r="30" fill="var(--c-accent)" opacity="0.14" filter="url(#vai-soft)" />
+      <circle cx="250" cy="140" r="32" fill="var(--c-accent-2)" opacity="0.14" filter="url(#vai-soft)" />
+      <rect x="380" y="116" width="40" height="48" rx="12" fill="var(--c-accent)" opacity="0.16" filter="url(#vai-soft)" />
+      <path
+        class="vai-flow"
+        d="M 84 60 H 400 V 220 H 80 V 60 M 250 60 V 124 M 250 156 V 220 M 424 128 V 108 H 400"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-dasharray="1 24"
+        opacity="0.88"
+      />
       <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
         <path d="M 80 60 H 114" />
         <path d="M 146 60 H 400" />
@@ -87,3 +118,19 @@ const { step = 0 } = defineProps<{ step?: number }>();
     </svg>
   </div>
 </template>
+
+<style scoped>
+.vai-flow {
+  animation: vai-flow 1.5s linear infinite;
+}
+
+@keyframes vai-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+</style>

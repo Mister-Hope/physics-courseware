@@ -24,10 +24,17 @@ const legend = [
 
 <template>
   <svg viewBox="0 0 720 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="ce-soft" x="-20%" y="-80%" width="140%" height="260%">
+        <feGaussianBlur stdDeviation="9" />
+      </filter>
+    </defs>
+    <rect x="40" y="64" width="83" height="52" rx="8" fill="#e2a846" opacity="0.4" filter="url(#ce-soft)" />
     <text x="40" y="26" text-anchor="start" font-size="12" fill="var(--c-text-dim)">各种汽车消耗的能量，占全部交通工具能耗总量的 73%</text>
     <text x="40" y="50" text-anchor="start" font-size="13" fill="var(--c-text-dim)">燃料提供的功率 70 kW</text>
     <text x="680" y="50" text-anchor="end" font-size="14" fill="var(--c-accent)">总效率 ≈ 13%</text>
     <rect v-for="seg in segments" :key="seg.key" :x="seg.x" y="64" :width="seg.w" height="52" :fill="seg.fill" />
+    <rect x="40" y="64" width="640" height="6" rx="3" fill="var(--c-text)" opacity="0.12" />
     <text x="81" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--c-bg-soft)">9 kW</text>
     <text x="360" y="99" text-anchor="middle" font-size="14" fill="var(--c-neutral-200)">52 kW 废热与散热</text>
     <path d="M123 120 V132 H680 V120" fill="none" stroke="color-mix(in srgb, var(--c-text-dim) 50%, transparent)" stroke-width="1.4" />

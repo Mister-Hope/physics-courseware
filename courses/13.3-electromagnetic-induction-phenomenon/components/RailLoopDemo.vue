@@ -103,6 +103,11 @@ const meterText = computed(() => (moving.value ? "偏转" : "不偏转"));
 <template>
   <div class="ei-panel">
     <svg viewBox="0 0 580 330" xmlns="http://www.w3.org/2000/svg" class="ei-svg">
+      <defs>
+        <filter id="rl-glow" x="-80%" y="-20%" width="260%" height="140%">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
+      </defs>
       <!-- 回路面积（淡金填充，随棒移动变化）-->
       <rect
         :x="LEFT_X"
@@ -121,6 +126,18 @@ const meterText = computed(() => (moving.value ? "偏转" : "不偏转"));
         <path :d="`M ${LEFT_X} ${RAIL_TOP} V 160`" />
         <path :d="`M ${LEFT_X} 200 V ${RAIL_BOTTOM}`" />
       </g>
+      <!-- 金属棒 AB（发光底） -->
+      <line
+        :x1="rodX"
+        :y1="RAIL_TOP"
+        :x2="rodX"
+        :y2="RAIL_BOTTOM"
+        stroke="var(--c-accent-2)"
+        stroke-width="16"
+        stroke-linecap="round"
+        :opacity="moving ? 0.5 : 0.24"
+        filter="url(#rl-glow)"
+      />
       <!-- 金属棒 AB -->
       <line
         :x1="rodX"

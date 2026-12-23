@@ -26,6 +26,10 @@
           :opacity="dim(x, S2, 2) ? 0.32 : 0.95"
         />
       </g>
+      <g class="fdf-flow" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" opacity="0.7">
+        <line v-for="x in LEFT" :key="`fl${x}`" :x1="x" y1="44" :x2="x" y2="276" stroke-dasharray="1 26" />
+        <line v-for="x in RIGHT" :key="`fr${x}`" :x1="x" y1="44" :x2="x" y2="276" stroke-dasharray="1 26" />
+      </g>
       <!-- 面 S₁（垂直于纸面的薄片） -->
       <g v-if="step >= 1">
         <polygon :points="sheet(S1)" fill="var(--c-accent-soft)" stroke="var(--c-accent-2)" stroke-width="2" />
@@ -81,5 +85,21 @@ const pct = (s: Sheet): { x: number; y: number } => ({
   display: block;
   width: 100%;
   height: auto;
+}
+</style>
+
+<style scoped>
+.fdf-flow line {
+  animation: fdf-flow 1.8s linear infinite;
+}
+
+@keyframes fdf-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -27;
+  }
 }
 </style>

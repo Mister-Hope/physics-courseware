@@ -5,6 +5,13 @@
 <template>
   <div class="figure fruit-figure">
     <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="fruit-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="10" />
+        </filter>
+      </defs>
+      <ellipse cx="150" cy="132" rx="78" ry="84" fill="var(--c-accent)" opacity="0.1" filter="url(#fruit-soft)" />
+      <rect x="120" y="88" width="12" height="76" rx="6" fill="var(--c-force)" opacity="0.3" filter="url(#fruit-soft)" />
       <!-- 果身 -->
       <path
         d="M 150 52 C 168 52 178 72 182 96 C 186 120 206 138 206 164 C 206 190 182 206 150 206 C 118 206 94 190 94 164 C 94 138 114 120 118 96 C 122 72 132 52 150 52 Z"
