@@ -10,6 +10,24 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
   <div class="cdr-page">
     <div class="cdr-figure">
       <svg viewBox="0 0 440 320" role="img" aria-label="平行板电容器正对面积、板距和板间电场示意图">
+        <defs>
+          <linearGradient id="cdr-plate-pos" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--c-danger)" stop-opacity="0.42" />
+            <stop offset="0.46" stop-color="var(--c-danger)" stop-opacity="0.12" />
+            <stop offset="1" stop-color="var(--c-danger)" stop-opacity="0.34" />
+          </linearGradient>
+          <linearGradient id="cdr-plate-neg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.38" />
+            <stop offset="0.46" stop-color="var(--c-accent-2)" stop-opacity="0.12" />
+            <stop offset="1" stop-color="var(--c-accent-2)" stop-opacity="0.34" />
+          </linearGradient>
+          <linearGradient id="cdr-wash" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--c-field)" stop-opacity="0.13" />
+            <stop offset="0.5" stop-color="var(--c-field)" stop-opacity="0.04" />
+            <stop offset="1" stop-color="var(--c-field)" stop-opacity="0.1" />
+          </linearGradient>
+        </defs>
+        <rect x="90" y="110" width="242" height="108" rx="14" fill="url(#cdr-wash)" />
         <text
           x="82"
           y="64"
@@ -36,20 +54,22 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
           width="264"
           height="22"
           rx="6"
-          fill="var(--c-neutral-900)"
+          fill="url(#cdr-plate-pos)"
           stroke="var(--c-danger)"
           stroke-width="3.2"
         />
+        <rect x="86" y="85" width="248" height="4" rx="2" fill="var(--c-neutral-50)" opacity="0.12" />
         <rect
           x="78"
           y="222"
           width="264"
           height="22"
           rx="6"
-          fill="var(--c-neutral-900)"
+          fill="url(#cdr-plate-neg)"
           stroke="var(--c-accent-2)"
           stroke-width="3.2"
         />
+        <rect x="86" y="225" width="248" height="4" rx="2" fill="var(--c-neutral-50)" opacity="0.12" />
         <g fill="var(--c-danger)" font-family="KaTeX_Main" font-size="20" text-anchor="middle">
           <text x="120" y="99">+</text>
           <text x="180" y="99">+</text>
@@ -62,6 +82,17 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
           <text x="240" y="240">−</text>
           <text x="300" y="240">−</text>
         </g>
+        <CourseArrow
+          v-for="x in [132, 210, 288]"
+          :key="`field-glow-${x}`"
+          :from="{ x, y: 124 }"
+          :to="{ x, y: 202 }"
+          :head-size="11"
+          stroke="var(--c-accent)"
+          stroke-width="8"
+          opacity="0.1"
+          pointer-events="none"
+        />
         <CourseArrow
           v-for="x in [132, 210, 288]"
           :key="`field-${x}`"

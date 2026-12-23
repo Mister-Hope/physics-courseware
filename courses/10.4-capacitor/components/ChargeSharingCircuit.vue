@@ -230,6 +230,18 @@ onUnmounted(() => {
     <!-- 电路 SVG：占满全宽 -->
     <div class="circ-svg-wrap">
       <svg viewBox="0 0 580 220" class="block w-full h-auto">
+        <defs>
+          <radialGradient id="share-wash-a" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--c-danger)" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="var(--c-danger)" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="share-wash-b" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="150" cy="120" rx="58" ry="34" fill="url(#share-wash-b)" />
+        <ellipse cx="420" cy="120" rx="58" ry="34" fill="url(#share-wash-a)" />
         <!-- 地线 -->
         <line x1="60" y1="180" x2="500" y2="180" stroke="var(--c-neutral-600)" stroke-width="2.5" />
 
@@ -462,8 +474,30 @@ onUnmounted(() => {
             x2="180"
             y2="110"
             :stroke="bUpperColor"
+            stroke-width="14"
+            stroke-linecap="round"
+            opacity="0.12"
+            class="transition-colors duration-300"
+          />
+          <line
+            x1="120"
+            y1="110"
+            x2="180"
+            y2="110"
+            :stroke="bUpperColor"
             stroke-width="5"
             stroke-linecap="round"
+            class="transition-colors duration-300"
+          />
+          <line
+            x1="120"
+            y1="130"
+            x2="180"
+            y2="130"
+            :stroke="bLowerColor"
+            stroke-width="14"
+            stroke-linecap="round"
+            opacity="0.12"
             class="transition-colors duration-300"
           />
           <line
@@ -476,6 +510,8 @@ onUnmounted(() => {
             stroke-linecap="round"
             class="transition-colors duration-300"
           />
+          <line x1="127" y1="108.4" x2="173" y2="108.4" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.24" stroke-linecap="round" />
+          <line x1="127" y1="128.4" x2="173" y2="128.4" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.24" stroke-linecap="round" />
           <text
             x="150"
             y="155"
@@ -534,8 +570,30 @@ onUnmounted(() => {
             x2="450"
             y2="110"
             :stroke="aUpperColor"
+            stroke-width="14"
+            stroke-linecap="round"
+            opacity="0.12"
+            class="transition-colors duration-300"
+          />
+          <line
+            x1="390"
+            y1="110"
+            x2="450"
+            y2="110"
+            :stroke="aUpperColor"
             stroke-width="5"
             stroke-linecap="round"
+            class="transition-colors duration-300"
+          />
+          <line
+            x1="390"
+            y1="130"
+            x2="450"
+            y2="130"
+            :stroke="aLowerColor"
+            stroke-width="14"
+            stroke-linecap="round"
+            opacity="0.12"
             class="transition-colors duration-300"
           />
           <line
@@ -548,6 +606,8 @@ onUnmounted(() => {
             stroke-linecap="round"
             class="transition-colors duration-300"
           />
+          <line x1="397" y1="108.4" x2="443" y2="108.4" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.24" stroke-linecap="round" />
+          <line x1="397" y1="128.4" x2="443" y2="128.4" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.24" stroke-linecap="round" />
           <text
             x="420"
             y="155"
@@ -598,6 +658,7 @@ onUnmounted(() => {
           stroke-width="2.5"
         />
         <g class="cursor-pointer" @click="performReset">
+          <circle cx="500" cy="120" r="27" fill="none" stroke="var(--c-ok)" stroke-width="6" opacity="0.1" />
           <circle
             cx="500"
             cy="120"
@@ -606,6 +667,7 @@ onUnmounted(() => {
             stroke="var(--c-ok)"
             stroke-width="2.5"
           />
+          <circle cx="500" cy="120" r="15" fill="none" stroke="var(--c-ok)" stroke-width="1" opacity="0.22" />
           <text
             x="500"
             y="128"
@@ -674,7 +736,9 @@ onUnmounted(() => {
   position: relative;
   border: 1px solid color-mix(in srgb, var(--c-neutral-700) 30%, transparent);
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--c-neutral-900) 50%, transparent);
+  background:
+    radial-gradient(90% 120% at 28% 18%, color-mix(in srgb, var(--c-accent) 7%, transparent), transparent 62%),
+    color-mix(in srgb, var(--c-neutral-900) 50%, transparent);
 }
 
 svg text {

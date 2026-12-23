@@ -207,6 +207,20 @@ onUnmounted(() => {
         class="circ-svg-bg w-full relative rounded-xl p-2 overflow-hidden"
       >
         <svg viewBox="0 0 720 220" class="block w-full h-auto">
+          <defs>
+            <linearGradient id="cc-field-wash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="var(--c-accent-2)" stop-opacity="0.07" />
+            </linearGradient>
+            <linearGradient id="cc-graph-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--c-neutral-900)" />
+              <stop offset="100%" stop-color="var(--c-bg)" />
+            </linearGradient>
+            <linearGradient id="cc-resistor" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="var(--c-neutral-600)" stop-opacity="0.08" />
+            </linearGradient>
+          </defs>
           <!-- LEFT VERTICAL WIRE SECTION WITH EMBEDDED VERTICAL BATTERY -->
           <line x1="45" y1="20" x2="45" y2="86" stroke="var(--c-neutral-600)" stroke-width="2" />
           <line x1="45" y1="94" x2="45" y2="160" stroke="var(--c-neutral-600)" stroke-width="2" />
@@ -242,10 +256,11 @@ onUnmounted(() => {
             width="12"
             height="28"
             rx="2"
-            fill="none"
+            fill="url(#cc-resistor)"
             stroke="var(--c-neutral-600)"
             stroke-width="2"
           />
+          <line x1="216" y1="111" x2="216" y2="133" stroke="var(--c-neutral-50)" stroke-width="1.2" opacity="0.2" />
 
           <!-- Label R -->
           <text
@@ -276,10 +291,28 @@ onUnmounted(() => {
             <circle
               cx="300"
               cy="160"
+              r="20"
+              fill="none"
+              stroke="var(--c-neutral-500)"
+              stroke-width="6"
+              opacity="0.12"
+            />
+            <circle
+              cx="300"
+              cy="160"
               r="14"
               fill="var(--c-surface-solid)"
               stroke="var(--c-neutral-600)"
               stroke-width="2"
+            />
+            <circle
+              cx="300"
+              cy="160"
+              r="10"
+              fill="none"
+              stroke="var(--c-neutral-50)"
+              stroke-width="1"
+              opacity="0.15"
             />
             <text
               x="300"
@@ -413,7 +446,18 @@ onUnmounted(() => {
 
           <!-- CAPACITOR PARALLEL PLATES (HORIZONTAL AS PER REF PICTURE) -->
           <g id="capacitor">
+            <rect x="340" y="77" width="80" height="26" rx="6" fill="url(#cc-field-wash)" />
             <!-- Upper plate -->
+            <line
+              x1="340"
+              y1="75"
+              x2="420"
+              y2="75"
+              :stroke="upperPlateColor"
+              stroke-width="14"
+              stroke-linecap="round"
+              opacity="0.13"
+            />
             <line
               x1="340"
               y1="75"
@@ -430,9 +474,21 @@ onUnmounted(() => {
               x2="420"
               y2="105"
               :stroke="lowerPlateColor"
+              stroke-width="14"
+              stroke-linecap="round"
+              opacity="0.13"
+            />
+            <line
+              x1="340"
+              y1="105"
+              x2="420"
+              y2="105"
+              :stroke="lowerPlateColor"
               stroke-width="4.5"
               stroke-linecap="round"
             />
+            <line x1="347" y1="73.2" x2="413" y2="73.2" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.25" stroke-linecap="round" />
+            <line x1="347" y1="103.2" x2="413" y2="103.2" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.25" stroke-linecap="round" />
 
             <!-- Label C -->
             <text
@@ -724,7 +780,7 @@ onUnmounted(() => {
               width="260"
               height="160"
               rx="4"
-              fill="var(--c-bg)"
+              fill="url(#cc-graph-bg)"
               stroke="var(--c-neutral-700)"
               stroke-width="1.2"
             />
@@ -801,6 +857,14 @@ onUnmounted(() => {
             <path
               :d="graphPath"
               stroke="var(--c-ok)"
+              stroke-width="8"
+              fill="none"
+              stroke-linecap="round"
+              opacity="0.12"
+            />
+            <path
+              :d="graphPath"
+              stroke="var(--c-ok)"
               stroke-width="2"
               fill="none"
               stroke-linecap="round"
@@ -837,7 +901,9 @@ onUnmounted(() => {
 
 /* 原 `bg-slate-950/40`：比外壳更深一层的图板底 */
 .circ-svg-bg {
-  background: color-mix(in srgb, var(--c-bg) 55%, transparent);
+  background:
+    radial-gradient(90% 100% at 22% 8%, color-mix(in srgb, var(--c-accent) 7%, transparent), transparent 60%),
+    color-mix(in srgb, var(--c-bg) 55%, transparent);
 }
 
 /* 接线柱 hover 高亮（原 `group-hover:` 版的 stroke/fill 调色板类） */

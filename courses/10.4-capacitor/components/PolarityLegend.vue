@@ -7,11 +7,11 @@
 <template>
   <div class="polarity-legend">
     <span class="polarity-legend-item">
-      <span class="polarity-legend-swatch" style="background: var(--c-danger)"></span>
+      <span class="polarity-legend-swatch polarity-legend-swatch--pos"></span>
       正电（红）
     </span>
     <span class="polarity-legend-item">
-      <span class="polarity-legend-swatch" style="background: var(--c-velocity)"></span>
+      <span class="polarity-legend-swatch polarity-legend-swatch--neg"></span>
       负电（蓝）
     </span>
   </div>
@@ -40,6 +40,20 @@
   display: inline-block;
   width: 0.875rem;
   height: 0.875rem;
-  border-radius: 0.125rem;
+  border-radius: 0.25rem;
+}
+
+.polarity-legend-swatch--pos {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c-danger) 55%, white), var(--c-danger));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 40%),
+    0 0 0.4rem color-mix(in srgb, var(--c-danger) 45%, transparent);
+}
+
+.polarity-legend-swatch--neg {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c-velocity) 55%, white), var(--c-velocity));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 40%),
+    0 0 0.4rem color-mix(in srgb, var(--c-velocity) 45%, transparent);
 }
 </style>

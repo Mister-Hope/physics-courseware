@@ -167,6 +167,13 @@ const visibleLowerCharges = computed(() =>
 
           <!-- Main Physics SVG -->
           <svg viewBox="0 0 600 280" class="block w-full max-h-full">
+            <defs>
+              <linearGradient id="cap-field-wash" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--c-field)" stop-opacity="0.12" />
+                <stop offset="0.5" stop-color="var(--c-field)" stop-opacity="0.04" />
+                <stop offset="1" stop-color="var(--c-field)" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
             <!-- Fine Tech Grid lines (Reticle style) -->
             <g opacity="0.15">
               <line
@@ -218,6 +225,16 @@ const visibleLowerCharges = computed(() =>
               class=""
             />
 
+            <!-- Overlap-region field wash (behind dielectric / charges) -->
+            <rect
+              :x="overlapLeft"
+              :y="upperPlateY + 4"
+              :width="overlapWidth"
+              :height="plateGap - 8"
+              rx="4"
+              fill="url(#cap-field-wash)"
+            />
+
             <!-- DIELECTRIC MEDIUM SHIFT VISUAL -->
             <!-- Stays attached underneath the upper plate and moves with it horizontally -->
             <g v-if="dielectricStyle" class="">
@@ -252,6 +269,15 @@ const visibleLowerCharges = computed(() =>
             <!-- UPPER PLATE (Positive - RED) -->
             <rect
               :x="upperPlateLeft"
+              :y="upperPlateY - 10"
+              :width="physicalPlateWidth"
+              height="20"
+              rx="10"
+              :fill="upperColor"
+              opacity="0.18"
+            />
+            <rect
+              :x="upperPlateLeft"
               :y="upperPlateY - 4"
               :width="physicalPlateWidth"
               height="8"
@@ -259,8 +285,26 @@ const visibleLowerCharges = computed(() =>
               :fill="upperColor"
               class="shadow-lg"
             />
+            <rect
+              :x="upperPlateLeft + 4"
+              :y="upperPlateY - 2.8"
+              :width="physicalPlateWidth - 8"
+              height="2.2"
+              rx="1.1"
+              fill="var(--c-neutral-50)"
+              opacity="0.26"
+            />
 
             <!-- LOWER PLATE (Negative - BLUE) -->
+            <rect
+              :x="lowerPlateLeft"
+              :y="lowerPlateY - 10"
+              :width="physicalPlateWidth"
+              height="20"
+              rx="10"
+              :fill="lowerColor"
+              opacity="0.18"
+            />
             <rect
               :x="lowerPlateLeft"
               :y="lowerPlateY - 4"
@@ -269,6 +313,15 @@ const visibleLowerCharges = computed(() =>
               rx="4"
               :fill="lowerColor"
               class="shadow-lg"
+            />
+            <rect
+              :x="lowerPlateLeft + 4"
+              :y="lowerPlateY - 2.8"
+              :width="physicalPlateWidth - 8"
+              height="2.2"
+              rx="1.1"
+              fill="var(--c-neutral-50)"
+              opacity="0.26"
             />
 
             <!-- CHARGE SYMBOLS - +++ at upper plate, --- at lower plate -->

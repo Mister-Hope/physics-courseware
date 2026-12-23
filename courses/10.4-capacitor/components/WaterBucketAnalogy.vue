@@ -134,13 +134,18 @@ onUnmounted(() => {
 
       <defs>
         <clipPath id="bC"><rect x="107" y="57" width="206" height="166" rx="2" /></clipPath>
+        <linearGradient id="bucket-water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--c-velocity)" stop-opacity="0.46" />
+          <stop offset="0.55" stop-color="var(--c-accent-2)" stop-opacity="0.34" />
+          <stop offset="1" stop-color="var(--c-accent-2-glow)" stop-opacity="0.4" />
+        </linearGradient>
       </defs>
       <rect
         x="107"
         :y="223 - level * 131"
         width="206"
         :height="level * 131 + 2"
-        fill="color-mix(in srgb, var(--c-accent-2) 35%, transparent)"
+        fill="url(#bucket-water)"
         clip-path="url(#bC)"
       />
 
@@ -319,6 +324,26 @@ onUnmounted(() => {
         x2="535"
         y2="98"
         :stroke="upperColor"
+        stroke-width="14"
+        stroke-linecap="round"
+        opacity="0.12"
+      />
+      <line
+        x1="415"
+        y1="155"
+        x2="535"
+        y2="155"
+        :stroke="lowerColor"
+        stroke-width="14"
+        stroke-linecap="round"
+        opacity="0.12"
+      />
+      <line
+        x1="415"
+        y1="98"
+        x2="535"
+        y2="98"
+        :stroke="upperColor"
         stroke-width="5"
         stroke-linecap="round"
       />
@@ -331,6 +356,8 @@ onUnmounted(() => {
         stroke-width="5"
         stroke-linecap="round"
       />
+      <line x1="420" y1="96.4" x2="530" y2="96.4" stroke="var(--c-neutral-50)" stroke-width="1.2" opacity="0.22" />
+      <line x1="420" y1="153.4" x2="530" y2="153.4" stroke="var(--c-neutral-50)" stroke-width="1.2" opacity="0.22" />
 
       <text
         v-for="x in chargeXs"
