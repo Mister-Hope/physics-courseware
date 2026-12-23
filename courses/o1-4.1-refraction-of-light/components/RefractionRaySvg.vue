@@ -33,6 +33,7 @@
     <rect x="0" y="160" width="480" height="160" fill="url(#rr-sheen)" />
     <path d="M 18 164 q 20 -6 40 0 t 40 0 M 354 164 q 22 -6 44 0 t 44 0" fill="none" stroke="#7dd3fc" stroke-width="1.3" opacity="0.32" />
     <ellipse cx="240" cy="304" rx="150" ry="8" fill="#3b82f6" opacity="0.12" />
+    <line x1="0" y1="160" x2="480" y2="160" stroke="var(--c-neutral-300)" stroke-width="1.8" opacity="0.45" />
     <line x1="0" y1="160" x2="480" y2="160" stroke="url(#rr-interface)" stroke-width="1.8" />
     <circle cx="240" cy="160" r="44" fill="url(#rr-flare)" />
     <line x1="0" y1="162.5" x2="480" y2="162.5" stroke="#7dd3fc" stroke-width="1.1" opacity="0.28" />
