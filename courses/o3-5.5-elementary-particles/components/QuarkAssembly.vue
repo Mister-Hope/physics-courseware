@@ -1,6 +1,19 @@
 <!-- 5.5 P11：强子由夸克组成——质子 = uud、中子 = udd；右侧的电荷代数和由 QUARKS 里的分数电荷真实算出，不是写死的 -->
 <template>
   <svg viewBox="0 0 900 244" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient :id="`${uid}-card`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1b2540" />
+        <stop offset="1" stop-color="#0c1322" />
+      </linearGradient>
+      <filter :id="`${uid}-glow`" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="244">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
     <g
       v-for="(row, index) in rows"
       :key="row.name"
@@ -12,14 +25,65 @@
         width="868"
         height="104"
         rx="16"
-        fill="var(--c-surface)"
-        stroke="var(--c-border)"
+        :fill="paint('card')"
+        :stroke="row.tone"
+        stroke-opacity="0.4"
         stroke-width="1"
       />
+      <rect
+        x="8"
+        :y="row.top + 2"
+        width="864"
+        height="100"
+        rx="14"
+        :fill="row.tone"
+        fill-opacity="0.035"
+      />
+      <rect x="22" :y="row.top + 22" width="3" height="60" rx="1.5" :fill="row.tone" opacity="0.6" />
       <text x="34" :y="row.center + 8" font-size="22" font-weight="700" fill="var(--c-text)">
         {{ row.name }}
       </text>
+      <line
+        x1="104"
+        x2="214"
+        :y1="row.center - 12"
+        :y2="row.center - 12"
+        :stroke="row.tone"
+        stroke-opacity="0.22"
+        stroke-width="1"
+        stroke-dasharray="2 6"
+      />
       <g v-for="quark in row.quarks" :key="quark.cx">
+        <circle
+          :cx="quark.cx"
+          :cy="row.center"
+          r="40"
+          :fill="quark.color"
+          opacity="0.1"
+          :filter="paint('glow')"
+        >
+          <animate attributeName="opacity" values="0.07;0.16;0.07" dur="3.4s" repeatCount="indefinite" />
+        </circle>
+        <g>
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            :from="`0 ${quark.cx} ${row.center}`"
+            :to="`360 ${quark.cx} ${row.center}`"
+            dur="22s"
+            repeatCount="indefinite"
+          />
+          <circle
+            :cx="quark.cx"
+            :cy="row.center"
+            r="32"
+            fill="none"
+            :stroke="quark.color"
+            stroke-opacity="0.28"
+            stroke-width="1"
+            stroke-dasharray="2 5"
+          />
+        </g>
         <circle
           :cx="quark.cx"
           :cy="row.center"
@@ -29,6 +93,8 @@
           :stroke="quark.color"
           stroke-width="1.6"
         />
+        <circle :cx="quark.cx - 8" :cy="row.center - 9" r="11" fill="#fff" opacity="0.2" />
+        <circle :cx="quark.cx - 11" :cy="row.center - 12" r="3.2" fill="#fff" opacity="0.45" />
         <text
           :x="quark.cx"
           :y="row.center + 8"
@@ -77,6 +143,8 @@
 </template>
 
 <script setup lang="ts">
+import { useId } from "vue";
+
 type QuarkKey = "u" | "d";
 
 interface QuarkInfo {
@@ -99,11 +167,15 @@ interface QuarkCell {
 
 interface HadronRow extends HadronSeed {
   center: number;
+  tone: string;
   quarks: QuarkCell[];
   expr: string;
 }
 
 const { step = 0 } = defineProps<{ step?: number }>();
+
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 
 /** 6 种夸克里与质子、中子有关的两种：上夸克 u 带 +2/3，下夸克 d 带 −1/3（元电荷） */
 const QUARKS: Record<QuarkKey, QuarkInfo> = {
@@ -146,6 +218,7 @@ const rows: HadronRow[] = seeds.map((seed) => ({
   keys: seed.keys,
   top: seed.top,
   center: seed.top + 52,
+  tone: seed.name === "质子" ? "var(--c-accent)" : "var(--c-accent-2)",
   quarks: seed.keys.map((key, index) => ({
     cx: 246 + index * 96,
     sym: key,

@@ -5,7 +5,7 @@
       v-for="(row, rowIndex) in rows"
       :key="rowIndex"
       class="ep-sm-row"
-      :style="{ visibility: step >= row.step ? 'visible' : 'hidden' }"
+      :style="{ visibility: step >= row.step ? 'visible' : 'hidden', '--sm-tone': row.tone }"
     >
       <div class="ep-sm-label">{{ row.label }}</div>
       <div class="ep-sm-items">
@@ -26,6 +26,7 @@ interface SmChip {
 interface SmRow {
   label: string;
   step: number;
+  tone: string;
   items: SmChip[];
 }
 
@@ -35,21 +36,25 @@ const rows: SmRow[] = [
   {
     label: "夸克",
     step: 1,
+    tone: "var(--c-accent)",
     items: [{ text: "上夸克" }, { text: "下夸克" }, { text: "奇异夸克" }],
   },
   {
     label: "",
     step: 1,
+    tone: "var(--c-accent)",
     items: [{ text: "粲夸克" }, { text: "底夸克" }, { text: "顶夸克" }],
   },
   {
     label: "轻子",
     step: 2,
+    tone: "var(--c-accent-2)",
     items: [{ text: "电子" }, { text: "电子中微子" }, { tex: String.raw`\mu`, text: "子" }],
   },
   {
     label: "",
     step: 2,
+    tone: "var(--c-accent-2)",
     items: [
       { tex: String.raw`\mu`, text: "子中微子" },
       { tex: String.raw`\tau`, text: "子" },
@@ -59,6 +64,7 @@ const rows: SmRow[] = [
   {
     label: "规范玻色子",
     step: 3,
+    tone: "var(--c-physics)",
     items: [
       { text: "光子" },
       { tex: String.raw`\text{W}`, text: "玻色子" },
@@ -69,6 +75,7 @@ const rows: SmRow[] = [
   {
     label: "希格斯玻色子",
     step: 4,
+    tone: "var(--c-danger)",
     items: [{ text: "希格斯玻色子" }],
   },
 ];
