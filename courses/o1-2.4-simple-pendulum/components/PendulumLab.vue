@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useId } from "vue";
 
 // 第 10 页：摆长与重力加速度可调，T = 2π√(l/g) 真实计算；摆动由 rAF 驱动，θ = 5° cos(2πt/T)
 const length = ref<number>(1);
 const g = ref<number>(9.8);
+const uid = useId();
 
 const planets = [
   { name: "地球", value: 9.8 },
@@ -56,6 +57,18 @@ const bob = computed(() => ({
         role="img"
         aria-label="单摆周期演示"
       >
+        <defs>
+          <radialGradient :id="`pl24-${uid}-ball`" cx="32%" cy="27%" r="76%">
+            <stop offset="0" stop-color="#fff7d6" />
+            <stop offset="0.3" stop-color="#f7c968" />
+            <stop offset="0.72" stop-color="#e2a846" />
+            <stop offset="1" stop-color="#9a5b17" />
+          </radialGradient>
+          <radialGradient :id="`pl24-${uid}-glow`" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#f7c968" stop-opacity="0.3" />
+            <stop offset="1" stop-color="#f7c968" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <path
           d="M70 26 H230 M78 26 L70 18 M98 26 L90 18 M118 26 L110 18 M138 26 L130 18 M158 26 L150 18 M178 26 L170 18 M198 26 L190 18 M218 26 L210 18"
           fill="none"
@@ -92,14 +105,23 @@ const bob = computed(() => ({
           stroke-width="2.4"
           stroke-linecap="round"
         />
+        <circle :cx="bob.x" :cy="bob.y" r="34" :fill="`url(#pl24-${uid}-glow)`" />
         <circle
           :cx="bob.x"
           :cy="bob.y"
           r="12"
-          fill="var(--c-accent)"
-          fill-opacity=".26"
-          stroke="var(--c-accent)"
-          stroke-width="2.2"
+          :fill="`url(#pl24-${uid}-ball)`"
+          stroke="#fde68a"
+          stroke-width="2"
+        />
+        <ellipse
+          :cx="bob.x - 3.6"
+          :cy="bob.y - 3.8"
+          rx="3.8"
+          ry="2.3"
+          :transform="`rotate(-24 ${bob.x} ${bob.y})`"
+          fill="#fff"
+          opacity="0.5"
         />
         <circle cx="150" cy="26" r="5" fill="var(--c-text-dim)" />
         <text

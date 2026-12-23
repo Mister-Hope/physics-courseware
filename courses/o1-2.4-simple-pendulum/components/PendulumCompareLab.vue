@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useId } from "vue";
 
 // 第 7 页：三组双摆对照实验（振幅 / 质量 / 摆长），两个摆都按 T = 2π√(l/g) 的真实周期摆动
 interface PendulumSpec {
@@ -24,6 +24,7 @@ const PX_PER_M = 220;
 const PIVOT_A = 170;
 const PIVOT_B = 430;
 const PIVOT_Y = 34;
+const uid = useId();
 
 const idx = ref(0);
 const angles = ref([CASES[0].a.theta0, CASES[0].b.theta0]);
@@ -101,6 +102,18 @@ const bobs = computed(() => {
       role="img"
       aria-label="双摆对照实验"
     >
+      <defs>
+        <radialGradient :id="`pc24-${uid}-ball`" cx="32%" cy="27%" r="76%">
+          <stop offset="0" stop-color="#fff7d6" />
+          <stop offset="0.3" stop-color="#f7c968" />
+          <stop offset="0.72" stop-color="#e2a846" />
+          <stop offset="1" stop-color="#9a5b17" />
+        </radialGradient>
+        <radialGradient :id="`pc24-${uid}-glow`" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#f7c968" stop-opacity="0.3" />
+          <stop offset="1" stop-color="#f7c968" stop-opacity="0" />
+        </radialGradient>
+      </defs>
       <path
         d="M70 34 H530 M78 34 L70 26 M98 34 L90 26 M118 34 L110 26 M138 34 L130 26 M158 34 L150 26 M178 34 L170 26 M198 34 L190 26 M218 34 L210 26 M238 34 L230 26 M258 34 L250 26 M278 34 L270 26 M298 34 L290 26 M318 34 L310 26 M338 34 L330 26 M358 34 L350 26 M378 34 L370 26 M398 34 L390 26 M418 34 L410 26 M438 34 L430 26 M458 34 L450 26 M478 34 L470 26 M498 34 L490 26 M518 34 L510 26"
         fill="none"
@@ -158,23 +171,41 @@ const bobs = computed(() => {
         stroke-width="2.4"
         stroke-linecap="round"
       />
+      <circle :cx="bobs[0].x" :cy="bobs[0].y" :r="bobs[0].r + 24" :fill="`url(#pc24-${uid}-glow)`" />
+      <circle :cx="bobs[1].x" :cy="bobs[1].y" :r="bobs[1].r + 24" :fill="`url(#pc24-${uid}-glow)`" />
       <circle
         :cx="bobs[0].x"
         :cy="bobs[0].y"
         :r="bobs[0].r"
-        fill="var(--c-accent)"
-        fill-opacity=".26"
-        stroke="var(--c-accent)"
-        stroke-width="2.2"
+        :fill="`url(#pc24-${uid}-ball)`"
+        stroke="#fde68a"
+        stroke-width="2"
       />
       <circle
         :cx="bobs[1].x"
         :cy="bobs[1].y"
         :r="bobs[1].r"
-        fill="var(--c-accent)"
-        fill-opacity=".26"
-        stroke="var(--c-accent)"
-        stroke-width="2.2"
+        :fill="`url(#pc24-${uid}-ball)`"
+        stroke="#fde68a"
+        stroke-width="2"
+      />
+      <ellipse
+        :cx="bobs[0].x - bobs[0].r * 0.3"
+        :cy="bobs[0].y - bobs[0].r * 0.32"
+        :rx="bobs[0].r * 0.34"
+        :ry="bobs[0].r * 0.22"
+        :transform="`rotate(-24 ${bobs[0].x} ${bobs[0].y})`"
+        fill="#fff"
+        opacity="0.5"
+      />
+      <ellipse
+        :cx="bobs[1].x - bobs[1].r * 0.3"
+        :cy="bobs[1].y - bobs[1].r * 0.32"
+        :rx="bobs[1].r * 0.34"
+        :ry="bobs[1].r * 0.22"
+        :transform="`rotate(-24 ${bobs[1].x} ${bobs[1].y})`"
+        fill="#fff"
+        opacity="0.5"
       />
       <text :x="PIVOT_A - 32" :y="62" font-size="20" fill="var(--c-text)" font-weight="700">A</text>
       <text :x="PIVOT_B - 32" :y="62" font-size="20" fill="var(--c-text)" font-weight="700">B</text>
