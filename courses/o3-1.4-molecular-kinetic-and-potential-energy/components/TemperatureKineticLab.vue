@@ -77,13 +77,31 @@ const moveParticles = (dt: number, speedPx: number): void => {
   }
 };
 
-const drawContainer = (context: CanvasRenderingContext2D): void => {
-  // 容器
+const drawContainer = (context: CanvasRenderingContext2D, heat: number): void => {
+  // 容器：玻璃器壁 + 随温度升高的暖色内晕
   context.save();
-  context.strokeStyle = "rgba(255,255,255,0.16)";
-  context.lineWidth = 1.5;
+  const bg = context.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "rgba(17, 34, 61, 0.95)");
+  bg.addColorStop(1, "rgba(7, 18, 35, 0.95)");
+  context.fillStyle = bg;
   context.beginPath();
   context.roundRect(4, 4, W - 8, H - 8, 18);
+  context.fill();
+  if (heat > 0) {
+    const warm = context.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 270);
+    warm.addColorStop(0, `rgba(226, 168, 70, ${(0.03 + 0.1 * heat).toFixed(3)})`);
+    warm.addColorStop(1, "rgba(226, 168, 70, 0)");
+    context.fillStyle = warm;
+    context.fill();
+  }
+  context.strokeStyle = "rgba(148, 163, 184, 0.4)";
+  context.lineWidth = 1.5;
+  context.stroke();
+  context.beginPath();
+  context.moveTo(24, 7.5);
+  context.lineTo(W - 24, 7.5);
+  context.strokeStyle = "rgba(255, 255, 255, 0.16)";
+  context.lineWidth = 1;
   context.stroke();
   context.restore();
 };
@@ -95,7 +113,7 @@ const paintParticles = (context: CanvasRenderingContext2D, speedPx: number): voi
     const tx = p.x - p.vx * speedPx * trail;
     const ty = p.y - p.vy * speedPx * trail;
     context.strokeStyle = p.color;
-    context.globalAlpha = 0.5;
+    context.globalAlpha = 0.45;
     context.lineWidth = p.r * 0.62;
     context.lineCap = "round";
     context.beginPath();
@@ -103,10 +121,20 @@ const paintParticles = (context: CanvasRenderingContext2D, speedPx: number): voi
     context.lineTo(p.x, p.y);
     context.stroke();
 
-    context.globalAlpha = 1;
+    context.save();
+    context.globalAlpha = 0.95;
+    context.shadowColor = p.color;
+    context.shadowBlur = 9;
     context.beginPath();
     context.arc(p.x, p.y, p.r, 0, Math.PI * 2);
     context.fillStyle = p.color;
+    context.fill();
+    context.restore();
+
+    // 球面高光
+    context.beginPath();
+    context.arc(p.x - p.r * 0.3, p.y - p.r * 0.33, p.r * 0.3, 0, Math.PI * 2);
+    context.fillStyle = "rgba(255, 255, 255, 0.5)";
     context.fill();
   }
   context.globalAlpha = 1;
@@ -124,7 +152,7 @@ const draw = (now: number): void => {
   const speedPx = 82 * scale;
 
   moveParticles(dt, speedPx);
-  drawContainer(context);
+  drawContainer(context, Math.min(1, Math.max(0, (temperature.value - 100) / 500)));
   paintParticles(context, speedPx);
 
   raf = requestAnimationFrame(draw);
@@ -244,7 +272,8 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 .tkl-fill {
   height: 100%;
   border-radius: 999px;
-  background: var(--c-accent);
+  background: linear-gradient(90deg, var(--c-velocity), var(--c-accent));
+  box-shadow: 0 0 10px rgb(226 168 70 / 35%);
   transition: width 0.15s linear;
 }
 

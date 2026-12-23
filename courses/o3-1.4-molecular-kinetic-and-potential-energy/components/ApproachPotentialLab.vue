@@ -82,12 +82,24 @@ const labels = computed(() => [
   <div class="apl">
     <div class="apl-molecules">
       <svg
-        :viewBox="`0 0 ${viewWidth} 112`"
+        :viewBox="`0 0 ${viewWidth} 118`"
         width="100%"
         height="auto"
         role="img"
         aria-label="两个分子间的距离、作用力与势能"
       >
+        <defs>
+          <radialGradient id="apl-a" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ccfbf1" />
+            <stop offset="55%" stop-color="#2dd4bf" />
+            <stop offset="100%" stop-color="#0f766e" />
+          </radialGradient>
+          <radialGradient id="apl-b" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#fde68a" />
+            <stop offset="55%" stop-color="#e2a846" />
+            <stop offset="100%" stop-color="#b87516" />
+          </radialGradient>
+        </defs>
         <line
           x1="24"
           y1="56"
@@ -97,12 +109,13 @@ const labels = computed(() => [
           stroke-width="1.2"
           stroke-dasharray="4 5"
         />
+        <circle :cx="aX" cy="56" r="32" fill="var(--c-physics)" opacity="0.08" />
+        <circle :cx="bX" cy="56" r="32" fill="var(--c-accent)" opacity="0.08" />
         <circle
           :cx="aX"
           cy="56"
           r="18"
-          fill="var(--c-physics)"
-          fill-opacity="0.22"
+          fill="url(#apl-a)"
           stroke="var(--c-physics)"
           stroke-width="1.6"
         />
@@ -111,19 +124,27 @@ const labels = computed(() => [
           y="56"
           text-anchor="middle"
           dominant-baseline="central"
-          fill="var(--c-text)"
+          fill="#062a26"
           font-size="15"
           font-family="KaTeX_Math"
           font-style="italic"
         >
           A
         </text>
+        <ellipse
+          :cx="aX - 6"
+          cy="49"
+          rx="5"
+          ry="2.8"
+          fill="#ffffff"
+          opacity="0.45"
+          :transform="`rotate(-25 ${aX - 6} 49)`"
+        />
         <circle
           :cx="bX"
           cy="56"
           r="18"
-          fill="var(--c-accent)"
-          fill-opacity="0.22"
+          fill="url(#apl-b)"
           stroke="var(--c-accent)"
           stroke-width="1.6"
         />
@@ -132,13 +153,22 @@ const labels = computed(() => [
           y="56"
           text-anchor="middle"
           dominant-baseline="central"
-          fill="var(--c-text)"
+          fill="#3a2404"
           font-size="15"
           font-family="KaTeX_Math"
           font-style="italic"
         >
           B
         </text>
+        <ellipse
+          :cx="bX - 6"
+          cy="49"
+          rx="5"
+          ry="2.8"
+          fill="#ffffff"
+          opacity="0.45"
+          :transform="`rotate(-25 ${bX - 6} 49)`"
+        />
         <CourseArrow
           v-for="arrow in arrows"
           :key="arrow.key"
@@ -150,7 +180,7 @@ const labels = computed(() => [
         />
         <text
           :x="centerX"
-          y="14"
+          y="16"
           text-anchor="middle"
           :fill="
             isZero ? 'var(--c-text-dim)' : isRepulsion ? 'var(--c-danger)' : 'var(--c-physics)'
@@ -160,6 +190,12 @@ const labels = computed(() => [
         >
           {{ forceLabel }}
         </text>
+        <g>
+          <line :x1="aX" y1="88" :x2="bX" y2="88" stroke="var(--c-text-mute)" stroke-width="1" stroke-dasharray="3 4" />
+          <line :x1="aX" y1="83" :x2="aX" y2="93" stroke="var(--c-text-mute)" stroke-width="1" />
+          <line :x1="bX" y1="83" :x2="bX" y2="93" stroke="var(--c-text-mute)" stroke-width="1" />
+          <text :x="centerX" y="109" text-anchor="middle" fill="var(--c-text-dim)" font-size="16" font-family="KaTeX_Math" font-style="italic">r</text>
+        </g>
       </svg>
     </div>
 
