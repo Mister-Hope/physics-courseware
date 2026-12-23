@@ -31,11 +31,20 @@
       <filter id="at-glow" x="-40%" y="-160%" width="180%" height="420%">
         <feGaussianBlur stdDeviation="4" />
       </filter>
+      <linearGradient id="at-sheen" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--c-text)" stop-opacity="0" />
+        <stop offset="0.5" stop-color="var(--c-text)" stop-opacity="0.34" />
+        <stop offset="1" stop-color="var(--c-text)" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="at-clip"><polygon points="60,141 840,71 840,85 60,155" /></clipPath>
     </defs>
     <line x1="30" y1="150" x2="870" y2="150" stroke="var(--c-neutral-500)" stroke-width="1.5" stroke-dasharray="6 7" opacity="0.35" />
     <polygon points="68,153 842,77 842,91 68,167" fill="var(--c-bg-soft)" opacity="0.55" />
     <polygon points="60,141 840,71 840,85 60,155" fill="var(--c-accent-2)" opacity="0.25" filter="url(#at-glow)" />
     <polygon points="60,141 840,71 840,85 60,155" fill="url(#at-rail)" stroke="var(--c-neutral-500)" stroke-width="2.5" stroke-linejoin="round" />
+    <g clip-path="url(#at-clip)">
+      <rect class="at-sheen" x="-150" y="60" width="90" height="110" fill="url(#at-sheen)" transform="skewX(-37)" />
+    </g>
     <path d="M64 143.5 L836 74" stroke="url(#at-glint)" stroke-width="2.2" stroke-linecap="round" />
     <path d="M68 151 L834 82.5" stroke="var(--c-bg-soft)" stroke-width="2.4" opacity="0.62" />
     <g fill="var(--c-text-dim)" opacity="0.55">
@@ -68,6 +77,7 @@
       <circle cx="730" cy="82.4" r="2.2" />
       <circle cx="830" cy="73.4" r="2.2" />
     </g>
+    <g class="at-float">
     <polygon points="354,121 444,113 444,122 354,130" fill="var(--c-bg-soft)" opacity="0.5" />
     <polygon points="350,95 440,87 440,109 350,117" fill="var(--c-accent)" opacity="0.28" filter="url(#at-glow)" />
     <polygon points="350,95 440,87 440,109 350,117" fill="url(#at-slider)" stroke="var(--c-accent)" stroke-width="3" stroke-linejoin="round" />
@@ -77,9 +87,10 @@
     <rect x="432" y="78" width="9" height="34" rx="2" fill="var(--c-danger)" opacity="0.45" filter="url(#at-glow)" />
     <rect x="428" y="76" width="9" height="34" rx="2" fill="url(#at-flag)" stroke="var(--c-danger)" stroke-width="2" />
     <rect x="430" y="79" width="2" height="28" rx="1" fill="var(--c-text)" opacity="0.45" />
+    </g>
     <text x="442" y="67" font-size="20" fill="var(--c-danger)" font-family="KaTeX_Main" font-style="italic">d</text>
-    <line x1="524" y1="102" x2="524" y2="66" stroke="var(--c-danger)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.68" />
-    <g filter="url(#at-glow)" opacity="0.48">
+    <line class="at-beam" x1="524" y1="102" x2="524" y2="66" stroke="var(--c-danger)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.68" />
+    <g class="at-gate-pulse" filter="url(#at-glow)" opacity="0.48">
       <path d="M500 104 V60 H550 V104" stroke="var(--c-accent-2)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
     </g>
     <path d="M500 104 V60 H550 V104" stroke="var(--c-neutral-500)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
@@ -97,3 +108,63 @@
     <text x="845" y="122" font-size="20" fill="var(--c-ok)" font-family="KaTeX_Math" font-style="italic" text-anchor="end">Δh</text>
   </svg>
 </template>
+
+<style scoped>
+.at-float {
+  animation: at-hover 3.2s ease-in-out infinite;
+}
+.at-gate-pulse {
+  animation: at-pulse 2.4s ease-in-out infinite;
+}
+.at-beam {
+  animation: at-beam 1.8s ease-in-out infinite;
+}
+.at-sheen {
+  animation: at-sheen 5.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes at-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes at-pulse {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+@keyframes at-beam {
+  0%,
+  100% {
+    opacity: 0.38;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes at-sheen {
+  0%,
+  18% {
+    transform: translateX(0) skewX(-37deg);
+  }
+  72%,
+  100% {
+    transform: translateX(1060px) skewX(-37deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-float,
+  .at-gate-pulse,
+  .at-beam,
+  .at-sheen {
+    animation: none;
+  }
+}
+</style>
