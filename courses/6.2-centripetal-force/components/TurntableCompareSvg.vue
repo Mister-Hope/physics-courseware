@@ -19,15 +19,40 @@ const FB = arrowToCenter(B, 80);
 </script>
 
 <template>
-  <svg viewBox="40 20 420 300" width="100%" xmlns="http://www.w3.org/2000/svg">
-    <circle :cx="O.x" :cy="O.y" r="126" fill="color-mix(in srgb, var(--c-text-dim) 7%, transparent)" stroke="var(--c-neutral-500)" stroke-width="1.8" />
-    <path d="M 197.6 47.3 A 126 126 0 0 1 292.5 59.7" fill="none" stroke="var(--c-text-dim)" stroke-width="2.4" stroke-linecap="round" />
-    <path d="M 300.3 64.2 L 287.5 62.9 L 293.5 54.5 Z" fill="var(--c-text-dim)" />
-    <text x="252" y="34" font-family="KaTeX_Main" font-size="17" fill="var(--c-text-dim)" text-anchor="middle">匀速转动</text>
-    <circle :cx="O.x" :cy="O.y" r="3.6" fill="var(--c-text-dim)" />
-    <text :x="O.x - 12" :y="O.y + 22" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-text-dim)" text-anchor="end">O</text>
-    <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="var(--c-text-dim)" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.65" />
-    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="var(--c-text-dim)" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.65" />
+  <svg viewBox="40 20 420 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="转盘俯视图：同一转盘上半径不同的 A、B 两物块">
+    <defs>
+      <radialGradient id="tcDisc" cx="42%" cy="36%" r="70%">
+        <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.16" />
+        <stop offset="52%" stop-color="var(--c-neutral-700)" stop-opacity="0.3" />
+        <stop offset="100%" stop-color="#020617" stop-opacity="0.6" />
+      </radialGradient>
+      <linearGradient id="tcRim" x1="60" y1="60" x2="420" y2="280" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--c-neutral-200)" />
+        <stop offset="48%" stop-color="var(--c-neutral-500)" />
+        <stop offset="100%" stop-color="var(--c-neutral-300)" />
+      </linearGradient>
+      <radialGradient id="tcBlock" cx="35%" cy="30%" r="82%">
+        <stop offset="0%" stop-color="#fff3d1" />
+        <stop offset="45%" stop-color="var(--c-accent-light)" />
+        <stop offset="100%" stop-color="#b97f24" />
+      </radialGradient>
+    </defs>
+    <!-- 转盘投影 + 盘面渐变 + 金属盘缘 -->
+    <circle :cx="O.x" :cy="O.y + 4" r="128" fill="#020617" opacity="0.42" />
+    <circle :cx="O.x" :cy="O.y" r="126" fill="url(#tcDisc)" stroke="url(#tcRim)" stroke-width="2.4" />
+    <circle :cx="O.x" :cy="O.y" r="117" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="2 7" opacity="0.18" />
+    <circle :cx="O.x" :cy="O.y" r="126" fill="none" stroke="var(--c-velocity)" stroke-width="8" opacity="0.1" />
+    <!-- 转向弧：暖金柔光 + 主弧 + 箭头 -->
+    <path d="M 197.6 47.3 A 126 126 0 0 1 292.5 59.7" fill="none" stroke="var(--c-accent)" stroke-width="9" opacity="0.16" stroke-linecap="round" />
+    <path d="M 197.6 47.3 A 126 126 0 0 1 292.5 59.7" fill="none" stroke="var(--c-accent)" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 300.3 64.2 L 287.5 62.9 L 293.5 54.5 Z" fill="var(--c-accent-light)" />
+    <text x="252" y="34" font-family="KaTeX_Main" font-size="17" fill="var(--c-accent-light)" text-anchor="middle" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">匀速转动</text>
+    <circle :cx="O.x" :cy="O.y" r="9" fill="var(--c-accent)" opacity="0.2" />
+    <circle :cx="O.x" :cy="O.y" r="5" fill="var(--c-bg-soft)" stroke="var(--c-neutral-200)" stroke-width="1.4" />
+    <circle :cx="O.x" :cy="O.y" r="2.2" fill="var(--c-neutral-100)" />
+    <text :x="O.x - 12" :y="O.y + 22" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-neutral-300)" text-anchor="end">O</text>
+    <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="var(--c-neutral-300)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.75" />
+    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="var(--c-neutral-300)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.75" />
     <text
       x="150"
       y="129"
@@ -86,26 +111,13 @@ const FB = arrowToCenter(B, 80);
       r
     </text>
     <text x="271" y="131" dy="4" font-family="KaTeX_Math" font-style="italic" font-size="11" fill="var(--c-text-dim)" text-anchor="middle">B</text>
-    <rect
-      :x="A.x - 11"
-      :y="A.y - 11"
-      width="22"
-      height="22"
-      rx="5"
-      fill="color-mix(in srgb, var(--c-accent) 28%, transparent)"
-      stroke="var(--c-accent)"
-      stroke-width="1.8"
-    />
-    <rect
-      :x="B.x - 11"
-      :y="B.y - 11"
-      width="22"
-      height="22"
-      rx="5"
-      fill="color-mix(in srgb, var(--c-accent) 28%, transparent)"
-      stroke="var(--c-accent)"
-      stroke-width="1.8"
-    />
+    <!-- 物块：投影 + 立体暖金块 + 上沿高光 -->
+    <rect :x="A.x - 11" :y="A.y - 7" width="22" height="22" rx="5" fill="#020617" opacity="0.45" />
+    <rect :x="A.x - 11" :y="A.y - 11" width="22" height="22" rx="5" fill="url(#tcBlock)" stroke="var(--c-accent-light)" stroke-width="1.8" />
+    <rect :x="A.x - 7.5" :y="A.y - 8" width="15" height="2.4" rx="1.2" fill="#ffffff" opacity="0.5" />
+    <rect :x="B.x - 11" :y="B.y - 7" width="22" height="22" rx="5" fill="#020617" opacity="0.45" />
+    <rect :x="B.x - 11" :y="B.y - 11" width="22" height="22" rx="5" fill="url(#tcBlock)" stroke="var(--c-accent-light)" stroke-width="1.8" />
+    <rect :x="B.x - 7.5" :y="B.y - 8" width="15" height="2.4" rx="1.2" fill="#ffffff" opacity="0.5" />
     <g v-if="showForces">
       <CourseArrow :from="A" :to="FA" stroke="var(--c-physics)" :stroke-width="3.2" />
       <CourseArrow :from="B" :to="FB" stroke="var(--c-physics)" :stroke-width="3.2" />
