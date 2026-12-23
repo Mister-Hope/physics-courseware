@@ -25,6 +25,8 @@ interface ShotView {
   d: string;
   markX: number;
   markY: number;
+  landX: number;
+  landY: number;
 }
 
 interface State {
@@ -157,6 +159,8 @@ const shots = computed((): ShotView[] =>
       d,
       markX: mark.x,
       markY: mark.y,
+      landX: ground.x,
+      landY: ground.y,
     };
   }),
 );
@@ -173,33 +177,219 @@ const ORBIT_R = SCALE * R0;
 
 <template>
   <svg
+    class="nv-svg"
     :viewBox="`0 0 ${VIEW.width} ${VIEW.height}`"
     width="100%"
     xmlns="http://www.w3.org/2000/svg"
     role="img"
     aria-label="从高山上水平抛出物体：速度越大落地点越远，速度足够大就不再落回地面"
   >
+    <defs>
+      <radialGradient id="nv-bg" cx="50%" cy="42%" r="78%">
+        <stop offset="0%" stop-color="#122747" />
+        <stop offset="52%" stop-color="#0b1830" />
+        <stop offset="100%" stop-color="#050b18" />
+      </radialGradient>
+      <linearGradient id="nv-rim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55" />
+        <stop offset="55%" stop-color="#1e40af" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#e2a846" stop-opacity="0.38" />
+      </linearGradient>
+      <radialGradient id="nv-aura" cx="50%" cy="50%" r="50%">
+        <stop offset="58%" stop-color="#3b82f6" stop-opacity="0" />
+        <stop offset="80%" stop-color="#3b82f6" stop-opacity="0.25" />
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="nv-orbit" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#93c5fd" />
+        <stop offset="48%" stop-color="#3b82f6" />
+        <stop offset="100%" stop-color="#22d3ee" />
+      </linearGradient>
+      <linearGradient id="nv-hill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e2e8f0" />
+        <stop offset="48%" stop-color="#94a3b8" />
+        <stop offset="100%" stop-color="#334155" />
+      </linearGradient>
+      <filter id="nv-glow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="2.2" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <rect x="1.5" y="1.5" :width="VIEW.width - 3" :height="VIEW.height - 3" rx="24" fill="url(#nv-bg)" />
+    <rect x="1.5" y="1.5" :width="VIEW.width - 3" :height="VIEW.height - 3" rx="24" fill="none" stroke="url(#nv-rim)" stroke-width="1.6" />
+
+    <!-- 深空星点：只在轨道外侧轻轻闪烁 -->
+    <g class="nv-stars" fill="#dbeafe">
+      <circle cx="34" cy="42" r="1.4" opacity="0.62" />
+      <circle cx="78" cy="82" r="1" opacity="0.48" />
+      <circle cx="122" cy="34" r="1.2" opacity="0.58" />
+      <circle cx="174" cy="62" r="1" opacity="0.4" />
+      <circle cx="274" cy="34" r="1.3" opacity="0.64" />
+      <circle cx="322" cy="74" r="1.1" opacity="0.48" />
+      <circle cx="378" cy="44" r="1.5" opacity="0.7" />
+      <circle cx="396" cy="140" r="1.1" opacity="0.46" />
+      <circle cx="384" cy="226" r="1.3" opacity="0.58" />
+      <circle cx="366" cy="306" r="1.2" opacity="0.46" />
+      <circle cx="318" cy="336" r="1" opacity="0.38" />
+      <circle cx="54" cy="312" r="1.3" opacity="0.52" />
+      <circle cx="32" cy="206" r="1" opacity="0.42" />
+      <circle cx="28" cy="128" r="1.1" opacity="0.5" />
+      <circle cx="228" cy="28" r="0.9" opacity="0.45" />
+    </g>
+
+    <!-- 地球的大气辉光与引力束缚区域的气氛 -->
+    <circle :cx="C.x" :cy="C.y" :r="SCALE * 1.58" fill="url(#nv-aura)" />
+    <circle :cx="C.x" :cy="C.y" :r="ORBIT_R + 8" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.16" />
+
     <CelestialEarth :x="C.x" :y="C.y" :r="SCALE" label="地球" :label-size="17" />
-    <path :d="HILL" fill="rgba(148,163,184,0.35)" stroke="#94a3b8" stroke-width="1.6" />
-    <circle :cx="C.x" :cy="C.y" :r="ORBIT_R" fill="none" stroke="#60a5fa" stroke-width="2.4" />
-    <path v-for="shot in shots" :key="shot.sub" :d="shot.d" fill="none" :stroke="shot.color" stroke-width="2.4" stroke-linecap="round" />
-    <text
-      v-for="shot in shots"
-      :key="`label-${shot.sub}`"
-      :x="shot.markX"
-      :y="shot.markY"
-      text-anchor="middle"
-      dominant-baseline="middle"
-      font-family="KaTeX_Math"
-      font-style="italic"
-      font-size="18"
-      :fill="shot.color"
-    >
-      v
-      <tspan font-family="KaTeX_Main" font-size="12" dy="4">{{ shot.sub }}</tspan>
-    </text>
-    <circle :cx="PEAK.x" :cy="PEAK.y" r="4.5" fill="#e2a846" />
-    <text x="126" y="152" text-anchor="end" font-size="16" fill="#60a5fa">不再落回地面</text>
-    <text :x="C.x - HILL_HALF - 8" :y="hillBaseY + 6" text-anchor="end" font-size="15" fill="#94a3b8">高山</text>
+
+    <!-- 高山与抛射点：山顶的一点暖光强调“从这里水平抛出” -->
+    <path :d="HILL" fill="url(#nv-hill)" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round" />
+    <path :d="`M ${PEAK.x} ${PEAK.y} L ${C.x + 9} ${hillBaseY - 1}`" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.38" />
+    <circle class="nv-ping" :cx="PEAK.x" :cy="PEAK.y" r="9" fill="none" stroke="#fcd34d" stroke-width="1.4" />
+    <circle :cx="PEAK.x" :cy="PEAK.y" r="4.4" fill="#fde68a" stroke="#b45309" stroke-width="1.2" />
+    <text :x="PEAK.x - 25" :y="PEAK.y - 10" text-anchor="end" font-size="15" font-weight="600" fill="#cbd5e1" stroke="#081226" stroke-width="4" paint-order="stroke" stroke-linejoin="round">高山</text>
+
+    <!-- 速度足够大：贴着 r₀ 的圆轨道，流光沿轨道行进 -->
+    <circle :cx="C.x" :cy="C.y" :r="ORBIT_R" fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.15" />
+    <circle :cx="C.x" :cy="C.y" :r="ORBIT_R" fill="none" stroke="url(#nv-orbit)" stroke-width="2.7" />
+    <circle
+      class="nv-orbit-flow"
+      :cx="C.x"
+      :cy="C.y"
+      :r="ORBIT_R"
+      fill="none"
+      stroke="#e0f2fe"
+      stroke-width="2.3"
+      stroke-linecap="round"
+      pathLength="100"
+      stroke-dasharray="13 87"
+    />
+
+    <!-- 三条真实 RK4 轨迹：柔光底 + 清晰主线 + 流动的亮滴 -->
+    <g v-for="(shot, i) in shots" :key="`trail-${shot.sub}`">
+      <path :d="shot.d" fill="none" :stroke="shot.color" stroke-width="7.5" opacity="0.16" />
+      <path :d="shot.d" fill="none" :stroke="shot.color" stroke-width="2.6" stroke-linecap="round" filter="url(#nv-glow)" />
+      <path
+        class="nv-trail-flow"
+        :d="shot.d"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        pathLength="100"
+        stroke-dasharray="8 92"
+        :style="{ animationDelay: `${-i * 0.9}s` }"
+      />
+      <!-- 落地点 -->
+      <circle :cx="shot.landX" :cy="shot.landY" r="7" :stroke="shot.color" stroke-width="1.5" fill="#081226" />
+      <circle :cx="shot.landX" :cy="shot.landY" r="2.8" :fill="shot.color" />
+      <text
+        :x="shot.markX"
+        :y="shot.markY"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        font-family="KaTeX_Math"
+        font-style="italic"
+        font-size="19"
+        font-weight="600"
+        :fill="shot.color"
+        stroke="#071120"
+        stroke-width="5"
+        paint-order="stroke"
+        stroke-linejoin="round"
+      >
+        v
+        <tspan font-family="KaTeX_Main" font-size="12.5" dy="4">{{ shot.sub }}</tspan>
+      </text>
+    </g>
+
+    <!-- 圆轨道的定性标注 -->
+    <g>
+      <rect x="22" y="136" width="114" height="25" rx="12.5" fill="#0b1b36" fill-opacity="0.92" stroke="#60a5fa" stroke-opacity="0.55" />
+      <circle cx="35" cy="148.5" r="3" fill="#60a5fa" />
+      <text x="85" y="153.6" text-anchor="middle" font-size="15.5" font-weight="600" fill="#93c5fd">不再落回地面</text>
+    </g>
   </svg>
 </template>
+
+<style scoped>
+.nv-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nv-stars circle {
+  animation: nv-twinkle 3.8s ease-in-out infinite;
+}
+.nv-stars circle:nth-child(3n) {
+  animation-delay: -1.3s;
+  animation-duration: 4.6s;
+}
+.nv-stars circle:nth-child(3n + 1) {
+  animation-delay: -2.5s;
+  animation-duration: 3.2s;
+}
+.nv-orbit-flow {
+  animation: nv-orbit-flow 7.2s linear infinite;
+}
+.nv-trail-flow {
+  animation: nv-trail-flow 3.4s linear infinite;
+  opacity: 0.86;
+}
+.nv-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nv-ping 2.4s ease-out infinite;
+}
+@keyframes nv-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+@keyframes nv-orbit-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes nv-trail-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes nv-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-stars circle,
+  .nv-orbit-flow,
+  .nv-trail-flow,
+  .nv-ping {
+    animation: none;
+  }
+  .nv-ping {
+    opacity: 0;
+  }
+}
+</style>

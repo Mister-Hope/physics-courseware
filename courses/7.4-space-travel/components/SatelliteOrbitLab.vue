@@ -65,11 +65,20 @@ const satDeg = computed(() => {
 
   return deg.toFixed(1);
 });
-/** 半径虚线的中点（放 r 标号） */
+/** 半径 r 的标号：沿半径方向放在卫星外侧，低轨时也不会埋进地球 */
 const radiusMid = computed(() => ({
-  x: C.x + orbitR.value * 0.56 * Math.cos(THETA),
-  y: C.y - orbitR.value * 0.56 * Math.sin(THETA),
+  x: C.x + (orbitR.value + 22) * Math.cos(THETA),
+  y: C.y - (orbitR.value + 22) * Math.sin(THETA),
 }));
+/** 卫星身后的几粒运动余迹（纯装饰） */
+const trail = computed(() =>
+  [0.1, 0.19, 0.28].map((offset, index) => ({
+    x: C.x + orbitR.value * Math.cos(THETA - offset),
+    y: C.y - orbitR.value * Math.sin(THETA - offset),
+    r: 3.4 - index * 0.7,
+    opacity: 0.55 - index * 0.15,
+  })),
+);
 </script>
 
 <template>
@@ -105,62 +114,169 @@ const radiusMid = computed(() => ({
         role="img"
         aria-label="卫星在不同轨道半径上的线速度与周期"
       >
+        <defs>
+          <radialGradient id="so-bg" cx="0.5" cy="0.48" r="0.72">
+            <stop offset="0" stop-color="#122347" />
+            <stop offset="0.56" stop-color="#0b1630" />
+            <stop offset="1" stop-color="#060b18" />
+          </radialGradient>
+          <linearGradient id="so-rim" gradientUnits="userSpaceOnUse" x1="1" y1="1" x2="999" y2="399">
+            <stop stop-color="#60a5fa" stop-opacity="0.46" />
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0.3" />
+          </linearGradient>
+          <radialGradient id="so-atmo" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0" />
+            <stop offset="0.72" stop-color="#38bdf8" stop-opacity="0.22" />
+            <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="so-orbit" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#93c5fd" />
+            <stop offset="0.5" stop-color="#60a5fa" />
+            <stop offset="1" stop-color="#3b82f6" />
+          </linearGradient>
+          <linearGradient id="so-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fde68a" />
+            <stop offset="1" stop-color="#e2a846" />
+          </linearGradient>
+          <linearGradient id="so-panel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7dd3fc" />
+            <stop offset="1" stop-color="#1d4ed8" />
+          </linearGradient>
+          <linearGradient id="so-body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="0.55" stop-color="#cbd5e1" />
+            <stop offset="1" stop-color="#64748b" />
+          </linearGradient>
+          <radialGradient id="so-halo" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#93c5fd" stop-opacity="0.46" />
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+          </radialGradient>
+          <filter id="so-soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
+        </defs>
+        <rect x="1" y="1" width="998" height="398" rx="26" fill="url(#so-bg)" />
+        <rect x="1" y="1" width="998" height="398" rx="26" fill="none" stroke="url(#so-rim)" stroke-width="1.5" />
+        <g fill="#cbd5e1">
+          <circle class="so-star" cx="62" cy="58" r="1.5" opacity="0.52" />
+          <circle class="so-star so-tw2" cx="132" cy="302" r="1.2" opacity="0.44" />
+          <circle class="so-star so-tw3" cx="212" cy="82" r="1.1" opacity="0.38" />
+          <circle class="so-star so-tw3" cx="884" cy="76" r="1.6" opacity="0.5" />
+          <circle class="so-star so-tw3" cx="820" cy="286" r="1.3" opacity="0.46" />
+          <circle class="so-star" cx="910" cy="224" r="1.2" opacity="0.4" />
+          <circle class="so-star so-tw2" cx="96" cy="222" r="1.1" opacity="0.36" />
+          <circle class="so-star so-tw3" cx="302" cy="366" r="1.3" opacity="0.4" />
+          <circle class="so-star so-tw2" cx="488" cy="360" r="1.2" opacity="0.38" />
+          <circle class="so-star so-tw2" cx="742" cy="342" r="1.3" opacity="0.42" />
+          <circle class="so-star" cx="856" cy="124" r="1.1" opacity="0.36" />
+        </g>
+        <circle :cx="C.x" :cy="C.y" :r="earthR + 40" fill="url(#so-atmo)" />
         <circle
+          class="so-sync-glow"
           :cx="C.x"
           :cy="C.y"
           :r="syncR"
           fill="none"
           stroke="#e2a846"
-          stroke-width="2"
-          stroke-dasharray="9 7"
-          :opacity="isSync ? 0.9 : 0.45"
+          stroke-width="8"
+          opacity="0.2"
+          filter="url(#so-soft)"
         />
-        <text
-          :x="C.x - syncR * 0.72"
-          :y="C.y - syncR * 0.72"
-          text-anchor="end"
-          font-size="19"
-          fill="#e2a846"
-          opacity="0.85"
-        >
-          同步轨道
-        </text>
-        <CelestialEarth :x="C.x" :y="C.y" :r="earthR" label="地球" :label-size="19" />
-        <circle :cx="C.x" :cy="C.y" :r="orbitR" fill="none" stroke="#60a5fa" stroke-width="2.6" />
+        <circle
+          class="so-sync-orbit"
+          :cx="C.x"
+          :cy="C.y"
+          :r="syncR"
+          fill="none"
+          stroke="url(#so-gold)"
+          stroke-width="2.2"
+          stroke-dasharray="10 8"
+          stroke-linecap="round"
+          :opacity="isSync ? 0.95 : 0.52"
+        />
+        <g>
+          <rect :x="C.x - syncR * 0.74 - 84" :y="C.y - syncR * 0.74 - 27" width="90" height="26" rx="13" fill="#0a1530" fill-opacity="0.9" :stroke="isSync ? '#fde68a' : '#e2a846'" stroke-opacity="0.5" />
+          <text :x="C.x - syncR * 0.74 - 39" :y="C.y - syncR * 0.74 - 9" text-anchor="middle" font-size="16" font-weight="600" fill="#fde68a" opacity="0.94">同步轨道</text>
+        </g>
+        <CelestialEarth :x="C.x" :y="C.y" :r="earthR" label="地球" :label-size="18" />
+        <circle
+          class="so-orbit-glow"
+          :cx="C.x"
+          :cy="C.y"
+          :r="orbitR"
+          fill="none"
+          stroke="#60a5fa"
+          stroke-width="9"
+          opacity="0.24"
+          filter="url(#so-soft)"
+        />
+        <circle
+          :cx="C.x"
+          :cy="C.y"
+          :r="orbitR"
+          fill="none"
+          stroke="url(#so-orbit)"
+          stroke-width="3"
+        />
+        <circle
+          v-for="(dot, index) in trail"
+          :key="index"
+          :cx="dot.x"
+          :cy="dot.y"
+          :r="dot.r"
+          fill="#93c5fd"
+          :opacity="dot.opacity"
+          filter="url(#so-soft)"
+        />
         <line
           :x1="C.x"
           :y1="C.y"
           :x2="sat.x"
           :y2="sat.y"
-          stroke="#94a3b8"
-          stroke-width="1.6"
+          stroke="#cbd5e1"
+          stroke-width="1.7"
           stroke-dasharray="7 5"
+          opacity="0.82"
         />
+        <circle :cx="C.x" :cy="C.y" r="3.2" fill="#e2e8f0" stroke="#60a5fa" stroke-width="1.4" />
         <text
           :x="radiusMid.x"
           :y="radiusMid.y"
+          text-anchor="middle"
+          dominant-baseline="middle"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="22"
-          fill="#cbd5e1"
+          font-size="21"
+          font-weight="700"
+          fill="#dbeafe"
+          stroke="#0b1630"
+          stroke-width="4"
+          paint-order="stroke"
+          stroke-linejoin="round"
         >
           r
         </text>
         <CourseArrow
           :from="sat"
           :to="velTip"
-          stroke="#60a5fa"
+          stroke="#7dd3fc"
           :stroke-width="2.8"
           label="v"
-          :label-dx="12"
+          :label-dx="10"
           :label-dy="-10"
         />
+        <circle class="so-sat-halo" :cx="sat.x" :cy="sat.y" r="34" fill="url(#so-halo)" />
         <g :transform="`translate(${sat.x} ${sat.y}) rotate(${satDeg})`">
-          <rect x="-30" y="-5" width="17" height="10" rx="1.6" fill="rgba(96,165,250,0.85)" />
-          <rect x="13" y="-5" width="17" height="10" rx="1.6" fill="rgba(96,165,250,0.85)" />
-          <line x1="-13" y1="0" x2="-9" y2="0" stroke="#94a3b8" stroke-width="1.4" />
-          <line x1="9" y1="0" x2="13" y2="0" stroke="#94a3b8" stroke-width="1.4" />
-          <rect x="-9" y="-6" width="18" height="12" rx="2.4" fill="#e2e8f0" />
+          <rect x="-36" y="-6.5" width="21" height="13" rx="2" fill="url(#so-panel)" stroke="#bfdbfe" stroke-width="0.9" />
+          <rect x="15" y="-6.5" width="21" height="13" rx="2" fill="url(#so-panel)" stroke="#bfdbfe" stroke-width="0.9" />
+          <path d="M -29 -6.5 V 6.5 M -22 -6.5 V 6.5 M 22 -6.5 V 6.5 M 29 -6.5 V 6.5" stroke="#e0f2fe" stroke-width="0.6" opacity="0.5" />
+          <line x1="-15" y1="-1.8" x2="-10" y2="-1.8" stroke="#cbd5e1" stroke-width="1.6" />
+          <line x1="-15" y1="1.8" x2="-10" y2="1.8" stroke="#94a3b8" stroke-width="1.2" />
+          <line x1="10" y1="0" x2="15" y2="0" stroke="#cbd5e1" stroke-width="1.6" />
+          <rect x="-10.5" y="-7" width="21" height="14" rx="3.2" fill="url(#so-body)" stroke="#f8fafc" stroke-width="1" />
+          <rect x="-6.5" y="-3.6" width="13" height="7.2" rx="1.6" fill="#334155" opacity="0.72" />
+          <circle cx="0" cy="0" r="2.1" fill="#7dd3fc" />
+          <circle cx="-2.2" cy="-2.2" r="0.9" fill="#ffffff" opacity="0.8" />
         </g>
       </svg>
     </div>
@@ -180,7 +296,6 @@ const radiusMid = computed(() => ({
   flex: 0 0 25%;
   flex-direction: column;
   gap: 0.45rem;
-
   min-width: 0;
 }
 
@@ -209,14 +324,10 @@ const radiusMid = computed(() => ({
   padding: 0.15rem 0.6rem;
   border: 1px solid rgb(96 165 250 / 45%);
   border-radius: 2rem;
-
   background: rgb(96 165 250 / 12%);
   color: #60a5fa;
-
   font-size: 0.78rem;
-
   cursor: pointer;
-
   transition: all 0.25s ease;
 }
 
@@ -227,7 +338,7 @@ const radiusMid = computed(() => ({
 }
 
 .sol-chip:hover {
-  filter: brightness(1.2);
+  filter: brightness(1.18);
 }
 
 .sol-sync {
@@ -239,11 +350,90 @@ const radiusMid = computed(() => ({
 .sol-fig {
   flex: 1 1 auto;
   min-width: 0;
+  filter: drop-shadow(0 14px 24px rgb(0 0 0 / 32%));
 }
 
 .sol-fig svg {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.so-star {
+  animation: so-twinkle 3.8s ease-in-out infinite;
+}
+
+.so-tw2 {
+  animation-delay: -1.4s;
+}
+
+.so-tw3 {
+  animation-delay: -2.6s;
+}
+
+.so-sync-orbit {
+  animation: so-sync-flow 5s linear infinite;
+}
+
+.so-orbit-glow {
+  animation: so-breathe 2.8s ease-in-out infinite;
+}
+
+.so-sync-glow {
+  animation: so-breathe 3.4s ease-in-out infinite;
+}
+
+.so-sat-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: so-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes so-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes so-sync-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes so-breathe {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes so-pulse {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .so-star,
+  .so-sync-orbit,
+  .so-orbit-glow,
+  .so-sync-glow,
+  .so-sat-halo {
+    animation: none;
+  }
 }
 </style>

@@ -23,47 +23,157 @@ const STARS = [
 <template>
   <svg viewBox="0 0 460 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从地球出发的探月与探火航迹：月球与火星">
     <defs>
+      <radialGradient id="lm-bg" cx="0.5" cy="0.44" r="0.74">
+        <stop offset="0" stop-color="#13264d" />
+        <stop offset="0.55" stop-color="#0b1631" />
+        <stop offset="1" stop-color="#060b18" />
+      </radialGradient>
+      <linearGradient id="lm-rim" gradientUnits="userSpaceOnUse" x1="1" y1="1" x2="459" y2="359">
+        <stop stop-color="#60a5fa" stop-opacity="0.46" />
+        <stop offset="0.5" stop-color="#334155" stop-opacity="0.18" />
+        <stop offset="1" stop-color="#e2a846" stop-opacity="0.34" />
+      </linearGradient>
       <linearGradient id="lm-moon-track" gradientUnits="userSpaceOnUse" x1="366" y1="181" x2="174" y2="103">
-        <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.35" />
-        <stop offset="0.46" stop-color="var(--c-accent-light)" />
-        <stop offset="1" stop-color="var(--c-accent)" />
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.4" />
+        <stop offset="0.46" stop-color="#bae6fd" />
+        <stop offset="1" stop-color="#fde68a" />
       </linearGradient>
       <linearGradient id="lm-mars-track" gradientUnits="userSpaceOnUse" x1="366" y1="202" x2="291" y2="232">
-        <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.35" />
-        <stop offset="0.6" stop-color="var(--c-accent-light)" />
-        <stop offset="1" stop-color="var(--c-danger)" />
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.4" />
+        <stop offset="0.55" stop-color="#fdba74" />
+        <stop offset="1" stop-color="#f87171" />
       </linearGradient>
       <radialGradient id="lm-halo" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.23" />
-        <stop offset="1" stop-color="var(--c-accent-2)" stop-opacity="0" />
+        <stop offset="0" stop-color="#93c5fd" stop-opacity="0.28" />
+        <stop offset="1" stop-color="#93c5fd" stop-opacity="0" />
       </radialGradient>
       <radialGradient id="lm-halo-mars" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stop-color="var(--c-danger)" stop-opacity="0.23" />
-        <stop offset="1" stop-color="var(--c-danger)" stop-opacity="0" />
+        <stop offset="0" stop-color="#f87171" stop-opacity="0.3" />
+        <stop offset="1" stop-color="#f87171" stop-opacity="0" />
       </radialGradient>
-      <filter id="lm-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
+      <radialGradient id="lm-earth-glow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0.45" stop-color="#38bdf8" stop-opacity="0.34" />
+        <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+      </radialGradient>
+      <filter id="lm-glow" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="3.2" />
+      </filter>
     </defs>
-    <g fill="var(--c-text-dim)">
-      <circle v-for="star in STARS" :key="`${star.x}-${star.y}`" :cx="star.x" :cy="star.y" :r="star.r" opacity="0.55" />
+    <rect x="1" y="1" width="458" height="358" rx="24" fill="url(#lm-bg)" />
+    <rect x="1" y="1" width="458" height="358" rx="24" fill="none" stroke="url(#lm-rim)" stroke-width="1.5" />
+    <path d="M 30 30 L 74 14 L 136 30 M 214 36 L 276 28 L 330 78 M 362 40 L 434 52" fill="none" stroke="#93c5fd" stroke-width="0.7" opacity="0.16" />
+    <g fill="#cbd5e1">
+      <circle v-for="star in STARS" :key="`${star.x}-${star.y}`" :cx="star.x" :cy="star.y" :r="star.r" opacity="0.55" class="lm-star" />
+      <circle class="lm-star lm-tw2" cx="96" cy="172" r="1.1" opacity="0.4" />
+      <circle class="lm-star lm-tw3" cx="188" cy="262" r="1.3" opacity="0.44" />
+      <circle class="lm-star lm-tw2" cx="312" cy="140" r="1" opacity="0.38" />
+      <circle class="lm-star lm-tw3" cx="88" cy="314" r="1.2" opacity="0.4" />
+      <circle class="lm-star lm-tw2" cx="360" cy="320" r="1.4" opacity="0.38" />
     </g>
-    <circle cx="85" cy="88" r="2.2" fill="var(--c-accent-light)" opacity="0.9" />
-    <path d="M 82 97 L 82 105 M 78 101 L 86 101" stroke="var(--c-accent)" stroke-width="0.9" opacity="0.65" />
-    <circle cx="400" cy="62" r="1.9" fill="var(--c-text)" opacity="0.8" />
-    <path d="M 397.5 69 L 397.5 75 M 394.5 72 L 400.5 72" stroke="var(--c-text-dim)" stroke-width="0.8" opacity="0.65" />
-    <circle :cx="MOON.x" :cy="MOON.y" :r="MOON.r + 20" fill="url(#lm-halo)" />
-    <circle :cx="MARS.x" :cy="MARS.y" :r="MARS.r + 22" fill="url(#lm-halo-mars)" />
-    <path :d="TO_MOON" fill="none" stroke="var(--c-accent)" stroke-width="4.5" opacity="0.22" stroke-dasharray="7 6" filter="url(#lm-glow)" />
-    <path :d="TO_MOON" fill="none" stroke="url(#lm-moon-track)" stroke-width="2" stroke-dasharray="7 6" />
-    <path :d="TO_MARS" fill="none" stroke="var(--c-accent)" stroke-width="4.5" opacity="0.22" stroke-dasharray="7 6" filter="url(#lm-glow)" />
-    <path :d="TO_MARS" fill="none" stroke="url(#lm-mars-track)" stroke-width="2" stroke-dasharray="7 6" />
-    <circle cx="341" cy="114" r="3.2" fill="var(--c-accent-light)" opacity="0.9" />
-    <circle cx="341" cy="114" r="6" fill="none" stroke="var(--c-accent)" stroke-width="1" opacity="0.4" />
-    <circle cx="333" cy="231" r="3.2" fill="var(--c-accent-light)" opacity="0.9" />
-    <circle cx="333" cy="231" r="6" fill="none" stroke="var(--c-accent)" stroke-width="1" opacity="0.4" />
+    <g class="lm-ping">
+      <circle cx="85" cy="88" r="2.4" fill="#bae6fd" />
+      <path d="M 82 97 L 82 106 M 77.5 101.5 L 86.5 101.5" stroke="#93c5fd" stroke-width="1" opacity="0.7" />
+    </g>
+    <g class="lm-ping lm-delay">
+      <circle cx="400" cy="62" r="2" fill="#fef3c7" />
+      <path d="M 397.5 69 L 397.5 76 M 394 72.5 L 401 72.5" stroke="#fde68a" stroke-width="0.9" opacity="0.65" />
+    </g>
+    <circle :cx="MOON.x" :cy="MOON.y" :r="MOON.r + 28" fill="url(#lm-halo)" />
+    <circle :cx="MARS.x" :cy="MARS.y" :r="MARS.r + 28" fill="url(#lm-halo-mars)" />
+    <circle :cx="EARTH.x" :cy="EARTH.y" :r="EARTH.r + 34" fill="url(#lm-earth-glow)" />
+    <circle :cx="EARTH.x" :cy="EARTH.y" :r="EARTH.r + 7" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.32" />
+    <path :d="TO_MOON" fill="none" stroke="#60a5fa" stroke-width="6" opacity="0.28" stroke-dasharray="7 6" filter="url(#lm-glow)" />
+    <path :d="TO_MOON" fill="none" stroke="url(#lm-moon-track)" stroke-width="2.3" stroke-dasharray="7 6" stroke-linecap="round" class="lm-moon-path" />
+    <path :d="TO_MARS" fill="none" stroke="#fb923c" stroke-width="6" opacity="0.26" stroke-dasharray="7 6" filter="url(#lm-glow)" />
+    <path :d="TO_MARS" fill="none" stroke="url(#lm-mars-track)" stroke-width="2.3" stroke-dasharray="7 6" stroke-linecap="round" class="lm-mars-path" />
+    <g class="lm-orbit-ping">
+      <circle cx="341" cy="114" r="6.5" fill="none" stroke="#93c5fd" stroke-width="1.2" opacity="0.7" />
+      <circle cx="341" cy="114" r="3.2" fill="#bae6fd" />
+    </g>
+    <g class="lm-orbit-ping lm-delay">
+      <circle cx="333" cy="231" r="6.5" fill="none" stroke="#fdba74" stroke-width="1.2" opacity="0.7" />
+      <circle cx="333" cy="231" r="3.2" fill="#fdba74" />
+    </g>
     <CelestialMoon :x="MOON.x" :y="MOON.y" :r="MOON.r" label="月球" :label-size="19" />
-    <text :x="MOON.x" :y="MOON.y + MOON.r + 64" text-anchor="middle" font-size="18" font-family="KaTeX_Main" fill="var(--c-accent)" stroke="var(--c-bg)" stroke-width="3" paint-order="stroke">嫦娥四号 · 嫦娥五号</text>
+    <g>
+      <rect x="34" y="178" width="188" height="25" rx="12.5" fill="#0b1631" fill-opacity="0.88" stroke="#e2a846" stroke-opacity="0.5" stroke-width="1" />
+      <text :x="MOON.x" :y="195.4" text-anchor="middle" font-size="16.5" font-weight="600" font-family="KaTeX_Main" fill="#fde68a">嫦娥四号 · 嫦娥五号</text>
+    </g>
     <CelestialPlanet :x="MARS.x" :y="MARS.y" :r="MARS.r" variant="red" label="火星" :label-size="19" />
-    <text :x="MARS.x" :y="MARS.y + MARS.r + 54" text-anchor="middle" font-size="18" font-family="KaTeX_Main" fill="var(--c-danger)" stroke="var(--c-bg)" stroke-width="3" paint-order="stroke">天问一号 · 祝融号</text>
+    <g>
+      <rect x="166" y="326" width="168" height="25" rx="12.5" fill="#1b1220" fill-opacity="0.88" stroke="#f87171" stroke-opacity="0.5" stroke-width="1" />
+      <text :x="MARS.x" :y="343.4" text-anchor="middle" font-size="16.5" font-weight="600" font-family="KaTeX_Main" fill="#fca5a5">天问一号 · 祝融号</text>
+    </g>
     <CelestialEarth :x="EARTH.x" :y="EARTH.y" :r="EARTH.r" label="地球" :label-size="17" />
   </svg>
 </template>
+
+<style scoped>
+.lm-star {
+  animation: lm-twinkle 3.8s ease-in-out infinite;
+}
+
+.lm-tw2 {
+  animation-delay: -1.4s;
+}
+
+.lm-tw3 {
+  animation-delay: -2.5s;
+}
+
+.lm-moon-path {
+  animation: lm-flow 3.4s linear infinite;
+}
+
+.lm-mars-path {
+  animation: lm-flow 3.4s linear infinite;
+  animation-delay: -1.1s;
+}
+
+.lm-orbit-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lm-ping 2.2s ease-out infinite;
+}
+
+.lm-delay {
+  animation-delay: -1.1s;
+}
+
+@keyframes lm-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes lm-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@keyframes lm-ping {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.72);
+  }
+  70%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-star,
+  .lm-moon-path,
+  .lm-mars-path,
+  .lm-orbit-ping {
+    animation: none;
+  }
+}
+</style>

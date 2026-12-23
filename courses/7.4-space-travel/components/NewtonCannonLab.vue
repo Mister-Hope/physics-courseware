@@ -283,22 +283,94 @@ onUnmounted(stop);
         role="img"
         aria-label="水平抛出速度不同时的轨迹：落回地面、圆轨道、椭圆轨道与逃离地球"
       >
+        <defs>
+          <radialGradient id="nc-bg" cx="0.5" cy="0.46" r="0.72">
+            <stop offset="0" stop-color="#122347" />
+            <stop offset="0.55" stop-color="#0b1630" />
+            <stop offset="1" stop-color="#060b18" />
+          </radialGradient>
+          <linearGradient id="nc-rim" gradientUnits="userSpaceOnUse" x1="1" y1="1" x2="999" y2="419">
+            <stop offset="0" stop-color="#60a5fa" stop-opacity="0.48" />
+            <stop offset="0.5" stop-color="#334155" stop-opacity="0.18" />
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0.36" />
+          </linearGradient>
+          <radialGradient id="nc-atmo" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0.68" stop-color="#38bdf8" stop-opacity="0" />
+            <stop offset="0.82" stop-color="#38bdf8" stop-opacity="0.26" />
+            <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="nc-pad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e2e8f0" />
+            <stop offset="0.45" stop-color="#94a3b8" />
+            <stop offset="1" stop-color="#334155" />
+          </linearGradient>
+          <filter id="nc-soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
+        </defs>
+        <rect x="1" y="1" width="998" height="418" rx="26" fill="url(#nc-bg)" />
+        <rect x="1" y="1" width="998" height="418" rx="26" fill="none" stroke="url(#nc-rim)" stroke-width="1.5" />
+        <g fill="#cbd5e1">
+          <circle class="nc-star" cx="88" cy="72" r="1.6" opacity="0.55" />
+          <circle class="nc-star nc-tw2" cx="172" cy="132" r="1" opacity="0.42" />
+          <circle class="nc-star nc-tw3" cx="254" cy="64" r="1.3" opacity="0.5" />
+          <circle class="nc-star nc-tw2" cx="332" cy="178" r="1.1" opacity="0.36" />
+          <circle class="nc-star" cx="404" cy="92" r="1.8" opacity="0.55" />
+          <circle class="nc-star nc-tw3" cx="626" cy="76" r="1.4" opacity="0.5" />
+          <circle class="nc-star nc-tw2" cx="712" cy="136" r="1.1" opacity="0.38" />
+          <circle class="nc-star" cx="796" cy="62" r="1.7" opacity="0.55" />
+          <circle class="nc-star nc-tw3" cx="872" cy="118" r="1.2" opacity="0.46" />
+          <circle class="nc-star nc-tw2" cx="924" cy="212" r="1.5" opacity="0.42" />
+          <circle class="nc-star" cx="86" cy="248" r="1.2" opacity="0.4" />
+          <circle class="nc-star nc-tw3" cx="146" cy="344" r="1.4" opacity="0.44" />
+          <circle class="nc-star nc-tw2" cx="862" cy="328" r="1.2" opacity="0.46" />
+          <circle class="nc-star" cx="914" cy="372" r="1.6" opacity="0.4" />
+          <circle class="nc-star nc-tw3" cx="242" cy="370" r="1.1" opacity="0.36" />
+          <circle class="nc-star nc-tw3" cx="786" cy="378" r="1.3" opacity="0.4" />
+        </g>
+        <circle :cx="C.x" :cy="C.y" :r="SCALE + 25" fill="url(#nc-atmo)" />
         <CelestialEarth :x="C.x" :y="C.y" :r="SCALE" />
         <path
+          v-if="pathD"
           :d="pathD"
           fill="none"
           :stroke="regime.color"
-          stroke-width="3"
+          stroke-width="10"
           stroke-linecap="round"
+          opacity="0.24"
+          filter="url(#nc-soft)"
         />
+        <path
+          v-if="pathD"
+          :d="pathD"
+          fill="none"
+          :stroke="regime.color"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <g>
+          <ellipse :cx="launchPoint.x" :cy="launchPoint.y + 6" rx="23" ry="7" fill="#0b1328" stroke="#64748b" stroke-width="1.2" />
+          <path
+            :d="`M ${launchPoint.x - 13} ${launchPoint.y + 4} L ${launchPoint.x - 9} ${launchPoint.y - 5} L ${launchPoint.x + 9} ${launchPoint.y - 5} L ${launchPoint.x + 13} ${launchPoint.y + 4} Z`"
+            fill="url(#nc-pad)"
+            stroke="#cbd5e1"
+            stroke-width="1"
+          />
+          <rect :x="launchPoint.x - 14" :y="launchPoint.y - 7" width="28" height="4" rx="2" fill="#e2e8f0" opacity="0.88" />
+        </g>
         <CourseArrow
           :from="{ x: launchPoint.x + 4, y: launchPoint.y }"
-          :to="{ x: launchPoint.x + 58, y: launchPoint.y }"
-          stroke="#60a5fa"
+          :to="{ x: launchPoint.x + 62, y: launchPoint.y }"
+          stroke="#93c5fd"
           :stroke-width="2.8"
           label="v"
+          :label-dy="-14"
         />
-        <circle :cx="ball.x" :cy="ball.y" r="7" :fill="regime.color" />
+        <circle class="nc-ball-halo" :cx="ball.x" :cy="ball.y" r="19" :fill="regime.color" opacity="0.22" filter="url(#nc-soft)" />
+        <circle class="nc-ball-ring" :cx="ball.x" :cy="ball.y" r="12" fill="none" :stroke="regime.color" stroke-width="1.5" opacity="0.55" />
+        <circle :cx="ball.x" :cy="ball.y" r="7" :fill="regime.color" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
+        <circle :cx="ball.x - 2" :cy="ball.y - 2.2" r="2" fill="#ffffff" opacity="0.55" />
       </svg>
     </div>
   </div>
@@ -317,7 +389,6 @@ onUnmounted(stop);
   flex: 0 0 22%;
   flex-direction: column;
   gap: 0.55rem;
-
   min-width: 0;
 }
 
@@ -346,14 +417,10 @@ onUnmounted(stop);
   padding: 0.15rem 0.62rem;
   border: 1px solid rgb(226 168 70 / 45%);
   border-radius: 2rem;
-
   background: rgb(226 168 70 / 12%);
   color: #e2a846;
-
   font-size: 0.8rem;
-
   cursor: pointer;
-
   transition: all 0.25s ease;
 }
 
@@ -375,6 +442,7 @@ onUnmounted(stop);
 .nc-regime {
   font-weight: 700;
   font-size: 1.26rem;
+  letter-spacing: 0.02em;
 }
 
 .nc-note {
@@ -386,11 +454,73 @@ onUnmounted(stop);
 .nc-fig {
   flex: 1 1 auto;
   min-width: 0;
+  filter: drop-shadow(0 14px 24px rgb(0 0 0 / 32%));
 }
 
 .nc-fig svg {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.nc-star {
+  animation: nc-twinkle 3.6s ease-in-out infinite;
+}
+
+.nc-tw2 {
+  animation-delay: -1.3s;
+}
+
+.nc-tw3 {
+  animation-delay: -2.4s;
+}
+
+.nc-ball-halo {
+  animation: nc-breathe 1.8s ease-in-out infinite;
+}
+
+.nc-ball-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nc-ring 1.8s ease-out infinite;
+}
+
+@keyframes nc-twinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes nc-breathe {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.34;
+  }
+}
+
+@keyframes nc-ring {
+  0% {
+    opacity: 0.62;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-star,
+  .nc-ball-halo,
+  .nc-ball-ring {
+    animation: none;
+  }
 }
 </style>
