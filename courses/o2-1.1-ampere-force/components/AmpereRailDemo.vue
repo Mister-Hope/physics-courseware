@@ -4,7 +4,7 @@
   第 2 页用于「点击后揭示 F」；第 3 页把 i-up / b-in 绑到按钮上，现场反向。
 -->
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useId } from "vue";
 
 const {
   iUp = true,
@@ -38,6 +38,12 @@ const forceTo = computed(() => ({ x: fLeft.value ? 92 : 388, y: 160 }));
 /** 电流箭头沿导线棒，方向随 iUp 翻转 */
 const currentFrom = computed(() => ({ x: 240, y: iUp ? 200 : 120 }));
 const currentTo = computed(() => ({ x: 240, y: iUp ? 120 : 200 }));
+
+const uid = useId().replaceAll(":", "");
+
+/** 电流流动光点的两端（与箭头同向） */
+const flowFrom = computed(() => ({ x: 240, y: iUp ? 212 : 108 }));
+const flowTo = computed(() => ({ x: 240, y: iUp ? 108 : 212 }));
 </script>
 
 <template>
@@ -45,88 +51,114 @@ const currentTo = computed(() => ({ x: 240, y: iUp ? 120 : 200 }));
     viewBox="0 0 480 300"
     width="480"
     height="300"
-    class="course-fig"
+    class="course-fig ard"
     role="img"
     aria-label="通电导线在磁场中受力"
   >
-    <rect
-      x="70"
-      y="45"
-      width="340"
-      height="230"
-      rx="14"
-      fill="color-mix(in srgb, var(--c-accent) 5%, transparent)"
-      stroke="color-mix(in srgb, var(--c-accent) 26%, transparent)"
-      stroke-width="1.4"
-      stroke-dasharray="7 6"
-    />
+    <defs>
+      <radialGradient :id="`ard-${uid}-bg`" cx="50%" cy="48%" r="72%">
+        <stop offset="0%" stop-color="var(--c-accent-2)" stop-opacity="0.10" />
+        <stop offset="58%" stop-color="var(--c-accent-2)" stop-opacity="0.03" />
+        <stop offset="100%" stop-color="var(--c-bg-soft)" stop-opacity="0.85" />
+      </radialGradient>
+      <linearGradient :id="`ard-${uid}-rail`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--c-neutral-200)" />
+        <stop offset="42%" stop-color="var(--c-neutral-500)" />
+        <stop offset="100%" stop-color="var(--c-neutral-700)" />
+      </linearGradient>
+      <linearGradient :id="`ard-${uid}-wire`" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="var(--c-accent-glow)" />
+        <stop offset="38%" stop-color="var(--c-accent-light)" />
+        <stop offset="68%" stop-color="var(--c-accent)" />
+        <stop offset="100%" stop-color="var(--c-accent-glow)" />
+      </linearGradient>
+      <linearGradient :id="`ard-${uid}-glow-line`" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="var(--c-text)" stop-opacity="0" />
+        <stop offset="50%" stop-color="var(--c-text)" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="var(--c-text)" stop-opacity="0" />
+      </linearGradient>
+      <filter :id="`ard-${uid}-soft`" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="300">
+        <feGaussianBlur stdDeviation="4" />
+      </filter>
+      <filter :id="`ard-${uid}-force-glow`" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="300">
+        <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="var(--c-danger)" flood-opacity="0.55" />
+      </filter>
+      <pattern :id="`ard-${uid}-grid`" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--c-border)" stroke-width="0.8" />
+      </pattern>
+    </defs>
+    <rect x="62" y="38" width="356" height="238" rx="18" :fill="`url(#ard-${uid}-bg)`" stroke="var(--c-accent)" stroke-opacity="0.34" stroke-width="1.4" />
+    <rect x="68" y="44" width="344" height="226" rx="14" :fill="`url(#ard-${uid}-grid)`" opacity="0.5" />
+    <rect x="62" y="38" width="356" height="238" rx="18" fill="none" stroke="var(--c-accent)" stroke-opacity="0.18" stroke-width="4" :filter="`url(#ard-${uid}-soft)`" />
     <FieldDots
       :x="96"
-      :y="64"
+      :y="66"
       :dir="bIn ? 'in' : 'out'"
       :cols="7"
       :rows="5"
       :spacing="48"
-      :size="4"
-      :line-width="1.4"
-      opacity="0.7"
+      :size="4.2"
+      :line-width="1.5"
+      opacity="0.72"
     />
-    <text
-      x="402"
-      y="34"
-      font-family="KaTeX_Math"
-      font-style="italic"
-      font-size="16"
-      fill="var(--c-accent)"
-    >
-      B
-    </text>
+    <g>
+      <rect x="382" y="20" width="42" height="26" rx="13" fill="var(--c-surface-solid)" stroke="var(--c-accent)" stroke-opacity="0.55" stroke-width="1.2" />
+      <text x="403" y="38" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-accent)">B</text>
+    </g>
     <template v-if="rails">
-      <line
-        x1="60"
-        y1="95"
-        x2="420"
-        y2="95"
-        stroke="var(--c-text-dim)"
-        stroke-width="4"
-        stroke-linecap="round"
-        opacity="0.75"
-      />
-      <line
-        x1="60"
-        y1="225"
-        x2="420"
-        y2="225"
-        stroke="var(--c-text-dim)"
-        stroke-width="4"
-        stroke-linecap="round"
-        opacity="0.75"
-      />
+      <g opacity="0.35" :filter="`url(#ard-${uid}-soft)`">
+        <line x1="66" y1="95" x2="414" y2="95" stroke="var(--c-accent-2)" stroke-width="7" stroke-linecap="round" />
+        <line x1="66" y1="225" x2="414" y2="225" stroke="var(--c-accent-2)" stroke-width="7" stroke-linecap="round" />
+      </g>
+      <rect x="58" y="88" width="364" height="14" rx="7" fill="var(--c-bg)" opacity="0.9" />
+      <rect x="60" y="89" width="360" height="12" rx="6" :fill="`url(#ard-${uid}-rail)`" />
+      <rect x="60" y="218" width="360" height="12" rx="6" :fill="`url(#ard-${uid}-rail)`" />
+      <line x1="72" y1="92" x2="408" y2="92" :stroke="`url(#ard-${uid}-glow-line)`" stroke-width="1.6" />
+      <line x1="72" y1="221" x2="408" y2="221" :stroke="`url(#ard-${uid}-glow-line)`" stroke-width="1.6" />
+      <rect x="54" y="86" width="14" height="18" rx="4" fill="var(--c-neutral-500)" />
+      <rect x="54" y="216" width="14" height="18" rx="4" fill="var(--c-neutral-500)" />
+      <rect x="412" y="86" width="14" height="18" rx="4" fill="var(--c-neutral-500)" />
+      <rect x="412" y="216" width="14" height="18" rx="4" fill="var(--c-neutral-500)" />
     </template>
+    <g>
+      <ellipse cx="240" cy="160" rx="46" ry="76" fill="var(--c-accent)" opacity="0.10" :filter="`url(#ard-${uid}-soft)`" />
+      <rect x="230" y="89" width="20" height="142" rx="10" fill="var(--c-bg)" opacity="0.9" />
+      <rect x="232" y="91" width="16" height="138" rx="8" :fill="`url(#ard-${uid}-wire)`" />
+      <line x1="237" y1="99" x2="237" y2="221" stroke="var(--c-accent-light)" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="240" cy="160" r="5" fill="var(--c-text)" opacity="0.92" />
+      <circle cx="240" cy="160" r="10" fill="none" stroke="var(--c-text)" stroke-opacity="0.35" stroke-width="1.4" />
+    </g>
     <line
-      x1="240"
-      y1="95"
-      x2="240"
-      y2="225"
-      stroke="var(--c-accent)"
-      stroke-width="7"
-      stroke-linecap="round"
-    />
-    <CourseArrow
-      :from="currentFrom"
-      :to="currentTo"
+      class="ard-stream"
+      :class="{ 'ard-stream-rev': !iUp }"
+      :x1="flowFrom.x"
+      :y1="flowFrom.y"
+      :x2="flowTo.x"
+      :y2="flowTo.y"
       stroke="var(--c-accent-2)"
-      :stroke-width="3.4"
-      label="I"
-      :label-dx="15"
-      :label-dy="-14"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-dasharray="2 15"
+      opacity="0.95"
     />
-    <g v-show="forceVisible">
+    <g :filter="`url(#ard-${uid}-force-glow)`">
+      <CourseArrow
+        :from="currentFrom"
+        :to="currentTo"
+        stroke="var(--c-accent-2)"
+        :stroke-width="3.6"
+        label="I"
+        :label-dx="16"
+        :label-dy="-10"
+      />
+    </g>
+    <g v-show="forceVisible" :filter="`url(#ard-${uid}-force-glow)`">
+      <ellipse class="ard-pulse" :cx="forceFrom.x" :cy="forceFrom.y" rx="20" ry="20" fill="none" stroke="var(--c-danger)" stroke-width="1.6" opacity="0.5" />
       <CourseArrow
         :from="forceFrom"
         :to="forceTo"
         stroke="var(--c-danger)"
-        :stroke-width="3.6"
+        :stroke-width="4"
         label="F"
         :label-dx="0"
         :label-dy="-13"
@@ -134,3 +166,41 @@ const currentTo = computed(() => ({ x: 240, y: iUp ? 120 : 200 }));
     </g>
   </svg>
 </template>
+
+<style scoped>
+.ard-stream {
+  animation: ard-flow 1.25s linear infinite;
+}
+
+.ard-stream-rev {
+  animation-direction: reverse;
+}
+
+.ard-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ard-pulse 1.8s ease-out infinite;
+}
+
+@keyframes ard-flow {
+  from {
+    stroke-dashoffset: 34;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ard-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.55);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+</style>
