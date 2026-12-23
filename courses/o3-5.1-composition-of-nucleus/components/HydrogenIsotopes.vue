@@ -1,6 +1,9 @@
 <!-- 5.1 P13 同位素：氕 / 氘 / 氚三档切换；质子数恒为 1，中子数 0/1/2，质量数与核符号由选择实时计算 -->
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
+
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 
 interface Isotope {
   /** 中文名称 */
@@ -61,14 +64,32 @@ const NEUTRON_SLOTS = [
     </div>
     <div class="iso-figure">
       <svg viewBox="0 0 320 230" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="160" cy="124" r="86" fill="var(--c-accent)" opacity="0.05" />
+        <defs>
+          <radialGradient :id="`${uid}-proton`" cx="0.35" cy="0.28" r="0.82">
+            <stop offset="0" stop-color="#fecaca" />
+            <stop offset="0.5" stop-color="#f87171" />
+            <stop offset="1" stop-color="#991b1b" />
+          </radialGradient>
+          <radialGradient :id="`${uid}-neutron`" cx="0.35" cy="0.28" r="0.82">
+            <stop offset="0" stop-color="#a5f3fc" />
+            <stop offset="0.5" stop-color="#22d3ee" />
+            <stop offset="1" stop-color="#0e7490" />
+          </radialGradient>
+          <radialGradient :id="`${uid}-halo`">
+            <stop offset="0" stop-color="#e2a846" stop-opacity="0.2" />
+            <stop offset="0.62" stop-color="#e2a846" stop-opacity="0.08" />
+            <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="160" cy="124" r="96" :fill="paint('halo')" />
         <circle
           :cx="protonCenter.x"
           :cy="protonCenter.y"
           r="38"
-          fill="var(--c-danger)"
+          :fill="paint('proton')"
           stroke="var(--c-bg)"
           stroke-width="3"
+          style="transition: cx 0.28s ease, cy 0.28s ease"
         />
         <text
           :x="protonCenter.x"
@@ -78,6 +99,7 @@ const NEUTRON_SLOTS = [
           font-style="italic"
           font-size="32"
           fill="var(--c-bg)"
+          style="transition: x 0.28s ease, y 0.28s ease"
         >
           p
         </text>
@@ -86,7 +108,7 @@ const NEUTRON_SLOTS = [
             :cx="slot.x"
             :cy="slot.y"
             r="30"
-            fill="var(--c-physics)"
+            :fill="paint('neutron')"
             stroke="var(--c-bg)"
             stroke-width="3"
           />
@@ -193,6 +215,11 @@ const NEUTRON_SLOTS = [
   display: block;
   width: 100%;
   height: auto;
+}
+
+.iso-figure circle,
+.iso-figure text {
+  transition-timing-function: ease;
 }
 
 .iso-readout {
