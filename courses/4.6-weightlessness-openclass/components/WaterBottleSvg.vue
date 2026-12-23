@@ -36,10 +36,23 @@ const { falling = false, label = "" } = defineProps<{
         <stop offset="45%" stop-color="var(--c-velocity)" />
         <stop offset="100%" stop-color="#1d4ed8" />
       </linearGradient>
+      <!-- 喷水柱：由亮青到深蓝，并加一层柔光，让水柱在暗底上更清透 -->
+      <linearGradient :id="uid + '-lbJetGrad'" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#bae6fd" />
+        <stop offset="55%" stop-color="var(--c-physics-light)" />
+        <stop offset="100%" stop-color="var(--c-velocity)" />
+      </linearGradient>
+      <filter :id="uid + '-lbJetGlow'" filterUnits="userSpaceOnUse" x="140" y="180" width="95" height="110">
+        <feGaussianBlur stdDeviation="2.2" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
     </defs>
 
     <!-- ==================== 1. 自由下落状态时的竖直下坠运动流线（falling === true） ==================== -->
-    <g v-if="falling" stroke="color-mix(in srgb, var(--c-physics) 38%, transparent)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4">
+    <g v-if="falling" class="wb-falllines" stroke="color-mix(in srgb, var(--c-physics) 38%, transparent)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4">
       <line x1="50" y1="36" x2="50" y2="96" />
       <line x1="58" y1="64" x2="58" y2="118" />
       <line x1="166" y1="36" x2="166" y2="86" />
@@ -98,12 +111,32 @@ const { falling = false, label = "" } = defineProps<{
     <!-- 状态 A：静止 (!falling) —— 液体压强将水从小孔呈抛物线急射而出 -->
     <g v-if="!falling">
       <!-- 喷射水柱外层流体与中心高光水芯 -->
-      <path d="M 153 198 C 178 201 195 221 205 253" fill="none" stroke="var(--c-physics-light)" stroke-width="5" stroke-linecap="round" />
+      <path
+        d="M 153 198 C 178 201 195 221 205 253"
+        fill="none"
+        :stroke="'url(#' + uid + '-lbJetGrad)'"
+        :filter="'url(#' + uid + '-lbJetGlow)'"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
       <path d="M 153 198 C 178 201 195 221 205 253" fill="none" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round" />
+      <!-- 贴着水柱中心流动的亮纹：静止时水流持续喷出 -->
+      <path
+        class="wb-jetflow"
+        d="M 154 198 C 179 201 196 221 205 253"
+        fill="none"
+        stroke="#e0f2fe"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-dasharray="2 12"
+        opacity="0.85"
+      />
       <!-- 末端飞溅水滴 -->
-      <circle cx="187" cy="225" r="3.2" fill="var(--c-physics-light)" />
+      <circle cx="187" cy="225" r="3.2" fill="var(--c-physics-light)" :filter="'url(#' + uid + '-lbJetGlow)'" />
       <circle cx="198" cy="242" r="3.6" fill="var(--c-velocity)" />
       <circle cx="207" cy="259" r="2.8" fill="#7dd3fc" />
+      <circle cx="179" cy="216" r="1.9" fill="#7dd3fc" opacity="0.8" />
+      <circle cx="193" cy="236" r="1.6" fill="#bae6fd" opacity="0.7" />
     </g>
 
     <!-- 状态 B：自由下落 (falling) —— 完全失重 a = g，小孔处水珠受表面张力封住不外流 -->
@@ -119,3 +152,32 @@ const { falling = false, label = "" } = defineProps<{
     </text>
   </svg>
 </template>
+
+<style scoped>
+.wb-jetflow {
+  animation: wbJet 0.85s linear infinite;
+}
+
+.wb-falllines {
+  animation: wbFall 1s linear infinite;
+}
+
+@keyframes wbJet {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes wbFall {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-jetflow,
+  .wb-falllines {
+    animation: none;
+  }
+}
+</style>

@@ -677,6 +677,8 @@ onBeforeUnmount(() => {
   opacity: 0.8;
 
   transform: translateX(-50%);
+
+  animation: esLightPulse 3.8s ease-in-out infinite;
 }
 
 .es-floor-badge {
@@ -695,6 +697,24 @@ onBeforeUnmount(() => {
   font-size: 0.82rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   line-height: 1.25;
+
+  text-shadow: 0 0 8px color-mix(in srgb, var(--c-accent) 40%, transparent);
+}
+
+/* 玻璃幕墙上缓慢掠过的斜向反光：让静置的井道也有空气感 */
+.es-glass::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(112deg, transparent 38%, rgb(147 197 253 / 16%) 50%, transparent 62%);
+
+  pointer-events: none;
+
+  transform: translateX(-115%);
+
+  animation: esSheen 8s ease-in-out infinite;
 }
 
 .es-back-glow {
@@ -708,6 +728,8 @@ onBeforeUnmount(() => {
   background: radial-gradient(ellipse at 50% 100%, rgb(96 165 250 / 10%), transparent 70%);
 
   pointer-events: none;
+
+  animation: esBackPulse 6s ease-in-out infinite;
 }
 
 /* 秤：贴在轿厢底、几乎撑满轿厢宽度 */
@@ -943,5 +965,43 @@ onBeforeUnmount(() => {
 
 .es-slot:empty {
   display: none;
+}
+@keyframes esLightPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 6px var(--c-accent);
+    opacity: 0.72;
+  }
+
+  50% {
+    box-shadow: 0 0 16px color-mix(in srgb, var(--c-accent) 70%, transparent);
+    opacity: 1;
+  }
+}
+
+@keyframes esBackPulse {
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes esSheen {
+  0%,
+  55% {
+    transform: translateX(-115%);
+  }
+
+  90%,
+  100% {
+    transform: translateX(115%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-light,
+  .es-back-glow,
+  .es-glass::after {
+    animation: none;
+  }
 }
 </style>

@@ -246,18 +246,18 @@ onBeforeUnmount(() => {
     <svg class="pc3-leader-svg" viewBox="0 0 880 455" preserveAspectRatio="none" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <!-- C3 墙面插座 -->
       <g v-if="showSocketNote">
-        <polyline :points="leader(socketDot, off(socketDot, 0, -24))" fill="none" stroke="var(--c-danger)" stroke-width="1.5" stroke-dasharray="4 3" />
-        <circle :cx="socketSvg.x" :cy="socketSvg.y" r="4" fill="var(--c-danger)" />
+        <polyline class="pc3-flow" :points="leader(socketDot, off(socketDot, 0, -24))" fill="none" stroke="var(--c-danger)" stroke-width="1.5" stroke-dasharray="4 3" />
+        <circle class="pc3-anchor" :cx="socketSvg.x" :cy="socketSvg.y" r="4" fill="var(--c-danger)" style="color: var(--c-danger)" />
       </g>
       <!-- C4 供电线 -->
       <g v-if="showCableNote">
-        <polyline :points="leader(cableDot, off(cableDot, 0, -34))" fill="none" stroke="var(--c-accent-2)" stroke-width="1.5" stroke-dasharray="4 3" />
-        <circle :cx="cableSvg.x" :cy="cableSvg.y" r="4" fill="var(--c-accent-2)" />
+        <polyline class="pc3-flow" :points="leader(cableDot, off(cableDot, 0, -34))" fill="none" stroke="var(--c-accent-2)" stroke-width="1.5" stroke-dasharray="4 3" />
+        <circle class="pc3-anchor" :cx="cableSvg.x" :cy="cableSvg.y" r="4" fill="var(--c-accent-2)" style="color: var(--c-accent-2)" />
       </g>
       <!-- C5 电源适配器 -->
       <g v-if="showAdapterNote">
-        <polyline :points="leader(adapterDot, off(adapterDot, 52, 42))" fill="none" stroke="var(--c-accent)" stroke-width="1.5" stroke-dasharray="4 3" />
-        <circle :cx="adapterSvg.x" :cy="adapterSvg.y" r="4" fill="var(--c-accent)" />
+        <polyline class="pc3-flow" :points="leader(adapterDot, off(adapterDot, 52, 42))" fill="none" stroke="var(--c-accent)" stroke-width="1.5" stroke-dasharray="4 3" />
+        <circle class="pc3-anchor" :cx="adapterSvg.x" :cy="adapterSvg.y" r="4" fill="var(--c-accent)" style="color: var(--c-accent)" />
       </g>
     </svg>
 
@@ -282,9 +282,9 @@ onBeforeUnmount(() => {
     <!-- C6：拔出分离、充电器旋转到屏幕中央正面显示（插头在下、USB 在上）后，自动浮现指针与变压器文字提示 -->
     <div class="pc3-c7-reveal" :class="{ 'is-hidden': !(isFinalStep && showTransformerPointer) }">
       <svg class="pc3-pointer-svg" viewBox="0 0 880 455" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <polyline points="440,210 532,155 595,155" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline class="pc3-pointer-line" points="440,210 532,155 595,155" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
         <circle cx="440" cy="210" r="5" fill="var(--c-accent)" />
-        <circle cx="440" cy="210" r="10" fill="none" stroke="var(--c-accent)" stroke-width="1.6" opacity="0.65" />
+        <circle class="pc3-pointer-ring" cx="440" cy="210" r="10" fill="none" stroke="var(--c-accent)" stroke-width="1.6" opacity="0.65" />
       </svg>
       <div class="pc3-transformer-label">变压器</div>
     </div>
@@ -347,6 +347,12 @@ onBeforeUnmount(() => {
 
 .pc3-dot-blue {
   background: var(--c-accent-2);
+
+  box-shadow:
+    0 0 0 2px rgb(96 165 250 / 18%),
+    0 0 12px rgb(96 165 250 / 55%);
+
+  animation: pc3-dot-pulse 2.8s ease-in-out infinite;
 }
 
 /* C3 起顶部核心提问（水平完美居中，C6 隐藏） */
@@ -401,6 +407,12 @@ onBeforeUnmount(() => {
 
 .pc3-dot-gold {
   background: var(--c-accent);
+
+  box-shadow:
+    0 0 0 2px rgb(226 168 70 / 18%),
+    0 0 12px rgb(226 168 70 / 55%);
+
+  animation: pc3-dot-pulse 2.8s ease-in-out 1.4s infinite;
 }
 
 /* C7 充电器居中（插头在下、USB 在上）后自动浮现的指针与《变压器》提示 */
@@ -418,6 +430,70 @@ onBeforeUnmount(() => {
   height: 100%;
 }
 
+.pc3-flow {
+  animation: pc3-dash-flow 1.3s linear infinite;
+}
+
+.pc3-anchor {
+  filter: drop-shadow(0 0 4px currentColor);
+
+  animation: pc3-anchor-breathe 2.8s ease-in-out infinite;
+}
+
+.pc3-pointer-line {
+  filter: drop-shadow(0 0 4px var(--c-accent));
+}
+
+.pc3-pointer-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: pc3-pointer-ping 2.6s ease-out infinite;
+}
+
+@keyframes pc3-dash-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes pc3-anchor-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pc3-pointer-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  72%,
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes pc3-dot-pulse {
+  0%,
+  100% {
+    transform: scale(0.86);
+    filter: brightness(0.9);
+  }
+
+  50% {
+    transform: scale(1.12);
+    filter: brightness(1.2);
+  }
+}
+
 .pc3-transformer-label {
   position: absolute;
   top: 132px;
@@ -433,5 +509,14 @@ onBeforeUnmount(() => {
 .is-hidden {
   opacity: 0;
   visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc3-dot,
+  .pc3-flow,
+  .pc3-anchor,
+  .pc3-pointer-ring {
+    animation: none;
+  }
 }
 </style>

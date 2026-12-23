@@ -10,6 +10,13 @@
         <stop offset="50%" stop-color="#334155" />
         <stop offset="100%" stop-color="#1e293b" />
       </linearGradient>
+      <filter id="ex1-flux-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="1.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
     </defs>
 
     <!-- 闭合硅钢铁芯（带圆角、金属光泽与内部闭合磁路虚线框） -->
@@ -21,7 +28,20 @@
       stroke-width="1.8"
       stroke-linejoin="round"
     />
-    <rect x="132" y="51" width="96" height="112" rx="5" fill="none" stroke="var(--c-accent)" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.65" />
+    <rect
+      class="ex1-flux"
+      x="132"
+      y="51"
+      width="96"
+      height="112"
+      rx="5"
+      fill="none"
+      stroke="var(--c-accent)"
+      stroke-width="1.3"
+      stroke-dasharray="5 4"
+      opacity="0.65"
+      filter="url(#ex1-flux-glow)"
+    />
 
     <!-- 原线圈（左，1100 匝） -->
     <Solenoid
@@ -100,3 +120,21 @@
     </text>
   </svg>
 </template>
+
+<style scoped>
+.ex1-flux {
+  animation: ex1-flux-flow 2.1s linear infinite;
+}
+
+@keyframes ex1-flux-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex1-flux {
+    animation: none;
+  }
+}
+</style>

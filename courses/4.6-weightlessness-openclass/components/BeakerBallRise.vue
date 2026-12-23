@@ -50,6 +50,15 @@ const eased = (u: number): number => {
 
 const ballY = computed(() => BALL_START_Y + (BALL_END_Y - BALL_START_Y) * eased(progress.value));
 
+/** 木球上浮时在水里留下的两圈涟漪：从球边向外扩散、随整段动画结束淡出 */
+const rippleRings = computed(() => {
+  if (!started.value) return [];
+  return [0, 0.5].map((offset) => {
+    const age = (elapsed.value / 0.95 + offset) % 1;
+    return { rx: 19 + age * 26, ry: 5 + age * 8, opacity: 0.42 * (1 - age) * (1 - progress.value) };
+  });
+});
+
 /** 读数跌落强度：0（静止时）→ 1（跌到最小时）→ 0 */
 const dropStrength = computed(() => {
   const u = progress.value;
@@ -168,6 +177,10 @@ onBeforeUnmount(stop);
         <stop offset="0%" stop-color="#dfb269" />
         <stop offset="100%" stop-color="#a87232" />
       </linearGradient>
+      <radialGradient :id="uid + '-bbrHalo'" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.24" />
+        <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+      </radialGradient>
       <filter :id="uid + '-bbrGlow'" x="-20%" y="-60%" width="140%" height="220%">
         <feGaussianBlur stdDeviation="2.2" result="blur" />
         <feMerge>
@@ -281,11 +294,35 @@ onBeforeUnmount(stop);
         cy="110"
         rx="54"
         ry="7.5"
+        class="bbr-surface"
         fill="none"
         stroke="rgb(191 219 254 / 55%)"
         stroke-width="1.4"
       />
+      <!-- 水中一道柔和的折射亮带 -->
+      <path
+        d="M 128 118 C 122 158 127 204 139 248"
+        fill="none"
+        stroke="rgb(191 219 254 / 20%)"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
     </g>
+
+    <!-- 木球周围的水色光晕与上浮涟漪 -->
+    <circle :cx="BALL_X" :cy="ballY" r="35" :fill="'url(#' + uid + '-bbrHalo)'" />
+    <ellipse
+      v-for="(ring, i) in rippleRings"
+      :key="i"
+      :cx="BALL_X"
+      :cy="ballY + 2"
+      :rx="ring.rx"
+      :ry="ring.ry"
+      fill="none"
+      stroke="#93c5fd"
+      stroke-width="1.2"
+      :opacity="ring.opacity"
+    />
 
     <!-- 木球 -->
     <circle
@@ -341,10 +378,12 @@ onBeforeUnmount(stop);
         stroke="var(--c-accent)"
         stroke-width="2.6"
         stroke-linecap="round"
+        :filter="'url(#' + uid + '-bbrGlow)'"
       />
       <polygon
         :points="`${BALL_X},${ballY - BALL_R - 46} ${BALL_X - 6.5},${ballY - BALL_R - 33} ${BALL_X + 6.5},${ballY - BALL_R - 33}`"
         fill="var(--c-accent)"
+        :filter="'url(#' + uid + '-bbrGlow)'"
       />
     </g>
 
@@ -448,5 +487,21 @@ onBeforeUnmount(stop);
 .bbr-svg {
   overflow: visible;
   cursor: pointer;
+}
+
+.bbr-surface {
+  animation: bbrSurface 3.8s ease-in-out infinite;
+}
+
+@keyframes bbrSurface {
+  50% {
+    stroke-opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bbr-surface {
+    animation: none;
+  }
 }
 </style>

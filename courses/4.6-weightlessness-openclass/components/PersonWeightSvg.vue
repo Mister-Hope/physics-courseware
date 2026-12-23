@@ -119,6 +119,10 @@ const accelArrow = computed(() => motion(accelDir, 74));
         <stop offset="0%" stop-color="var(--c-neutral-700)" />
         <stop offset="100%" stop-color="var(--c-neutral-900)" />
       </linearGradient>
+      <radialGradient :id="uid + '-pwAura'" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0" />
+      </radialGradient>
     </defs>
 
     <!-- ==================== 1. 电梯轿厢与曳引钢缆（enclosure === 'elevator'） ==================== -->
@@ -174,6 +178,9 @@ const accelArrow = computed(() => motion(accelDir, 74));
       <rect x="288" y="72" width="6" height="22" rx="1.5" fill="var(--c-neutral-600)" stroke="var(--c-text-dim)" stroke-width="1" />
       <rect x="288" y="318" width="6" height="22" rx="1.5" fill="var(--c-neutral-600)" stroke="var(--c-text-dim)" stroke-width="1" />
     </g>
+
+    <!-- 人物身后的柔光：把人物从深色轿厢/背景里轻轻托出 -->
+    <circle class="pw-aura" cx="160" cy="255" r="88" :fill="'url(#' + uid + '-pwAura)'" />
 
     <!-- ==================== 2. 地板接触面（房间里的秤才有；电梯轿厢里不画） ==================== -->
     <SurfaceHatch
@@ -441,3 +448,22 @@ const accelArrow = computed(() => motion(accelDir, 74));
     </g>
   </svg>
 </template>
+
+<style scoped>
+.pw-aura {
+  animation: pwAura 5.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pwAura {
+  50% {
+    opacity: 0.58;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-aura {
+    animation: none;
+  }
+}
+</style>

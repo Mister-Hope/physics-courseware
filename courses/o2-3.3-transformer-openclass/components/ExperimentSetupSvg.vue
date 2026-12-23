@@ -270,17 +270,17 @@
     <text x="42" y="58" text-anchor="middle" font-family="KaTeX_Main" font-size="13.5" font-weight="700" fill="#f8fafc">S</text>
 
     <!-- 12 V 交流电源 -->
-    <circle cx="22" cy="110" r="17" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.16" />
+    <circle class="exp-halo" cx="22" cy="110" r="17" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.16" />
     <circle cx="22" cy="110" r="15" fill="#0f172a" stroke="#60a5fa" stroke-width="2.2" />
     <path d="M13 110 q 4.5 -8.5 9 0 t 9 0" fill="none" stroke="#e2a846" stroke-width="2.4" stroke-linecap="round" />
 
     <!-- 交流电压表 V~（测 U1） -->
-    <circle cx="61" cy="110" r="17" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.14" />
+    <circle class="exp-halo exp-halo-late" cx="61" cy="110" r="17" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.14" />
     <CircuitMeter :x="61" :y="110" kind="v" :r="15" :line-width="2.2" color="#60a5fa" fill="#0f172a" />
     <path d="M56.5 121.2 q 2.25 -2.6 4.5 0 t 4.5 0" fill="none" stroke="#60a5fa" stroke-width="1.4" stroke-linecap="round" />
 
     <!-- 交流电压表 V~（测 U2） -->
-    <circle cx="320" cy="110" r="17" fill="none" stroke="#2dd4bf" stroke-width="1.2" opacity="0.14" />
+    <circle class="exp-halo exp-halo-teal" cx="320" cy="110" r="17" fill="none" stroke="#2dd4bf" stroke-width="1.2" opacity="0.14" />
     <CircuitMeter :x="320" :y="110" kind="v" :r="15" :line-width="2.2" color="#2dd4bf" fill="#0f172a" />
     <path d="M315.5 121.2 q 2.25 -2.6 4.5 0 t 4.5 0" fill="none" stroke="#2dd4bf" stroke-width="1.4" stroke-linecap="round" />
 
@@ -299,3 +299,40 @@
     </text>
   </svg>
 </template>
+
+<style scoped>
+.exp-halo {
+  filter: drop-shadow(0 0 4px rgb(96 165 250 / 45%));
+
+  animation: exp-halo-pulse 3.2s ease-in-out infinite;
+}
+
+.exp-halo-late {
+  animation-delay: 1.05s;
+}
+
+.exp-halo-teal {
+  filter: drop-shadow(0 0 4px rgb(45 212 191 / 45%));
+
+  animation-delay: 2.1s;
+}
+
+@keyframes exp-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+    stroke-width: 1.2;
+  }
+
+  50% {
+    opacity: 0.42;
+    stroke-width: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-halo {
+    animation: none;
+  }
+}
+</style>
