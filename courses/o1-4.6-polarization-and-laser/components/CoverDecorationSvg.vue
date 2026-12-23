@@ -10,6 +10,18 @@
         <stop offset="0%" stop-color="#e2a846" stop-opacity="0.42" />
         <stop offset="100%" stop-color="#e2a846" stop-opacity="0" />
       </radialGradient>
+      <linearGradient id="pz-cover-plate" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5eead4" stop-opacity="0.26" />
+        <stop offset="0.55" stop-color="#2dd4bf" stop-opacity="0.08" />
+        <stop offset="1" stop-color="#0f766e" stop-opacity="0.18" />
+      </linearGradient>
+      <radialGradient id="pz-cover-sheen" cx="32%" cy="26%" r="80%">
+        <stop offset="0" stop-color="#ccfbf1" stop-opacity="0.22" />
+        <stop offset="0.62" stop-color="#2dd4bf" stop-opacity="0" />
+      </radialGradient>
+      <filter id="pz-cover-soft" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="2.6" />
+      </filter>
     </defs>
     <circle cx="68" cy="91" r="55" fill="url(#pz-cover-natural)" />
     <g>
@@ -18,7 +30,9 @@
       </template>
     </g>
     <g transform="translate(175 91)">
-      <ellipse cx="0" cy="0" rx="45" ry="45" fill="var(--c-physics)" fill-opacity="0.10" stroke="var(--c-physics)" stroke-width="2.3" />
+      <ellipse cx="0" cy="0" rx="45" ry="45" fill="url(#pz-cover-plate)" stroke="var(--c-physics)" stroke-width="2.3" />
+      <ellipse cx="0" cy="0" rx="41" ry="41" fill="url(#pz-cover-sheen)" />
+      <path d="M -34 -16 A 45 45 0 0 1 14 -43" fill="none" stroke="#99f6e4" stroke-width="1.4" stroke-linecap="round" opacity="0.34" />
       <line
         v-for="x in filterLines"
         :key="x"
@@ -30,10 +44,18 @@
         stroke-width="1.25"
         opacity="0.5"
       />
+      <g filter="url(#pz-cover-soft)" opacity="0.55">
+        <CourseArrow :from="{ x: 0, y: 0 }" :to="{ x: 0, y: -34 }" stroke="var(--c-physics)" :stroke-width="2.8" />
+        <CourseArrow :from="{ x: 0, y: 0 }" :to="{ x: 0, y: 34 }" stroke="var(--c-physics)" :stroke-width="2.8" />
+      </g>
       <CourseArrow :from="{ x: 0, y: 0 }" :to="{ x: 0, y: -34 }" stroke="var(--c-physics)" :stroke-width="2.8" />
       <CourseArrow :from="{ x: 0, y: 0 }" :to="{ x: 0, y: 34 }" stroke="var(--c-physics)" :stroke-width="2.8" />
     </g>
     <circle cx="284" cy="91" r="46" fill="url(#pz-cover-polar)" />
+    <g filter="url(#pz-cover-soft)" opacity="0.55">
+      <CourseArrow :from="{ x: 284, y: 91 }" :to="{ x: 284, y: 48 }" stroke="var(--c-accent)" :stroke-width="4" />
+      <CourseArrow :from="{ x: 284, y: 91 }" :to="{ x: 284, y: 134 }" stroke="var(--c-accent)" :stroke-width="4" />
+    </g>
     <CourseArrow :from="{ x: 284, y: 91 }" :to="{ x: 284, y: 48 }" stroke="var(--c-accent)" :stroke-width="4" />
     <CourseArrow :from="{ x: 284, y: 91 }" :to="{ x: 284, y: 134 }" stroke="var(--c-accent)" :stroke-width="4" />
     <text x="68" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="var(--c-text-dim)">自然光</text>

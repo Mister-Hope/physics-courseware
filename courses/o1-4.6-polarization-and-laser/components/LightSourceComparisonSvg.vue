@@ -8,9 +8,24 @@
         <stop offset="82%" stop-color="#e2a846" stop-opacity="0.42" />
         <stop offset="100%" stop-color="#e2a846" stop-opacity="0.05" />
       </linearGradient>
+      <linearGradient id="pz-source-laser" x1="100" y1="0" x2="796" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.58" />
+        <stop offset="0.14" stop-color="var(--c-accent-light)" />
+        <stop offset="0.86" stop-color="var(--c-accent-light)" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.58" />
+      </linearGradient>
+      <filter id="pz-source-bloom" x="-8%" y="-60%" width="116%" height="220%">
+        <feGaussianBlur stdDeviation="3.4" />
+      </filter>
     </defs>
     <text x="28" y="34" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="var(--c-neutral-200)">普通光源</text>
     <text x="148" y="34" font-family="system-ui, sans-serif" font-size="19" fill="var(--c-text-dim)">不同原子独立、随机发光</text>
+    <g filter="url(#pz-source-bloom)" opacity="0.5">
+      <path :d="ordinaryWaves[0]" fill="none" stroke="var(--c-accent)" stroke-width="9" stroke-linecap="round" opacity="0.5" />
+      <path :d="ordinaryWaves[1]" fill="none" stroke="var(--c-velocity)" stroke-width="9" stroke-linecap="round" opacity="0.5" />
+      <path :d="ordinaryWaves[2]" fill="none" stroke="var(--c-danger)" stroke-width="9" stroke-linecap="round" opacity="0.5" />
+      <path :d="ordinaryWaves[3]" fill="none" stroke="var(--c-physics)" stroke-width="9" stroke-linecap="round" opacity="0.5" />
+    </g>
     <path :d="ordinaryWaves[0]" fill="none" stroke="var(--c-accent)" stroke-width="3.4" stroke-linecap="round" opacity="0.92" />
     <path :d="ordinaryWaves[1]" fill="none" stroke="var(--c-velocity)" stroke-width="3.4" stroke-linecap="round" opacity="0.9" />
     <path :d="ordinaryWaves[2]" fill="none" stroke="var(--c-danger)" stroke-width="3.4" stroke-linecap="round" opacity="0.86" />
@@ -20,8 +35,18 @@
       <text x="28" y="181" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="var(--c-accent)">激光</text>
       <text x="103" y="181" font-family="system-ui, sans-serif" font-size="19" fill="var(--c-text-dim)">频率相同、相位差恒定、振动方向一致</text>
       <rect x="82" y="188" width="718" height="52" rx="26" fill="url(#pz-laser-glow)" />
-      <path :d="laserWave" fill="none" stroke="var(--c-accent)" stroke-width="10" stroke-linecap="round" opacity="0.18" />
-      <path :d="laserWave" fill="none" stroke="var(--c-accent)" stroke-width="3.8" stroke-linecap="round" />
+      <path :d="laserWave" fill="none" stroke="var(--c-accent)" stroke-width="10" stroke-linecap="round" opacity="0.18" filter="url(#pz-source-bloom)" />
+      <path :d="laserWave" fill="none" stroke="url(#pz-source-laser)" stroke-width="3.8" stroke-linecap="round" />
+      <path
+        class="pz-source-flow"
+        :d="laserWave"
+        fill="none"
+        stroke="#fef3c7"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-dasharray="2 28"
+        opacity="0.78"
+      />
       <CourseArrow :from="{ x: 808, y: 214 }" :to="{ x: 862, y: 214 }" stroke="var(--c-accent)" :stroke-width="3" />
     </g>
     <g :style="{ visibility: reveal ? 'hidden' : 'visible' }">
@@ -61,3 +86,21 @@ const ordinaryWaves = [
 ];
 const laserWave = makeWave({ x0: 100, x1: 796, y: 214, amplitude: 19, cycles: 7, phase: 0 });
 </script>
+
+<style scoped>
+.pz-source-flow {
+  animation: pz-source-flow 1.7s linear infinite;
+}
+
+@keyframes pz-source-flow {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-source-flow {
+    animation: none;
+  }
+}
+</style>

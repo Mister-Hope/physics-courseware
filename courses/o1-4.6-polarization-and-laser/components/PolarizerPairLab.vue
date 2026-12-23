@@ -11,6 +11,31 @@
           <stop offset="0%" stop-color="#e2a846" stop-opacity="0.25" />
           <stop offset="100%" stop-color="#92400e" stop-opacity="0.07" />
         </linearGradient>
+        <radialGradient id="pz-pair-halo-p" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#2dd4bf" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="pz-pair-halo-q" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#e2a846" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="pz-pair-sheen" cx="30%" cy="22%" r="82%">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.2" />
+          <stop offset="0.6" stop-color="#ffffff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="pz-pair-wave-p" x1="324" y1="0" x2="494" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.62" />
+          <stop offset="0.45" stop-color="var(--c-accent-light)" />
+          <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.62" />
+        </linearGradient>
+        <linearGradient id="pz-pair-wave-q" x1="626" y1="0" x2="856" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.7" />
+          <stop offset="0.5" stop-color="var(--c-accent-light)" />
+          <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.7" />
+        </linearGradient>
+        <filter id="pz-pair-bloom" x="-16%" y="-30%" width="132%" height="160%">
+          <feGaussianBlur stdDeviation="3.2" />
+        </filter>
       </defs>
       <text
         x="98"
@@ -68,6 +93,7 @@
         </template>
         <circle cx="98" cy="140" r="6" fill="var(--c-accent)" opacity="0.72" />
       </g>
+      <circle cx="258" cy="140" r="80" fill="url(#pz-pair-halo-p)" />
       <g>
         <path
           :d="discPath(258, 140)"
@@ -75,6 +101,7 @@
           stroke="var(--c-physics)"
           stroke-width="2.5"
         />
+        <path :d="discPath(258, 140)" fill="url(#pz-pair-sheen)" pointer-events="none" />
         <line
           v-for="(line, index) in pChords"
           :key="`pc-${index}`"
@@ -100,6 +127,7 @@
         />
         <circle cx="258" cy="140" r="5" fill="var(--c-physics)" />
       </g>
+      <circle cx="552" cy="140" r="80" fill="url(#pz-pair-halo-q)" />
       <g>
         <path
           :d="discPath(552, 140)"
@@ -107,6 +135,7 @@
           stroke="var(--c-accent)"
           stroke-width="2.5"
         />
+        <path :d="discPath(552, 140)" fill="url(#pz-pair-sheen)" pointer-events="none" />
         <line
           v-for="(line, index) in qChords"
           :key="`qc-${index}`"
@@ -163,13 +192,33 @@
           θ
         </text>
       </g>
-      <path
-        :d="waveAfterP"
-        fill="none"
-        stroke="var(--c-accent)"
-        stroke-width="4"
-        stroke-linecap="round"
-      />
+      <g>
+        <path
+          :d="waveAfterP"
+          fill="none"
+          stroke="url(#pz-pair-wave-p)"
+          stroke-width="11"
+          stroke-linecap="round"
+          opacity="0.18"
+        />
+        <path
+          :d="waveAfterP"
+          fill="none"
+          stroke="url(#pz-pair-wave-p)"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <path
+          class="pz-pair-flow"
+          :d="waveAfterP"
+          fill="none"
+          stroke="var(--c-accent-light)"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-dasharray="2 21"
+          opacity="0.78"
+        />
+      </g>
       <text
         x="408"
         y="80"
@@ -184,7 +233,7 @@
       <path
         :d="waveAfterQ"
         fill="none"
-        stroke="var(--c-accent)"
+        stroke="url(#pz-pair-wave-q)"
         stroke-width="11"
         stroke-linecap="round"
         :stroke-opacity="intensity * 0.18"
@@ -192,10 +241,20 @@
       <path
         :d="waveAfterQ"
         fill="none"
-        stroke="var(--c-accent)"
+        stroke="url(#pz-pair-wave-q)"
         stroke-width="4.2"
         stroke-linecap="round"
         :stroke-opacity="intensity"
+      />
+      <path
+        class="pz-pair-flow"
+        :d="waveAfterQ"
+        fill="none"
+        stroke="var(--c-accent-light)"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-dasharray="2 21"
+        :style="{ opacity: intensity }"
       />
       <line
         x1="624"
@@ -462,5 +521,21 @@ const naturalArrows = [0, 30, 60, 90, 120, 150].flatMap((degree) => {
 
 .pz-pair-state.is-zero {
   color: var(--c-danger);
+}
+
+.pz-pair-flow {
+  animation: pz-pair-flow 1.8s linear infinite;
+}
+
+@keyframes pz-pair-flow {
+  to {
+    stroke-dashoffset: -23;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-pair-flow {
+    animation: none;
+  }
 }
 </style>
