@@ -20,29 +20,68 @@ const { showForces = false } = defineProps<{
     role="img"
     aria-label="单匝线圈落入磁场"
   >
+    <defs>
+      <linearGradient id="lif-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#16233f" />
+        <stop offset="55%" stop-color="var(--c-bg-soft)" />
+        <stop offset="100%" stop-color="#0a1122" />
+      </linearGradient>
+      <radialGradient id="lif-warm" cx="50%" cy="62%" r="55%">
+        <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.12" />
+        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="lif-field" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.12" />
+        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.025" />
+      </linearGradient>
+      <linearGradient id="lif-coil" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f8fafc" />
+        <stop offset="38%" stop-color="#cbd5e1" />
+        <stop offset="66%" stop-color="#94a3b8" />
+        <stop offset="100%" stop-color="#e2e8f0" />
+      </linearGradient>
+      <filter id="lif-metal" filterUnits="userSpaceOnUse" x="0" y="0" width="620" height="400">
+        <feDropShadow dx="0" dy="0" stdDeviation="2.8" flood-color="#bae6fd" flood-opacity="0.55" />
+      </filter>
+      <filter id="lif-blue" filterUnits="userSpaceOnUse" x="0" y="0" width="620" height="400">
+        <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#60a5fa" flood-opacity="0.75" />
+      </filter>
+      <filter id="lif-teal" filterUnits="userSpaceOnUse" x="0" y="0" width="620" height="400">
+        <feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#2dd4bf" flood-opacity="0.75" />
+      </filter>
+      <filter id="lif-gold" filterUnits="userSpaceOnUse" x="0" y="0" width="620" height="400">
+        <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="var(--c-accent)" flood-opacity="0.75" />
+      </filter>
+    </defs>
+    <rect x="1" y="1" width="618" height="398" rx="20" fill="url(#lif-bg)" stroke="var(--c-border)" stroke-width="1.2" />
+    <rect x="1" y="1" width="618" height="398" rx="20" fill="url(#lif-warm)" />
     <rect
       x="40"
       y="152"
       width="540"
       height="238"
-      fill="rgb(226 168 70 / 7%)"
-      stroke="rgb(226 168 70 / 45%)"
+      fill="url(#lif-field)"
+      stroke="rgb(226 168 70 / 55%)"
       stroke-width="1.6"
       stroke-dasharray="8 6"
     />
     <FieldDots :x="56" :y="168" :cols="12" :rows="6" :spacing="46" dir="in" />
+    <rect x="204" y="82" width="212" height="132" rx="8" fill="#bae6fd" opacity="0.08" filter="url(#lif-metal)" />
     <rect
       x="210"
       y="88"
       width="200"
       height="120"
-      rx="3"
-      fill="none"
-      stroke="#cbd5e1"
-      stroke-width="4"
+      rx="5"
+      fill="rgb(148 163 184 / 8%)"
+      stroke="url(#lif-coil)"
+      stroke-width="5"
+      filter="url(#lif-metal)"
     />
+    <rect x="214" y="92" width="192" height="112" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.2" />
     <text x="310" y="72" text-anchor="middle" font-size="18" fill="var(--c-text-dim)">线圈</text>
     <g v-if="showForces">
+      <g filter="url(#lif-blue)">
       <CourseArrow
         :from="{ x: 386, y: 102 }"
         :to="{ x: 234, y: 102 }"
@@ -67,6 +106,7 @@ const { showForces = false } = defineProps<{
         stroke="#60a5fa"
         stroke-width="2.6"
       />
+      </g>
       <text
         x="310"
         y="126"
@@ -78,12 +118,14 @@ const { showForces = false } = defineProps<{
       >
         I
       </text>
-      <CourseArrow
-        :from="{ x: 310, y: 208 }"
-        :to="{ x: 310, y: 148 }"
-        stroke="#2dd4bf"
-        stroke-width="3.4"
-      />
+      <g filter="url(#lif-teal)">
+        <CourseArrow
+          :from="{ x: 310, y: 208 }"
+          :to="{ x: 310, y: 148 }"
+          stroke="#2dd4bf"
+          stroke-width="3.4"
+        />
+      </g>
       <text
         x="322"
         y="166"
@@ -95,12 +137,14 @@ const { showForces = false } = defineProps<{
         F
       </text>
       <text x="334" y="172" font-family="KaTeX_Main, serif" font-size="13" fill="#2dd4bf">安</text>
-      <CourseArrow
-        :from="{ x: 462, y: 108 }"
-        :to="{ x: 462, y: 174 }"
-        stroke="#e2a846"
-        stroke-width="3"
-      />
+      <g filter="url(#lif-gold)">
+        <CourseArrow
+          :from="{ x: 462, y: 108 }"
+          :to="{ x: 462, y: 174 }"
+          stroke="#e2a846"
+          stroke-width="3"
+        />
+      </g>
       <text
         x="474"
         y="146"
