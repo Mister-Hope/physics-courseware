@@ -1,14 +1,13 @@
 <script setup lang="ts">
-const SPRING_POINTS: string = (() => {
+const SPRING_POINTS: string = ((): string => {
   const points: string[] = ["135,112"];
   const start = 135;
   const end = 345;
   const turns = 10;
   const step = (end - start) / (turns * 2);
 
-  for (let index = 1; index < turns * 2; index += 1) {
-    points.push(`${(start + step * index).toFixed(1)},${index % 2 === 0 ? 126 : 98}`);
-  }
+  for (let index = 1; index < turns * 2; index += 1) points.push(`${(start + step * index).toFixed(1)},${index % 2 === 0 ? 126 : 98}`);
+
   points.push(`${end},112`);
 
   return points.join(" ");
@@ -33,6 +32,7 @@ const SPRING_POINTS: string = (() => {
 <style scoped>
 .spring-system {
   display: block;
+
   width: 100%;
   max-width: 440px;
   height: auto;

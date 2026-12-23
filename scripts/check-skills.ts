@@ -122,7 +122,7 @@ const main = (): void => {
   /**
    * 某个技能的正本（`SKILL.md`）是否就位。
    *
-   * @param name 技能名（对应 `.agents/skills/<name>/SKILL.md`）
+   * @param name - 技能名（对应 `.agents/skills/<name>/SKILL.md`）
    * @returns 正本是否存在
    */
   const isSkillInstalled = (name: string): boolean =>

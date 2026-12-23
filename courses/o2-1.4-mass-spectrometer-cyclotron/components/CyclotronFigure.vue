@@ -71,8 +71,8 @@ interface DblArrow {
 /**
  * 双头箭头（CourseArrow 只画单头）：三角形长 12，箭杆两端各回退 12，尖端正好落在端点上
  *
- * @param a 起点
- * @param b 终点
+ * @param a - 起点
+ * @param b - 终点
  * @returns 箭杆两端坐标与两个三角形顶点串
  */
 const dblArrow = (a: Pt, b: Pt): DblArrow => {

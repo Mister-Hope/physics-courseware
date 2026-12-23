@@ -21,7 +21,7 @@ const ratio = computed(() => gravity.value / weight.value);
 /**
  * 把数值写成一个尾数乘以 10 的整数次幂的 LaTeX 形式
  *
- * @param value 待格式化的数值
+ * @param value - 待格式化的数值
  * @returns 可直接交给 KaTeX 的公式片段
  */
 const sci = (value: number): string => {

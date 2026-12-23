@@ -189,9 +189,9 @@ const halfTex = computed(
 /**
  * 滑块已走过比例，交给 CSS 变量 --cr-pct 染轨道左半段（原生 range 在深色底上几乎看不见）
  *
- * @param v 当前值
- * @param min 最小值
- * @param max 最大值
+ * @param v - 当前值
+ * @param min - 最小值
+ * @param max - 最大值
  * @returns 百分比字符串
  */
 const pct = (v: number, min: number, max: number): string =>

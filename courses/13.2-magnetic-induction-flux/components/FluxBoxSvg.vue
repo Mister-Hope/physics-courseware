@@ -86,7 +86,7 @@ const FIELD_Y = [96, 146, 196, 246];
 /**
  * 顶点序列 → polygon points
  *
- * @param verts 顶点数组
+ * @param verts - 顶点数组
  * @returns Points 字符串
  */
 const pts = (verts: { x: number; y: number }[]): string => verts.map((v) => `${v.x},${v.y}`).join(" ");

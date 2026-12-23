@@ -46,8 +46,8 @@ const corners: Point[] = [
 /**
  * 把一个"相对中心"的点按运动方向做长度收缩
  *
- * @param point 相对正方形中心的点
- * @param deg 运动方向（度；屏幕坐标下 0° 向右、90° 向上）
+ * @param point - 相对正方形中心的点
+ * @param deg - 运动方向（度；屏幕坐标下 0° 向右、90° 向上）
  * @returns 收缩后相对中心的点
  */
 const contract = (point: Point, deg: number): Point => {
@@ -62,8 +62,8 @@ const contract = (point: Point, deg: number): Point => {
 /**
  * 画多边形的 `points` 串
  *
- * @param deg 运动方向（度）
- * @param scale 整体缩放（1 = 原正方形）
+ * @param deg - 运动方向（度）
+ * @param scale - 整体缩放（1 = 原正方形）
  * @returns `x,y x,y …`（绝对坐标）
  */
 const polygon = (deg: number, scale = 1): string =>

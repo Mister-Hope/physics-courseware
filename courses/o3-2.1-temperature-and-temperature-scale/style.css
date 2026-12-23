@@ -196,7 +196,7 @@
 .temp-summary-card span {
   color: var(--c-text-dim);
   font-size: 0.85rem;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .temp-row span:last-child {
@@ -412,10 +412,6 @@
   font-size: 1rem;
 }
 
-.temp-summary-card span {
-  line-height: 1.5;
-}
-
 /* 正比关系与温标：两幅草图并列，点击后再给图与结论 */
 .temp-graph-ask {
   line-height: 1.55;
@@ -441,6 +437,7 @@
   padding: 0.15rem 0.7rem 0.35rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
+
   background: var(--c-surface);
 }
 
@@ -451,11 +448,12 @@
 }
 
 .temp-graph-single {
-  margin: 0 auto;
   max-width: 560px;
+  margin: 0 auto;
   padding: 0.1rem 0.9rem 0.3rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
+
   background: var(--c-surface);
 }
 

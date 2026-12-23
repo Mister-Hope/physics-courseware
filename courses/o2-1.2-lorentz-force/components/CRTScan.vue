@@ -60,7 +60,7 @@ const L = SCREEN_X - X_OUT; // 出射面到屏面（px）
 /**
  * 像素半径 R 对应的屏上偏转量 Δ(R) = R(1−cosθ) + L·tanθ，θ = asin(D/R)
  *
- * @param R 圆弧的像素半径
+ * @param R - 圆弧的像素半径
  * @returns 光点相对管轴的偏转量（px）
  */
 const dropOf = (R) => {
@@ -85,7 +85,7 @@ const R_PEAK = (() => {
 /**
  * 真实半径 r = mv/(qB)（m，与 B 成反比）
  *
- * @param B 磁感应强度（T）
+ * @param B - 磁感应强度（T）
  * @returns 圆运动半径（m）
  */
 const radiusMeters = (B) => (E_M * V) / (E_Q * Math.abs(B));
@@ -96,7 +96,7 @@ const PX_PER_M = R_PEAK / radiusMeters(B_PEAK);
 /**
  * 像素半径 R_px = PX_PER_M · r ∝ r = mv/(qB)
  *
- * @param B 磁感应强度（T）
+ * @param B - 磁感应强度（T）
  * @returns 圆弧的像素半径（px）
  */
 const pxRadius = (B) => PX_PER_M * radiusMeters(B);
@@ -104,7 +104,7 @@ const pxRadius = (B) => PX_PER_M * radiusMeters(B);
 /**
  * 给定偏转磁场 B（T，带方向符号）算圆弧与落点
  *
- * @param B 偏转磁场（T，>0 = ⊙ 向外 / <0 = ⊗ 向里）
+ * @param B - 偏转磁场（T，>0 = ⊙ 向外 / <0 = ⊗ 向里）
  * @returns 方向 dir、像素半径 R、出射角正弦 sinT、出射点 exitY、落点 tipY
  */
 const trace = (B) => {
@@ -230,7 +230,7 @@ const regionOpacity = computed(() => 0.3 + 0.5 * density.value); // 磁场区虚
 /**
  * 命中的目标点（容差比较，避免浮点相等判断）
  *
- * @param y 目标 y 坐标
+ * @param y - 目标 y 坐标
  * @returns 当前光点是否命中该目标
  */
 const hit = (y) => Math.abs(beam.value.tipY - y) < 8;

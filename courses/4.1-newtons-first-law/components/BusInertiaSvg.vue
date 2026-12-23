@@ -40,7 +40,7 @@ const STRAP_TRANSFORMS: string[] = [266, 344, 486].map((x) => `translate(${x}, 8
 /**
  * 点击车前方启动，点击车后方刹车，点击车辆本体恢复正常行驶
  *
- * @param event 鼠标点击事件
+ * @param event - 鼠标点击事件
  */
 const onClick = (event: MouseEvent): void => {
   const svg = event.currentTarget as SVGSVGElement | null;

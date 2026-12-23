@@ -144,8 +144,8 @@ const fDir = computed(() => {
 /**
  * 箭头端点
  *
- * @param dir 单位方向向量
- * @param len 箭头长度
+ * @param dir - 单位方向向量
+ * @param len - 箭头长度
  * @returns 箭头终点（在 dot 当前位置上偏移）
  */
 const arrowEnd = (dir, len) => ({ x: dot.value.x + dir.x * len, y: dot.value.y + dir.y * len });
@@ -168,7 +168,7 @@ const bDisplay = computed(() => (B.value * 1000).toFixed(1));
 /**
  * 滑杆已走过的百分比，交给 CSS 变量 --co-pct 去染轨道左半段（原生 range 在深色底上几乎看不见）
  *
- * @param notch 当前档位
+ * @param notch - 当前档位
  * @returns 百分比（0 ~ 100）
  */
 const pctOf = (notch) => ((notch - NOTCH_MIN) / (NOTCH_MAX - NOTCH_MIN)) * 100;

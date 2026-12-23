@@ -15,14 +15,9 @@ const Rtotal = computed(() =>
   isSeries.value ? R1.value + R2.value : 1 / (1 / R1.value + 1 / R2.value),
 );
 const I = computed(() => U.value / Rtotal.value);
-const P1 = computed(() =>
-  isSeries.value ? I.value ** 2 * R1.value : U.value ** 2 / R1.value,
-);
-const P2 = computed(() =>
-  isSeries.value ? I.value ** 2 * R2.value : U.value ** 2 / R2.value,
-);
+const P1 = computed(() => (isSeries.value ? I.value ** 2 * R1.value : U.value ** 2 / R1.value));
+const P2 = computed(() => (isSeries.value ? I.value ** 2 * R2.value : U.value ** 2 / R2.value));
 const Ptotal = computed(() => I.value * U.value);
-const ratio = computed(() => P1.value / P2.value);
 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
 const ratioText = computed(() => {
   const g = gcd(R1.value, R2.value);
@@ -138,99 +133,126 @@ const ratioText = computed(() => {
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: 1.1rem;
   align-items: start;
+
   width: 100%;
   margin-top: 0.15rem;
 }
+
 .psl-left,
 .psl-right {
   min-width: 0;
 }
+
 .psl-tabs {
   display: flex;
-  align-items: center;
   gap: 0.45rem;
+  align-items: center;
   margin-bottom: 0.2rem;
 }
+
 .psl-tab {
   padding: 0.16rem 0.95rem;
   border: 1px solid color-mix(in srgb, var(--c-text) 30%, transparent);
   border-radius: 999px;
+
   background: transparent;
   color: var(--c-text-dim);
+
   font-size: 0.86rem;
   line-height: 1.4;
+
   cursor: pointer;
+
   transition: all 0.18s ease;
 }
+
 .psl-tab-on {
   border-color: var(--c-accent);
   background: color-mix(in srgb, var(--c-accent) 20%, transparent);
   color: var(--c-accent);
   font-weight: 700;
 }
+
 .psl-tip {
   margin-left: 0.35rem;
   color: var(--c-text-dim);
   font-size: 0.72rem;
 }
+
 .psl-fig {
   width: 100%;
   min-height: 0;
 }
+
 .psl-fig :deep(svg) {
   display: block;
   width: 100%;
   height: auto;
   max-height: 208px;
 }
+
 .psl-sliders {
   display: grid;
   gap: 0.18rem;
   margin-top: 0.2rem;
 }
+
 .psl-reads {
   display: grid;
   gap: 0.28rem;
+
   padding: 0.45rem 0.75rem;
   border-radius: 0.8rem;
+
   background: color-mix(in srgb, var(--c-neutral-900) 38%, transparent);
+
   font-size: 0.9rem;
 }
+
 .psl-row,
 .psl-ratio {
   display: flex;
+  gap: 0.6rem;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.6rem;
 }
+
 .psl-row-total {
   padding-top: 0.28rem;
   border-top: 1px dashed color-mix(in srgb, var(--c-text) 22%, transparent);
 }
+
 .psl-k {
   color: var(--c-text-dim);
 }
+
 .psl-v {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
 .psl-v-accent {
   color: var(--c-accent);
   font-variant-numeric: tabular-nums;
 }
+
 .psl-ratio {
   padding-top: 0.28rem;
   border-top: 1px dashed color-mix(in srgb, var(--c-text) 22%, transparent);
 }
+
 .psl-concl {
   margin-top: 0.55rem;
   padding: 0.42rem 0.65rem;
   border-left: 3px solid var(--c-accent);
   border-radius: 0.25rem 0.65rem 0.65rem 0.25rem;
+
   background: color-mix(in srgb, var(--c-accent) 8%, transparent);
+
   font-size: 0.85rem;
   line-height: 1.55;
 }
+
 .psl-total {
   color: var(--c-text-dim);
 }

@@ -35,9 +35,9 @@ const SP = Math.sin(PITCH);
 /**
  * 世界坐标 (x, y, z) → 视图坐标（X 向右、Y 向上）
  *
- * @param x 世界 x（平面内一根轴）
- * @param y 世界 y（B 的方向）
- * @param z 世界 z（平面内另一根轴，与 x、y 成右手系）
+ * @param x - 世界 x（平面内一根轴）
+ * @param y - 世界 y（B 的方向）
+ * @param z - 世界 z（平面内另一根轴，与 x、y 成右手系）
  * @returns 视图坐标
  */
 const project = (x, y, z) => ({
@@ -104,7 +104,7 @@ const ORBIT_SAMPLES = 180;
 /**
  * 视图坐标点 → SVG points 里的一段「x,y」（1 位小数足够）
  *
- * @param p 视图坐标点
+ * @param p - 视图坐标点
  * @returns 「x,y」
  */
 const round = (p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
@@ -112,9 +112,9 @@ const round = (p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
 /**
  * 点到线段的距离：给两个标注选边用（标注不许压在另一支箭头上）
  *
- * @param p 待判点
- * @param a 线段起点
- * @param b 线段终点
+ * @param p - 待判点
+ * @param a - 线段起点
+ * @param b - 线段终点
  * @returns 距离
  */
 const distToSeg = (p, a, b) => {

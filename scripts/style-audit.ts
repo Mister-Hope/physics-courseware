@@ -44,7 +44,7 @@ import { PALETTE_CLASS, PALETTE_TO_TOKEN, parseColor, tokenOfHex } from "./token
 /**
  * 版面依赖视口宽度 ⇒ error 级（真会坏页面：窄窗口/大屏下版面不一样，窄到一定程度直接撑爆画布）
  *
- * @param sources 本课源码文本
+ * @param sources - 本课源码文本
  * @returns 发现列表
  */
 const checkViewportBoundStyles = (sources: string): Finding[] => {
@@ -98,7 +98,7 @@ interface Finding {
 /**
  * 本课 slides.md + components/*.vue 里的所有源码文本
  *
- * @param dir 课件目录
+ * @param dir - 课件目录
  * @returns 该课 slides.md 与全部组件源码拼成的文本
  */
 const courseSources = (dir: string): string => {
@@ -117,7 +117,7 @@ const courseSources = (dir: string): string => {
 /**
  * 一个组件源码里 `<style>` 段定义的类名（模板里的 `class="…"` 属性值不算）。
  *
- * @param vue 组件源码（.vue 全文）
+ * @param vue - 组件源码（.vue 全文）
  * @returns 该组件样式段里定义的类名
  */
 const styleBlockClasses = (vue: string): string[] =>
@@ -133,8 +133,8 @@ const styleBlockClasses = (vue: string): string[] =>
  * ⚠️ 必须把组件的 `<style>` 算进来：本仓库大量课件把类写成组件局部样式（如 3.4 的 `ae-*`/`dc-*`/`fp-*` 全在 `<style scoped>` 里），只扫
  * `style.css` 会把它们误判成"裸类名"。
  *
- * @param dir 课件目录
- * @param css 本课 `style.css` 全文
+ * @param dir - 课件目录
+ * @param css - 本课 `style.css` 全文
  * @returns 本课定义过的全部类名
  */
 const courseDefinedClasses = (dir: string, css: string): Set<string> => {
@@ -157,7 +157,7 @@ const courseDefinedClasses = (dir: string, css: string): Set<string> => {
 /**
  * 是否像 UnoCSS 工具类（`mt-2` / `grid-cols-3` / `text-center` …）
  *
- * @param token `class="…"` 里的一个类名
+ * @param token - `class="…"` 里的一个类名
  * @returns 命中工具类前缀表返回 true
  */
 const isUtility = (token: string): boolean => {
@@ -170,7 +170,7 @@ const isUtility = (token: string): boolean => {
 /**
  * 拆出一条源码行里 `class="…"` 的所有类名 token
  *
- * @param line 源码的一行
+ * @param line - 源码的一行
  * @returns 该行 `class` 属性里的全部类名
  */
 const classTokens = (line: string): string[] =>
@@ -181,7 +181,7 @@ const classTokens = (line: string): string[] =>
 /**
  * ① 卡片数量（§4：一份课件 ≤15，超出该用 .ask/.key/.divider-l）
  *
- * @param sources 本课 slides.md + 组件源码
+ * @param sources - 本课 slides.md + 组件源码
  * @returns 卡片数与对应发现
  */
 const checkCards = (sources: string): { cards: number; findings: Finding[] } => {
@@ -204,7 +204,7 @@ const checkCards = (sources: string): { cards: number; findings: Finding[] } => 
 /**
  * ② 图标数量（§5：并列条目 / 概念三栏 / 步骤条该配扫读图标）
  *
- * @param icons 全课图标数
+ * @param icons - 全课图标数
  * @returns 图标为 0 时的建议
  */
 const checkIconCount = (icons: number): Finding[] =>
@@ -221,7 +221,7 @@ const checkIconCount = (icons: number): Finding[] =>
 /**
  * ②b 图标字号（§5：UnoCSS 的 text-* 不带 !important，压不过 common.css 给 svg 钉的 16px 基准）
  *
- * @param sources 本课 slides.md + 组件源码
+ * @param sources - 本课 slides.md + 组件源码
  * @returns 图标用了压不过 16px 基准的 UnoCSS 字号类的发现
  */
 const checkIconSizes = (sources: string): Finding[] =>
@@ -240,9 +240,9 @@ const checkIconSizes = (sources: string): Finding[] =>
 /**
  * ③ 单行 CSS 的硬编码色值 / 私调字号 / 非 token 圆角（§3）
  *
- * @param line `style.css` 的一行
- * @param index 该行在文件里的下标（从 0 起，报错时 +1 转成行号）
- * @param unknownColors 本课"不在 token 表里"的色值记账表（按出现次数累加）
+ * @param line - `style.css` 的一行
+ * @param index - 该行在文件里的下标（从 0 起，报错时 +1 转成行号）
+ * @param unknownColors - 本课"不在 token 表里"的色值记账表（按出现次数累加）
  * @returns 这一行的发现
  */
 const checkCssLine = (
@@ -352,10 +352,10 @@ const buildCourseClassIndex = (): Map<string, string[]> => {
  *
  * 只在**至少有一门别的课定义了它**时才算违例——那意味着同名不同义的跨课碰撞（§6 最危险的一类）。 纯工具类 / 本课一次性类名不在此列，避免把 UnoCSS 之类的噪声报成"裸类名"。
  *
- * @param slug 课件目录名
- * @param css 本课 `style.css` 全文
- * @param sources 本课 slides.md + 组件源码
- * @param classIndex 全仓类名索引（见 `buildCourseClassIndex`）
+ * @param slug - 课件目录名
+ * @param css - 本课 `style.css` 全文
+ * @param sources - 本课 slides.md + 组件源码
+ * @param classIndex - 全仓类名索引（见 `buildCourseClassIndex`）
  * @returns 跨课碰撞的裸类名发现
  */
 const checkBareClasses = (
@@ -389,7 +389,7 @@ const checkBareClasses = (
 /**
  * ⑤a 重写共享选择器（§8：只许覆盖 --page-gap/--stack-gap）
  *
- * @param css 本课 `style.css` 全文
+ * @param css - 本课 `style.css` 全文
  * @returns 重写了共享选择器的发现
  */
 const checkProtectedSelectors = (css: string): Finding[] =>
@@ -414,7 +414,7 @@ const checkProtectedSelectors = (css: string): Finding[] =>
  * `.fig-wide { --cols: … }` 变体用的 （`atoms.css` 的 `.fig-narrow` 自己就是这么写的），把它报成越权是误报（真踩过：2.4 的
  * `.fig-wide`）。
  *
- * @param css 本课 `style.css` 全文
+ * @param css - 本课 `style.css` 全文
  * @returns `:root` 里覆盖了非密度变量的发现
  */
 const checkRootOverrides = (css: string): Finding[] => {
@@ -454,7 +454,7 @@ const checkRootOverrides = (css: string): Finding[] => {
  *
  * 页面里常见的误用是把题干/解析整段套进 `.problem`。这里只报**可疑**信号， 不改语义——因为单看 class 认不出"这段是不是弱提示"，交给人判断。
  *
- * @param sources 本课 slides.md + 组件源码
+ * @param sources - 本课 slides.md + 组件源码
  * @returns 疑似把主体内容套进 `.problem` 的发现
  */
 const checkBorderMisuse = (sources: string): Finding[] => {
@@ -482,7 +482,7 @@ const checkBorderMisuse = (sources: string): Finding[] => {
  * ⚠️ 不能直接写 `/\\bkey\\b/`：`class="cmp-key"` 里的 "key" 前是 `-`（非单词字符）， 照样命中词边界，于是普通类名会被误判成"竖线滥用"（o2-2.3
  * 的 `.cmp-key` 表格行标签就这么被误报过）。 必须按 class 属性拆成类名 token 再精确比对。
  *
- * @param line Slides.md 的一行正文
+ * @param line - Slides.md 的一行正文
  * @returns 该行是否出现 `.key` 类
  */
 const usesKeyClass = (line: string): boolean =>
@@ -503,7 +503,7 @@ const usesKeyClass = (line: string): boolean =>
  * 分页交给 `scripts/shared/parse-slides.ts`（全仓唯一实现：区分 frontmatter 块与正文块、跳过代码块围栏内的 `---`）， 这里只看每页的
  * `bodyLines`，行号用 `bodyStart + offset` 还原成 `slides.md` 里的真实行号。
  *
- * @param slidesMd `courses/<slug>/slides.md` 正文
+ * @param slidesMd - `courses/<slug>/slides.md` 正文
  * @returns 同页 `.key` 多于一处 的发现
  */
 const checkKeyOveruse = (slidesMd: string): Finding[] => {
@@ -547,7 +547,7 @@ const checkKeyOveruse = (slidesMd: string): Finding[] => {
  * 依据（教师意见）：偶尔一个过渡色可以忽略；但一门课冒出十几个自己的颜色，说明"这套 PPT 的配色已经跟全仓不一样了"， 值得停下来问一句"这是有意的吗"。少于 5
  * 个不报——避免把正常的局部描边变成噪音。
  *
- * @param unknownColors 本课 style.css 里出现的"非 token"颜色 → 次数
+ * @param unknownColors - 本课 style.css 里出现的"非 token"颜色 → 次数
  * @returns 配色提醒
  */
 const checkColorPalette = (unknownColors: Map<string, number>): Finding[] => {
@@ -576,7 +576,7 @@ const checkColorPalette = (unknownColors: Map<string, number>): Finding[] => {
  * - 取值**等于已存在的 token** ⇒ `error`（共享 token 一旦调色，这些地方不会跟着变）
  * - 取值**不在 token 表里** ⇒ 记账；整门课出现 ≥5 种不同调色板色 ⇒ `warn`（配色可能跑偏）
  *
- * @param sources 本课 slides.md + 组件源码
+ * @param sources - 本课 slides.md + 组件源码
  * @returns 调色板工具类的发现
  */
 const checkPaletteClasses = (sources: string): Finding[] => {
@@ -637,7 +637,7 @@ const checkPaletteClasses = (sources: string): Finding[] => {
  *
  * 统一出口是共享组件 `<CourseSlider>`（原生渲染 + `accent-color`，比例由浏览器保证）；本检查按 `warn` 级点名， 存量课件"谁改谁收敛"，不阻塞构建。
  *
- * @param text 本课 slides.md + 组件源码 + style.css 拼成的文本
+ * @param text - 本课 slides.md + 组件源码 + style.css 拼成的文本
  * @returns 手写滑块样式的发现
  */
 const checkHandmadeSlider = (text: string): Finding[] => {

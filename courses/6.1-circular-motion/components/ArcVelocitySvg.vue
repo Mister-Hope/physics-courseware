@@ -16,10 +16,10 @@ const toXY = (deg: number, r = R): Pt => {
 /**
  * 圆弧采样成折线
  *
- * @param a1 起始角度（度）
- * @param a2 终止角度（度）
- * @param r 半径
- * @param n 采样段数
+ * @param a1 - 起始角度（度）
+ * @param a2 - 终止角度（度）
+ * @param r - 半径
+ * @param n - 采样段数
  * @returns 折线的 path 数据
  */
 const arcPath = (a1: number, a2: number, r = R, n = 40): string =>

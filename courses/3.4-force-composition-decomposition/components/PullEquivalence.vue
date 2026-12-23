@@ -61,7 +61,7 @@ const magR = computed(() => Math.hypot(resultant.value.x, resultant.value.y));
 /**
  * 结点位置：沿合力方向，离固定端的距离 = 原长 + 合力/k。
  *
- * @param r 合力矢量（N）
+ * @param r - 合力矢量（N）
  * @returns 结点坐标（用户单位）
  */
 const knotOf = (r: Vec): Vec => {
@@ -79,8 +79,8 @@ const knot = computed(() => knotOf(resultant.value));
 /**
  * 一个力的箭头尖端（屏幕坐标）。
  *
- * @param forceVec 力矢量（N）
- * @param origin 力的作用点（默认结点）
+ * @param forceVec - 力矢量（N）
+ * @param origin - 力的作用点（默认结点）
  * @returns 尖端坐标（用户单位）
  */
 const tipOf = (forceVec: Vec, origin: Vec = knot.value): Vec => ({
@@ -107,7 +107,7 @@ const angleBetween = computed(() => {
 /**
  * 把力的读数夹到允许范围（N）。
  *
- * @param forceVec 力矢量（N）
+ * @param forceVec - 力矢量（N）
  * @returns 夹好之后的力矢量（N）
  */
 const clampMag = (forceVec: Vec): Vec => {
@@ -120,8 +120,8 @@ const clampMag = (forceVec: Vec): Vec => {
 /**
  * 结点、两个拉力尖端、合力尖端都得在画面里，这个状态才允许出现。
  *
- * @param first 第一个力（N）
- * @param second 第二个力（N）
+ * @param first - 第一个力（N）
+ * @param second - 第二个力（N）
  * @returns 是否全部落在画面内
  */
 const inScene = (first: Vec, second: Vec): boolean => {
@@ -158,8 +158,8 @@ const pointerToUser = (event: PointerEvent): Vec | null => {
  *
  * 这里不能用简单迭代：结点位置也随合力移动，小合力时"结点转动"被放大（切向增益可达十倍）， 朴素迭代会振荡发散。改用带限步的牛顿法（2×2 数值雅可比），2–4 次即收敛到亚像素。
  *
- * @param point 指针位置（用户单位）
- * @param other 另一个力（N）
+ * @param point - 指针位置（用户单位）
+ * @param other - 另一个力（N）
  * @returns 解出的力（N）
  */
 const solveForce = (point: Vec, other: Vec): Vec => {

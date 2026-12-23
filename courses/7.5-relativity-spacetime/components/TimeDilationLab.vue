@@ -39,7 +39,7 @@ let last = 0;
 /**
  * 累计真实经过的时间（s），让两只钟的指针各自按自己的速率走
  *
- * @param now RequestAnimationFrame 给的时间戳（ms）
+ * @param now - RequestAnimationFrame 给的时间戳（ms）
  */
 const tick = (now: number): void => {
   if (!last) last = now;
@@ -56,7 +56,7 @@ onBeforeUnmount(() => cancelAnimationFrame(rafId));
 /**
  * 指针端点：转一周用 period 秒，从 12 点方向顺时针
  *
- * @param period 转一周所需的时间（s）——地面钟取 PERIOD，运动钟取 PERIOD × γ
+ * @param period - 转一周所需的时间（s）——地面钟取 PERIOD，运动钟取 PERIOD × γ
  * @returns 指针末端在钟面 viewBox 里的坐标
  */
 const handAt = (period: number): { x: number; y: number } => {

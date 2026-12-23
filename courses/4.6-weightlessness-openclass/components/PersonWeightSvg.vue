@@ -78,8 +78,8 @@ const screenAccent = computed(() => {
 /**
  * 速度 / 加速度箭头的起止点：长度 62，绕 y = CO.y 对称画在人左侧
  *
- * @param dir 箭头方向；`none` 表示静止、不画
- * @param x 箭头所在竖线的横坐标
+ * @param dir - 箭头方向；`none` 表示静止、不画
+ * @param x - 箭头所在竖线的横坐标
  * @returns 箭头的起止点；方向为 `none` 时返回 null
  */
 const motion = (dir: "down" | "up" | "none", x: number): { from: { x: number; y: number }; to: { x: number; y: number } } | null => {

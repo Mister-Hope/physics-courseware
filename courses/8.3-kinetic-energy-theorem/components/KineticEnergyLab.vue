@@ -29,9 +29,9 @@ const barWidth = computed(() => Math.min(100, (ek.value / EK_REF) * 100));
 /**
  * 把数值写成 a×10ᵇ 形式的 LaTeX（数字与量级之间不夹 HTML 空格）
  *
- * @param value 数值
- * @param digits 有效数字位数
- * @param unitTex 单位（LaTeX 片段）
+ * @param value - 数值
+ * @param digits - 有效数字位数
+ * @param unitTex - 单位（LaTeX 片段）
  * @returns LaTeX 源码
  */
 const sciTex = (value: number, digits: number, unitTex: string): string => {

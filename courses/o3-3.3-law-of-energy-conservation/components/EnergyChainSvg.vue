@@ -78,7 +78,7 @@ const visible = computed(() => {
 <template>
   <!-- 能量的转化与转移：四条转化链 + 一条内能转移（热传递） -->
   <svg viewBox="0 0 560 312" width="100%" xmlns="http://www.w3.org/2000/svg">
-    <g v-for="(row, ri) in visible" :key="row.note">
+    <g v-for="row in visible" :key="row.note">
       <g v-for="(link, i) in row.links" :key="`${link.text}-${i}`">
         <rect :x="link.x" :y="link.y" width="96" height="34" rx="9" :fill="tones[link.tone].fill" :stroke="tones[link.tone].stroke" stroke-width="1.4" />
         <text :x="link.x + 48" :y="link.y + 23" font-size="17" :fill="tones[link.tone].stroke" text-anchor="middle">{{ link.text }}</text>

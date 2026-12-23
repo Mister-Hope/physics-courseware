@@ -17,7 +17,7 @@ const step = computed<number>(() => Math.max(0, Math.min($clicks.value, 4)));
 /**
  * 第 from 步起可见；不到就占着位置但不可见
  *
- * @param from 起始步号（含）
+ * @param from - 起始步号（含）
  * @returns 未到时返回隐藏类对象
  */
 const vis = (from: number): Record<string, boolean> =>

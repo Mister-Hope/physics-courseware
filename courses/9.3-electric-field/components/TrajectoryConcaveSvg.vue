@@ -20,7 +20,9 @@ const fieldY = [40, 82, 174, 216];
       <path :d="trajectory" fill="none" stroke="var(--c-text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
       <circle cx="68" cy="26" r="8" fill="var(--c-accent)" stroke="var(--c-bg)" stroke-width="1.5" />
       <CourseArrow :from="{ x: 44, y: 32 }" :to="{ x: 44, y: 92 }" stroke="var(--c-accent)" :stroke-width="2.6" />
-      <text x="22" y="76" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="19" fill="var(--c-accent)">v<tspan font-size="12" dy="4">0</tspan></text>
+      <text x="22" y="76" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="19" fill="var(--c-accent)">
+        v<tspan font-size="12" dy="4">0</tspan>
+      </text>
       <g v-if="step >= 1">
         <CourseArrow :from="P" :to="{ x: P.x + 108, y: P.y }" stroke="var(--c-force)" :stroke-width="3" />
         <text :x="P.x + 112" :y="P.y - 10" font-family="KaTeX_Math" font-style="italic" font-size="21" fill="var(--c-force)">F</text>

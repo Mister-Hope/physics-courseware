@@ -47,7 +47,7 @@ export const MEASURED_POINTS: { i: number; u: number }[] = [
 /**
  * U-I 图线斜率：过原点作最小二乘拟合，R = Σ(IU) / Σ(I²)。
  *
- * @param points 测量数据点，默认用本课记录的 6 组
+ * @param points - 测量数据点，默认用本课记录的 6 组
  * @returns 图线斜率，即电阻丝的电阻（Ω）
  */
 export const fittedResistance = (points: { i: number; u: number }[] = MEASURED_POINTS): number => {
@@ -71,8 +71,8 @@ export const measuredResistivity = (): number =>
 /**
  * 把数字写成 LaTeX 科学计数法，如 3.17 \times 10^{-7}。
  *
- * @param value 要写的数字
- * @param digits 科学计数法保留的小数位数
+ * @param value - 要写的数字
+ * @param digits - 科学计数法保留的小数位数
  * @returns LaTeX 片段
  */
 export const scientific = (value: number, digits = 2): string => {

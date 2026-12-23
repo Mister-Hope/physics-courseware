@@ -50,8 +50,8 @@ const arc = computed(
 /**
  * ChartLabel 按 viewBox(520×330) 百分比定位
  *
- * @param x 用户单位横坐标
- * @param y 用户单位纵坐标
+ * @param x - 用户单位横坐标
+ * @param y - 用户单位纵坐标
  * @returns 换算后的百分比坐标
  */
 const pct = (x, y) => ({ x: (x / 520) * 100, y: (y / 300) * 100 });

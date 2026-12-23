@@ -97,7 +97,7 @@ const dragging = ref(false);
 /**
  * 拖动斜劈顶点：把指针位置换算成 viewBox 用户单位，再取它相对墙角底点的极角
  *
- * @param event 指针事件（提供 clientX / clientY）
+ * @param event - 指针事件（提供 clientX / clientY）
  */
 const drag = (event: PointerEvent): void => {
   const svg = (event.currentTarget as SVGElement).ownerSVGElement;

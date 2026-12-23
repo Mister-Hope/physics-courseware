@@ -247,8 +247,8 @@ const runCourse = async (course: CourseTarget): Promise<CourseResult> => {
 /**
  * 滑动窗口调度：同时最多 `concurrency` 个课件在跑，跑完一个立刻补下一个。
  *
- * @param courses 本次要跑的课件（已按 `E2E_COURSE` 过滤）
- * @param concurrency 并发上限
+ * @param courses - 本次要跑的课件（已按 `E2E_COURSE` 过滤）
+ * @param concurrency - 并发上限
  * @returns 每个课件的结果（完成顺序）
  */
 const runPool = async (courses: CourseTarget[], concurrency: number): Promise<CourseResult[]> => {

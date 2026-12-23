@@ -63,7 +63,7 @@ const centroid = computed(() => {
 /**
  * 求在某个孔悬挂时板的位姿：让"孔 → 重心"的方向在世界上竖直向下
  *
- * @param hole 悬挂小孔（局部坐标）
+ * @param hole - 悬挂小孔（局部坐标）
  * @returns 旋转角与平移量
  */
 const placementOf = (hole: { x: number; y: number }): Placement => {
@@ -84,8 +84,8 @@ const placementOf = (hole: { x: number; y: number }): Placement => {
 /**
  * 局部坐标 → 世界坐标
  *
- * @param point 局部坐标点
- * @param placement 当前位姿
+ * @param point - 局部坐标点
+ * @param placement - 当前位姿
  * @returns 世界坐标点
  */
 const toWorld = (
@@ -151,7 +151,7 @@ const centerWorld = computed(() => {
 /**
  * 选一个孔悬挂（点过的不重复计入）
  *
- * @param id 孔的编号
+ * @param id - 孔的编号
  */
 const hang = (id: string): void => {
   if (!picked.value.includes(id)) picked.value = [...picked.value, id];

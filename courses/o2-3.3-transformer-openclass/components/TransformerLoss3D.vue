@@ -368,6 +368,18 @@ onBeforeUnmount(() => {
   display: none;
 }
 
+.tl-copper .tl-kicker {
+  color: var(--c-danger);
+}
+
+.tl-iron .tl-kicker {
+  color: var(--c-accent);
+}
+
+.tl-leak .tl-kicker {
+  color: var(--c-velocity);
+}
+
 .tl-loss-cards.is-compact .tl-kicker-full {
   display: none;
 }
@@ -380,18 +392,6 @@ onBeforeUnmount(() => {
   font-size: 0.72rem;
   letter-spacing: 0;
   white-space: nowrap;
-}
-
-.tl-copper .tl-kicker {
-  color: var(--c-danger);
-}
-
-.tl-iron .tl-kicker {
-  color: var(--c-accent);
-}
-
-.tl-leak .tl-kicker {
-  color: var(--c-velocity);
 }
 
 .tl-note {

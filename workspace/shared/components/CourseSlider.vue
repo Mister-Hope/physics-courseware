@@ -101,7 +101,7 @@ const display = computed(() => {
 /**
  * 原生 input 的 input 事件 → 抛数字给 v-model
  *
- * @param event 原生事件
+ * @param event - 原生事件
  */
 const onInput = (event: Event): void => {
   emit("update:modelValue", Number((event.target as HTMLInputElement).value));
@@ -116,7 +116,7 @@ const onInput = (event: Event): void => {
  * 在滑块上把 `pointerdown` 截住，手势压根不会开始。 ⚠️ `stopPropagation` **不影响**原生拖动：原生控件的拖动由浏览器内部手势处理， 不靠 JS
  * 监听，所以滑块拖动、键盘、无障碍行为都照旧（只有 JS 监听收不到，而它们本来也不该收）。
  *
- * @param event 原生指针事件
+ * @param event - 原生指针事件
  */
 const onPointerDown = (event: PointerEvent): void => {
   event.stopPropagation();

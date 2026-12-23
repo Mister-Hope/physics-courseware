@@ -5,8 +5,7 @@ import { computed, ref } from "vue";
  * 第 4 页：黑体辐射的强度—波长分布随温度变化。
  *
  * 曲线逐点由普朗克公式 B(λ,T)=2hc²/λ⁵·1/(e^(hc/λkT)−1) 算出，所有温度共用同一个归一化，
- * 所以升高温度时曲线整体升高、峰值向左（短波）移动。温度是连续可调的教学对象，故用滑块；
- * 图是定性读图，纵轴只写相对强度，不显示数值刻度。
+ * 所以升高温度时曲线整体升高、峰值向左（短波）移动。温度是连续可调的教学对象，故用滑块； 图是定性读图，纵轴只写相对强度，不显示数值刻度。
  */
 
 const H = 6.62607015e-34;
@@ -15,8 +14,6 @@ const KB = 1.380649e-23;
 
 const LAM_MIN = 200;
 const LAM_MAX = 1500;
-const VIS_LO = 400;
-const VIS_HI = 760;
 const NORMALIZING_T = 6500;
 const SAMPLES = 96;
 
@@ -101,7 +98,14 @@ const bandAreas = BAND_EDGES.slice(0, -1).map((lo, index) => {
         <g stroke="var(--c-accent)" stroke-width="1.6" stroke-dasharray="7 5" stroke-opacity="0.8">
           <line :x1="x(peak.x)" :y1="y(peak.y)" :x2="x(peak.x)" :y2="y(0)" />
         </g>
-        <circle :cx="x(peak.x)" :cy="y(peak.y)" r="6" fill="var(--c-accent)" stroke="var(--c-bg)" stroke-width="2" />
+        <circle
+          :cx="x(peak.x)"
+          :cy="y(peak.y)"
+          r="6"
+          fill="var(--c-accent)"
+          stroke="var(--c-bg)"
+          stroke-width="2"
+        />
         <text
           :x="x(peak.x)"
           :y="y(peak.y) - 12 * px2user"
@@ -160,6 +164,7 @@ const bandAreas = BAND_EDGES.slice(0, -1).map((lo, index) => {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+
   width: 100%;
   min-width: 0;
 }

@@ -31,7 +31,7 @@ const dryRun = process.argv.includes("--dry-run");
 /**
  * 目录体积（递归求和，用于告诉用户省了多少）
  *
- * @param target 目标目录
+ * @param target - 目标目录
  * @returns 目录总字节数（读不到的条目按 0 计）
  */
 const directorySize = (target: string): number => {

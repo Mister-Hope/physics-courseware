@@ -4,7 +4,7 @@ const DOME = { cx: 210, cy: 215, r: 158 };
 /**
  * 穹盖（圆弧）上横坐标为 x 处的纵坐标——日月就画在这条弧上
  *
- * @param x 横坐标
+ * @param x - 横坐标
  * @returns 圆弧上的纵坐标
  */
 const arcY = (x: number): number => DOME.cy - Math.sqrt(DOME.r * DOME.r - (x - DOME.cx) ** 2);

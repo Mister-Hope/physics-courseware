@@ -162,7 +162,7 @@ const labels = computed(() => {
 /**
  * 区间条上的位置（百分比）
  *
- * @param v 加速度值
+ * @param v - 加速度值
  * @returns 该值在区间条上的百分比位置
  */
 const pct = (v: number): number => ((v - A1_MIN) / (A1_MAX - A1_MIN)) * 100;

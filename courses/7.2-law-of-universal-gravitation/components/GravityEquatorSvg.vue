@@ -10,8 +10,8 @@ const ARROW_LEN = { gravity: 160, weight: 130, centripetal: 30 };
 /**
  * 由箭头长度与纵向偏移，生成一条从物体出发、指向地心方向的力
  *
- * @param length 箭头长度（viewBox 用户单位）
- * @param dy 相对物体中心的纵向偏移（为了三条力错开看清）
+ * @param length - 箭头长度（viewBox 用户单位）
+ * @param dy - 相对物体中心的纵向偏移（为了三条力错开看清）
  * @returns 箭头起点与终点
  */
 const arrow = (length: number, dy: number): { from: { x: number; y: number }; to: { x: number; y: number } } => ({

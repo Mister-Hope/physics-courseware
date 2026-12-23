@@ -31,7 +31,8 @@ const stripStart = 0.35;
 const stripEnd = 0.55;
 const stripCharge = computed(() => {
   const voltage = selectedVoltage.value;
-  const charge = (voltage / R_OHM) * TAU_S * (Math.exp(-stripStart / TAU_S) - Math.exp(-stripEnd / TAU_S));
+  const charge =
+    (voltage / R_OHM) * TAU_S * (Math.exp(-stripStart / TAU_S) - Math.exp(-stripEnd / TAU_S));
 
   return charge * 1000;
 });
@@ -124,13 +125,16 @@ const areas = computed(() => {
         <div>每段内电流近似不变：<Latex tex="\Delta q=I_i\Delta t" /></div>
         <div class="dal-hint" :class="{ 'dal-hidden': step < 1 }">
           小条面积 <Latex tex="I_i\Delta t" /> 就是这段放出的电荷；<br />
-          本图高亮的 <Latex tex="\Delta t" /> 对应 <Latex tex="\Delta q\approx" /> {{ stripCharge.toFixed(2) }} <Latex tex="\text{mC}" />。
+          本图高亮的 <Latex tex="\Delta t" /> 对应 <Latex tex="\Delta q\approx" />
+          {{ stripCharge.toFixed(2) }} <Latex tex="\text{mC}" />。
         </div>
       </div>
       <div class="dal-step">
         <div class="dal-step-title"><span class="dal-no">2</span>把全部小条累加</div>
         <div>小条越分越细，总面积就是放电总电荷量：</div>
-        <div class="dal-formula" :class="{ 'dal-hidden': step < 2 }"><Latex tex="Q=\sum I_i\Delta t\ \longrightarrow\ S_{\text{图线下方}}" /></div>
+        <div class="dal-formula" :class="{ 'dal-hidden': step < 2 }">
+          <Latex tex="Q=\sum I_i\Delta t\ \longrightarrow\ S_{\text{图线下方}}" />
+        </div>
       </div>
       <div class="dal-result" :class="{ 'dal-hidden': step < 3 }">
         由本次图线下的面积求得：
@@ -147,29 +151,47 @@ const areas = computed(() => {
 
 .dal-page {
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
   gap: 1.25rem;
-  flex: 1;
+  align-items: start;
+
   min-height: 0;
   margin-top: 0.55rem;
-  align-items: start;
 }
 
 .dal-figure {
   min-width: 0;
   padding: 0.45rem 0.55rem 0.2rem;
-  border-radius: 1.05rem;
   border: 1px solid color-mix(in srgb, var(--c-neutral-700) 55%, transparent);
+  border-radius: 1.05rem;
+
   background: color-mix(in srgb, var(--c-neutral-900) 24%, transparent);
 }
 
 .dal-toolbar {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
   gap: 0.35rem;
+  align-items: center;
+
   min-height: 1.85rem;
+
   font-size: 0.78rem;
+}
+
+.dal-voltage {
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--c-neutral-700);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--c-text);
+
+  font: inherit;
+  line-height: 1.45;
+
+  cursor: pointer;
 }
 
 .dal-toolbar-label,
@@ -178,25 +200,14 @@ const areas = computed(() => {
 }
 
 .dal-toolbar-label {
-  color: var(--c-text-dim);
   margin-right: 0.15rem;
-}
-
-.dal-voltage {
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--c-neutral-700);
-  color: var(--c-text);
-  background: transparent;
-  font: inherit;
-  line-height: 1.45;
-  cursor: pointer;
+  color: var(--c-text-dim);
 }
 
 .dal-voltage.selected {
-  color: var(--c-bg);
-  background: var(--c-accent);
   border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-bg);
   font-weight: 700;
 }
 
@@ -213,22 +224,27 @@ const areas = computed(() => {
 }
 
 .dal-reasoning {
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
+  min-width: 0;
+
   font-size: 0.86rem;
   line-height: 1.48;
 }
 
 .dal-readout {
   display: flex;
-  justify-content: space-between;
   gap: 0.75rem;
+  justify-content: space-between;
+
   padding: 0.35rem 0.7rem;
   border-radius: 0.65rem;
+
   background: color-mix(in srgb, var(--c-accent-2) 13%, transparent);
   color: var(--c-accent-2);
+
   font-variant-numeric: tabular-nums;
 }
 
@@ -237,22 +253,25 @@ const areas = computed(() => {
 }
 
 .dal-step-title {
+  margin-bottom: 0.12rem;
   font-weight: 700;
   font-size: 0.94rem;
-  margin-bottom: 0.12rem;
 }
 
 .dal-no {
   display: inline-grid;
   place-items: center;
+
   width: 1.32rem;
   height: 1.32rem;
   margin-right: 0.32rem;
   border-radius: 50%;
-  color: var(--c-bg);
+
   background: var(--c-accent);
-  font-size: 0.78rem;
+  color: var(--c-bg);
+
   font-weight: 800;
+  font-size: 0.78rem;
 }
 
 .dal-hint {
@@ -270,7 +289,9 @@ const areas = computed(() => {
   padding: 0.45rem 0.7rem;
   border-left: 3px solid var(--c-accent);
   border-radius: 0.35rem 0.75rem 0.75rem 0.35rem;
+
   background: color-mix(in srgb, var(--c-accent) 13%, transparent);
+
   font-size: 0.95rem;
 }
 </style>

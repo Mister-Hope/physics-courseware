@@ -74,8 +74,8 @@ const spot = computed(() => {
 /**
  * 两点之间的单位方向向量（画 2θ 圆弧用）
  *
- * @param from 起点
- * @param to 终点
+ * @param from - 起点
+ * @param to - 终点
  * @returns 从起点指向终点的单位向量
  */
 const unit = (from: { x: number; y: number }, to: { x: number; y: number }): { x: number; y: number } => {

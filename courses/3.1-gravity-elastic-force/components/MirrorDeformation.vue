@@ -38,7 +38,7 @@ const press = ref(0);
 /**
  * 镜面方向（由镜面下端指向镜顶）
  *
- * @param betaDeg 镜面与竖直方向的夹角（度，正为上端向右偏）
+ * @param betaDeg - 镜面与竖直方向的夹角（度，正为上端向右偏）
  * @returns 镜面方向（单位向量）
  */
 const uOf = (betaDeg: number): { x: number; y: number } => {
@@ -49,7 +49,7 @@ const uOf = (betaDeg: number): { x: number; y: number } => {
 /**
  * 镜面法线
  *
- * @param betaDeg 镜面倾角（度）
+ * @param betaDeg - 镜面倾角（度）
  * @returns 法线（单位向量）
  */
 const nOf = (betaDeg: number): { x: number; y: number } => {
@@ -60,8 +60,8 @@ const nOf = (betaDeg: number): { x: number; y: number } => {
 /**
  * 反射：d' = d − 2(d·n)n
  *
- * @param dir 入射方向（单位向量）
- * @param normal 镜面法线（单位向量）
+ * @param dir - 入射方向（单位向量）
+ * @param normal - 镜面法线（单位向量）
  * @returns 反射方向
  */
 const reflect = (
@@ -75,10 +75,10 @@ const reflect = (
 /**
  * 射线与"小镜面"（一段线段）求交
  *
- * @param origin 射线起点
- * @param dir 射线方向
- * @param baseX 镜面下端的横坐标
- * @param betaDeg 镜面倾角
+ * @param origin - 射线起点
+ * @param dir - 射线方向
+ * @param baseX - 镜面下端的横坐标
+ * @param betaDeg - 镜面倾角
  * @returns 交点与参数 t；不相交时为 null
  */
 const hitMirror = (
@@ -107,7 +107,7 @@ const hitMirror = (
 /**
  * 逐段求解整条光路
  *
- * @param leanDeg 两镜上端各自向内靠拢的角度（度）
+ * @param leanDeg - 两镜上端各自向内靠拢的角度（度）
  * @returns 折线顶点与墙上光点
  */
 const traceOf = (
@@ -163,8 +163,8 @@ const visualTiltDeg = computed(() => press.value * VISUAL_TILT_MAX);
 /**
  * 计算旋转后的镜面在指定 y 高度处的反射面精确横坐标，使激光束折点严丝合缝落在随支架一起倾斜的镜面上。
  *
- * @param side 左镜（"L"）或右镜（"R"）
- * @param y 目标点的纵坐标
+ * @param side - 左镜（"L"）或右镜（"R"）
+ * @param y - 目标点的纵坐标
  * @returns 该高度处镜面的横坐标
  */
 const mirrorSurfaceXAtY = (side: "L" | "R", y: number): number => {

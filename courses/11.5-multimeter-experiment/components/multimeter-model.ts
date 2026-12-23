@@ -233,7 +233,7 @@ const OHM_SCALE_VALUES = [
 /**
  * 欧姆刻度盘刻度值 → 指针归一化偏转位置（右 0、左 ∞）
  *
- * @param resistance 刻度盘上印的刻度值（Ω）
+ * @param resistance - 刻度盘上印的刻度值（Ω）
  * @returns 归一化偏转，0 = 最左（∞）、1 = 最右（0）
  */
 export const ohmPositionOf = (resistance: number): number =>
@@ -242,7 +242,7 @@ export const ohmPositionOf = (resistance: number): number =>
 /**
  * 指针偏转 → 待测电阻真实值（Ω）
  *
- * @param deflection 归一化偏转，0 = 最左、1 = 最右
+ * @param deflection - 归一化偏转，0 = 最左、1 = 最右
  * @returns 该偏转对应的欧姆刻度值（中值刻度 15 Ω）
  */
 export const resistanceAt = (deflection: number): number => {
@@ -256,8 +256,8 @@ export const resistanceAt = (deflection: number): number => {
  * - 欧姆挡：该挡中值电阻 = R_中 × 倍率，f = 中值/(中值 + R_x)（＝教材 12.2 的 I_x/I_g）；
  * - 电压/电流挡：f = 实测值 / 量程，超过量程则打到最右（打表）。
  *
- * @param gear 当前挡位
- * @param value 被测物理量的真实值（Ω / V / mA）
+ * @param gear - 当前挡位
+ * @param value - 被测物理量的真实值（Ω / V / mA）
  * @returns 归一化偏转 0~1
  */
 export const deflectionOf = (gear: Gear, value: number): number => {
@@ -273,7 +273,7 @@ export const deflectionOf = (gear: Gear, value: number): number => {
 /**
  * 该挡位下指针是否落在"表盘中间区域"（教材口径：偏转过大过小误差都大）
  *
- * @param deflection 归一化偏转 0~1
+ * @param deflection - 归一化偏转 0~1
  * @returns 是否落在 0.2~0.8 的中间区域
  */
 export const isMidZone = (deflection: number): boolean => deflection >= 0.2 && deflection <= 0.8;
@@ -501,8 +501,8 @@ const readNone = (f: number): Reading => ({
 /**
  * 读数主入口：把归一化偏转与挡位换算成表盘读数。
  *
- * @param gear 当前挡位（决定读哪一排刻度线、要不要乘倍率）
- * @param rawDeflection 指针归一化偏转，0 = 最左、1 = 最右
+ * @param gear - 当前挡位（决定读哪一排刻度线、要不要乘倍率）
+ * @param rawDeflection - 指针归一化偏转，0 = 最左、1 = 最右
  * @returns 读数明细（刻度值、最终值、换算步骤、读数要点）
  */
 export const calculateReading = (gear: Gear, rawDeflection: number): Reading => {

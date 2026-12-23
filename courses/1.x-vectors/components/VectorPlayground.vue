@@ -65,9 +65,9 @@ const clamp = (value: number, min: number, max: number): number =>
  *
  * 先把客户端坐标按 SVG 的实测宽度折成 viewBox 用户单位，再按插槽给的 `plot` 四边线性映射回数据坐标。
  *
- * @param event 指针事件
- * @param plot 绘图区四边（viewBox 用户单位）
- * @param view ViewBox 尺寸
+ * @param event - 指针事件
+ * @param plot - 绘图区四边（viewBox 用户单位）
+ * @param view - ViewBox 尺寸
  * @returns 坐标平面上的格点；SVG 还没量到尺寸时返回 null
  */
 const pointerToUnit = (
@@ -95,8 +95,8 @@ const pointerToUnit = (
 /**
  * 把"平移副本的尖端"放到格点上（副本起点随之确定，且保证不跑出画面）
  *
- * @param tipU 尖端所在格点的横坐标
- * @param tipV 尖端所在格点的纵坐标
+ * @param tipU - 尖端所在格点的横坐标
+ * @param tipV - 尖端所在格点的纵坐标
  */
 const placeCopyTip = (tipU: number, tipV: number): void => {
   startX.value = clamp(Math.round(tipU), -COPY_TIP_X, COPY_TIP_X) - vx.value;

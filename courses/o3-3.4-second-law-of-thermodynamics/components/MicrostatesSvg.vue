@@ -2,8 +2,18 @@
 <script setup lang="ts">
 const { step = 0 } = defineProps<{ step?: number }>();
 
-const A_POS = [[20, 15], [32, 15], [20, 31], [32, 31]];
-const B_POS = [[64, 15], [76, 15], [64, 31], [76, 31]];
+const A_POS = [
+  [20, 15],
+  [32, 15],
+  [20, 31],
+  [32, 31],
+];
+const B_POS = [
+  [64, 15],
+  [76, 15],
+  [64, 31],
+  [76, 31],
+];
 const X0 = 126;
 const Y0 = 40;
 
@@ -88,7 +98,9 @@ const rows = [0, 1, 2, 3, 4].map((k) => {
           />
         </g>
       </g>
-      <text v-if="step >= 2 && rows[0].cells[0]" :x="rows[0].cells[0].x + 116" :y="rows[0].y + 29" font-size="15" fill="var(--c-accent)" font-weight="700">← 原来的状态：只有这 1 种</text>
+      <text v-if="step >= 2 && rows[0].cells[0]" :x="rows[0].cells[0].x + 116" :y="rows[0].y + 29" font-size="15" fill="var(--c-accent)" font-weight="700">
+        ← 原来的状态：只有这 1 种
+      </text>
     </g>
   </svg>
 </template>

@@ -76,7 +76,7 @@ const panelTitle = computed(() => {
 /**
  * 数值 + 单位的 KaTeX 源码
  *
- * @param value 数值（m）
+ * @param value - 数值（m）
  * @returns KaTeX 源码字符串
  */
 const meterTex = (value: number): string => `${value.toFixed(1)}\\ \\text{m}`;
@@ -84,7 +84,7 @@ const meterTex = (value: number): string => `${value.toFixed(1)}\\ \\text{m}`;
 /**
  * 带正负号的长度读数（面积、位移都可能为负）
  *
- * @param value 数值（m）
+ * @param value - 数值（m）
  * @returns KaTeX 源码字符串
  */
 const signedMeterTex = (value: number): string =>

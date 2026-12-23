@@ -139,24 +139,31 @@ const NEUTRON_SLOTS = [
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.4rem;
+
   padding: 0.28rem;
   border: 1px solid var(--c-border);
   border-radius: 999px;
+
   background: var(--c-surface);
 }
 
 .iso-tab {
-  appearance: none;
   padding: 0.3rem 0.5rem;
   border: 0;
   border-radius: 999px;
+
   background: transparent;
   color: var(--c-text-dim);
+
   font: inherit;
-  font-size: 1rem;
   font-weight: 700;
+  font-size: 1rem;
   line-height: 1.25;
+
   cursor: pointer;
+
+  appearance: none;
+
   transition:
     background-color 0.18s ease,
     color 0.18s ease;
@@ -192,6 +199,7 @@ const NEUTRON_SLOTS = [
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+
   padding-top: 0.5rem;
   border-top: 1px solid var(--c-border);
 }
@@ -206,9 +214,11 @@ const NEUTRON_SLOTS = [
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
+
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
+
   background: var(--c-surface);
 }
 
@@ -226,14 +236,14 @@ const NEUTRON_SLOTS = [
 }
 
 .iso-name {
-  font-size: 1.35rem;
   font-weight: 700;
+  font-size: 1.35rem;
   line-height: 1.25;
 }
 
 .iso-symbol {
+  color: var(--c-accent);
   font-size: 1.6rem;
   line-height: 1.25;
-  color: var(--c-accent);
 }
 </style>

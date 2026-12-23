@@ -76,7 +76,7 @@ const flown = computed(() => {
 /**
  * 屏幕方向上的单位向量（0° 向右、90° 向下，与 SVG 用户坐标一致）
  *
- * @param deg 方向角（度）
+ * @param deg - 方向角（度）
  * @returns 该方向在 SVG 用户坐标下的单位向量
  */
 const dir = (deg: number): { dx: number; dy: number } => {
@@ -88,12 +88,12 @@ const dir = (deg: number): { dx: number; dy: number } => {
 /**
  * 角弧的 path（用户单位；半径按屏幕 px 口径再换算）
  *
- * @param cx 弧心 x（用户单位）
- * @param cy 弧心 y（用户单位）
- * @param rPx 弧半径（屏幕 px）
- * @param fromDeg 起始角（度）
- * @param toDeg 终止角（度）
- * @param px2user 屏幕 px 换算成用户单位的比例
+ * @param cx - 弧心 x（用户单位）
+ * @param cy - 弧心 y（用户单位）
+ * @param rPx - 弧半径（屏幕 px）
+ * @param fromDeg - 起始角（度）
+ * @param toDeg - 终止角（度）
+ * @param px2user - 屏幕 px 换算成用户单位的比例
  * @returns 角弧的 path 数据
  */
 // eslint-disable-next-line max-params

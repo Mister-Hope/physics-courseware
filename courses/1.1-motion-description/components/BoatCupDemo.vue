@@ -347,7 +347,11 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
         <g fill="none" stroke="#bae6fd" stroke-linecap="round">
           <path d="M -104 164 Q -92 161 -79 164" stroke-width="1.1" stroke-opacity="0.22" />
           <path d="M -92 169 Q -79 166 -67 169" stroke-width="1.3" stroke-opacity="0.3" />
-          <path d="M -57 165 Q -35 170 -14 167 M 23 167 Q 44 170 62 164" stroke-width="1.5" stroke-opacity="0.6" />
+          <path
+            d="M -57 165 Q -35 170 -14 167 M 23 167 Q 44 170 62 164"
+            stroke-width="1.5"
+            stroke-opacity="0.6"
+          />
         </g>
         <ellipse
           cx="0"
@@ -481,7 +485,13 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
           stroke-opacity="0.3"
           stroke-width="0.9"
         />
-        <path d="M 46 164 Q 57 156 65 135" fill="none" stroke="#3b210d" stroke-width="1.4" stroke-opacity="0.5" />
+        <path
+          d="M 46 164 Q 57 156 65 135"
+          fill="none"
+          stroke="#3b210d"
+          stroke-width="1.4"
+          stroke-opacity="0.5"
+        />
         <circle cx="44" cy="145" r="1.3" fill="#ffe2a0" />
         <circle cx="40" cy="145" r="1.3" fill="#ffe2a0" />
         <circle cx="36" cy="145" r="1.3" fill="#ffe2a0" />
@@ -490,8 +500,26 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
       <!-- ==================== 6. 漂流的水杯（位于近景水面 y≈178，与船身错开绝不互相遮挡） ==================== -->
       <g :transform="`translate(${cupX}, 0)`">
         <!-- 水杯投在水面的投影与两圈渐淡的同心涟漪 -->
-        <ellipse cx="0" cy="181" rx="26" ry="6.5" fill="none" stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1.1" />
-        <ellipse cx="0" cy="181" rx="18" ry="4.8" fill="none" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1.2" />
+        <ellipse
+          cx="0"
+          cy="181"
+          rx="26"
+          ry="6.5"
+          fill="none"
+          stroke="#7dd3fc"
+          stroke-opacity="0.22"
+          stroke-width="1.1"
+        />
+        <ellipse
+          cx="0"
+          cy="181"
+          rx="18"
+          ry="4.8"
+          fill="none"
+          stroke="#7dd3fc"
+          stroke-opacity="0.4"
+          stroke-width="1.2"
+        />
         <ellipse
           cx="0"
           cy="181"
@@ -513,7 +541,15 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
             fill="#38bdf8"
             fill-opacity="0.38"
           />
-          <ellipse cx="0" cy="157" rx="9" ry="2.7" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.2" />
+          <ellipse
+            cx="0"
+            cy="157"
+            rx="9"
+            ry="2.7"
+            fill="#e0f2fe"
+            stroke="#7dd3fc"
+            stroke-width="1.2"
+          />
           <ellipse cx="0" cy="169" rx="8" ry="1.8" fill="#7dd3fc" fill-opacity="0.5" />
           <path
             d="M -5.5 161 Q -5.3 171 -3.7 179"
@@ -873,10 +909,12 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
 
 .bcd-track {
   position: relative;
+
   height: 6px;
   margin-block: 2px;
   border: 1px solid color-mix(in srgb, var(--c-text-dim) 20%, transparent);
   border-radius: 999px;
+
   background: color-mix(in srgb, var(--c-text-dim) 12%, transparent);
   box-shadow: inset 0 1px 2px color-mix(in srgb, var(--c-neutral-900) 45%, transparent);
 }
@@ -884,7 +922,9 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
 .bcd-track-fill {
   position: absolute;
   inset: 0 auto 0 0;
+
   border-radius: 999px;
+
   background: linear-gradient(90deg, var(--c-accent), var(--c-accent-2));
   box-shadow: 0 0 8px color-mix(in srgb, var(--c-accent) 30%, transparent);
 }
@@ -892,12 +932,15 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
 .bcd-track-thumb {
   position: absolute;
   top: 50%;
+
   width: 0.46rem;
   height: 0.46rem;
   border: 2px solid var(--c-neutral-900);
   border-radius: 50%;
+
   background: var(--c-accent-light);
   box-shadow: 0 0 8px color-mix(in srgb, var(--c-accent) 65%, transparent);
+
   transform: translate(-50%, -50%);
 }
 
@@ -911,16 +954,20 @@ const reeds = computed(() => REED_BASES.map((x) => wrap(x + groundShift.value + 
   border-radius: 999px;
 
   background: color-mix(in srgb, var(--c-text) 45%, transparent);
+
   transform: translateX(-50%);
 }
 
 .bcd-labels {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+
   margin-top: -0.12rem;
+
   color: #8fa1b8;
-  font-size: 0.72rem;
+
   font-weight: 500;
+  font-size: 0.72rem;
   letter-spacing: 0.01em;
 }
 

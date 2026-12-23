@@ -87,22 +87,8 @@ onBeforeUnmount(() => {
       class="wi-field-canvas"
     />
     <svg class="wi-field-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
-      <circle
-        :cx="S1X"
-        :cy="SY"
-        r="6"
-        fill="var(--c-accent)"
-        stroke="#fff4d4"
-        stroke-width="1.6"
-      />
-      <circle
-        :cx="S2X"
-        :cy="SY"
-        r="6"
-        fill="var(--c-accent)"
-        stroke="#fff4d4"
-        stroke-width="1.6"
-      />
+      <circle :cx="S1X" :cy="SY" r="6" fill="var(--c-accent)" stroke="#fff4d4" stroke-width="1.6" />
+      <circle :cx="S2X" :cy="SY" r="6" fill="var(--c-accent)" stroke="#fff4d4" stroke-width="1.6" />
       <text
         :x="S1X - 12"
         :y="SY + 38"

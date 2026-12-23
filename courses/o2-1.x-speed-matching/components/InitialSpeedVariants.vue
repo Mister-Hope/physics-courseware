@@ -38,7 +38,7 @@ const px = (x: number): number => SX + x * K;
 /**
  * 世界 y 向上为正 ⟹ 屏幕 y 向下翻转
  *
- * @param y 世界坐标 y
+ * @param y - 世界坐标 y
  * @returns 屏幕坐标 y
  */
 const py = (y: number): number => CY - y * K;
@@ -56,7 +56,7 @@ const R = computed(() => Math.hypot(wx.value, wy.value));
 /**
  * 精确解析解（绝对物理守恒） x(t) = t + wx·sin(t) − wy·(1 − cos(t)) y(t) = wx·(1 − cos(t)) + wy·sin(t)
  *
- * @param t 无量纲时间（ωt）
+ * @param t - 无量纲时间（ωt）
  * @returns 该时刻的位置
  */
 const getTrajectoryPos = (t: number): { x: number; y: number } => {

@@ -58,7 +58,7 @@ const showColumn = computed(() => (isMicro.value ? s.value >= 2 : s.value >= 1))
 /**
  * 分步显隐：只切 opacity / visibility，元素始终留在 DOM 里（v-if 真删真插会顶跑已有元素）
  *
- * @param on 该元素在当前 step 是否应当可见
+ * @param on - 该元素在当前 step 是否应当可见
  * @returns 内联样式（隐藏时仍占位，不改变任何元素的位置）
  */
 const fade = (on: boolean): { opacity: number; visibility: "visible" | "hidden" } => ({

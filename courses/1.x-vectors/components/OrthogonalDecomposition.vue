@@ -68,9 +68,9 @@ const format = (value: number): string => (Number.isInteger(value) ? `${value}` 
 /**
  * 指针位置 → 坐标平面上的整数格点
  *
- * @param event 指针事件
- * @param plot 绘图区四边（viewBox 用户单位）
- * @param view ViewBox 尺寸
+ * @param event - 指针事件
+ * @param plot - 绘图区四边（viewBox 用户单位）
+ * @param view - ViewBox 尺寸
  * @returns 整数格点；SVG 还没量到尺寸时返回 null
  */
 const pointerToUnit = (event: PointerEvent, plot: PlotArea, view: ViewBox): Point | null => {

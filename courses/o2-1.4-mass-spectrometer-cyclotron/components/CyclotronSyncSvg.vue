@@ -49,7 +49,7 @@ const radiusLine = (a: Arc): { x1: number; y1: number; x2: number; y2: number } 
 /**
  * 弧顶旁的半径标签位置（上弧标在弧顶上方、下弧标在弧顶下方）
  *
- * @param a 半圆
+ * @param a - 半圆
  * @returns 标签基线起点
  */
 const labelSpot = (a: Arc): { x: number; y: number } => ({

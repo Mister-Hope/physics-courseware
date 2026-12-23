@@ -54,7 +54,7 @@ const toY = (wy: number): number => CENTER_Y - wy * K;
 /**
  * 圆上的小球：θ 处的世界坐标（圆心为原点、向上为正，接触线在 y = 1）
  *
- * @param theta 圆上的角度（弧度）
+ * @param theta - 圆上的角度（弧度）
  * @returns θ 处的世界坐标
  */
 const onCircle = (theta: number): { x: number; y: number } => ({
@@ -65,10 +65,10 @@ const onCircle = (theta: number): { x: number; y: number } => ({
 /**
  * 圆弧上的点（屏幕坐标；deg 取数学习惯的逆时针角，y 在函数里翻号）
  *
- * @param ox 圆心 x（屏幕坐标）
- * @param oy 圆心 y（屏幕坐标）
- * @param r 半径
- * @param deg 角度（度，逆时针为正）
+ * @param ox - 圆心 x（屏幕坐标）
+ * @param oy - 圆心 y（屏幕坐标）
+ * @param r - 半径
+ * @param deg - 角度（度，逆时针为正）
  * @returns 弧上该角度的屏幕坐标
  */
 const arcPoint = (ox: number, oy: number, r: number, deg: number): { x: number; y: number } => ({

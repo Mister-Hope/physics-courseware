@@ -62,7 +62,7 @@ const farDistances = computed<number[]>(() => {
  *
  * 拖到临界值附近 → 值直接取临界值（相切、1 个解）；继续拖开、离临界值超过 SNAP_RADIUS 后恢复跟手。
  *
- * @param value 滑块给出的原始值
+ * @param value - 滑块给出的原始值
  */
 const onForce2Input = (value: number): void => {
   force2.value = Math.abs(value - critical.value) <= SNAP_RADIUS ? critical.value : value;

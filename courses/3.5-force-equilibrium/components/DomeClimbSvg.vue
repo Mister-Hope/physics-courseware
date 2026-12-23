@@ -157,10 +157,10 @@ const geoRightAnglePath = computed<string>(() => {
 /**
  * 三角形有向边外法线标注辅助函数：保证字母永远落在三角形外侧
  *
- * @param from 有向边起点
- * @param to 有向边终点
- * @param centroid 三角形重心
- * @param dist 沿外法线方向的偏移距离
+ * @param from - 有向边起点
+ * @param to - 有向边终点
+ * @param centroid - 三角形重心
+ * @param dist - 沿外法线方向的偏移距离
  * @returns 标注坐标
  */
 const outerEdgeLabel = (from: Point, to: Point, centroid: Point, dist: number): Point => {
@@ -182,9 +182,9 @@ const outerEdgeLabel = (from: Point, to: Point, centroid: Point, dist: number): 
 /**
  * 三角形顶点相对重心向外辐射的标注坐标：确保顶点字母永远落在三角形角外侧
  *
- * @param vertex 三角形顶点
- * @param centroid 三角形重心
- * @param dist 沿重心到顶点方向向外辐射的距离
+ * @param vertex - 三角形顶点
+ * @param centroid - 三角形重心
+ * @param dist - 沿重心到顶点方向向外辐射的距离
  * @returns 标注坐标
  */
 const outerVertexLabel = (vertex: Point, centroid: Point, dist: number): Point => {

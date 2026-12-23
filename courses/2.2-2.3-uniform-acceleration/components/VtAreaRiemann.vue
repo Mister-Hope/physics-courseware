@@ -54,7 +54,7 @@ const gap = computed(() => exactX - rectSum.value);
 /**
  * 数值 + 单位的 KaTeX 源码（读数统一排版）
  *
- * @param value 数值（m）
+ * @param value - 数值（m）
  * @returns KaTeX 源码字符串
  */
 const meterTex = (value: number): string => `${value.toFixed(1)}\\ \\text{m}`;

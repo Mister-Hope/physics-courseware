@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
-const props = withDefaults(defineProps<{ showEnd?: boolean }>(), { showEnd: false });
+const { showEnd = false } = defineProps<{ showEnd?: boolean }>();
 
 const PIVOT = { x: 210, y: 150 };
 const ARM = 112;
 const BALL_RADIUS = 18;
 
-const aPosition = computed(() => (props.showEnd ? { x: PIVOT.x, y: PIVOT.y - ARM } : { x: PIVOT.x - ARM, y: PIVOT.y }));
-const bPosition = computed(() => (props.showEnd ? { x: PIVOT.x, y: PIVOT.y + ARM } : { x: PIVOT.x + ARM, y: PIVOT.y }));
+const aPosition = computed(() => (showEnd ? { x: PIVOT.x, y: PIVOT.y - ARM } : { x: PIVOT.x - ARM, y: PIVOT.y }));
+const bPosition = computed(() => (showEnd ? { x: PIVOT.x, y: PIVOT.y + ARM } : { x: PIVOT.x + ARM, y: PIVOT.y }));
 </script>
 
 <template>
@@ -37,6 +37,7 @@ const bPosition = computed(() => (props.showEnd ? { x: PIVOT.x, y: PIVOT.y + ARM
 <style scoped>
 .rod-system {
   display: block;
+
   width: 100%;
   max-width: 380px;
   height: auto;

@@ -69,8 +69,8 @@ const AXIS_END_Y = yOf(26) - 8;
 /**
  * 读数统一位数：−0.0 归一成 0.0、负号写成真正的减号，位数与字符都稳定
  *
- * @param value 原始数值
- * @param digits 保留的小数位数
+ * @param value - 原始数值
+ * @param digits - 保留的小数位数
  * @returns 定长读数字符串
  */
 const fmt = (value: number, digits: number): string => {

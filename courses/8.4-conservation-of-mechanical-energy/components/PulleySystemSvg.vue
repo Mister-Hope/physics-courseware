@@ -20,6 +20,7 @@
 <style scoped>
 .pulley-system {
   display: block;
+
   width: 100%;
   max-width: 430px;
   height: auto;

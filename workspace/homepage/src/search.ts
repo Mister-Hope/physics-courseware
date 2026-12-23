@@ -43,7 +43,7 @@ const SEPARATOR_RE = /[\s\-·—–_/]+/u;
  * `Array.from` 才是按码点迭代的写法；换成 spread 会被 `no-misused-spread` 拦（拆 emoji 有风险）， 这里两者都需要，因此固定用
  * `Array.from` 并只在本行关掉 `prefer-spread`。
  *
- * @param text 原始文本
+ * @param text - 原始文本
  * @returns 码点数组
  */
 // oxlint-disable-next-line unicorn/prefer-spread
@@ -64,7 +64,7 @@ interface TextMatch {
 /**
  * 把文本压成「归一 + 去分隔符」的紧凑串，并记录回原串的下标映射。
  *
- * @param text 原始文本
+ * @param text - 原始文本
  * @returns 紧凑串与映射（`map[i]` 是紧凑串第 `i` 个字符对应的原文字符下标）
  */
 const compact = (text: string): CompactText => {
@@ -89,7 +89,7 @@ const compact = (text: string): CompactText => {
 /**
  * 把零散的区间排序、合并，得到干净的高亮段。
  *
- * @param ranges 原文区间（顺序随意）
+ * @param ranges - 原文区间（顺序随意）
  * @returns 升序、互不重叠的区间
  */
 const mergeRanges = (ranges: MatchRange[]): MatchRange[] => {
@@ -111,8 +111,8 @@ const mergeRanges = (ranges: MatchRange[]): MatchRange[] => {
 /**
  * 把紧凑下标区间映射回原文字符下标区间。
  *
- * @param ranges 紧凑下标区间
- * @param map 紧凑下标 → 原文字符下标
+ * @param ranges - 紧凑下标区间
+ * @param map - 紧凑下标 → 原文字符下标
  * @returns 合并后的原文区间
  */
 const toTextRanges = (ranges: MatchRange[], map: number[]): MatchRange[] =>
@@ -128,8 +128,8 @@ const toTextRanges = (ranges: MatchRange[], map: number[]): MatchRange[] =>
 /**
  * 单个关键词对紧凑文本的匹配。
  *
- * @param term 归一后的关键词（紧凑形式）
- * @param target 归一后的文本（紧凑形式）
+ * @param term - 归一后的关键词（紧凑形式）
+ * @param target - 归一后的文本（紧凑形式）
  * @returns 分数与命中区间；不匹配返回 `null`
  */
 const matchCompact = (term: string, target: CompactText): TextMatch | null => {
@@ -182,8 +182,8 @@ interface TagMatch {
 /**
  * 在一门课的全部标签里找这个关键词最好的一次命中。
  *
- * @param term 归一后的关键词
- * @param tags 标签及其紧凑文本
+ * @param term - 归一后的关键词
+ * @param tags - 标签及其紧凑文本
  * @returns 最好的那次命中；都不命中返回 `null`
  */
 const findBestTagMatch = (
@@ -207,8 +207,8 @@ const findBestTagMatch = (
 /**
  * 计算一门课对全部关键词的命中情况（每个关键词取标题 / 标签里最好的那次匹配）。
  *
- * @param course 课件元数据
- * @param terms 归一后的关键词列表
+ * @param course - 课件元数据
+ * @param terms - 归一后的关键词列表
  * @returns 命中结果；任一关键词都没命中则返回 `null`
  */
 const scoreCourse = (
@@ -247,8 +247,8 @@ const scoreCourse = (
 /**
  * 搜索课件：标题 / 标签模糊匹配，按相关度排序。
  *
- * @param query 输入框原文
- * @param groups 全部教材分册（`courses.json`）
+ * @param query - 输入框原文
+ * @param groups - 全部教材分册（`courses.json`）
  * @returns 搜索词为空时返回 `null`（表示「未搜索」），否则返回搜索结果
  */
 export const searchCourses = (query: string, groups: TextbookGroup[]): SearchResult | null => {
@@ -280,7 +280,7 @@ export const searchCourses = (query: string, groups: TextbookGroup[]): SearchRes
 /**
  * HTML 转义（课件数据可信，但搜索结果要拼进 innerHTML，统一转义避免手滑）。
  *
- * @param text 原始文本
+ * @param text - 原始文本
  * @returns 可安全插入 innerHTML 的文本
  */
 export const escapeHtml = (text: string): string =>
@@ -294,8 +294,8 @@ export const escapeHtml = (text: string): string =>
 /**
  * 按命中区间给文本加 `<mark>` 高亮（先转义、再包标签）。
  *
- * @param text 原始文本
- * @param ranges 原文区间（顺序随意）
+ * @param text - 原始文本
+ * @param ranges - 原文区间（顺序随意）
  * @returns 可安全插入 innerHTML 的字符串
  */
 export const highlight = (text: string, ranges: MatchRange[]): string => {

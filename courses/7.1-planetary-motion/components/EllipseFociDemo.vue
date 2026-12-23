@@ -29,8 +29,8 @@ const DIM_MID = { x: C.x, y: DIM_Y };
 /**
  * P → q 的单位向量
  *
- * @param p 起点
- * @param q 终点
+ * @param p - 起点
+ * @param q - 终点
  * @returns 由 p 指向 q 的单位向量
  */
 const unit = (

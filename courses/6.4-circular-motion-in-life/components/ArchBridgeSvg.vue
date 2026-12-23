@@ -58,7 +58,7 @@ const last = outerArc[outerArc.length - 1];
 /**
  * 桥面板下缘：外弧整体下移一个板厚
  *
- * @param p 外弧（路面上缘）上的点
+ * @param p - 外弧（路面上缘）上的点
  * @returns 下缘上与之竖直对应的点
  */
 const deckBottom = (p: Pt): Pt => ({ x: p.x, y: p.y + DECK_T });
@@ -74,7 +74,7 @@ const DECK_BOTTOM_Y = O.y - R * Math.cos(HALF) + DECK_T;
 /**
  * 桥墩：顶面是一段与桥面板下缘齐平的水平线（不留缝、也不戳进桥面板）、外缘与桥面端点对齐，直落到地面（左右对称）
  *
- * @param xOuter 桥墩外缘的横坐标
+ * @param xOuter - 桥墩外缘的横坐标
  * @returns 桥墩的 SVG 路径
  */
 const pillarPath = (xOuter: number): string => {

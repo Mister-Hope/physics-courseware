@@ -5,10 +5,8 @@ import { computed, ref } from "vue";
 const { step = 0 } = defineProps<{ step?: number }>();
 
 /**
- * 每 1×10^14 Hz 光子的能量（eV）：h × 10^14 / e。
- * h = 6.62607015e-34 J·s、e = 1.602176634e-19 C
- * → h/e = 4.135667696×10^-15 eV·s（= V·s）
- * → H_E_14 = 0.41356677 eV / (10^14 Hz)，也是 Ek–ν、Uc–ν 图线的斜率。
+ * 每 1×10^14 Hz 光子的能量（eV）：h × 10^14 / e。 h = 6.62607015e-34 J·s、e = 1.602176634e-19 C → h/e =
+ * 4.135667696×10^-15 eV·s（= V·s） → H_E_14 = 0.41356677 eV / (10^14 Hz)，也是 Ek–ν、Uc–ν 图线的斜率。
  */
 const H_E_14 = 0.41356677;
 const X_MAX = 16;
@@ -181,9 +179,7 @@ const nuCTex = computed<string>(
       label-tex="\nu"
       label-width="4.2rem"
     >
-      <template #value>
-        {{ freq.toFixed(1) }}<Latex tex="\ \times 10^{14}\ \text{Hz}" />
-      </template>
+      <template #value> {{ freq.toFixed(1) }}<Latex tex="\ \times 10^{14}\ \text{Hz}" /> </template>
     </CourseSlider>
     <div class="ek-readouts">
       <div class="ek-cell">
@@ -228,6 +224,7 @@ const nuCTex = computed<string>(
 
   background: rgb(148 163 184 / 8%);
   color: var(--c-text-dim);
+
   font-size: 0.76rem;
   white-space: nowrap;
 
@@ -265,6 +262,7 @@ const nuCTex = computed<string>(
   justify-content: space-between;
 
   color: var(--c-text-dim);
+
   font-size: 0.76rem;
   line-height: 1.2;
 }

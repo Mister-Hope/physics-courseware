@@ -5,7 +5,7 @@ import { computed, onBeforeUnmount, ref } from "vue";
  * 手拉力传感器时，拉力随时间的变化（单位 N）。 真实关系：两只互钩的传感器在任何时刻都满足 F' = -F（大小相等、方向相反），
  * 所以下面两条图线由同一个函数生成，只是取正、取负——手拉的力怎么变，它们都严格对称。
  *
- * @param t 时间，单位 s
+ * @param t - 时间，单位 s
  * @returns 该时刻的拉力大小，单位 N
  */
 const pullForce = (t: number): number => 2.6 + 1.4 * Math.sin((2 * Math.PI * t) / 5);

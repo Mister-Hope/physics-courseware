@@ -48,8 +48,8 @@ const ftRatio = computed<number>(() => BO.value / AO);
 /**
  * 从某个点 p 到滑轮圆（取靠右/靠上的那个切点）
  *
- * @param point 绳上的某一点
- * @param wantTop 是否取靠上的切点（出绳为 true，进绳为 false）
+ * @param point - 绳上的某一点
+ * @param wantTop - 是否取靠上的切点（出绳为 true，进绳为 false）
  * @returns 切点坐标
  */
 const tangentTo = (point: Point, wantTop: boolean): Point => {
@@ -127,10 +127,10 @@ const triB = computed<Point>(() => ({
 /**
  * 计算三角形某条有向边 (from → to) 的外法线中点偏移坐标： 通过与三角形重心 centroid 做点积校验，严格保证 G、F_N、F_T 永远落在三角形外侧
  *
- * @param from 有向边起点
- * @param to 有向边终点
- * @param centroid 三角形重心
- * @param dist 沿外法线方向的偏移距离
+ * @param from - 有向边起点
+ * @param to - 有向边终点
+ * @param centroid - 三角形重心
+ * @param dist - 沿外法线方向的偏移距离
  * @returns 标注坐标
  */
 const outerEdgeLabel = (from: Point, to: Point, centroid: Point, dist: number): Point => {
@@ -152,9 +152,9 @@ const outerEdgeLabel = (from: Point, to: Point, centroid: Point, dist: number): 
 /**
  * 计算三角形顶点相对重心向外辐射的标注坐标，确保顶点字母 O、A、B 永远在三角形角外侧
  *
- * @param vertex 三角形顶点
- * @param centroid 三角形重心
- * @param dist 沿重心到顶点方向向外辐射的距离
+ * @param vertex - 三角形顶点
+ * @param centroid - 三角形重心
+ * @param dist - 沿重心到顶点方向向外辐射的距离
  * @returns 标注坐标
  */
 const outerVertexLabel = (vertex: Point, centroid: Point, dist: number): Point => {

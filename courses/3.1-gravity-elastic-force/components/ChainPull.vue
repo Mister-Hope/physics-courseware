@@ -36,7 +36,7 @@ const peakHeight = Math.sqrt((LENGTH / 2) ** 2 - (SPAN / 2) ** 2);
 /**
  * 给定上推程度时的形状点：悬链线与 Λ 形按同一组横坐标插值
  *
- * @param amount 下拉程度（0 自然下垂 ~ 1 绷成两段直线）
+ * @param amount - 下拉程度（0 自然下垂 ~ 1 绷成两段直线）
  * @returns 沿链条的点列
  */
 const shapeAt = (amount: number): { x: number; y: number }[] => {
@@ -59,7 +59,7 @@ const shapeAt = (amount: number): { x: number; y: number }[] => {
 /**
  * 链条的弧长加权重心纵坐标（均匀链条的质心定义）
  *
- * @param points 沿链条的点列
+ * @param points - 沿链条的点列
  * @returns 重心纵坐标
  */
 const centroidOf = (points: { x: number; y: number }[]): number => {

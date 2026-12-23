@@ -47,14 +47,14 @@ const swingR = Math.hypot(A.x - P.x, A.y - P.y) || 1;
 /**
  * 数值兜底：任何非有限值（NaN / ±Infinity）都退回 0，杜绝拼出 `A NaN` 这类非法 path
  *
- * @param value 待兜底的数值
+ * @param value - 待兜底的数值
  * @returns 有限数值
  */
 const num = (value: number): number => (Number.isFinite(value) ? value : 0);
 /**
  * 路径坐标统一保留 1 位小数，且保证是有限数
  *
- * @param value 坐标值
+ * @param value - 坐标值
  * @returns 保留 1 位小数的字符串
  */
 const px = (value: number): string => num(value).toFixed(1);

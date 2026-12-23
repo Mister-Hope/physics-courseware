@@ -13,7 +13,7 @@ const { showForces = false } = defineProps<{
 /**
  * 角度 → 弧度
  *
- * @param deg 角度（°）
+ * @param deg - 角度（°）
  * @returns 弧度
  */
 const rad = (deg: number): number => (deg * Math.PI) / 180;
@@ -39,8 +39,8 @@ const SLEEPER_COUNT = 9;
 /**
  * 以弯道圆心为极点取点
  *
- * @param radius 到圆心的距离
- * @param deg 极角（°，0° 指向右、正值向下）
+ * @param radius - 到圆心的距离
+ * @param deg - 极角（°，0° 指向右、正值向下）
  * @returns 画布坐标
  */
 const polar = (radius: number, deg: number): { x: number; y: number } => ({
@@ -51,10 +51,10 @@ const polar = (radius: number, deg: number): { x: number; y: number } => ({
 /**
  * 以弯道圆心为心的圆弧路径
  *
- * @param radius 圆弧半径
- * @param from 起始极角（°）
- * @param to 终止极角（°）
- * @param steps 分段数
+ * @param radius - 圆弧半径
+ * @param from - 起始极角（°）
+ * @param to - 终止极角（°）
+ * @param steps - 分段数
  * @returns SVG 路径的 d 属性
  */
 const arcPath = (radius: number, from: number, to: number, steps = 36): string =>
@@ -67,10 +67,10 @@ const arcPath = (radius: number, from: number, to: number, steps = 36): string =
 /**
  * 以任意一点为心的圆弧路径（画轮缘用）
  *
- * @param center 圆心
- * @param radius 半径
- * @param from 起始极角（°）
- * @param to 终止极角（°）
+ * @param center - 圆心
+ * @param radius - 半径
+ * @param from - 起始极角（°）
+ * @param to - 终止极角（°）
  * @returns SVG 路径的 d 属性
  */
 const arcAround = (center: { x: number; y: number }, radius: number, from: number, to: number): string => {

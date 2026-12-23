@@ -185,8 +185,9 @@ const choose = (item: JudgeItem, choice: boolean): void => {
 
 .judge-actions {
   display: flex;
-  align-items: flex-start;
   gap: 0.5rem;
+  align-items: flex-start;
+
   min-height: 2.6rem;
   margin-top: 0.5rem;
 }
@@ -221,6 +222,7 @@ const choose = (item: JudgeItem, choice: boolean): void => {
   display: flex;
   gap: 0.5rem;
   align-items: flex-start;
+
   min-height: 2.6rem;
   margin-top: 0.5rem;
 }

@@ -57,9 +57,9 @@ const periodHour = computed(() => period.value / 3600);
 /**
  * 把数值写成 a×10ᵇ + 单位 的整段 LaTeX（数字与量级之间不会夹进 HTML 空格）
  *
- * @param value 数值
- * @param digits 有效数字位数
- * @param unitTex 单位（LaTeX 片段，如 `\text{kg/m}^3`）
+ * @param value - 数值
+ * @param digits - 有效数字位数
+ * @param unitTex - 单位（LaTeX 片段，如 `\text{kg/m}^3`）
  * @returns 该数的 LaTeX 源码
  */
 const sciTex = (value: number, digits: number, unitTex: string): string => {

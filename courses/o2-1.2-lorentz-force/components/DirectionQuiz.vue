@@ -97,7 +97,7 @@ const ARROW_LEN = 68;
 /**
  * 答案 F_洛 箭头终点 (与真实物理方向严格一一对应)
  *
- * @param a 洛伦兹力的两个分量
+ * @param a - 洛伦兹力的两个分量
  * @returns 箭头终点坐标
  */
 const tipOf = (a: { fx: number; fy: number }): { x: number; y: number } => {
@@ -116,7 +116,7 @@ const tipOf = (a: { fx: number; fy: number }): { x: number; y: number } => {
 /**
  * 答案方向词与 F_洛 标注的排版落点
  *
- * @param a 洛伦兹力的两个分量
+ * @param a - 洛伦兹力的两个分量
  * @returns 文字坐标与对齐方式
  */
 const wordAt = (a: { fx: number; fy: number }): { x: number; y: number; anchor: string } => {

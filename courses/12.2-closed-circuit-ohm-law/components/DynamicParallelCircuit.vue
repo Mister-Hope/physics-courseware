@@ -15,7 +15,6 @@ const Rpar = computed(() => 1 / (1 / R2 + 1 / R3.value));
 const Rtotal = computed(() => r + R1 + Rpar.value);
 const I = computed(() => E / Rtotal.value);
 const Upar = computed(() => I.value * Rpar.value);
-const I2 = computed(() => Upar.value / R2);
 const P2 = computed(() => Upar.value ** 2 / R2);
 
 /** 灯的功率相对于“支路断开时”的功率的百分比，仅用于亮度条的相对长短 */
@@ -49,12 +48,7 @@ const brightness = computed(() => {
         <CircuitResistor :x="140" :y="52" />
         <CircuitMeter :x="202" :y="52" kind="a" />
         <CircuitBulb :x="290" :y="130" orientation="vertical" r="14" label="L" />
-        <CircuitRheostat
-          :x="400"
-          :y="139"
-          orientation="vertical"
-          :slider="(R3 - 2) / 18"
-        />
+        <CircuitRheostat :x="400" :y="139" orientation="vertical" :slider="(R3 - 2) / 18" />
         <text
           x="372"
           y="145"
@@ -90,7 +84,9 @@ const brightness = computed(() => {
           font-style="italic"
           font-size="18"
           fill="var(--c-text-dim)"
-        >r</text>
+        >
+          r
+        </text>
         <!-- 并联部分电压 U并 -->
         <text
           x="318"
@@ -112,7 +108,9 @@ const brightness = computed(() => {
       </svg>
 
       <div class="dpc-facts">
-        <Latex tex="E = 6.0\ \text{V}" />，<Latex tex="r = 1.0\ \Omega" />，<Latex tex="R_1 = 2.0\ \Omega" />，<Latex tex="R_2 = 6.0\ \Omega" />（灯）
+        <Latex tex="E = 6.0\ \text{V}" />，<Latex tex="r = 1.0\ \Omega" />，<Latex
+          tex="R_1 = 2.0\ \Omega"
+        />，<Latex tex="R_2 = 6.0\ \Omega" />（灯）
       </div>
 
       <CourseSlider
@@ -150,15 +148,25 @@ const brightness = computed(() => {
 
       <div class="dpc-step" :style="{ visibility: (step ?? 0) >= 1 ? 'visible' : 'hidden' }">
         <span class="dpc-badge">1</span>
-        <span><Latex tex="R_3 \uparrow \;\Rightarrow\; R_{\text{并}} \uparrow \;\Rightarrow\; R_{\text{总}} \uparrow \;\Rightarrow\; I = \dfrac{E}{R_{\text{总}}} \downarrow" /></span>
+        <span
+          ><Latex
+            tex="R_3 \uparrow \;\Rightarrow\; R_{\text{并}} \uparrow \;\Rightarrow\; R_{\text{总}} \uparrow \;\Rightarrow\; I = \dfrac{E}{R_{\text{总}}} \downarrow"
+        /></span>
       </div>
 
       <div class="dpc-step" :style="{ visibility: (step ?? 0) >= 2 ? 'visible' : 'hidden' }">
         <span class="dpc-badge">2</span>
-        <span><Latex tex="U_{\text{并}} = E - I(r + R_1) \uparrow \;\Rightarrow\; I_{\text{灯}} = \dfrac{U_{\text{并}}}{R_2} \uparrow" />，灯变亮</span>
+        <span
+          ><Latex
+            tex="U_{\text{并}} = E - I(r + R_1) \uparrow \;\Rightarrow\; I_{\text{灯}} = \dfrac{U_{\text{并}}}{R_2} \uparrow"
+          />，灯变亮</span
+        >
       </div>
 
-      <div class="dpc-step dpc-step-end" :style="{ visibility: (step ?? 0) >= 3 ? 'visible' : 'hidden' }">
+      <div
+        class="dpc-step dpc-step-end"
+        :style="{ visibility: (step ?? 0) >= 3 ? 'visible' : 'hidden' }"
+      >
         <span class="dpc-badge">3</span>
         <span>局部 → 整体 → 局部：先定干路电流，再定电压分配。</span>
       </div>
@@ -172,79 +180,100 @@ const brightness = computed(() => {
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   gap: 1.1rem;
   align-items: start;
+
   width: 100%;
   margin-top: 0.15rem;
 }
+
 .dpc-left,
 .dpc-right {
   min-width: 0;
 }
+
 .dpc-svg {
   display: block;
   width: 100%;
   height: auto;
   max-height: 235px;
 }
+
 .dpc-facts {
   margin: -0.1rem 0 0.1rem;
   color: var(--c-text-dim);
   font-size: 0.76rem;
   line-height: 1.5;
 }
+
 .dpc-reads {
   padding: 0.5rem 0.75rem;
   border-radius: 0.8rem;
   background: color-mix(in srgb, var(--c-neutral-900) 38%, transparent);
 }
+
 .dpc-row {
   display: flex;
+  gap: 0.6rem;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.6rem;
+
   font-size: 0.9rem;
   line-height: 1.65;
 }
+
 .dpc-k {
   color: var(--c-text-dim);
 }
+
 .dpc-v {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
 .dpc-dim {
   overflow: hidden;
+
   height: 0.36rem;
   margin-top: 0.35rem;
   border-radius: 999px;
+
   background: color-mix(in srgb, var(--c-text) 12%, transparent);
 }
+
 .dpc-dim-fill {
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--c-accent), #ffe08a);
   transition: width 0.25s ease;
 }
+
 .dpc-step {
   display: flex;
-  align-items: flex-start;
   gap: 0.45rem;
+  align-items: flex-start;
+
   margin-top: 0.5rem;
+
   font-size: 0.82rem;
   line-height: 1.55;
 }
+
 .dpc-badge {
-  flex: none;
   display: inline-grid;
+  flex: none;
   place-items: center;
+
   width: 1.35em;
   height: 1.35em;
   margin-top: 0.12rem;
   border-radius: 50%;
+
   background: color-mix(in srgb, var(--c-accent) 22%, transparent);
   color: var(--c-accent);
-  font-size: 0.78em;
+
   font-weight: 700;
+  font-size: 0.78em;
 }
+
 .dpc-step-end {
   color: var(--c-accent);
 }

@@ -127,7 +127,13 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
     </div>
     <div class="diff-panel">
       <div class="diff-stage">
-        <canvas ref="narrowCanvas" :width="SW" :height="SH" class="diff-canvas" aria-hidden="true" />
+        <canvas
+          ref="narrowCanvas"
+          :width="SW"
+          :height="SH"
+          class="diff-canvas"
+          aria-hidden="true"
+        />
         <svg class="diff-wall" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
           <rect :x="SLIT_X - 4" y="0" width="7" :height="gapNarrow.top" rx="2" fill="#8fa2bb" />
           <rect

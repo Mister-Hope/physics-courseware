@@ -4,8 +4,15 @@
 // 不在模板中手描“好看”的贝塞尔曲线；只画几何与方向，不标数值。
 defineProps<{ showAnalysis?: boolean }>();
 
-type Charge = { x: number; y: number; q: number };
-type Point = { x: number; y: number };
+interface Charge {
+  x: number;
+  y: number;
+  q: number;
+}
+interface Point {
+  x: number;
+  y: number;
+}
 const W = 420;
 const H = 290;
 const MID = 210;
@@ -68,10 +75,13 @@ const trace = (start: Point, charges: Charge[], sign: number, sink?: Point): Poi
   return pts;
 };
 
-const pathOf = (pts: Point[]) =>
+const pathOf = (pts: Point[]): string =>
   pts.map((p, i) => `${i ? "L" : "M"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
 
-type Stroke = { d: string; arrow: { x: number; y: number; angle: number } | null };
+interface Stroke {
+  d: string;
+  arrow: { x: number; y: number; angle: number } | null;
+}
 
 const makeStroke = (pts: Point[], physicalSign: number): Stroke => {
   if (pts.length < 4) return { d: "", arrow: null };
@@ -108,7 +118,7 @@ for (const deg of [-75, -50, -25, 0, 25, 50, 75]) {
   if (pts.length >= 4) dipoleIncoming.push(makeStroke(pts, -1));
 }
 const dipole = [...dipoleForward, ...dipoleIncoming];
-const arrowTransform = (s: Stroke) =>
+const arrowTransform = (s: Stroke): string =>
   s.arrow
     ? `translate(${s.arrow.x.toFixed(1)} ${s.arrow.y.toFixed(1)}) rotate(${s.arrow.angle.toFixed(1)})`
     : "";
@@ -133,35 +143,141 @@ for (const cx of [LX, RX]) {
   <div class="ec-page">
     <div class="ec-pane">
       <svg class="ec-svg" viewBox="0 0 420 290" role="img" aria-label="等量异种点电荷的电场线">
-        <path v-for="(s, i) in dipole" :key="`dp${i}`" :d="s.d" fill="none" stroke="var(--c-field)" stroke-width="2.1" stroke-linecap="round" />
-        <polygon v-for="(s, i) in dipole" :key="`dq${i}`" v-show="s.arrow" points="-4,-3.8 7.5,0 -4,3.8" fill="var(--c-field)" :transform="arrowTransform(s)" />
+        <path
+          v-for="(s, i) in dipole"
+          :key="`dp${i}`"
+          :d="s.d"
+          fill="none"
+          stroke="var(--c-field)"
+          stroke-width="2.1"
+          stroke-linecap="round"
+        />
+        <polygon
+          v-for="(s, i) in dipole"
+          :key="`dq${i}`"
+          v-show="s.arrow"
+          points="-4,-3.8 7.5,0 -4,3.8"
+          fill="var(--c-field)"
+          :transform="arrowTransform(s)"
+        />
         <g v-if="showAnalysis" fill="none" stroke-width="2" stroke-dasharray="7 6">
           <line :x1="72" :y1="CY" :x2="348" :y2="CY" stroke="var(--c-accent)" />
           <line :x1="MID" :y1="18" :x2="MID" :y2="274" stroke="var(--c-accent-2)" />
-          <circle :cx="MID" :cy="CY" r="5" fill="var(--c-accent)" stroke="var(--c-bg)" stroke-width="2" stroke-dasharray="none" />
-          <text x="220" y="169" fill="var(--c-accent)" stroke="none" font-family="KaTeX_Math" font-style="italic" font-size="21">O</text>
+          <circle
+            :cx="MID"
+            :cy="CY"
+            r="5"
+            fill="var(--c-accent)"
+            stroke="var(--c-bg)"
+            stroke-width="2"
+            stroke-dasharray="none"
+          />
+          <text
+            x="220"
+            y="169"
+            fill="var(--c-accent)"
+            stroke="none"
+            font-family="KaTeX_Math"
+            font-style="italic"
+            font-size="21"
+          >
+            O
+          </text>
         </g>
         <circle :cx="LX" :cy="CY" :r="R0" fill="var(--c-danger)" />
-        <text :x="LX" :y="CY" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="19" fill="#fff">+</text>
+        <text
+          :x="LX"
+          :y="CY"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-family="KaTeX_Main"
+          font-size="19"
+          fill="#fff"
+        >
+          +
+        </text>
         <circle :cx="RX" :cy="CY" :r="R0" fill="var(--c-velocity)" />
-        <text :x="RX" :y="CY" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="19" fill="#fff">−</text>
+        <text
+          :x="RX"
+          :y="CY"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-family="KaTeX_Main"
+          font-size="19"
+          fill="#fff"
+        >
+          −
+        </text>
       </svg>
     </div>
 
     <div class="ec-pane">
       <svg class="ec-svg" viewBox="0 0 420 290" role="img" aria-label="等量同种正电荷的电场线">
-        <path v-for="(s, i) in like" :key="`lp${i}`" :d="s.d" fill="none" stroke="var(--c-field)" stroke-width="2.1" stroke-linecap="round" />
-        <polygon v-for="(s, i) in like" :key="`lq${i}`" v-show="s.arrow" points="-4,-3.8 7.5,0 -4,3.8" fill="var(--c-field)" :transform="arrowTransform(s)" />
+        <path
+          v-for="(s, i) in like"
+          :key="`lp${i}`"
+          :d="s.d"
+          fill="none"
+          stroke="var(--c-field)"
+          stroke-width="2.1"
+          stroke-linecap="round"
+        />
+        <polygon
+          v-for="(s, i) in like"
+          :key="`lq${i}`"
+          v-show="s.arrow"
+          points="-4,-3.8 7.5,0 -4,3.8"
+          fill="var(--c-field)"
+          :transform="arrowTransform(s)"
+        />
         <g v-if="showAnalysis" fill="none" stroke-width="2" stroke-dasharray="7 6">
           <line :x1="72" :y1="CY" :x2="348" :y2="CY" stroke="var(--c-accent)" />
           <line :x1="MID" :y1="18" :x2="MID" :y2="274" stroke="var(--c-accent-2)" />
-          <circle :cx="MID" :cy="CY" r="5" fill="var(--c-accent)" stroke="var(--c-bg)" stroke-width="2" stroke-dasharray="none" />
-          <text x="220" y="169" fill="var(--c-accent)" stroke="none" font-family="KaTeX_Math" font-style="italic" font-size="21">O</text>
+          <circle
+            :cx="MID"
+            :cy="CY"
+            r="5"
+            fill="var(--c-accent)"
+            stroke="var(--c-bg)"
+            stroke-width="2"
+            stroke-dasharray="none"
+          />
+          <text
+            x="220"
+            y="169"
+            fill="var(--c-accent)"
+            stroke="none"
+            font-family="KaTeX_Math"
+            font-style="italic"
+            font-size="21"
+          >
+            O
+          </text>
         </g>
         <circle :cx="LX" :cy="CY" :r="R0" fill="var(--c-danger)" />
-        <text :x="LX" :y="CY" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="19" fill="#fff">+</text>
+        <text
+          :x="LX"
+          :y="CY"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-family="KaTeX_Main"
+          font-size="19"
+          fill="#fff"
+        >
+          +
+        </text>
         <circle :cx="RX" :cy="CY" :r="R0" fill="var(--c-danger)" />
-        <text :x="RX" :y="CY" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="19" fill="#fff">+</text>
+        <text
+          :x="RX"
+          :y="CY"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-family="KaTeX_Main"
+          font-size="19"
+          fill="#fff"
+        >
+          +
+        </text>
       </svg>
     </div>
   </div>
@@ -172,18 +288,23 @@ for (const cx of [LX, RX]) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
+
   width: 100%;
   min-width: 0;
 }
+
 .ec-pane {
-  width: 88%;
-  margin-inline: auto;
-  min-width: 0;
   overflow: hidden;
-  border-radius: 1rem;
+
+  width: 88%;
+  min-width: 0;
+  margin-inline: auto;
   border: 1px solid color-mix(in srgb, var(--c-neutral-700) 55%, transparent);
+  border-radius: 1rem;
+
   background: color-mix(in srgb, var(--c-neutral-900) 24%, transparent);
 }
+
 .ec-svg {
   display: block;
   width: 100%;

@@ -85,6 +85,16 @@
   line-height: 1.36;
 }
 
+.pm-text-col .step-line {
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.duck-page .step-line {
+  font-size: 0.9rem;
+  line-height: 1.42;
+}
+
 .exercise-split .step-line + .step-line {
   margin-top: 0.2rem;
 }
@@ -105,9 +115,11 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--c-border);
   border-radius: 1rem;
+
   background: rgb(30 41 59 / 35%);
 }
 
@@ -133,9 +145,12 @@
 
 .pm-bar {
   display: flex;
+
+  overflow: hidden;
+
   height: 22px;
   border-radius: 8px;
-  overflow: hidden;
+
   background: rgb(148 163 184 / 12%);
 }
 
@@ -164,9 +179,10 @@
 
 .pm-row {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
   gap: 0.4rem;
+  align-items: baseline;
+  justify-content: space-between;
+
   font-size: 0.82rem;
   line-height: 1.35;
 }
@@ -178,11 +194,13 @@
 
 .pm-key::before {
   content: "";
+
   display: inline-block;
+
   width: 9px;
   height: 9px;
-  border-radius: 2px;
   margin-right: 6px;
+  border-radius: 2px;
 }
 
 .pm-key.is-mech::before {
@@ -198,21 +216,26 @@
 }
 
 .pm-val {
+  min-width: 4.6em;
+
+  color: var(--c-text);
+
   font-variant-numeric: tabular-nums;
   text-align: right;
-  min-width: 4.6em;
   white-space: nowrap;
-  color: var(--c-text);
 }
 
 .pm-total {
   display: flex;
-  justify-content: space-between;
   gap: 0.4rem;
+  justify-content: space-between;
+
   padding-top: 0.3rem;
   border-top: 1px solid var(--c-border);
-  font-size: 0.82rem;
+
   color: var(--c-text-dim);
+
+  font-size: 0.82rem;
 }
 
 .pm-total .pm-val {
@@ -228,15 +251,15 @@
 
 .pm-slider {
   display: flex;
-  align-items: center;
   gap: 0.55rem;
+  align-items: center;
   min-width: 0;
 }
 
 .pm-slider-label {
   flex: none;
-  font-size: 0.84rem;
   color: var(--c-text-soft, var(--c-text));
+  font-size: 0.84rem;
   white-space: nowrap;
 }
 
@@ -247,12 +270,15 @@
 
 .pm-slider-value {
   flex: none;
+
   width: 2.4em;
-  text-align: right;
-  font-size: 0.9rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+
   color: var(--c-accent);
+
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .pm-btns {
@@ -262,14 +288,18 @@
 
 .pm-btn {
   flex: none;
+
   padding: 0.3rem 0.7rem;
-  border-radius: 0.6rem;
   border: 1px solid var(--c-accent);
+  border-radius: 0.6rem;
+
   background: rgb(226 168 70 / 16%);
   color: var(--c-accent);
-  font-size: 0.8rem;
+
   font-weight: 700;
+  font-size: 0.8rem;
   line-height: 1.4;
+
   cursor: pointer;
 }
 
@@ -285,20 +315,15 @@
 }
 
 .pm-status {
+  min-height: 2.5em;
+  color: var(--c-physics);
   font-size: 0.84rem;
   line-height: 1.45;
-  color: var(--c-physics);
-  min-height: 2.5em;
 }
 
 .pm-text-col .ask {
   font-size: 1.22rem;
   line-height: 1.4;
-}
-
-.pm-text-col .step-line {
-  font-size: 0.94rem;
-  line-height: 1.45;
 }
 
 .pm-text-col .line-judge {
@@ -312,11 +337,6 @@
 }
 
 .duck-page .mini-title {
-  font-size: 1.16rem;
   margin-top: 0.15rem;
-}
-
-.duck-page .step-line {
-  font-size: 0.9rem;
-  line-height: 1.42;
+  font-size: 1.16rem;
 }

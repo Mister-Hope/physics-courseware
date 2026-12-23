@@ -58,16 +58,16 @@ const TANGENT = "#60a5fa";
 /**
  * 数据值 → 画布横坐标
  *
- * @param value 数据值
- * @param max 该轴的数据上限
+ * @param value - 数据值
+ * @param max - 该轴的数据上限
  * @returns 画布横坐标
  */
 const toX = (value: number, max: number): number => ORIGIN_X + (value / max) * PLOT_WIDTH;
 /**
  * 数据值 → 画布纵坐标（纵轴向上为正）
  *
- * @param value 数据值
- * @param max 该轴的数据上限
+ * @param value - 数据值
+ * @param max - 该轴的数据上限
  * @returns 画布纵坐标
  */
 const toY = (value: number, max: number): number => ORIGIN_Y - (value / max) * PLOT_HEIGHT;
@@ -77,10 +77,10 @@ const ARROW = 12;
 /**
  * 把线段终点沿反方向回退半个箭头长，让箭头尖端正好落在轴上
  *
- * @param x1 线段起点横坐标
- * @param y1 线段起点纵坐标
- * @param x2 线段终点横坐标
- * @param y2 线段终点纵坐标
+ * @param x1 - 线段起点横坐标
+ * @param y1 - 线段起点纵坐标
+ * @param x2 - 线段终点横坐标
+ * @param y2 - 线段终点纵坐标
  * @returns 回退后的线段终点坐标
  */
 const shaftEnd = (x1: number, y1: number, x2: number, y2: number): { x: number; y: number } => {
@@ -103,8 +103,8 @@ interface Tick {
 /**
  * 横轴刻度：把刻度值换算成画布横坐标
  *
- * @param values 刻度处的数据值
- * @param max 横轴的数据上限
+ * @param values - 刻度处的数据值
+ * @param max - 横轴的数据上限
  * @returns 刻度数组（数据值与画布坐标成对）
  */
 const xTicks = (values: number[], max: number): Tick[] =>
@@ -112,8 +112,8 @@ const xTicks = (values: number[], max: number): Tick[] =>
 /**
  * 纵轴刻度：把刻度值换算成画布纵坐标
  *
- * @param values 刻度处的数据值
- * @param max 纵轴的数据上限
+ * @param values - 刻度处的数据值
+ * @param max - 纵轴的数据上限
  * @returns 刻度数组（数据值与画布坐标成对）
  */
 const yTicks = (values: number[], max: number): Tick[] =>
@@ -122,17 +122,17 @@ const yTicks = (values: number[], max: number): Tick[] =>
 /**
  * 数值保留一位小数
  *
- * @param value 原始数值
+ * @param value - 原始数值
  * @returns 四舍五入到 0.1 的数值
  */
 const round1 = (value: number): number => Math.round(value * 10) / 10;
 /**
  * 两点之间的线段路径
  *
- * @param x1 起点横坐标
- * @param y1 起点纵坐标
- * @param x2 终点横坐标
- * @param y2 终点纵坐标
+ * @param x1 - 起点横坐标
+ * @param y1 - 起点纵坐标
+ * @param x2 - 终点横坐标
+ * @param y2 - 终点纵坐标
  * @returns SVG 路径字符串
  */
 const seg = (x1: number, y1: number, x2: number, y2: number): string =>
@@ -149,7 +149,7 @@ interface CurveOptions {
 /**
  * 按参数采样一条曲线：参数 param 从 from 到 to，xOf / yOf 给出两个方向的数据值
  *
- * @param options 采样区间（from/to）、采样段数 steps 与两个方向的数据映射函数 xOf、yOf
+ * @param options - 采样区间（from/to）、采样段数 steps 与两个方向的数据映射函数 xOf、yOf
  * @returns SVG 折线路径字符串
  */
 const curve = (options: CurveOptions): string => {
@@ -168,7 +168,7 @@ const curve = (options: CurveOptions): string => {
 /**
  * 自由落体的下落高度 h = ½gt²
  *
- * @param time 下落时间（s）
+ * @param time - 下落时间（s）
  * @returns 该时刻的下落高度（m）
  */
 const heightOf = (time: number): number => 0.5 * GRAVITY * time * time;
@@ -196,38 +196,38 @@ interface Seg {
 /**
  * 量：KaTeX_Math 斜体（t、v、a、h、v² 里的 v）
  *
- * @param text 文字
- * @param dx 段前额外间距
+ * @param text - 文字
+ * @param dx - 段前额外间距
  * @returns 段落
  */
 const math = (text: string, dx = 0): Seg => ({ text, font: MATH, dx });
 /**
  * 单位或数字：KaTeX_Main 正体（s、m、m/s、m/s²…）
  *
- * @param text 文字
- * @param dx 段前额外间距
+ * @param text - 文字
+ * @param dx - 段前额外间距
  * @returns 段落
  */
 const unit = (text: string, dx = 0): Seg => ({ text, font: MAIN, dx });
 /**
  * 轴上的单位段：正体、比轴字母小一档
  *
- * @param text 文字
+ * @param text - 文字
  * @returns 段落
  */
 const axisUnit = (text: string): Seg => ({ text, font: MAIN, size: AXIS_UNIT });
 /**
  * 中文等继承正文字体的段落
  *
- * @param text 文字
- * @param dx 段前额外间距
+ * @param text - 文字
+ * @param dx - 段前额外间距
  * @returns 段落
  */
 const plain = (text: string, dx = 0): Seg => ({ text, dx });
 /**
  * 上标（正体数字，如 v²、m²/s² 的指数）
  *
- * @param text 上标文字
+ * @param text - 上标文字
  * @returns 段落
  */
 const sup = (text: string): Seg => ({ text, sup: true });
@@ -235,8 +235,8 @@ const sup = (text: string): Seg => ({ text, sup: true });
 /**
  * 把上标抬高、缩小，再给紧随其后的段落补一个反向 dy 复位（dy 在 SVG 里是累加的）
  *
- * @param segs 段落数组
- * @param base 基线字号（上标大小与抬升量都按它算）
+ * @param segs - 段落数组
+ * @param base - 基线字号（上标大小与抬升量都按它算）
  * @returns 补好 dy / size 的段落数组
  */
 const scripts = (segs: Seg[], base: number): Seg[] => {

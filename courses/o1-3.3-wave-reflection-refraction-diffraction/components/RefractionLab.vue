@@ -21,7 +21,6 @@ const PIXEL_SCALE = Math.max(3, Math.min(4, Math.ceil((globalThis.devicePixelRat
 const PW = W * PIXEL_SCALE;
 const PH = H * PIXEL_SCALE;
 const PYB = YB * PIXEL_SCALE;
-const PIXEL_X0 = X0 * PIXEL_SCALE;
 
 const root = ref<HTMLElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);

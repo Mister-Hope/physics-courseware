@@ -63,8 +63,8 @@ const horizontal = computed(() => orientation === "horizontal");
 /**
  * 本地坐标 → 屏幕坐标：`u` 沿导线、`v` 垂直导线（`v > 0` = 屏幕上方（水平导线）/ 右方（竖直导线））
  *
- * @param u 沿导线方向的位移
- * @param v 垂直导线方向的位移
+ * @param u - 沿导线方向的位移
+ * @param v - 垂直导线方向的位移
  * @returns 屏幕坐标
  */
 const at = (u: number, v: number): { x: number; y: number } =>
@@ -73,8 +73,8 @@ const at = (u: number, v: number): { x: number; y: number } =>
 /**
  * 文字锚点：基线比视觉中心下移 5（字号 15~16 的竖直居中经验值）
  *
- * @param u 沿导线方向的位移
- * @param v 垂直导线方向的位移
+ * @param u - 沿导线方向的位移
+ * @param v - 垂直导线方向的位移
  * @returns 文字基线的屏幕坐标
  */
 const textAt = (u: number, v: number): { x: number; y: number } => {

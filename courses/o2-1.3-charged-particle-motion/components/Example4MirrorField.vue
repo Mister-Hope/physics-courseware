@@ -53,9 +53,9 @@ const C = { x: A.x + r, y: A.y };
 /**
  * 点 P 关于直线 Q1Q2 的镜像
  *
- * @param P 被镜像的点
- * @param Q1 直线上一点
- * @param Q2 直线上另一点
+ * @param P - 被镜像的点
+ * @param Q1 - 直线上一点
+ * @param Q2 - 直线上另一点
  * @returns 镜像点
  */
 const reflect = (P, Q1, Q2) => {
@@ -76,8 +76,8 @@ const num = (v) => v.toFixed(2);
 /**
  * 单位向量（from → to）
  *
- * @param from 起点
- * @param to 终点
+ * @param from - 起点
+ * @param to - 终点
  * @returns 由 from 指向 to 的单位向量
  */
 const unit = (from, to) => {

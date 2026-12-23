@@ -318,7 +318,37 @@ export async function gotoSlide(page: Page, no: number, clicks: number): Promise
 
           const expected = count === 0 ? 0 : nav.clicksTotal;
 
-          if (nav.currentPage === target && nav.clicks === expected) return true;
+          if (nav.currentPage === target && nav.clicks === expected) {
+            const root = document.querySelector(`.slidev-page[data-slidev-no="${target}"]`);
+
+            if (!root) return false;
+
+            const isVisible = (element: Element): boolean => {
+              let opacity = 1;
+              let current: Element | null = element;
+
+              while (current) {
+                const style = getComputedStyle(current);
+
+                if (style.display === "none" || style.visibility === "hidden") return false;
+
+                opacity *= Number.parseFloat(style.opacity) || 0;
+                if (opacity < 0.05) return false;
+                if (current === root) break;
+                current = current.parentElement;
+              }
+
+              return true;
+            };
+
+            if (!isVisible(root)) return false;
+
+            return [...root.querySelectorAll("*")].some((element) => {
+              const rect = element.getBoundingClientRect();
+
+              return rect.width > 0.5 && rect.height > 0.5 && isVisible(element);
+            });
+          }
 
           const win = window as Window & { __navGoAt?: number };
           const now = performance.now();

@@ -63,7 +63,7 @@ const arcLabel = computed(() => {
 /**
  * 数据坐标（牛顿）→ viewBox 用户单位。
  *
- * @param v 数据坐标值（牛顿）
+ * @param v - 数据坐标值（牛顿）
  * @returns ViewBox 用户单位坐标
  */
 const toScreenX = (v: number): number => OX + v * SCALE;
@@ -77,7 +77,7 @@ const snap = (v: number): number => Math.round(v * 2) / 2;
 /**
  * 指针位置 → 数据坐标（牛顿）。
  *
- * @param event 指针事件
+ * @param event - 指针事件
  * @returns 数据坐标；无法换算时返回 null
  */
 const pointerToData = (event: PointerEvent): { x: number; y: number } | null => {

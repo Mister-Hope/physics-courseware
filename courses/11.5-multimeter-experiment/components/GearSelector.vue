@@ -28,7 +28,7 @@ const {
   clickable?: boolean;
 }>();
 
-const emit = defineEmits<{ (e: "update:gear", gear: Gear): void }>();
+const emit = defineEmits<(e: "update:gear", gear: Gear) => void>();
 
 const gear = computed(() => GEARS.find((g) => g.id === gearId) ?? GEARS[0]);
 

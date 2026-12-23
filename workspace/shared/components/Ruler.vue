@@ -116,8 +116,8 @@ const labels = computed(() => {
 /**
  * 刻度线的两个端点（从尺身边缘 edgeInset 向尺身内部画，彻底消除向尺外溢出的问题）
  *
- * @param pos 刻度位置（沿尺身方向的用户单位）
- * @param len 刻度线长度
+ * @param pos - 刻度位置（沿尺身方向的用户单位）
+ * @param len - 刻度线长度
  * @returns 线段两端点坐标
  */
 const tickLine = (pos: number, len: number): { x1: number; y1: number; x2: number; y2: number } => {
@@ -131,7 +131,7 @@ const tickLine = (pos: number, len: number): { x1: number; y1: number; x2: numbe
 /**
  * 数值文字的位置（位于长刻度终点与尺身背侧边缘之间的居中区域）
  *
- * @param pos 刻度位置（沿尺身方向的用户单位）
+ * @param pos - 刻度位置（沿尺身方向的用户单位）
  * @returns 文字锚点坐标
  */
 const labelPos = (pos: number): { x: number; y: number } =>

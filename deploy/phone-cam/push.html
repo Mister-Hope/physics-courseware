@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>打开手机摄像头</title>
     <style>
       body {
@@ -17,22 +17,27 @@
         font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
         text-align: center;
       }
-      p { max-width: 28rem; line-height: 1.7; }
-      code { color: #e2a846; }
+      p {
+        max-width: 28rem;
+        line-height: 1.7;
+      }
+      code {
+        color: #e2a846;
+      }
     </style>
   </head>
   <body>
     <p id="message">正在打开手机摄像头…</p>
     <script>
-      const password = new URLSearchParams(location.hash.slice(1)).get("k")
-      const message = document.getElementById("message")
+      const password = new URLSearchParams(location.hash.slice(1)).get("k");
+      const message = document.getElementById("message");
 
       if (!password) {
         message.innerHTML =
-          "缺少密码。请用完整书签打开：<code>https://cam.mister-hope.com/push#k=&lt;密码&gt;</code>"
+          "缺少密码。请用完整书签打开：<code>https://cam.mister-hope.com/push#k=&lt;密码&gt;</code>";
       } else {
-        const host = location.hostname
-        const viewer = new URL(`https://${host}/`)
+        const host = location.hostname;
+        const viewer = new URL(`https://${host}/`);
         viewer.search = new URLSearchParams({
           push: "courseware_cam",
           webcam: "",
@@ -43,12 +48,12 @@
           contenthint: "detail",
           wss: `wss://${host}/ws`,
           stun: `stun:${host}:3478`,
-        }).toString()
+        }).toString();
         viewer.hash = new URLSearchParams({
           turn: `teacher;${password};turn:${host}:3478`,
           p: password,
-        }).toString()
-        location.replace(viewer.href)
+        }).toString();
+        location.replace(viewer.href);
       }
     </script>
   </body>

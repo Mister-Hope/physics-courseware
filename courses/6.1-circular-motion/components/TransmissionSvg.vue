@@ -30,10 +30,10 @@ const toXY = (c: Pt, deg: number, r: number): Pt => {
 /**
  * 圆弧采样成折线（角度增大即逆时针）
  *
- * @param c 圆心
- * @param r 半径
- * @param from 起始角度（度）
- * @param to 终止角度（度）
+ * @param c - 圆心
+ * @param r - 半径
+ * @param from - 起始角度（度）
+ * @param to - 终止角度（度）
  * @returns 弧上的采样点
  */
 const arcPts = (c: Pt, r: number, from: number, to: number): Pt[] => Array.from({ length: 41 }, (_, i): Pt => toXY(c, from + ((to - from) * i) / 40, r));
@@ -41,9 +41,9 @@ const polyD = (pts: Pt[]): string => pts.map((p, i) => `${i === 0 ? "M" : "L"} $
 /**
  * 折线末端的箭头三角形：尖端正好落在最后一个采样点上
  *
- * @param pts 折线的采样点
- * @param size 三角形长度
- * @param half 三角形底边半宽
+ * @param pts - 折线的采样点
+ * @param size - 三角形长度
+ * @param half - 三角形底边半宽
  * @returns Polygon 的 points 数据
  */
 const headOf = (pts: Pt[], size = 12, half = 6): string => {
@@ -60,7 +60,7 @@ const headOf = (pts: Pt[], size = 12, half = 6): string => {
 /**
  * 转向指示箭头（同一时间内扫过的角度就体现 ω 的大小）
  *
- * @param opts 圆心、半径、起始角度、扫过角度与旋向
+ * @param opts - 圆心、半径、起始角度、扫过角度与旋向
  * @returns 弧线 path 与末端三角
  */
 const rot = (opts: { c: Pt; r: number; from: number; sweep: number; clockwise?: boolean }): { d: string; head: string } => {
@@ -72,10 +72,10 @@ const rot = (opts: { c: Pt; r: number; from: number; sweep: number; clockwise?: 
 /**
  * 轮齿（按齿数均匀分布；phase 让两轮的齿在啮合点错开半个节距）
  *
- * @param c 齿轮圆心
- * @param r 节圆半径
- * @param n 齿数
- * @param phase 相位偏移（度）
+ * @param c - 齿轮圆心
+ * @param r - 节圆半径
+ * @param n - 齿数
+ * @param phase - 相位偏移（度）
  * @returns 每根齿的线段坐标
  */
 const teeth = (c: Pt, r: number, n: number, phase = 0): Tick[] =>

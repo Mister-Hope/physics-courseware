@@ -121,8 +121,8 @@ export const chapterRank = (slug: string): number[] =>
  *
  * `e2e/courses.ts` 的端口分配依赖这个顺序（序号稳定 = 并行跑时不会抢端口）。
  *
- * @param left 课件目录名（如 2.2-2.3-uniform-acceleration）
- * @param right 课件目录名
+ * @param left - 课件目录名（如 2.2-2.3-uniform-acceleration）
+ * @param right - 课件目录名
  * @returns 负数 / 0 / 正数，可直接传给 `Array.prototype.sort`
  */
 export const compareByChapter = (left: string, right: string): number => {
@@ -189,7 +189,7 @@ const matchTiers: ((course: CourseInfo, id: string) => boolean)[] = [
 /**
  * 模糊匹配课件标识，返回命中列表（调用方自己判断 0 个 / 1 个 / 多个）
  *
- * @param id 目录名 / 英文名 / 章节号 / 唯一子串
+ * @param id - 目录名 / 英文名 / 章节号 / 唯一子串
  * @returns 命中的课件；按匹配优先级返回第一档非空结果
  */
 export const resolveCourseId = (id: string): CourseInfo[] => {

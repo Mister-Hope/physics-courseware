@@ -10,7 +10,7 @@ const ARROW_HALF = 11;
 /**
  * 位置值 → viewBox 横坐标
  *
- * @param value 位置值
+ * @param value - 位置值
  * @returns 对应的 viewBox 横坐标
  */
 const xOf = (value: number): number => ORIGIN_X + value * UNIT;

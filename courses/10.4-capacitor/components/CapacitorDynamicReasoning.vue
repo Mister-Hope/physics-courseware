@@ -10,10 +10,46 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
   <div class="cdr-page">
     <div class="cdr-figure">
       <svg viewBox="0 0 440 320" role="img" aria-label="平行板电容器正对面积、板距和板间电场示意图">
-        <text x="82" y="64" fill="var(--c-danger)" font-size="25" font-family="KaTeX_Math" font-style="italic">+Q</text>
-        <text x="82" y="286" fill="var(--c-accent-2)" font-size="25" font-family="KaTeX_Math" font-style="italic">-Q</text>
-        <rect x="78" y="82" width="264" height="22" rx="6" fill="var(--c-neutral-900)" stroke="var(--c-danger)" stroke-width="3.2" />
-        <rect x="78" y="222" width="264" height="22" rx="6" fill="var(--c-neutral-900)" stroke="var(--c-accent-2)" stroke-width="3.2" />
+        <text
+          x="82"
+          y="64"
+          fill="var(--c-danger)"
+          font-size="25"
+          font-family="KaTeX_Math"
+          font-style="italic"
+        >
+          +Q
+        </text>
+        <text
+          x="82"
+          y="286"
+          fill="var(--c-accent-2)"
+          font-size="25"
+          font-family="KaTeX_Math"
+          font-style="italic"
+        >
+          -Q
+        </text>
+        <rect
+          x="78"
+          y="82"
+          width="264"
+          height="22"
+          rx="6"
+          fill="var(--c-neutral-900)"
+          stroke="var(--c-danger)"
+          stroke-width="3.2"
+        />
+        <rect
+          x="78"
+          y="222"
+          width="264"
+          height="22"
+          rx="6"
+          fill="var(--c-neutral-900)"
+          stroke="var(--c-accent-2)"
+          stroke-width="3.2"
+        />
         <g fill="var(--c-danger)" font-family="KaTeX_Main" font-size="20" text-anchor="middle">
           <text x="120" y="99">+</text>
           <text x="180" y="99">+</text>
@@ -36,10 +72,42 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
           stroke-width="3"
           pointer-events="none"
         />
-        <line x1="386" y1="93" x2="386" y2="233" stroke="var(--c-text-dim)" stroke-width="1.8" stroke-dasharray="6 5" />
-        <path d="M 380 104 L 386 92 L 392 104 M 380 222 L 386 234 L 392 222" fill="none" stroke="var(--c-text-dim)" stroke-width="1.8" />
-        <text x="404" y="173" fill="var(--c-text)" font-size="25" font-family="KaTeX_Math" font-style="italic">d</text>
-        <text x="212" y="318" fill="var(--c-accent)" font-size="21" font-family="KaTeX_Math" font-style="italic" text-anchor="middle">E</text>
+        <line
+          x1="386"
+          y1="93"
+          x2="386"
+          y2="233"
+          stroke="var(--c-text-dim)"
+          stroke-width="1.8"
+          stroke-dasharray="6 5"
+        />
+        <path
+          d="M 380 104 L 386 92 L 392 104 M 380 222 L 386 234 L 392 222"
+          fill="none"
+          stroke="var(--c-text-dim)"
+          stroke-width="1.8"
+        />
+        <text
+          x="404"
+          y="173"
+          fill="var(--c-text)"
+          font-size="25"
+          font-family="KaTeX_Math"
+          font-style="italic"
+        >
+          d
+        </text>
+        <text
+          x="212"
+          y="318"
+          fill="var(--c-accent)"
+          font-size="21"
+          font-family="KaTeX_Math"
+          font-style="italic"
+          text-anchor="middle"
+        >
+          E
+        </text>
       </svg>
       <div class="cdr-condition">
         <span v-if="mode === 'U'">始终接在电源两端，将 <Latex tex="d" /> 增大</span>
@@ -49,7 +117,10 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
 
     <div class="cdr-reasoning">
       <div class="cdr-step" v-if="step >= 1">
-        <b class="cdr-key"><template v-if="mode === 'U'"><Latex tex="U" /> 不变</template><template v-else><Latex tex="Q" /> 不变</template>。</b>
+        <b class="cdr-key"
+          ><template v-if="mode === 'U'"><Latex tex="U" /> 不变</template
+          ><template v-else><Latex tex="Q" /> 不变</template>。</b
+        >
         由 <Latex tex="C=\frac{\varepsilon_r S}{4\pi kd}" />，<Latex tex="d\uparrow" /> 得
         <b class="cdr-result cdr-down"><Latex tex="C\downarrow" /></b>。
       </div>
@@ -79,21 +150,26 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
 
       <div class="cdr-step" v-if="mode === 'U' && step >= 4">
         <b class="cdr-key">求电场能：</b>
-        <Latex tex="E_{\text{电}}=\frac12 QU" />；<Latex tex="Q\downarrow" />、<Latex tex="U" /> 不变，得
-        <b class="cdr-result cdr-down"><Latex tex="E_{\text{电}}\downarrow" /></b>。
+        <Latex tex="E_{\text{电}}=\frac12 QU" />；<Latex tex="Q\downarrow" />、<Latex tex="U" />
+        不变，得 <b class="cdr-result cdr-down"><Latex tex="E_{\text{电}}\downarrow" /></b>。
       </div>
       <div class="cdr-step" v-else-if="mode === 'q' && step >= 4">
         <b class="cdr-key">求电场能：</b>
-        <Latex tex="E_{\text{电}}=\frac12 QU" />；<Latex tex="Q" /> 不变、<Latex tex="U\uparrow" />，得
-        <b class="cdr-result cdr-up"><Latex tex="E_{\text{电}}\uparrow" /></b>。
+        <Latex tex="E_{\text{电}}=\frac12 QU" />；<Latex tex="Q" /> 不变、<Latex
+          tex="U\uparrow"
+        />，得 <b class="cdr-result cdr-up"><Latex tex="E_{\text{电}}\uparrow" /></b>。
       </div>
 
       <div class="cdr-result-summary" v-if="step >= 4">
         <template v-if="mode === 'U'">
-          <Latex tex="C\downarrow" />　<Latex tex="Q\downarrow" />　<Latex tex="E\downarrow" />　<Latex tex="E_{\text{电}}\downarrow" />
+          <Latex tex="C\downarrow" />　<Latex tex="Q\downarrow" />　<Latex
+            tex="E\downarrow"
+          />　<Latex tex="E_{\text{电}}\downarrow" />
         </template>
         <template v-else>
-          <Latex tex="C\downarrow" />　<Latex tex="U\uparrow" />　<Latex tex="E" /> 不变　<Latex tex="E_{\text{电}}\uparrow" />
+          <Latex tex="C\downarrow" />　<Latex tex="U\uparrow" />　<Latex tex="E" /> 不变　<Latex
+            tex="E_{\text{电}}\uparrow"
+          />
         </template>
       </div>
     </div>
@@ -103,19 +179,20 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
 <style scoped>
 .cdr-page {
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
   gap: 1.5rem;
-  flex: 1;
+  align-items: start;
+
   min-height: 0;
   margin-top: 0.45rem;
-  align-items: start;
 }
 
 .cdr-figure {
-  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
 }
 
 .cdr-figure svg {
@@ -127,20 +204,24 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
 .cdr-condition {
   margin-top: -0.12rem;
   padding: 0.26rem 0.8rem;
-  border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--c-accent) 40%, transparent);
+  border-radius: 999px;
+
   background: color-mix(in srgb, var(--c-accent) 10%, transparent);
-  font-size: 0.8rem;
   color: var(--c-accent);
+
+  font-size: 0.8rem;
   text-align: center;
 }
 
 .cdr-reasoning {
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.48rem;
+
+  min-width: 0;
   margin-top: 0.6rem;
+
   font-size: 0.86rem;
   line-height: 1.48;
 }
@@ -177,12 +258,15 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
 
 .cdr-result-summary {
   align-self: flex-start;
+
   padding: 0.26rem 0.8rem;
   border-radius: 0.75rem;
+
   background: color-mix(in srgb, var(--c-accent) 14%, transparent);
   color: var(--c-accent);
+
   font-weight: 750;
-  font-family: "KaTeX_Main", system-ui, sans-serif;
   font-size: 0.88rem;
+  font-family: "KaTeX_Main", system-ui, sans-serif;
 }
 </style>

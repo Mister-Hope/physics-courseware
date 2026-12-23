@@ -185,7 +185,7 @@ export const VIEWPORT_JS =
 /**
  * 去掉注释再扫（注释里提到 `36vh` 不该被算命中）
  *
- * @param source 源码文本
+ * @param source - 源码文本
  * @returns 剥掉 `/* *\/`、HTML 注释与行注释后的文本
  */
 export const stripComments = (source: string): string =>

@@ -67,9 +67,8 @@
 import { computed, ref } from "vue";
 
 /**
- * 每 1×10^14 Hz 光子的能量（eV）：h × 10^14 / e = 0.41356677 eV。
- * h = 6.62607015e-34 J·s、e = 1.602176634e-19 C，h/e = 4.135667696×10^-15 V·s。
- * 由教材逸出功 W0 反推截止频率 νc = W0/h，保证 hν、Ek=hν−W0 与 νc 自洽。
+ * 每 1×10^14 Hz 光子的能量（eV）：h × 10^14 / e = 0.41356677 eV。 h = 6.62607015e-34 J·s、e = 1.602176634e-19
+ * C，h/e = 4.135667696×10^-15 V·s。 由教材逸出功 W0 反推截止频率 νc = W0/h，保证 hν、Ek=hν−W0 与 νc 自洽。
  */
 const H_E_14 = 0.41356677;
 
@@ -85,9 +84,7 @@ const f = ref(8);
 const current = computed(() => materials.find((m) => m.name === material.value) ?? materials[0]);
 const hnu = computed(() => H_E_14 * f.value);
 const canEmit = computed(() => f.value >= current.value.nuC);
-const ek = computed(() =>
-  canEmit.value ? H_E_14 * (f.value - current.value.nuC) : 0,
-);
+const ek = computed(() => (canEmit.value ? H_E_14 * (f.value - current.value.nuC) : 0));
 const ec = computed(() => ek.value);
 
 const scaleMax = 5.5;

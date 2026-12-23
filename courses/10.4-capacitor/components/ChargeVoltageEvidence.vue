@@ -11,7 +11,8 @@ const VOLTAGES = [2, 4, 6, 8];
 const { step = 0 } = defineProps<{ step?: number }>();
 
 const areaCharge = (voltage: number, capacitance = C_F, segments = 2000): number => {
-  const currentAt = (t: number): number => (voltage / R_OHM) * Math.exp(-t / (R_OHM * capacitance)) * 1000;
+  const currentAt = (t: number): number =>
+    (voltage / R_OHM) * Math.exp(-t / (R_OHM * capacitance)) * 1000;
   const h = END_S / segments;
   let sum = 0;
   for (let index = 0; index <= segments; index += 1) {
@@ -66,12 +67,12 @@ const otherRatioText = (areaCharge(8, 220e-6) / 8).toFixed(2);
 
     <div class="qve-findings">
       <div class="qve-caption">
-        在 <Latex tex="U=2、4、6、8\ \text{V}" /> 下分别充、放电；每组
-        <Latex tex="Q" /> 都由对应 <Latex tex="I-t" /> 图线下的面积求得。
+        在 <Latex tex="U=2、4、6、8\ \text{V}" /> 下分别充、放电；每组 <Latex tex="Q" /> 都由对应
+        <Latex tex="I-t" /> 图线下的面积求得。
       </div>
       <div class="tip-hint qve-conclusion" :class="{ 'qve-hidden': step < 2 }">
-        同一个电容器：<Latex tex="Q/U" /> 的比值都是
-        <b><Latex tex="0.47\ \text{mF}" /></b>，没有随 <Latex tex="U" /> 改变。
+        同一个电容器：<Latex tex="Q/U" /> 的比值都是 <b><Latex tex="0.47\ \text{mF}" /></b>，没有随
+        <Latex tex="U" /> 改变。
       </div>
       <div class="qve-other" :class="{ 'qve-hidden': step < 3 }">
         <div>
@@ -79,7 +80,8 @@ const otherRatioText = (areaCharge(8, 220e-6) / 8).toFixed(2);
           <Latex :tex="`Q=${otherChargeText}\\ \\text{mC}`" />。
         </div>
         <div class="qve-other-ratio">
-          此时 <Latex tex="Q/U=" /> <b>{{ otherRatioText }} <Latex tex="\text{mF}" /></b>，与上一只不同。
+          此时 <Latex tex="Q/U=" /> <b>{{ otherRatioText }} <Latex tex="\text{mF}" /></b
+          >，与上一只不同。
         </div>
       </div>
     </div>
@@ -89,30 +91,34 @@ const otherRatioText = (areaCharge(8, 220e-6) / 8).toFixed(2);
 <style scoped>
 .qve-page {
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 1.15rem;
-  flex: 1;
+  align-items: center;
+
   min-height: 0;
   margin-top: 1rem;
-  align-items: center;
 }
 
 .qve-table {
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+
+  min-width: 0;
   padding: 0.65rem;
-  border-radius: 1.1rem;
   border: 1px solid color-mix(in srgb, var(--c-neutral-700) 55%, transparent);
+  border-radius: 1.1rem;
+
   background: color-mix(in srgb, var(--c-neutral-900) 30%, transparent);
 }
 
 .qve-row {
   display: grid;
   grid-template-columns: minmax(0, 1.38fr) repeat(4, minmax(0, 1fr));
-  align-items: center;
   gap: 0.4rem;
+  align-items: center;
+
   min-height: 3.15rem;
 }
 
@@ -125,7 +131,9 @@ const otherRatioText = (areaCharge(8, 220e-6) / 8).toFixed(2);
 .qve-label {
   min-width: 0;
   padding-left: 0.35rem;
+
   color: var(--c-text-dim);
+
   font-size: 0.92rem;
   line-height: 1.25;
 }
@@ -140,17 +148,15 @@ const otherRatioText = (areaCharge(8, 220e-6) / 8).toFixed(2);
 
 .qve-cell {
   min-width: 0;
+
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
   text-align: center;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .qve-head .qve-hidden {
   visibility: hidden !important;
-}
-
-.qve-cell {
-  font-size: 0.96rem;
 }
 
 .qve-q,
@@ -161,8 +167,8 @@ const otherRatioText = (areaCharge(8, 220e-6) / 8).toFixed(2);
 }
 
 .qve-q {
-  color: var(--c-accent-2);
   background: color-mix(in srgb, var(--c-accent-2) 12%, transparent);
+  color: var(--c-accent-2);
   font-size: 1.15rem;
 }
 
@@ -173,21 +179,23 @@ const otherRatioText = (areaCharge(8, 220e-6) / 8).toFixed(2);
 }
 
 .qve-r {
-  color: var(--c-accent);
   background: color-mix(in srgb, var(--c-accent) 13%, transparent);
+  color: var(--c-accent);
   font-size: 1.16rem;
 }
 
 .qve-unit {
-  font-size: 0.72rem;
   margin-top: -0.1rem;
+  font-size: 0.72rem;
 }
 
 .qve-findings {
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+
+  min-width: 0;
+
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -205,8 +213,9 @@ const otherRatioText = (areaCharge(8, 220e-6) / 8).toFixed(2);
 .qve-other {
   min-height: 4.7rem;
   padding: 0.55rem 0.72rem;
-  border-radius: 0.85rem;
   border: 1px solid color-mix(in srgb, var(--c-accent-2) 40%, transparent);
+  border-radius: 0.85rem;
+
   background: color-mix(in srgb, var(--c-accent-2) 9%, transparent);
 }
 

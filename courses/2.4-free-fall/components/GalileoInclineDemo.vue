@@ -47,8 +47,8 @@ const normal = computed(() => ({ x: -Math.sin(rad.value), y: -Math.cos(rad.value
 /**
  * 斜面上的一点：沿斜面走 along、再沿法线往外偏 offset
  *
- * @param along 沿斜面走的距离（0 = 底端）
- * @param offset 沿法线向外的偏移（正数 = 斜面外侧）
+ * @param along - 沿斜面走的距离（0 = 底端）
+ * @param offset - 沿法线向外的偏移（正数 = 斜面外侧）
  * @returns 画布坐标
  */
 const pointAt = (along: number, offset = 0): { x: number; y: number } => ({
