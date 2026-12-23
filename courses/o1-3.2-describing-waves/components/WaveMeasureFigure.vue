@@ -30,14 +30,13 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 const xAxis = computed(() =>
   kind === "lambda" ? { quantity: "x", unit: "m" } : { quantity: "t", unit: "s" },
 );
+const gradientId = computed(() => (kind === "lambda" ? "w32-measure-x" : "w32-measure-t"));
+const waveMeasure = (u: number): number =>
+  kind === "lambda" ? Math.sin(Math.PI * (u - elapsed.value)) : Math.sin(Math.PI * u);
 const curves = computed(() => [
-  {
-    formula: (u: number): number =>
-      kind === "lambda" ? Math.sin(Math.PI * (u - elapsed.value)) : Math.sin(Math.PI * u),
-    samples: 300,
-    color: "var(--c-accent)",
-    width: 3,
-  },
+  { formula: waveMeasure, samples: 300, color: "var(--c-accent)", width: 9, opacity: 0.08 },
+  { formula: waveMeasure, samples: 300, color: "var(--c-accent)", width: 5, opacity: 0.14 },
+  { formula: waveMeasure, samples: 300, color: `url(#${gradientId.value})`, width: 3.2 },
 ]);
 const labels = computed(() => {
   if (kind === "lambda") {
@@ -76,6 +75,13 @@ const mark = computed(() => (kind === "lambda" ? "λ" : "T"));
       :font-scale="1.35"
     >
       <template #overlay="{ x, y, px2user }">
+        <defs>
+          <linearGradient :id="gradientId" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe8a3" />
+            <stop offset="0.5" stop-color="#e2a846" />
+            <stop offset="1" stop-color="#b07a1e" />
+          </linearGradient>
+        </defs>
         <g stroke="var(--c-accent)" stroke-width="1.5" opacity="0.85">
           <line :x1="x(0.5)" :y1="y(-1.12)" :x2="x(2.5)" :y2="y(-1.12)" />
           <line

@@ -27,13 +27,11 @@ onMounted(() => {
 });
 onBeforeUnmount(() => cancelAnimationFrame(raf));
 
+const waveFormula = (x: number): number => Math.sin(Math.PI * (x - t.value));
 const curves = computed(() => [
-  {
-    formula: (x: number): number => Math.sin(Math.PI * (x - t.value)),
-    samples: 360,
-    color: "var(--c-accent)",
-    width: 3.2,
-  },
+  { formula: waveFormula, samples: 360, color: "var(--c-accent)", width: 10, opacity: 0.08 },
+  { formula: waveFormula, samples: 360, color: "var(--c-accent)", width: 5.5, opacity: 0.14 },
+  { formula: waveFormula, samples: 360, color: "url(#w32-snapshot-wave)", width: 3.4 },
 ]);
 </script>
 
@@ -49,6 +47,16 @@ const curves = computed(() => [
       :ticks="{ x: [1, 2, 3, 4], y: [-1, 1] }"
       :view="{ width: 900, height: 300 }"
       :font-scale="1.1"
-    />
+    >
+      <template #overlay>
+        <defs>
+          <linearGradient id="w32-snapshot-wave" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe8a3" />
+            <stop offset="0.5" stop-color="#e2a846" />
+            <stop offset="1" stop-color="#b07a1e" />
+          </linearGradient>
+        </defs>
+      </template>
+    </CoordAxes>
   </div>
 </template>

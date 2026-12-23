@@ -7,13 +7,11 @@ const medium = ref<"A" | "B">("A");
 const v = computed(() => (medium.value === "A" ? 2 : 4));
 const lambda = computed(() => v.value / f.value);
 const period = computed(() => 1 / f.value);
+const waveRelation = (x: number): number => Math.sin((2 * Math.PI * x) / lambda.value);
 const curves = computed(() => [
-  {
-    formula: (x: number): number => Math.sin((2 * Math.PI * x) / lambda.value),
-    samples: 360,
-    color: "var(--c-accent)",
-    width: 3,
-  },
+  { formula: waveRelation, samples: 360, color: "var(--c-accent)", width: 9, opacity: 0.08 },
+  { formula: waveRelation, samples: 360, color: "var(--c-accent)", width: 5, opacity: 0.14 },
+  { formula: waveRelation, samples: 360, color: "url(#w32-relation-wave)", width: 3.2 },
 ]);
 const xAxis = { quantity: "x", unit: "m" };
 const yAxis = { quantity: "y", unit: "cm" };
@@ -40,6 +38,13 @@ const mediumStyle = (m: "A" | "B"): Record<string, string> => ({
       :font-scale="1.05"
     >
       <template #overlay="{ x, y, px2user }">
+        <defs>
+          <linearGradient id="w32-relation-wave" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe8a3" />
+            <stop offset="0.5" stop-color="#e2a846" />
+            <stop offset="1" stop-color="#b07a1e" />
+          </linearGradient>
+        </defs>
         <g stroke="var(--c-accent)" stroke-width="1.5" opacity="0.85">
           <line :x1="x(0)" :y1="y(-1.18)" :x2="x(lambda)" :y2="y(-1.18)" />
           <line :x1="x(0)" :y1="y(-1.18) - 5 * px2user" :x2="x(0)" :y2="y(-1.18) + 5 * px2user" />

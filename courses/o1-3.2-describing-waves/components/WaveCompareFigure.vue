@@ -27,21 +27,17 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 
 const waveAt = (x: number): number => Math.sin(Math.PI * (x - t.value));
 
+const waveX = (x: number): number => Math.sin(Math.PI * (x - t.value));
 const curvesX = computed(() => [
-  {
-    formula: (x: number): number => Math.sin(Math.PI * (x - t.value)),
-    samples: 300,
-    color: "var(--c-accent)",
-    width: 3,
-  },
+  { formula: waveX, samples: 300, color: "var(--c-accent)", width: 9, opacity: 0.08 },
+  { formula: waveX, samples: 300, color: "var(--c-accent)", width: 5, opacity: 0.14 },
+  { formula: waveX, samples: 300, color: "url(#w32-compare-x)", width: 3.2 },
 ]);
+const waveT = (time: number): number => Math.sin(Math.PI * (0.75 - time));
 const curvesT = [
-  {
-    formula: (time: number): number => Math.sin(Math.PI * (0.75 - time)),
-    samples: 300,
-    color: "var(--c-accent-2)",
-    width: 3,
-  },
+  { formula: waveT, samples: 300, color: "var(--c-accent-2)", width: 9, opacity: 0.08 },
+  { formula: waveT, samples: 300, color: "var(--c-accent-2)", width: 5, opacity: 0.14 },
+  { formula: waveT, samples: 300, color: "url(#w32-compare-t)", width: 3.2 },
 ];
 </script>
 
@@ -59,6 +55,13 @@ const curvesT = [
         :font-scale="1.35"
       >
         <template #overlay="{ x, y }">
+          <defs>
+            <linearGradient id="w32-compare-x" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe8a3" />
+              <stop offset="0.5" stop-color="#e2a846" />
+              <stop offset="1" stop-color="#b07a1e" />
+            </linearGradient>
+          </defs>
           <line
             :x1="x(0.75)"
             :y1="y(-1.3)"
@@ -106,6 +109,13 @@ const curvesT = [
         :font-scale="1.35"
       >
         <template #overlay="{ x, y }">
+          <defs>
+            <linearGradient id="w32-compare-t" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a9c9ff" />
+              <stop offset="0.5" stop-color="#3b82f6" />
+              <stop offset="1" stop-color="#1d4ed8" />
+            </linearGradient>
+          </defs>
           <line
             :x1="x(t)"
             :y1="y(-1.3)"

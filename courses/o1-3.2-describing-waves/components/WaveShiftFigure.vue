@@ -53,18 +53,35 @@ watch(
 );
 onBeforeUnmount(stop);
 
+const waveBase = (x: number): number => Math.sin(Math.PI * x);
+const waveShifted = (x: number): number => Math.sin(Math.PI * (x - shift.value));
 const curves = computed(() => [
+  { formula: waveBase, samples: 300, color: "var(--c-accent)", width: 9, opacity: 0.08 },
+  { formula: waveBase, samples: 300, color: "var(--c-accent)", width: 5, opacity: 0.14 },
+  { formula: waveBase, samples: 300, color: "url(#w32-shift-base)", width: 3.2 },
   {
-    formula: (x: number): number => Math.sin(Math.PI * x),
-    samples: 300,
-    color: "var(--c-accent)",
-    width: 3,
-  },
-  {
-    formula: (x: number): number => Math.sin(Math.PI * (x - shift.value)),
+    formula: waveShifted,
     samples: 300,
     color: "var(--c-accent-2)",
-    width: 2.6,
+    width: 8,
+    opacity: 0.07,
+    dashed: true,
+    showAt: 1,
+  },
+  {
+    formula: waveShifted,
+    samples: 300,
+    color: "var(--c-accent-2)",
+    width: 4.5,
+    opacity: 0.13,
+    dashed: true,
+    showAt: 1,
+  },
+  {
+    formula: waveShifted,
+    samples: 300,
+    color: "url(#w32-shift-next)",
+    width: 2.8,
     dashed: true,
     showAt: 1,
   },
@@ -102,6 +119,18 @@ const labels = computed(() => [
     :step="step"
   >
     <template #overlay="{ x, y }">
+      <defs>
+        <linearGradient id="w32-shift-base" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe8a3" />
+          <stop offset="0.5" stop-color="#e2a846" />
+          <stop offset="1" stop-color="#b07a1e" />
+        </linearGradient>
+        <linearGradient id="w32-shift-next" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a9c9ff" />
+          <stop offset="0.5" stop-color="#3b82f6" />
+          <stop offset="1" stop-color="#1d4ed8" />
+        </linearGradient>
+      </defs>
       <CourseArrow
         :from="{ x: x(2.7), y: y(1.15) }"
         :to="{ x: x(3.7), y: y(1.15) }"
