@@ -7,8 +7,16 @@
         <stop offset="0.5" stop-color="#0c4a6e" />
         <stop offset="1" stop-color="#075985" />
       </linearGradient>
+      <linearGradient id="exercise-sheen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#bae6fd" stop-opacity="0.24" />
+        <stop offset="0.18" stop-color="#7dd3fc" stop-opacity="0.04" />
+        <stop offset="0.8" stop-color="#1e40af" stop-opacity="0.02" />
+        <stop offset="1" stop-color="#020617" stop-opacity="0.24" />
+      </linearGradient>
     </defs>
     <rect x="100" y="125" width="640" height="100" rx="4" fill="url(#exercise-glass-grad)" stroke="#7dd3fc" stroke-width="2.4" />
+    <rect x="100" y="125" width="640" height="100" rx="4" fill="url(#exercise-sheen)" />
+    <line x1="106" y1="129" x2="734" y2="129" stroke="#e0f2fe" stroke-width="1.2" opacity="0.3" />
     <line x1="100" y1="125" x2="100" y2="225" stroke="#bae6fd" stroke-width="3.4" />
     <line x1="740" y1="125" x2="740" y2="225" stroke="#94a3b8" stroke-width="2.2" opacity="0.75" />
     <text x="62" y="116" fill="var(--c-text-dim)" font-family="KaTeX_Math" font-style="italic" font-size="40" text-anchor="middle">A</text>
@@ -16,6 +24,10 @@
     <text x="330" y="106" fill="#e0f2fe" font-size="40">玻璃丝</text>
     <text x="8" y="58" fill="var(--c-accent)" font-size="40">入射光</text>
     <g v-if="showRay">
+      <g stroke-linecap="round" opacity="0.14">
+        <line :x1="source.x" :y1="source.y" :x2="entry.x" :y2="entry.y" stroke="#e2a846" stroke-width="13" />
+        <line v-for="(seg, index) in trace.segments" :key="`glow-${index}`" :x1="seg.from.x" :y1="seg.from.y" :x2="seg.to.x" :y2="seg.to.y" stroke="#60a5fa" stroke-width="13" />
+      </g>
       <CourseArrow :from="source" :to="entry" stroke="var(--c-accent)" :stroke-width="4.2" :head-size="12" />
       <CourseArrow v-for="(seg, index) in trace.segments" :key="index" :from="seg.from" :to="seg.to" stroke="#7dd3fc" :stroke-width="4.2" :head-size="12" />
     </g>

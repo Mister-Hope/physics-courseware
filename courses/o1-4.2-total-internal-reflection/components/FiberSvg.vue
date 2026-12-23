@@ -21,9 +21,14 @@
     <path :d="arcPath(1135)" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.55" />
     <path :d="arcPath(1035)" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.55" />
     <path :d="arcPath(1085)" fill="none" stroke="url(#fiber-core-grad)" stroke-width="62" stroke-linecap="butt" />
+    <path :d="arcPath(1076)" fill="none" stroke="#e0f2fe" stroke-width="3" opacity="0.14" />
     <path :d="arcPath(1054)" fill="none" stroke="#bae6fd" stroke-width="1.8" opacity="0.72" />
     <path :d="arcPath(1116)" fill="none" stroke="#bae6fd" stroke-width="1.8" opacity="0.72" />
     <g v-if="showRays">
+      <g stroke-linecap="round" opacity="0.15">
+        <line v-for="(seg, index) in trace.segments" :key="`glow-${index}`" :x1="seg.from.x" :y1="seg.from.y" :x2="seg.to.x" :y2="seg.to.y" stroke="#e2a846" stroke-width="12" />
+        <line :x1="trace.exit.x" :y1="trace.exit.y" :x2="trace.outgoingEnd.x" :y2="trace.outgoingEnd.y" stroke="#e2a846" stroke-width="12" />
+      </g>
       <CourseArrow v-for="(seg, index) in trace.segments" :key="index" :from="seg.from" :to="seg.to" stroke="var(--c-accent)" :stroke-width="3.6" />
       <CourseArrow :from="trace.exit" :to="trace.outgoingEnd" stroke="var(--c-accent)" :stroke-width="3.6" />
       <circle :cx="trace.points[1].x" :cy="trace.points[1].y" r="3.6" fill="var(--c-text)" />

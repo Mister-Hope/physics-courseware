@@ -22,6 +22,8 @@
     <path d="M 346 208 A 74 74 0 0 1 322 234" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" opacity="0.28" />
     <text x="280" y="166" fill="#cbd5e1" font-size="24" text-anchor="middle">空气</text>
     <g v-if="showRays">
+      <line x1="76.5" y1="177.6" x2="212.8" y2="227.2" stroke="#e2a846" stroke-width="11" stroke-linecap="round" opacity="0.12" />
+      <line x1="212.8" y1="227.2" x2="255.6" y2="344.6" stroke="#60a5fa" stroke-width="11" stroke-linecap="round" opacity="0.14" />
       <line x1="163.3" y1="276.7" x2="244.6" y2="195.4" stroke="var(--c-text-dim)" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.9" />
       <path d="M 195.1 244.9 A 25 25 0 0 1 189.3 218.7" fill="none" stroke="var(--c-accent)" stroke-width="2.4" />
       <text x="157" y="246" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="27" text-anchor="middle">
@@ -31,7 +33,8 @@
       <CourseArrow :from="{ x: 212.8, y: 227.2 }" :to="{ x: 255.6, y: 344.6 }" stroke="var(--c-physics)" :stroke-width="3.2" />
       <text x="24" y="160" fill="var(--c-accent)" font-size="24">入射光</text>
       <text x="265" y="323" fill="var(--c-physics)" font-size="24">反射光</text>
-      <circle cx="212.8" cy="227.2" r="4" fill="var(--c-text)" />
+      <circle cx="212.8" cy="227.2" r="12" fill="#f8fafc" opacity="0.1" />
+      <circle cx="212.8" cy="227.2" r="4.5" fill="#e2e8f0" stroke="#ffffff" stroke-width="1" />
     </g>
   </svg>
 </template>
