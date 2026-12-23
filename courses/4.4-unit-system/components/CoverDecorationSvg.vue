@@ -1,8 +1,32 @@
 <template>
   <!-- 第 1 页封面右下角装饰：SI 七个基本物理量按真实物理公式构建的关联网络，中心为 SI -->
   <svg viewBox="-250 -180 500 360" width="340" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="u44-halo" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.17" />
+        <stop offset="0.5" stop-color="var(--c-velocity)" stop-opacity="0.08" />
+        <stop offset="1" stop-color="var(--c-velocity)" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="u44-tri" x1="0" y1="-120" x2="117" y2="27" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.22" />
+        <stop offset="0.55" stop-color="var(--c-velocity)" stop-opacity="0.1" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.16" />
+      </linearGradient>
+      <linearGradient id="u44-mainline" x1="-94" y1="-75" x2="117" y2="27" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="var(--c-velocity-light)" stop-opacity="0.46" />
+        <stop offset="0.5" stop-color="var(--c-accent)" stop-opacity="0.42" />
+        <stop offset="1" stop-color="var(--c-accent-glow)" stop-opacity="0.4" />
+      </linearGradient>
+      <radialGradient id="u44-si" cx="0.38" cy="0.32" r="0.75">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.3" />
+        <stop offset="0.65" stop-color="var(--c-accent)" stop-opacity="0.08" />
+        <stop offset="1" stop-color="var(--c-bg-soft)" stop-opacity="0.9" />
+      </radialGradient>
+    </defs>
+    <circle cx="0" cy="0" r="112" fill="url(#u44-halo)" />
     <!-- ==================== 0. 外圈基准虚线圆环（体现七个基本量同属 SI 体系，取代原版无物理意义的死板正七边形） ==================== -->
     <circle cx="0" cy="0" r="120" fill="none" stroke="color-mix(in srgb, var(--c-text-dim) 16%, transparent)" stroke-width="1.2" stroke-dasharray="4 5" />
+    <circle cx="0" cy="0" r="129" fill="none" stroke="color-mix(in srgb, var(--c-accent) 14%, transparent)" stroke-width="0.9" stroke-dasharray="1.5 8" />
 
     <!-- ==================== 1. 次级跨学科物理公式连线（底层细弦） ==================== -->
     <g stroke="color-mix(in srgb, var(--c-text-dim) 24%, transparent)" stroke-width="1.15" stroke-linecap="round">
@@ -25,7 +49,7 @@
     </g>
 
     <!-- ==================== 2. 核心高中物理公式主干连线（中层高亮弦） ==================== -->
-    <g stroke="color-mix(in srgb, var(--c-text-dim) 42%, transparent)" stroke-width="1.5" stroke-linecap="round">
+    <g stroke="url(#u44-mainline)" stroke-width="1.65" stroke-linecap="round">
       <!-- 长度 l ↔ 电流 I：安培力公式 F = BIL -->
       <line x1="0" y1="-120" x2="52.1" y2="108.1" />
       <!-- 质量 m ↔ 热力学温度 T：分子平均平动动能 ½mv² = (3/2)k_B·T 及比热容 Q = cmΔT -->
@@ -47,9 +71,9 @@
     <!-- v = l/t、a = Δl/Δt²、F = ma、E_k = ½mv²：支撑整个物理大厦的力学基石 -->
     <polygon
       points="0,-120 93.8,-74.8 117,26.7"
-      fill="color-mix(in srgb, var(--c-accent) 6%, transparent)"
-      stroke="color-mix(in srgb, var(--c-accent) 52%, transparent)"
-      stroke-width="1.8"
+      fill="url(#u44-tri)"
+      stroke="color-mix(in srgb, var(--c-accent) 68%, transparent)"
+      stroke-width="1.9"
       stroke-linejoin="round"
     />
 
@@ -58,11 +82,12 @@
     <circle
       cx="0"
       cy="0"
-      r="26"
-      fill="color-mix(in srgb, var(--c-accent) 8%, transparent)"
-      stroke="color-mix(in srgb, var(--c-accent) 65%, transparent)"
-      stroke-width="1.7"
+      r="27"
+      fill="url(#u44-si)"
+      stroke="color-mix(in srgb, var(--c-accent) 78%, transparent)"
+      stroke-width="1.9"
     />
+    <circle cx="0" cy="0" r="33" fill="none" stroke="color-mix(in srgb, var(--c-accent) 24%, transparent)" stroke-width="1" />
     <text x="0" y="9" text-anchor="middle" font-family="KaTeX_Main" font-size="25" fill="var(--c-accent)">SI</text>
 
     <!-- ==================== 5. 七个基本物理量节点与文字标注 ==================== -->
