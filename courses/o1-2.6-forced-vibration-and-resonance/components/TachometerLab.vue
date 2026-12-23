@@ -1,12 +1,13 @@
 <script setup lang="ts">
 /** 第 8 页：转速计。五根钢片的固有频率为 25–45 Hz；机器每转一周给钢片一次驱动力， f驱=n/60。各钢片按同一受迫振动模型求振幅，振幅最大者即最接近共振的钢片。 */
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
 
 const FREQS = [25, 30, 35, 40, 45];
 const HEIGHTS = [132, 120, 108, 96, 84];
 const XS = [98, 190, 282, 374, 466];
 const ZETA = 0.09;
 const rpm = ref(1800);
+const uid = useId();
 
 const driveFreq = computed(() => rpm.value / 60);
 const amplitudes = computed(() =>
@@ -30,27 +31,55 @@ const hotTex = computed(() => `${hotFreq.value}\\ \\text{Hz}`);
   <div class="o126-tach">
     <div class="figure o126-tach-figure">
       <svg viewBox="0 0 560 256" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient :id="`tc26-${uid}-base`" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5d6b80" />
+            <stop offset="0.5" stop-color="#374256" />
+            <stop offset="1" stop-color="#1c2432" />
+          </linearGradient>
+          <linearGradient :id="`tc26-${uid}-steel`" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cbd5e1" />
+            <stop offset="0.55" stop-color="#64748b" />
+            <stop offset="1" stop-color="#3f4a5c" />
+          </linearGradient>
+          <linearGradient :id="`tc26-${uid}-gold`" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3c4" />
+            <stop offset="0.35" stop-color="#f7c968" />
+            <stop offset="1" stop-color="#b4782a" />
+          </linearGradient>
+        </defs>
         <rect
           x="48"
           y="188"
           width="468"
           height="14"
           rx="7"
-          fill="var(--c-surface-solid)"
+          :fill="`url(#tc26-${uid}-base)`"
           stroke="var(--c-text-dim)"
           stroke-width="1.6"
           opacity="0.9"
         />
+        <line x1="54" y1="192" x2="510" y2="192" stroke="#fff" stroke-width="1" opacity="0.16" />
         <template v-for="(f, i) in FREQS" :key="f">
           <line
+            v-if="i === hotIndex"
             :x1="XS[i]"
             y1="192"
             :x2="XS[i]"
             :y2="192 - HEIGHTS[i]"
-            :stroke="i === hotIndex ? 'var(--c-accent)' : 'var(--c-text-dim)'"
-            :stroke-width="i === hotIndex ? 9 : 7"
+            stroke="var(--c-accent)"
+            stroke-width="22"
             stroke-linecap="round"
-            :opacity="i === hotIndex ? 1 : 0.48 + 0.42 * relAmps[i]"
+            opacity="0.12"
+          />
+          <rect
+            :x="XS[i] - (i === hotIndex ? 4.5 : 3.5)"
+            :y="192 - HEIGHTS[i]"
+            :width="i === hotIndex ? 9 : 7"
+            :height="HEIGHTS[i] + 4"
+            :rx="i === hotIndex ? 4.5 : 3.5"
+            :fill="i === hotIndex ? `url(#tc26-${uid}-gold)` : `url(#tc26-${uid}-steel)`"
+            :opacity="i === hotIndex ? 1 : 0.5 + 0.4 * relAmps[i]"
           />
           <circle
             :cx="XS[i]"

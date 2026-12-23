@@ -23,7 +23,10 @@ const curvePoints = computed(() =>
     return { x: t, y: amplitude.value * Math.cos(2 * Math.PI * driveFreq.value * t - phase.value) };
   }),
 );
-const curves = computed(() => [{ points: curvePoints.value, color: "var(--c-accent)", width: 3 }]);
+const curves = computed(() => [
+  { points: curvePoints.value, color: "var(--c-accent)", width: 8, opacity: 0.12 },
+  { points: curvePoints.value, color: "var(--c-accent)", width: 3 },
+]);
 
 const tNow = ref(0);
 let raf = 0;
@@ -74,6 +77,7 @@ const f0Tex = `f_0=1.00\\ \\text{Hz}`;
             stroke-dasharray="4 7"
             opacity="0.65"
           />
+          <circle :cx="x(tNow)" :cy="y(xNow)" r="18" fill="none" stroke="var(--c-accent)" stroke-width="1.2" opacity="0.32" />
           <circle :cx="x(tNow)" :cy="y(xNow)" r="12" fill="var(--c-accent)" opacity="0.22" />
           <circle :cx="x(tNow)" :cy="y(xNow)" r="6" fill="var(--c-accent)" />
         </template>

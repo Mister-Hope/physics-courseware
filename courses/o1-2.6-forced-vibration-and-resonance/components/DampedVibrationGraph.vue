@@ -21,6 +21,7 @@ const upper = computed(() =>
 const lower = computed(() => upper.value.map((p) => ({ x: p.x, y: -p.y })));
 
 const curves = computed(() => [
+  { points: damping.value, color: "var(--c-accent)", width: 8, opacity: 0.12 },
   { points: damping.value, color: "var(--c-accent)", width: 3 },
   { points: upper.value, color: "var(--c-accent-2)", width: 2.2, dashed: true, showAt: 1 },
   { points: lower.value, color: "var(--c-accent-2)", width: 2.2, dashed: true, showAt: 1 },

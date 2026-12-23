@@ -18,6 +18,7 @@ const makeCurve = (zeta: number): { x: number; y: number }[] =>
   });
 
 const curves = [
+  { points: makeCurve(ZETA_BIG), color: "var(--c-accent)", width: 8, opacity: 0.12 },
   { points: makeCurve(ZETA_BIG), color: "var(--c-accent)", width: 3 },
   { points: makeCurve(ZETA_SMALL), color: "var(--c-accent-2)", width: 2.4, dashed: true },
 ];
@@ -79,6 +80,15 @@ const f0Tex = String.raw`f_0=1.00\ \text{Hz}`;
             stroke="var(--c-accent)"
             stroke-width="1.6"
             opacity="0.7"
+          />
+          <circle
+            :cx="x(driveFreq)"
+            :cy="y(amplitude)"
+            r="14"
+            fill="none"
+            stroke="var(--c-accent)"
+            stroke-width="1.2"
+            opacity="0.35"
           />
           <circle
             :cx="x(driveFreq)"
