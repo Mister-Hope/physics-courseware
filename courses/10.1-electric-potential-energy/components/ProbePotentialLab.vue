@@ -168,7 +168,7 @@ const barStyle = computed(() => {
 
   border-radius: 999px;
 
-  background: var(--c-accent);
+  background: linear-gradient(90deg, var(--c-accent-glow), var(--c-accent-light));
 
   transition:
     left 0.12s linear,
