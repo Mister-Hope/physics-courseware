@@ -52,14 +52,58 @@ const yLabelY = computed(() => (exitY.value + CY) / 2 + 5);
         height="300"
         font-family="Inter, system-ui, sans-serif"
       >
+        <defs>
+          <linearGradient id="dfl-plate-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.5" />
+            <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.15" />
+          </linearGradient>
+          <linearGradient id="dfl-plate-b" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0.12" />
+          </linearGradient>
+          <linearGradient id="dfl-wash" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0.07" />
+          </linearGradient>
+          <radialGradient id="dfl-electron" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="var(--c-velocity-light)" />
+            <stop offset="100%" stop-color="var(--c-velocity)" />
+          </radialGradient>
+          <radialGradient id="dfl-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect :x="CR" y="110" :width="plateLenPx" height="80" rx="8" fill="url(#dfl-wash)" />
         <rect
           :x="CR"
           y="104"
           :width="plateLenPx"
           height="6"
           rx="2"
-          fill="var(--c-accent)"
-          fill-opacity="0.3"
+          fill="none"
+          stroke="var(--c-accent)"
+          stroke-width="10"
+          opacity="0.12"
+        />
+        <rect
+          :x="CR"
+          y="190"
+          :width="plateLenPx"
+          height="6"
+          rx="2"
+          fill="none"
+          stroke="var(--c-velocity)"
+          stroke-width="10"
+          opacity="0.12"
+        />
+        <rect
+          :x="CR"
+          y="104"
+          :width="plateLenPx"
+          height="6"
+          rx="2"
+          fill="url(#dfl-plate-a)"
           stroke="var(--c-accent)"
           stroke-width="1.5"
         />
@@ -69,10 +113,29 @@ const yLabelY = computed(() => (exitY.value + CY) / 2 + 5);
           :width="plateLenPx"
           height="6"
           rx="2"
-          fill="var(--c-velocity)"
-          fill-opacity="0.24"
+          fill="url(#dfl-plate-b)"
           stroke="var(--c-velocity)"
           stroke-width="1.5"
+        />
+        <line
+          :x1="CR + 8"
+          y1="105.2"
+          :x2="exitX - 8"
+          y2="105.2"
+          stroke="var(--c-neutral-50)"
+          stroke-width="1.4"
+          opacity="0.3"
+          stroke-linecap="round"
+        />
+        <line
+          :x1="CR + 8"
+          y1="191.2"
+          :x2="exitX - 8"
+          y2="191.2"
+          stroke="var(--c-neutral-50)"
+          stroke-width="1.4"
+          opacity="0.26"
+          stroke-linecap="round"
         />
         <text
           :x="CR - 10"
@@ -94,6 +157,17 @@ const yLabelY = computed(() => (exitY.value + CY) / 2 + 5);
         >
           －
         </text>
+        <line
+          v-for="x in fieldXs"
+          :key="`g-${x}`"
+          :x1="x"
+          y1="118"
+          :x2="x"
+          y2="182"
+          stroke="var(--c-field)"
+          stroke-width="9"
+          opacity="0.07"
+        />
         <CourseArrow
           v-for="x in fieldXs"
           :key="x"
@@ -123,11 +197,12 @@ const yLabelY = computed(() => (exitY.value + CY) / 2 + 5);
           <tspan font-style="italic" font-family="KaTeX_Math">v</tspan>
           <tspan dy="4" font-size="10" font-style="italic" font-family="KaTeX_Math">0</tspan>
         </text>
+        <circle cx="140" cy="150" r="17" fill="url(#dfl-halo)" />
         <circle
           cx="140"
           cy="150"
           r="7"
-          fill="var(--c-velocity)"
+          fill="url(#dfl-electron)"
           stroke="var(--c-text)"
           stroke-width="1.2"
         />
@@ -165,6 +240,14 @@ const yLabelY = computed(() => (exitY.value + CY) / 2 + 5);
         >
           U
         </text>
+        <path
+          :d="trajectory"
+          fill="none"
+          stroke="var(--c-physics)"
+          stroke-width="10"
+          opacity="0.13"
+          stroke-linecap="round"
+        />
         <path
           :d="trajectory"
           fill="none"
@@ -282,6 +365,12 @@ const yLabelY = computed(() => (exitY.value + CY) / 2 + 5);
 .dfl-fig {
   flex: 1 1 auto;
   min-width: 0;
+  border-radius: 1.2rem;
+  background: radial-gradient(
+    ellipse at 45% 45%,
+    color-mix(in srgb, var(--c-accent) 7%, transparent),
+    transparent 70%
+  );
 }
 
 .dfl-fig svg {
