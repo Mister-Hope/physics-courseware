@@ -59,7 +59,7 @@ const curves = computed(() => [
     dashed: "6 5",
   },
 ]);
-/** 两处文字标注：Δt 画在水平直角边下方、Δv 画在竖直直角边左侧（与原图一致） */
+/** 两处文字标注：Δt 画在水平直角边下方；Δv 放在竖直直角边上端点的左上方（拟合直线上方为空白区，不与金线相交） */
 const labels = computed(() => [
   {
     x: (pointA.t + pointB.t) / 2,
@@ -72,10 +72,11 @@ const labels = computed(() => [
   },
   {
     x: pointB.t,
-    y: (pointA.v + pointB.v) / 2,
+    y: pointB.v,
     tex: String.raw`\Delta v = 0.40\ \text{m/s}`,
     anchor: "left" as const,
-    dx: -3,
+    dx: -10,
+    dy: -13,
     size: 15,
     color: "var(--c-accent-2)",
   },
