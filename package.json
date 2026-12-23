@@ -29,7 +29,7 @@
     "tokenize:svg-colors": "unrun scripts/tokenize-svg-colors.ts"
   },
   "devDependencies": {
-    "@inquirer/prompts": "10.0.1",
+    "@inquirer/prompts": "10.0.2",
     "@mr-hope/tsconfig": "0.0.4",
     "@playwright/test": "1.66.1",
     "oxc-config-hope": "0.3.16",
