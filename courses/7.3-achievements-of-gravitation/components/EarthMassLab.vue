@@ -80,46 +80,106 @@ const deviationText = computed(
         role="img"
         aria-label="地球与地面上质量为 m 的物体所受的重力"
       >
+        <defs>
+          <radialGradient id="em-bg" cx="42%" cy="54%" r="78%">
+            <stop offset="0" stop-color="#172c4e" />
+            <stop offset="0.6" stop-color="#0b1529" />
+            <stop offset="1" stop-color="#070c18" />
+          </radialGradient>
+          <radialGradient id="em-atmosphere" cx="50%" cy="50%" r="50%">
+            <stop offset="0.55" stop-color="#60a5fa" stop-opacity="0.32" />
+            <stop offset="0.82" stop-color="#3b82f6" stop-opacity="0.12" />
+            <stop offset="1" stop-color="#3b82f6" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="em-block" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fef3c7" />
+            <stop offset="0.5" stop-color="#fbbf24" />
+            <stop offset="1" stop-color="#b45309" />
+          </linearGradient>
+          <filter id="em-soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+          <filter id="em-glow" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="2" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- 深空观测窗与星点 -->
+        <rect x="1" y="1" width="238" height="198" rx="20" fill="url(#em-bg)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.1" />
+        <g fill="#e2e8f0">
+          <circle cx="24" cy="32" r="1.2" opacity="0.42" />
+          <circle cx="212" cy="30" r="1.1" opacity="0.4" />
+          <circle cx="224" cy="92" r="1.3" opacity="0.34" />
+          <circle cx="212" cy="176" r="1.2" opacity="0.32" />
+          <circle cx="26" cy="176" r="1.1" opacity="0.3" />
+          <circle cx="184" cy="118" r="1" opacity="0.34" />
+          <circle cx="22" cy="104" r="1" opacity="0.3" />
+          <circle cx="76" cy="18" r="1" opacity="0.32" />
+          <circle cx="196" cy="56" r="1" opacity="0.3" />
+        </g>
+
+        <!-- 地球：大气辉光、环绕柔光与本体 -->
+        <circle cx="104" cy="122" r="78" fill="url(#em-atmosphere)" />
+        <circle cx="104" cy="122" r="66" fill="#3b82f6" opacity="0.28" filter="url(#em-soft)" class="em-atmo" />
+        <circle cx="104" cy="122" r="62" fill="none" stroke="#93c5fd" stroke-width="1.1" opacity="0.36" stroke-dasharray="2 9" stroke-linecap="round" />
         <CelestialEarth :x="104" :y="122" :r="56" />
+
+        <!-- 地面上的物体 m -->
+        <circle cx="104" cy="60" r="19" fill="#fbbf24" opacity="0.22" filter="url(#em-soft)" class="em-pulse" />
         <rect
-          x="96"
-          y="54"
-          width="16"
-          height="12"
-          rx="3"
-          fill="rgba(226,168,70,0.3)"
-          stroke="#e2a846"
-          stroke-width="1.6"
+          x="95"
+          y="53"
+          width="18"
+          height="13"
+          rx="3.5"
+          fill="url(#em-block)"
+          stroke="#fde68a"
+          stroke-width="1.4"
         />
+        <line x1="98.5" y1="56" x2="109.5" y2="56" stroke="#fff7d6" stroke-width="1.1" opacity="0.75" stroke-linecap="round" />
         <text
           x="104"
-          y="46"
+          y="44.5"
           text-anchor="middle"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="16"
-          fill="#cbd5e1"
+          font-size="17"
+          fill="#fef3c7"
+          stroke="#0b1529"
+          stroke-width="3.6"
+          paint-order="stroke"
+          stroke-linejoin="round"
         >
           m
         </text>
-        <CourseArrow
-          :from="{ x: 104, y: 70 }"
-          :to="{ x: 104, y: 96 }"
-          stroke="#f87171"
-          stroke-width="2.8"
-          label="mg"
-          :label-dx="9"
-          :label-dy="3"
-        />
-        <CourseArrow
-          :from="{ x: 104, y: 122 }"
-          :to="{ x: 160, y: 122 }"
-          stroke="#60a5fa"
-          stroke-width="2.6"
-          label="R"
-          :label-dx="-2"
-          :label-dy="-9"
-        />
+
+        <!-- 重力 mg 与地球半径 R -->
+        <g filter="url(#em-glow)">
+          <CourseArrow
+            :from="{ x: 104, y: 76 }"
+            :to="{ x: 104, y: 103 }"
+            stroke="#fb7185"
+            stroke-width="3"
+            label="mg"
+            :label-dx="14"
+            :label-dy="3"
+          />
+        </g>
+        <g filter="url(#em-glow)">
+          <CourseArrow
+            :from="{ x: 104, y: 122 }"
+            :to="{ x: 160, y: 122 }"
+            stroke="#93c5fd"
+            stroke-width="2.8"
+            label="R"
+            :label-dx="-4"
+            :label-dy="-9"
+          />
+        </g>
       </svg>
     </div>
   </div>
@@ -194,6 +254,43 @@ const deviationText = computed(
   display: block;
   width: auto;
   max-width: 100%;
-  height: 8.5rem;
+  height: 8.8rem;
+}
+
+.em-atmo {
+  animation: emBreathe 3.6s ease-in-out infinite;
+}
+
+.em-pulse {
+  animation: emPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes emBreathe {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes emPulse {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .em-atmo,
+  .em-pulse {
+    animation: none;
+  }
 }
 </style>

@@ -196,18 +196,82 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
         role="img"
         aria-label="中心天体与沿圆轨道环绕的天体"
       >
-        <circle
-          cx="108"
-          cy="108"
-          r="72"
-          fill="none"
-          stroke="rgba(148,163,184,0.42)"
-          stroke-width="1.4"
-          stroke-dasharray="6 6"
-        />
+        <defs>
+          <radialGradient id="cm-bg" cx="46%" cy="50%" r="76%">
+            <stop offset="0" stop-color="#162a4a" />
+            <stop offset="0.62" stop-color="#0b1529" />
+            <stop offset="1" stop-color="#080e1c" />
+          </radialGradient>
+          <radialGradient id="cm-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fbbf24" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="cm-sat" cx="35%" cy="32%" r="70%">
+            <stop offset="0" stop-color="#fef3c7" />
+            <stop offset="0.55" stop-color="#fbbf24" />
+            <stop offset="1" stop-color="#b45309" />
+          </radialGradient>
+          <linearGradient id="cm-orbit" gradientUnits="userSpaceOnUse" x1="46" y1="50" x2="196" y2="170">
+            <stop offset="0" stop-color="#fde68a" stop-opacity="0.4" />
+            <stop offset="0.5" stop-color="#e2a846" />
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0.75" />
+          </linearGradient>
+          <filter id="cm-soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+          <filter id="cm-glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.4" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- 深空观测窗与星点 -->
+        <rect x="1" y="1" width="228" height="214" rx="20" fill="url(#cm-bg)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.1" />
+        <g fill="#e2e8f0">
+          <circle cx="22" cy="32" r="1.2" opacity="0.42" />
+          <circle cx="206" cy="40" r="1.1" opacity="0.38" />
+          <circle cx="210" cy="182" r="1.3" opacity="0.32" />
+          <circle cx="30" cy="188" r="1.1" opacity="0.34" />
+          <circle cx="42" cy="102" r="1" opacity="0.3" />
+          <circle cx="198" cy="118" r="1" opacity="0.36" />
+          <circle cx="118" cy="20" r="1" opacity="0.3" />
+          <circle cx="100" cy="200" r="1" opacity="0.28" />
+        </g>
+
+        <!-- 中心天体柔光与轨道 -->
+        <circle cx="108" cy="108" :r="82" fill="url(#cm-halo)" />
+        <circle cx="108" cy="108" r="72" fill="none" stroke="#e2a846" stroke-width="7" opacity="0.12" filter="url(#cm-soft)" />
+        <circle cx="108" cy="108" r="72" fill="none" stroke="url(#cm-orbit)" stroke-width="2.2" stroke-dasharray="9 7" stroke-linecap="round" class="cm-orbit" />
+        <!-- 轨道上的流动微光 -->
+        <circle cx="108" cy="108" r="72" fill="none" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="4 96" class="cm-flow" />
+
+        <!-- 放在天体后面的柔光层 -->
+        <circle cx="108" cy="108" r="42" fill="#fbbf24" opacity="0.16" filter="url(#cm-soft)" />
         <CelestialSun v-if="current.centerKind === 'sun'" :x="108" :y="108" :r="30" />
         <CelestialEarth v-else-if="current.centerKind === 'earth'" :x="108" :y="108" :r="30" />
         <CelestialPlanet v-else :x="108" :y="108" :r="30" variant="amber" :bands="true" />
+
+        <!-- 轨道半径 r（从中心指向环绕天体） -->
+        <g filter="url(#cm-glow)">
+          <CourseArrow
+            :from="{ x: 108, y: 108 }"
+            :to="{ x: 166, y: 108 }"
+            stroke="#60a5fa"
+            stroke-width="2.6"
+            stroke-dasharray="7 5"
+            label="r"
+            :label-dx="4"
+            :label-dy="-13"
+          />
+        </g>
+
+        <!-- 环绕天体：发光核心 + 沿轨拖尾 -->
+        <circle cx="174" cy="102" r="2.2" fill="#fde68a" opacity="0.38" class="cm-trail" />
+        <circle cx="170" cy="98" r="1.6" fill="#fde68a" opacity="0.24" />
+        <circle cx="180" cy="108" r="24" fill="#fbbf24" opacity="0.32" filter="url(#cm-soft)" class="cm-pulse" />
         <CelestialEarth
           v-if="current.orbitingKind === 'earth'"
           :x="180"
@@ -215,17 +279,9 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
           :r="13"
           :show-halo="false"
         />
-        <CelestialMoon v-else :x="180" :y="108" :r="13" />
-        <CourseArrow
-          :from="{ x: 108, y: 108 }"
-          :to="{ x: 166, y: 108 }"
-          stroke="#60a5fa"
-          stroke-width="2.6"
-          stroke-dasharray="7 5"
-          label="r"
-          :label-dx="-4"
-          :label-dy="-10"
-        />
+        <CelestialMoon v-else :x="180" :y="108" :r="13" class="cm-flow-sat" />
+        <circle v-if="current.orbitingKind === 'moon'" cx="180" cy="108" r="15" fill="none" stroke="url(#cm-orbit)" stroke-width="1.2" opacity="0.55" />
+        <circle v-else cx="180" cy="108" r="15.5" fill="none" stroke="#93c5fd" stroke-width="1.2" opacity="0.6" />
       </svg>
     </div>
   </div>
@@ -322,5 +378,64 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
   width: auto;
   max-width: 100%;
   height: 11rem;
+}
+
+.cm-orbit {
+  animation: cmDash 9s linear infinite;
+}
+
+.cm-flow {
+  animation: cmFlow 6.4s linear infinite;
+}
+
+.cm-pulse {
+  animation: cmBreathe 3.2s ease-in-out infinite;
+}
+
+.cm-trail {
+  animation: cmTrail 3.2s ease-in-out infinite;
+}
+
+@keyframes cmDash {
+  to {
+    stroke-dashoffset: -38;
+  }
+}
+
+@keyframes cmFlow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes cmBreathe {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes cmTrail {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-orbit,
+  .cm-flow,
+  .cm-pulse,
+  .cm-trail {
+    animation: none;
+  }
 }
 </style>

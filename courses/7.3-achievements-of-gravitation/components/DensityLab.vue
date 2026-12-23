@@ -132,34 +132,107 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
         role="img"
         aria-label="天体与贴着它表面或更高处的卫星轨道"
       >
+        <defs>
+          <radialGradient id="dl-bg" cx="48%" cy="50%" r="78%">
+            <stop offset="0" stop-color="#152a4c" />
+            <stop offset="0.62" stop-color="#0a152b" />
+            <stop offset="1" stop-color="#070d1a" />
+          </radialGradient>
+          <radialGradient id="dl-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#60a5fa" stop-opacity="0.3" />
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="dl-orbit" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="242" y2="196">
+            <stop offset="0" stop-color="#bfdbfe" />
+            <stop offset="0.5" stop-color="#60a5fa" />
+            <stop offset="1" stop-color="#e2a846" />
+          </linearGradient>
+          <radialGradient id="dl-sat" cx="35%" cy="32%" r="72%">
+            <stop offset="0" stop-color="#fff7d6" />
+            <stop offset="0.5" stop-color="#fbbf24" />
+            <stop offset="1" stop-color="#d97706" />
+          </radialGradient>
+          <filter id="dl-soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+          <filter id="dl-glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- 深空观测窗与星点 -->
+        <rect x="1" y="1" width="258" height="218" rx="22" fill="url(#dl-bg)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.1" />
+        <g fill="#e2e8f0">
+          <circle cx="26" cy="32" r="1.3" opacity="0.42" />
+          <circle cx="230" cy="38" r="1.2" opacity="0.38" />
+          <circle cx="242" cy="186" r="1.4" opacity="0.34" />
+          <circle cx="24" cy="184" r="1.2" opacity="0.32" />
+          <circle cx="48" cy="68" r="1" opacity="0.34" />
+          <circle cx="212" cy="64" r="1.1" opacity="0.36" />
+          <circle cx="34" cy="150" r="1" opacity="0.3" />
+          <circle cx="120" cy="210" r="1.1" opacity="0.3" />
+          <circle cx="18" cy="110" r="1.2" opacity="0.28" />
+          <circle cx="234" cy="122" r="1" opacity="0.34" />
+        </g>
+
+        <!-- 天体周围的大气柔光与轨道辉光 -->
+        <circle cx="130" cy="110" r="92" fill="url(#dl-halo)" />
+        <circle cx="130" cy="110" :r="orbitR" fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.16" filter="url(#dl-soft)" />
+
+        <!-- 中心天体 -->
+        <circle cx="130" cy="110" :r="ORBIT_UNIT + 12" fill="#60a5fa" opacity="0.2" filter="url(#dl-soft)" />
+        <CelestialEarth v-if="body.kind === 'earth'" :x="130" :y="110" :r="ORBIT_UNIT" />
+        <CelestialMoon v-else-if="body.kind === 'moon'" :x="130" :y="110" :r="ORBIT_UNIT" />
+        <CelestialPlanet v-else :x="130" :y="110" :r="ORBIT_UNIT" variant="red" />
+
+        <!-- 轨道：渐变虚线与沿轨流动的微光 -->
+        <circle
+          :cx="130"
+          cy="110"
+          :r="orbitR"
+          fill="none"
+          stroke="url(#dl-orbit)"
+          stroke-width="2.4"
+          stroke-dasharray="9 7"
+          stroke-linecap="round"
+          class="dl-orbit"
+        />
         <circle
           cx="130"
           cy="110"
           :r="orbitR"
           fill="none"
-          stroke="rgba(96,165,250,0.65)"
-          stroke-width="1.8"
-          stroke-dasharray="7 6"
+          stroke="#fef3c7"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="5 95"
+          class="dl-flow"
         />
-        <CelestialEarth v-if="body.kind === 'earth'" :x="130" :y="110" :r="ORBIT_UNIT" />
-        <CelestialMoon v-else-if="body.kind === 'moon'" :x="130" :y="110" :r="ORBIT_UNIT" />
-        <CelestialPlanet v-else :x="130" :y="110" :r="ORBIT_UNIT" variant="red" />
-        <CourseArrow
-          :from="{ x: 130, y: 110 }"
-          :to="{ x: 130, y: 110 - ORBIT_UNIT }"
-          stroke="#94a3b8"
-          stroke-width="2.4"
-          label="R"
-          :label-dx="10"
-          :label-dy="1"
-        />
+
+        <!-- 半径 R 与轨道半径 r -->
+        <g filter="url(#dl-glow)">
+          <CourseArrow
+            :from="{ x: 130, y: 110 }"
+            :to="{ x: 130, y: 110 - ORBIT_UNIT }"
+            stroke="#e2e8f0"
+            stroke-width="2.4"
+            label="R"
+            :label-dx="11"
+            :label-dy="1"
+          />
+        </g>
         <line
           x1="130"
           y1="110"
           :x2="130 + orbitR - 6"
           y2="110"
-          stroke="rgba(203,213,225,0.6)"
-          stroke-width="1.8"
+          stroke="rgba(203,213,225,0.72)"
+          stroke-width="1.9"
           stroke-dasharray="5 4"
         />
         <text
@@ -168,12 +241,20 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
           text-anchor="start"
           font-family="KaTeX_Math"
           font-style="italic"
-          font-size="16"
-          fill="#cbd5e1"
+          font-size="17"
+          fill="#e2e8f0"
+          stroke="#0b1529"
+          stroke-width="3.6"
+          paint-order="stroke"
+          stroke-linejoin="round"
         >
           r
         </text>
-        <circle :cx="130 + orbitR" cy="110" r="6" fill="#e2a846" />
+
+        <!-- 卫星：轨道上的金色光点 -->
+        <circle :cx="130 + orbitR" cy="110" r="15" fill="#fbbf24" opacity="0.34" filter="url(#dl-soft)" class="dl-pulse" />
+        <circle :cx="130 + orbitR" cy="110" r="6.6" fill="url(#dl-sat)" stroke="#fff7d6" stroke-width="0.9" />
+        <circle :cx="130 + orbitR + 7" cy="110" r="1.7" fill="#fde68a" opacity="0.45" class="dl-trail" />
       </svg>
     </div>
   </div>
@@ -289,5 +370,64 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
   width: 100%;
   max-width: 100%;
   height: auto;
+}
+
+.dl-orbit {
+  animation: dlDash 8s linear infinite;
+}
+
+.dl-flow {
+  animation: dlRun 5.6s linear infinite;
+}
+
+.dl-pulse {
+  animation: dlBreathe 3s ease-in-out infinite;
+}
+
+.dl-trail {
+  animation: dlTrail 3s ease-in-out infinite;
+}
+
+@keyframes dlDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes dlRun {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes dlBreathe {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.52;
+  }
+}
+
+@keyframes dlTrail {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-orbit,
+  .dl-flow,
+  .dl-pulse,
+  .dl-trail {
+    animation: none;
+  }
 }
 </style>
