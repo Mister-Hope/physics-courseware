@@ -1,6 +1,10 @@
 <script setup lang="ts">
 // 3.1 P3：物体的内能=所有分子热运动的动能+分子间相互作用的势能。step 1 显示速度与动能，step 2 显示分子间作用与势能。
+import { useId } from "vue";
+
 const { step = 0 } = defineProps<{ step?: number }>();
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 
 interface Molecule {
   x: number;
@@ -64,12 +68,35 @@ const arrowEnd = (m: Molecule): { x1: number; y1: number; x2: number; y2: number
 
 <template>
   <svg viewBox="0 0 460 310" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="26" y="24" width="408" height="226" rx="18" fill="rgba(96,165,250,0.08)" stroke="rgba(96,165,250,0.36)" stroke-width="1.6" />
+    <defs>
+      <linearGradient :id="`${uid}-pane`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.18" />
+        <stop offset="0.55" stop-color="#60a5fa" stop-opacity="0.05" />
+        <stop offset="1" stop-color="#0c1122" stop-opacity="0.42" />
+      </linearGradient>
+      <radialGradient :id="`${uid}-mol`" cx="0.35" cy="0.3" r="0.78">
+        <stop offset="0" stop-color="#e0f2fe" />
+        <stop offset="0.45" stop-color="#60a5fa" />
+        <stop offset="1" stop-color="#2563eb" />
+      </radialGradient>
+      <radialGradient :id="`${uid}-halo`">
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.34" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect x="26" y="24" width="408" height="226" rx="18" :fill="paint('pane')" stroke="rgba(96,165,250,0.36)" stroke-width="1.6" />
+    <path d="M48 37 Q230 27 412 37" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" />
+    <g :fill="paint('halo')">
+      <circle v-for="(m, i) in molecules" :key="`h${i}`" :cx="m.x" :cy="m.y" r="21" />
+    </g>
     <g v-if="step >= 2" fill="none" stroke="var(--c-accent)" stroke-width="1.8" opacity="0.68">
       <polyline v-for="(pair, i) in pairs" :key="i" :points="springPath(pair)" stroke-linejoin="round" stroke-linecap="round" />
     </g>
-    <g fill="var(--c-velocity)" stroke="#dbeafe" stroke-width="1.2">
-      <circle v-for="(m, i) in molecules" :key="`m${i}`" :cx="m.x" :cy="m.y" r="8" />
+    <g :fill="paint('mol')" stroke="rgba(255,255,255,0.55)" stroke-width="1.1">
+      <circle v-for="(m, i) in molecules" :key="`m${i}`" :cx="m.x" :cy="m.y" r="8.6" />
+    </g>
+    <g fill="rgba(255,255,255,0.62)">
+      <circle v-for="(m, i) in molecules" :key="`hl${i}`" :cx="m.x - 2.7" :cy="m.y - 2.9" r="1.9" />
     </g>
     <g v-if="step >= 1" stroke="var(--c-sky)" stroke-width="2.6" stroke-linecap="round">
       <template v-for="(m, i) in molecules" :key="`v${i}`">

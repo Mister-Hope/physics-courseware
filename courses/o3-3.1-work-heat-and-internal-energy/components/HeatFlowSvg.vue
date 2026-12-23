@@ -1,6 +1,10 @@
 <script setup lang="ts">
 // 3.1 P8：只靠传热时，热量从高温物体传向低温物体；高温物体放热、内能减少，低温物体吸热、内能增加。
+import { useId } from "vue";
+
 const { step = 0 } = defineProps<{ step?: number }>();
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 const hotParticles = [
   { x: 70, y: 116, a: -30 },
   { x: 113, y: 136, a: 55 },
@@ -24,20 +28,38 @@ const tip = (p: { x: number; y: number; a: number }, len: number): { x1: number;
 <template>
   <svg viewBox="0 0 460 286" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <linearGradient id="heat-flow-warm" x1="0" y1="0" x2="1" y2="0">
+      <linearGradient :id="`${uid}-warm`" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="#f87171" stop-opacity="0.16" />
         <stop offset="100%" stop-color="#f87171" stop-opacity="0.55" />
       </linearGradient>
-      <linearGradient id="heat-flow-cool" x1="0" y1="0" x2="1" y2="0">
+      <linearGradient :id="`${uid}-cool`" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.55" />
         <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.16" />
       </linearGradient>
+      <linearGradient :id="`${uid}-hotbox`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f87171" stop-opacity="0.24" />
+        <stop offset="1" stop-color="#f87171" stop-opacity="0.08" />
+      </linearGradient>
+      <linearGradient :id="`${uid}-coldbox`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0.22" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0.07" />
+      </linearGradient>
+      <radialGradient :id="`${uid}-hotmol`" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#fecaca" />
+        <stop offset="0.5" stop-color="#f87171" />
+        <stop offset="1" stop-color="#dc2626" />
+      </radialGradient>
+      <radialGradient :id="`${uid}-coldmol`" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#dbeafe" />
+        <stop offset="0.5" stop-color="#60a5fa" />
+        <stop offset="1" stop-color="#2563eb" />
+      </radialGradient>
     </defs>
 
-    <rect x="40" y="74" width="152" height="122" rx="16" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="2.2" />
-    <rect x="268" y="74" width="152" height="122" rx="16" fill="rgba(96,165,250,0.16)" stroke="var(--c-velocity)" stroke-width="2.2" />
-    <rect v-if="step >= 1" x="180" y="128" width="100" height="14" rx="7" fill="url(#heat-flow-warm)" />
-    <rect v-if="step >= 1" x="190" y="128" width="86" height="14" rx="7" fill="url(#heat-flow-cool)" />
+    <rect x="40" y="74" width="152" height="122" rx="16" :fill="paint('hotbox')" stroke="#f87171" stroke-width="2.2" />
+    <rect x="268" y="74" width="152" height="122" rx="16" :fill="paint('coldbox')" stroke="var(--c-velocity)" stroke-width="2.2" />
+    <rect v-if="step >= 1" x="180" y="128" width="100" height="14" rx="7" :fill="paint('warm')" />
+    <rect v-if="step >= 1" x="190" y="128" width="86" height="14" rx="7" :fill="paint('cool')" />
 
     <text x="116" y="58" text-anchor="middle" font-size="18" fill="var(--c-text)">高温物体</text>
     <text x="344" y="58" text-anchor="middle" font-size="18" fill="var(--c-text)">低温物体</text>
@@ -54,7 +76,7 @@ const tip = (p: { x: number; y: number; a: number }, len: number): { x1: number;
           stroke-linecap="round"
           opacity="0.8"
         />
-        <circle :cx="p.x" :cy="p.y" r="7" fill="#f87171" />
+        <circle :cx="p.x" :cy="p.y" r="7.4" :fill="paint('hotmol')" />
       </template>
       <template v-for="(p, i) in coldParticles" :key="`c${i}`">
         <line
@@ -67,7 +89,7 @@ const tip = (p: { x: number; y: number; a: number }, len: number): { x1: number;
           stroke-linecap="round"
           opacity="0.8"
         />
-        <circle :cx="p.x" :cy="p.y" r="7" fill="#60a5fa" />
+        <circle :cx="p.x" :cy="p.y" r="7.4" :fill="paint('coldmol')" />
       </template>
     </g>
 
