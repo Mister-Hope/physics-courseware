@@ -277,7 +277,8 @@
 .o15-meter-fill {
   height: 100%;
   border-radius: 999px;
-  background: var(--c-accent);
+  background: linear-gradient(90deg, #b45309, var(--c-accent) 58%, #fde68a);
+  box-shadow: 0 0 10px rgb(226 168 70 / 38%);
   transition: width 0.2s ease;
 }
 

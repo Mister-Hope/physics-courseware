@@ -234,11 +234,13 @@
 }
 
 .o16-speed-fill--shell {
-  background: var(--c-physics);
+  background: linear-gradient(90deg, #0d9488, var(--c-physics) 60%, #99f6e4);
+  box-shadow: 0 0 10px rgb(45 212 191 / 35%);
 }
 
 .o16-speed-fill--gun {
-  background: var(--c-accent);
+  background: linear-gradient(90deg, #b45309, var(--c-accent) 58%, #fde68a);
+  box-shadow: 0 0 10px rgb(226 168 70 / 38%);
 }
 
 .o16-speed-number {

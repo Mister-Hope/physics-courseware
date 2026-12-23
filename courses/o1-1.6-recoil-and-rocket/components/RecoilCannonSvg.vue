@@ -29,8 +29,13 @@ const { after = false, showArrows = false } = defineProps<{
         <stop offset="0.38" stop-color="#60a5fa" />
         <stop offset="1" stop-color="#1d4ed8" />
       </radialGradient>
+      <radialGradient id="rc-smoke" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#e2e8f0" stop-opacity="0.34" />
+        <stop offset="1" stop-color="#e2e8f0" stop-opacity="0" />
+      </radialGradient>
     </defs>
     <text x="22" y="32" font-size="25" fill="var(--c-text-dim)">{{ after ? "射击后" : "射击前" }}</text>
+    <ellipse cx="420" cy="224" rx="140" ry="5" fill="#000" opacity="0.28" />
     <SurfaceHatch :from="{ x: 20, y: 230 }" :to="{ x: 880, y: 230 }" side="below" />
     <line x1="20" y1="230" x2="880" y2="230" stroke="var(--c-text-dim)" stroke-width="2" opacity="0.55" />
     <g :transform="after ? 'translate(-58 0)' : 'translate(0 0)'">
@@ -43,7 +48,17 @@ const { after = false, showArrows = false } = defineProps<{
       <circle cx="488" cy="198" r="27" fill="url(#rc-wheel)" stroke="var(--c-neutral-300)" stroke-width="2.4" />
       <circle cx="356" cy="198" r="9" fill="var(--c-neutral-500)" />
       <circle cx="488" cy="198" r="9" fill="var(--c-neutral-500)" />
+      <circle cx="356" cy="198" r="14" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.55" />
+      <circle cx="488" cy="198" r="14" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.55" />
+      <circle cx="350" cy="190" r="3.4" fill="#fff" opacity="0.25" />
+      <circle cx="482" cy="190" r="3.4" fill="#fff" opacity="0.25" />
       <text x="390" y="177" font-family="KaTeX_Math" font-style="italic" font-size="31" fill="var(--c-accent)">M</text>
+    </g>
+    <g v-if="after">
+      <circle cx="598" cy="84" r="24" fill="url(#rc-smoke)" />
+      <circle cx="574" cy="60" r="17" fill="url(#rc-smoke)" />
+      <circle cx="612" cy="118" r="15" fill="url(#rc-smoke)" />
+      <circle cx="636" cy="60" r="13" fill="url(#rc-smoke)" />
     </g>
     <circle :cx="after ? 782 : 636" :cy="after ? 84 : 96" r="20" fill="url(#rc-shot)" stroke="var(--c-border-glow)" stroke-width="1.4" />
     <circle :cx="(after ? 782 : 636) - 6" :cy="(after ? 84 : 96) - 6" r="6" fill="#fff" opacity="0.23" />

@@ -12,6 +12,8 @@ const SCALE = 140;
 const v1 = computed(() => (1 - k.value) / (1 + k.value));
 const v2 = computed(() => 2 / (1 + k.value));
 
+const ticks = [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8];
+
 const fmt = (value: number): string => (Math.abs(value) < 0.005 ? "0" : value.toFixed(2));
 
 const rows = computed(() => [
@@ -44,6 +46,18 @@ const v2Tex = computed(() => `v_2'=${fmt(v2.value)}\\,v_1`);
   <div class="o15-ratio">
     <div class="figure o15-ratio-figure">
       <svg viewBox="0 0 760 240" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="mre-a" cx="34%" cy="28%" r="80%">
+            <stop offset="0" stop-color="#fff3c4" />
+            <stop offset="0.42" stop-color="#eab348" />
+            <stop offset="1" stop-color="#9c5a12" />
+          </radialGradient>
+          <radialGradient id="mre-b" cx="34%" cy="28%" r="80%">
+            <stop offset="0" stop-color="#d5f6ff" />
+            <stop offset="0.42" stop-color="#62c9f2" />
+            <stop offset="1" stop-color="#1e6f9e" />
+          </radialGradient>
+        </defs>
         <line
           :x1="ZERO_X"
           y1="18"
@@ -58,8 +72,38 @@ const v2Tex = computed(() => `v_2'=${fmt(v2.value)}\\,v_1`);
           0
         </text>
 
+        <g stroke="var(--c-border)" stroke-width="1" opacity="0.7">
+          <line v-for="row in rows" :key="`base-${row.key}`" x1="28" :x2="748" :y1="row.y" :y2="row.y" />
+        </g>
+        <g stroke="var(--c-text-mute)" stroke-width="1.5" opacity="0.35">
+          <template v-for="row in rows" :key="`tick-${row.key}`">
+            <line
+              v-for="n in ticks"
+              :key="`p-${row.key}-${n}`"
+              :x1="ZERO_X + n * SCALE"
+              :x2="ZERO_X + n * SCALE"
+              :y1="row.y - 5"
+              :y2="row.y + 5"
+            />
+            <line
+              v-for="n in ticks"
+              :key="`n-${row.key}-${n}`"
+              :x1="ZERO_X - n * SCALE"
+              :x2="ZERO_X - n * SCALE"
+              :y1="row.y - 5"
+              :y2="row.y + 5"
+            />
+          </template>
+        </g>
+
         <template v-for="row in rows" :key="row.key">
-          <circle cx="38" :cy="row.y" r="12" :fill="row.color" />
+          <circle
+            cx="38"
+            :cy="row.y"
+            r="12"
+            :fill="row.key === 'v1' ? 'url(#mre-a)' : 'url(#mre-b)'"
+          />
+          <circle cx="34" :cy="row.y - 4" r="4" fill="#fff" opacity="0.32" />
           <text x="62" :y="row.y + 8" font-size="22" fill="var(--c-text-dim)">
             {{ row.key === "v1" ? "A" : "B" }}
           </text>

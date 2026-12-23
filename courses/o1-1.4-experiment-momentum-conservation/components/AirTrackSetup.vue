@@ -26,6 +26,20 @@ const { step = 0 } = defineProps<{ step?: number }>();
         <stop offset="0" stop-color="#334155" />
         <stop offset="1" stop-color="#0f172a" />
       </linearGradient>
+      <linearGradient id="at-post" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#c7d2e2" />
+        <stop offset="0.45" stop-color="#8b9bb0" />
+        <stop offset="1" stop-color="#3f4c5f" />
+      </linearGradient>
+      <linearGradient id="at-screen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0b1626" />
+        <stop offset="1" stop-color="#15273f" />
+      </linearGradient>
+      <radialGradient id="at-led" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#a5f3fc" />
+        <stop offset="0.6" stop-color="#22d3ee" />
+        <stop offset="1" stop-color="#0e7490" />
+      </radialGradient>
     </defs>
     <SurfaceHatch :from="{ x: 40, y: 246 }" :to="{ x: 860, y: 246 }" side="below" />
     <rect
@@ -49,6 +63,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
       stroke-width="2"
     />
     <line x1="78" y1="148" x2="822" y2="148" stroke="var(--c-text-mute)" stroke-width="1.2" />
+    <rect x="62" y="151" width="776" height="2.4" rx="1.2" fill="#fff" opacity="0.16" />
     <g fill="var(--c-text-mute)">
       <circle v-for="i in 14" :key="i" :cx="82 + (i - 1) * 56" cy="160" r="2" />
     </g>
@@ -125,15 +140,15 @@ const { step = 0 } = defineProps<{ step?: number }>();
       <path
         d="M 300 174 V 94 H 346 V 174"
         fill="none"
-        stroke="#94a3b8"
-        stroke-width="3"
+        stroke="url(#at-post)"
+        stroke-width="3.4"
         stroke-linecap="round"
       />
       <path
         d="M 622 174 V 94 H 668 V 174"
         fill="none"
-        stroke="#94a3b8"
-        stroke-width="3"
+        stroke="url(#at-post)"
+        stroke-width="3.4"
         stroke-linecap="round"
       />
       <text x="323" y="84" text-anchor="middle" font-size="20" fill="#cbd5e1">
@@ -143,6 +158,30 @@ const { step = 0 } = defineProps<{ step?: number }>();
         光电门 2
       </text>
       <path d="M 650 94 V 36 H 720" fill="none" stroke="#94a3b8" stroke-width="1.4" />
+      <circle v-if="step >= 2" cx="352" cy="104" r="9" fill="var(--c-accent)" opacity="0.22" />
+      <circle cx="352" cy="104" r="4" :fill="step >= 2 ? 'var(--c-accent)' : '#475569'" />
+      <circle v-if="step >= 2" cx="674" cy="104" r="9" fill="var(--c-accent)" opacity="0.22" />
+      <circle cx="674" cy="104" r="4" :fill="step >= 2 ? 'var(--c-accent)' : '#475569'" />
+      <line
+        v-if="step >= 2"
+        x1="300"
+        y1="128"
+        x2="346"
+        y2="128"
+        stroke="var(--c-accent)"
+        stroke-width="2"
+        opacity="0.8"
+      />
+      <line
+        v-if="step >= 2"
+        x1="622"
+        y1="128"
+        x2="668"
+        y2="128"
+        stroke="var(--c-accent)"
+        stroke-width="2"
+        opacity="0.8"
+      />
       <rect
         x="720"
         y="12"
@@ -159,7 +198,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="134"
         height="30"
         rx="4"
-        fill="var(--c-bg-soft)"
+        fill="url(#at-screen)"
         stroke="var(--c-border)"
         stroke-width="1"
       />
@@ -173,6 +212,8 @@ const { step = 0 } = defineProps<{ step?: number }>();
       >
         0.0083 s
       </text>
+      <circle cx="734" cy="68" r="7" fill="#22d3ee" opacity="0.16" />
+      <circle cx="734" cy="68" r="3.2" fill="url(#at-led)" />
       <text x="797" y="70" text-anchor="middle" font-size="20" fill="#cbd5e1">
         数字计时器
       </text>
@@ -233,6 +274,8 @@ const { step = 0 } = defineProps<{ step?: number }>();
       opacity="0.08"
     />
     <g>
+      <ellipse cx="184" cy="148" rx="56" ry="4" fill="#000" opacity="0.35" />
+      <ellipse cx="514" cy="148" rx="56" ry="4" fill="#000" opacity="0.35" />
       <rect
         x="128"
         y="110"

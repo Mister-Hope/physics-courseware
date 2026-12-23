@@ -99,13 +99,25 @@ const afterArrows = computed(() => {
 
 <template>
   <svg viewBox="0 0 500 260" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="cba-gold" cx="34%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#fff3c4" />
+        <stop offset="0.42" stop-color="#eab348" />
+        <stop offset="1" stop-color="#9c5a12" />
+      </radialGradient>
+      <radialGradient id="cba-teal" cx="34%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#d5f6ff" />
+        <stop offset="0.42" stop-color="#62c9f2" />
+        <stop offset="1" stop-color="#1e6f9e" />
+      </radialGradient>
+    </defs>
     <text x="4" y="32" font-size="22" fill="var(--c-text-dim)">碰前</text>
     <line x1="40" y1="82" x2="486" y2="82" stroke="var(--c-border)" stroke-width="1.5" stroke-dasharray="5 7" />
 
-    <circle :cx="X1" :cy="Y1" :r="R" fill="var(--c-accent)" />
-    <circle :cx="X1 - 9" :cy="Y1 - 9" r="7" fill="#fff" opacity="0.16" />
-    <circle :cx="X2" :cy="Y1" :r="R" fill="var(--c-physics)" />
-    <circle :cx="X2 - 9" :cy="Y1 - 9" r="7" fill="#fff" opacity="0.16" />
+    <circle :cx="X1" :cy="Y1" :r="R" fill="url(#cba-gold)" />
+    <ellipse :cx="X1 - 8" :cy="Y1 - 8" rx="8.5" ry="5" fill="#fff" opacity="0.3" :transform="`rotate(-30 ${X1 - 8} ${Y1 - 8})`" />
+    <circle :cx="X2" :cy="Y1" :r="R" fill="url(#cba-teal)" />
+    <ellipse :cx="X2 - 8" :cy="Y1 - 8" rx="8.5" ry="5" fill="#fff" opacity="0.3" :transform="`rotate(-30 ${X2 - 8} ${Y1 - 8})`" />
     <text :x="X1" :y="Y1 + R + 24" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-accent)" text-anchor="middle">
       m<tspan font-size="14" dy="5">1</tspan>
     </text>
@@ -114,12 +126,14 @@ const afterArrows = computed(() => {
     </text>
     <text v-if="v2 === 0" :x="X2" :y="Y1 - 42" font-size="22" fill="var(--c-text-dim)" text-anchor="middle">静止</text>
 
-    <g v-if="showAfter">
+    <g v-if="showAfter" class="cba-after">
       <text x="4" y="158" font-size="22" fill="var(--c-text-dim)">碰后</text>
       <line x1="40" y1="194" x2="486" y2="194" stroke="var(--c-border)" stroke-width="1.5" stroke-dasharray="5 7" />
       <template v-if="stuck">
-        <circle :cx="STUCK_CX - R" :cy="Y2" :r="R" fill="var(--c-accent)" />
-        <circle :cx="STUCK_CX + R" :cy="Y2" :r="R" fill="var(--c-physics)" />
+        <circle :cx="STUCK_CX - R" :cy="Y2" :r="R" fill="url(#cba-gold)" />
+        <circle :cx="STUCK_CX + R" :cy="Y2" :r="R" fill="url(#cba-teal)" />
+        <ellipse :cx="STUCK_CX - R - 8" :cy="Y2 - 8" rx="8.5" ry="5" fill="#fff" opacity="0.3" :transform="`rotate(-30 ${STUCK_CX - R - 8} ${Y2 - 8})`" />
+        <ellipse :cx="STUCK_CX + R - 8" :cy="Y2 - 8" rx="8.5" ry="5" fill="#fff" opacity="0.3" :transform="`rotate(-30 ${STUCK_CX + R - 8} ${Y2 - 8})`" />
         <rect
           :x="STUCK_CX - 2 * R"
           :y="Y2 - R"
@@ -136,10 +150,10 @@ const afterArrows = computed(() => {
         </text>
       </template>
       <template v-else>
-        <circle :cx="X1A" :cy="Y2" :r="R" fill="var(--c-accent)" />
-        <circle :cx="X1A - 9" :cy="Y2 - 9" r="7" fill="#fff" opacity="0.16" />
-        <circle :cx="X2A" :cy="Y2" :r="R" fill="var(--c-physics)" />
-        <circle :cx="X2A - 9" :cy="Y2 - 9" r="7" fill="#fff" opacity="0.16" />
+        <circle :cx="X1A" :cy="Y2" :r="R" fill="url(#cba-gold)" />
+        <ellipse :cx="X1A - 8" :cy="Y2 - 8" rx="8.5" ry="5" fill="#fff" opacity="0.3" :transform="`rotate(-30 ${X1A - 8} ${Y2 - 8})`" />
+        <circle :cx="X2A" :cy="Y2" :r="R" fill="url(#cba-teal)" />
+        <ellipse :cx="X2A - 8" :cy="Y2 - 8" rx="8.5" ry="5" fill="#fff" opacity="0.3" :transform="`rotate(-30 ${X2A - 8} ${Y2 - 8})`" />
       </template>
     </g>
 
@@ -177,3 +191,18 @@ const afterArrows = computed(() => {
     </text>
   </svg>
 </template>
+
+<style scoped>
+.cba-after {
+  animation: cba-fade 0.3s ease-out both;
+}
+
+@keyframes cba-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+</style>

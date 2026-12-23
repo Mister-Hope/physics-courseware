@@ -70,15 +70,22 @@ const railTicks = Array.from({ length: 26 }, (_, i) => 46 + i * 32);
     <line v-for="x in railTicks" :key="x" :x1="x" :y1="RAIL_Y" :x2="x - 9" :y2="RAIL_Y + 10" stroke="var(--c-text-mute)" stroke-width="1.5" opacity="0.55" />
 
     <g v-for="cart in carts" :key="cart.key">
+      <ellipse :cx="cart.x + CART_W / 2" :cy="183" rx="56" ry="4.5" fill="#000" opacity="0.32" />
       <rect :x="cart.x" :y="BODY_Y" :width="CART_W" :height="CART_H" rx="10" :fill="cart.key === 'A' ? 'url(#ec-gold)' : 'url(#ec-blue)'" :stroke="cart.color" stroke-width="2.2" />
       <rect :x="cart.x + 9" :y="BODY_Y + 7" :width="CART_W - 18" height="8" rx="4" fill="#fff" opacity="0.33" />
       <circle :cx="cart.x + 30" :cy="WHEEL_Y" r="12" fill="url(#ec-wheel)" :stroke="cart.color" stroke-width="1.8" />
       <circle :cx="cart.x + 94" :cy="WHEEL_Y" r="12" fill="url(#ec-wheel)" :stroke="cart.color" stroke-width="1.8" />
+      <circle :cx="cart.x + 30" :cy="WHEEL_Y" r="3.2" fill="#e2e8f0" opacity="0.5" />
+      <circle :cx="cart.x + 94" :cy="WHEEL_Y" r="3.2" fill="#e2e8f0" opacity="0.5" />
       <text :x="cart.x + CART_W / 2" :y="BODY_Y + 36" font-family="KaTeX_Math" font-style="italic" font-size="28" :fill="cart.key === 'A' ? '#3b2208' : '#10204a'" text-anchor="middle">
         {{ cart.label }}
       </text>
     </g>
 
+    <rect :x="AX + CART_W - 4" :y="BODY_Y + 16" width="5" height="24" rx="1.5" fill="var(--c-accent)" opacity="0.8" />
+    <rect :x="BX - 1" :y="BODY_Y + 16" width="5" height="24" rx="1.5" fill="var(--c-physics)" opacity="0.8" />
+    <path :d="springA" fill="none" stroke="var(--c-accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.13" />
+    <path :d="springB" fill="none" stroke="var(--c-physics)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.13" />
     <path :d="springA" fill="none" stroke="var(--c-accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
     <path :d="springB" fill="none" stroke="var(--c-physics)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
 

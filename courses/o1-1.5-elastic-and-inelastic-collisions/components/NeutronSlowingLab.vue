@@ -18,7 +18,20 @@ const barWidth = computed(() => `${(energy.value * 100).toFixed(1)}%`);
   <div class="o15-neutron">
     <div class="o15-neutron-left">
       <svg viewBox="0 0 520 142" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="76" cy="74" r="17" fill="var(--c-accent)" />
+        <defs>
+          <radialGradient id="nsl-neutron" cx="34%" cy="28%" r="80%">
+            <stop offset="0" stop-color="#fff3c4" />
+            <stop offset="0.42" stop-color="#eab348" />
+            <stop offset="1" stop-color="#9c5a12" />
+          </radialGradient>
+          <radialGradient id="nsl-target" cx="34%" cy="28%" r="80%">
+            <stop offset="0" stop-color="#d5f6ff" />
+            <stop offset="0.42" stop-color="#62c9f2" />
+            <stop offset="1" stop-color="#1e6f9e" />
+          </radialGradient>
+        </defs>
+        <circle cx="76" cy="74" r="17" fill="url(#nsl-neutron)" />
+        <ellipse cx="69" cy="67" rx="7" ry="4" fill="#fff" opacity="0.35" transform="rotate(-30 69 67)" />
         <text
           x="76"
           y="120"
@@ -48,7 +61,8 @@ const barWidth = computed(() => `${(energy.value * 100).toFixed(1)}%`);
           :stroke-width="3"
           :head-size="11"
         />
-        <circle cx="350" cy="74" r="38" fill="var(--c-physics)" />
+        <circle cx="350" cy="74" r="38" fill="url(#nsl-target)" />
+        <ellipse cx="338" cy="60" rx="11" ry="6.5" fill="#fff" opacity="0.28" transform="rotate(-30 338 60)" />
         <text
           x="350"
           y="84"

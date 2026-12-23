@@ -69,19 +69,36 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
       role="img"
       aria-label="两个悬挂钢球碰撞并摆起的演示：可改变 C 与 B 的质量比"
     >
-      <line
-        x1="270"
-        y1="24"
-        x2="470"
-        y2="24"
-        stroke="var(--c-text-dim)"
-        stroke-width="4"
-        stroke-linecap="round"
-      />
-      <line x1="270" y1="14" x2="270" y2="34" stroke="var(--c-text-dim)" stroke-width="2" />
-      <line x1="470" y1="14" x2="470" y2="34" stroke="var(--c-text-dim)" stroke-width="2" />
-      <circle :cx="PIVOT_A" :cy="PIVOT_Y" r="4.5" fill="var(--c-text-dim)" />
-      <circle :cx="PIVOT_B" :cy="PIVOT_Y" r="4.5" fill="var(--c-text-dim)" />
+      <defs>
+        <radialGradient id="pc-bob-a" cx="34%" cy="27%" r="78%">
+          <stop offset="0" stop-color="#fff4cc" />
+          <stop offset="0.38" stop-color="#f2bd58" />
+          <stop offset="0.78" stop-color="#b8772c" />
+          <stop offset="1" stop-color="#7a4a14" />
+        </radialGradient>
+        <radialGradient id="pc-bob-b" cx="34%" cy="27%" r="78%">
+          <stop offset="0" stop-color="#e4f5ff" />
+          <stop offset="0.38" stop-color="#6cc4f2" />
+          <stop offset="0.78" stop-color="#2d7fb8" />
+          <stop offset="1" stop-color="#18496b" />
+        </radialGradient>
+        <linearGradient id="pc-beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b8c5d6" />
+          <stop offset="0.5" stop-color="#64748b" />
+          <stop offset="1" stop-color="#2c394c" />
+        </linearGradient>
+        <radialGradient id="pc-pin" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stop-color="#f1f5f9" />
+          <stop offset="0.55" stop-color="#94a3b8" />
+          <stop offset="1" stop-color="#475569" />
+        </radialGradient>
+      </defs>
+      <rect x="258" y="14" width="224" height="16" rx="8" fill="url(#pc-beam)" />
+      <rect x="264" y="16" width="212" height="3" rx="1.5" fill="#fff" opacity="0.2" />
+      <circle cx="264" cy="22" r="4.5" fill="#16202f" stroke="#7c8da3" stroke-width="1.2" />
+      <circle cx="476" cy="22" r="4.5" fill="#16202f" stroke="#7c8da3" stroke-width="1.2" />
+      <circle :cx="PIVOT_A" :cy="PIVOT_Y" r="5" fill="url(#pc-pin)" />
+      <circle :cx="PIVOT_B" :cy="PIVOT_Y" r="5" fill="url(#pc-pin)" />
 
       <g v-show="step >= 1">
         <line
@@ -120,7 +137,8 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
             stroke="var(--c-text-dim)"
             stroke-width="2"
           />
-          <circle :cx="PIVOT_A" :cy="PIVOT_Y + L" :r="R" fill="var(--c-accent)" />
+          <circle :cx="PIVOT_A" :cy="PIVOT_Y + L" :r="R" fill="url(#pc-bob-a)" stroke="var(--c-accent)" stroke-width="1.2" />
+          <ellipse :cx="PIVOT_A - 7" :cy="PIVOT_Y + L - 8" rx="6.5" ry="3.6" fill="#fff" opacity="0.32" :transform="`rotate(-28 ${PIVOT_A - 7} ${PIVOT_Y + L - 8})`" />
         </g>
         <g>
           <line
@@ -131,7 +149,8 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
             stroke="var(--c-text-dim)"
             stroke-width="2"
           />
-          <circle :cx="PIVOT_B" :cy="PIVOT_Y + L" :r="R" fill="var(--c-sky)" />
+          <circle :cx="PIVOT_B" :cy="PIVOT_Y + L" :r="R" fill="url(#pc-bob-b)" stroke="var(--c-sky)" stroke-width="1.2" />
+          <ellipse :cx="PIVOT_B - 7" :cy="PIVOT_Y + L - 8" rx="6.5" ry="3.6" fill="#fff" opacity="0.32" :transform="`rotate(-28 ${PIVOT_B - 7} ${PIVOT_Y + L - 8})`" />
         </g>
         <text
           :x="aInit.x - 28"
@@ -167,7 +186,8 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
             stroke="var(--c-text-dim)"
             stroke-width="2"
           />
-          <circle :cx="PIVOT_A" :cy="PIVOT_Y + L" :r="R" fill="var(--c-accent)" />
+          <circle :cx="PIVOT_A" :cy="PIVOT_Y + L" :r="R" fill="url(#pc-bob-a)" stroke="var(--c-accent)" stroke-width="1.2" />
+          <ellipse :cx="PIVOT_A - 7" :cy="PIVOT_Y + L - 8" rx="6.5" ry="3.6" fill="#fff" opacity="0.32" :transform="`rotate(-28 ${PIVOT_A - 7} ${PIVOT_Y + L - 8})`" />
         </g>
         <g class="pc-arm pc-arm-b" :style="{ transformOrigin: `${PIVOT_B}px ${PIVOT_Y}px` }">
           <line
@@ -178,7 +198,8 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
             stroke="var(--c-text-dim)"
             stroke-width="2"
           />
-          <circle :cx="PIVOT_B" :cy="PIVOT_Y + L" :r="R" fill="var(--c-sky)" />
+          <circle :cx="PIVOT_B" :cy="PIVOT_Y + L" :r="R" fill="url(#pc-bob-b)" stroke="var(--c-sky)" stroke-width="1.2" />
+          <ellipse :cx="PIVOT_B - 7" :cy="PIVOT_Y + L - 8" rx="6.5" ry="3.6" fill="#fff" opacity="0.32" :transform="`rotate(-28 ${PIVOT_B - 7} ${PIVOT_Y + L - 8})`" />
         </g>
         <text
           :x="aEnd.x + 27"

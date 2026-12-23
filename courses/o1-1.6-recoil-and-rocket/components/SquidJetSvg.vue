@@ -11,6 +11,11 @@ const { showArrows = false } = defineProps<{ showArrows?: boolean }>();
         <stop offset="0.55" stop-color="var(--c-physics)" stop-opacity="0.26" />
         <stop offset="1" stop-color="var(--c-physics)" stop-opacity="0.12" />
       </linearGradient>
+      <radialGradient id="o16-squid-body" cx="32%" cy="24%" r="88%">
+        <stop offset="0" stop-color="var(--c-neutral-500)" />
+        <stop offset="0.5" stop-color="var(--c-neutral-700)" />
+        <stop offset="1" stop-color="var(--c-neutral-900)" />
+      </radialGradient>
     </defs>
     <g fill="var(--c-physics)" opacity="0.45">
       <circle cx="58" cy="48" r="4" />
@@ -22,6 +27,7 @@ const { showArrows = false } = defineProps<{ showArrows?: boolean }>();
       <circle cx="776" cy="258" r="2.4" />
       <circle cx="56" cy="236" r="2.8" />
     </g>
+    <ellipse cx="556" cy="157" rx="44" ry="46" fill="var(--c-physics)" opacity="0.1" />
     <path d="M 530 148 C 630 120 728 120 852 148 C 730 188 626 192 530 170 Z" fill="url(#o16-squid-jet)" />
     <path d="M 548 158 C 644 147 732 146 832 156" fill="none" stroke="var(--c-physics)" stroke-width="3.2" stroke-linecap="round" opacity="0.58" />
     <g fill="var(--c-physics)" opacity="0.65">
@@ -41,7 +47,7 @@ const { showArrows = false } = defineProps<{ showArrows?: boolean }>();
     <path d="M 459 221 C 508 214 534 201 548 184 L 528 168 Z" fill="var(--c-neutral-500)" opacity="0.8" />
     <path
       d="M 190 154 C 190 95 256 64 346 76 C 430 88 500 118 524 162 C 500 206 430 236 346 246 C 256 258 190 226 190 154 Z"
-      fill="var(--c-neutral-700)"
+      fill="url(#o16-squid-body)"
       stroke="var(--c-neutral-300)"
       stroke-width="3"
     />

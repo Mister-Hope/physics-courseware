@@ -9,8 +9,17 @@
     role="img"
     aria-label="光滑水平面上的物块受恒力作用，速度向右"
   >
+    <defs>
+      <linearGradient id="o12-block-face" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="#3b4a63" />
+        <stop offset="0.55" stop-color="#27364b" />
+        <stop offset="1" stop-color="#16202f" />
+      </linearGradient>
+    </defs>
     <SurfaceHatch :from="{ x: 28, y: 190 }" :to="{ x: 456, y: 190 }" side="below" />
-    <rect x="146" y="112" width="92" height="72" rx="5" fill="var(--c-surface-solid)" stroke="var(--c-border-glow)" stroke-width="2.2" />
+    <ellipse cx="192" cy="190" rx="52" ry="5" fill="#000" opacity="0.35" />
+    <rect x="146" y="112" width="92" height="72" rx="5" fill="url(#o12-block-face)" stroke="var(--c-border-glow)" stroke-width="2.2" />
+    <rect x="150" y="116" width="84" height="3.5" rx="1.75" fill="#fff" opacity="0.14" />
     <text x="192" y="174" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="28" text-anchor="middle">m</text>
     <CourseArrow :from="{ x: 192, y: 148 }" :to="{ x: 398, y: 148 }" stroke="var(--c-force)" :stroke-width="3.4" />
     <text x="300" y="132" fill="var(--c-force)" font-family="KaTeX_Math" font-style="italic" font-size="30" text-anchor="middle">F</text>

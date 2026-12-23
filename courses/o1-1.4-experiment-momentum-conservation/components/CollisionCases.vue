@@ -5,6 +5,22 @@ const { step = 0 } = defineProps<{ step?: number }>();
 
 <template>
   <svg viewBox="0 0 900 300" role="img" aria-label="三种碰撞的碰前与碰后示意">
+    <defs>
+      <linearGradient id="cc-block" x1="0" y1="0" x2="0.15" y2="1">
+        <stop offset="0" stop-color="#415b7d" />
+        <stop offset="0.42" stop-color="#243448" />
+        <stop offset="1" stop-color="#111a27" />
+      </linearGradient>
+      <radialGradient id="cc-clay" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#fbd38d" />
+        <stop offset="0.6" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#b06a14" />
+      </radialGradient>
+      <linearGradient id="cc-spring" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fde68a" />
+        <stop offset="1" stop-color="#c8892a" />
+      </linearGradient>
+    </defs>
     <text x="330" y="22" text-anchor="middle" font-size="22" fill="var(--c-text-dim)">碰前</text>
     <text x="712" y="22" text-anchor="middle" font-size="22" fill="var(--c-text-dim)">碰后</text>
     <line
@@ -25,7 +41,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-accent-2)"
         stroke-width="2"
       />
@@ -35,7 +51,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-text-dim)"
         stroke-width="2"
       />
@@ -80,14 +96,14 @@ const { step = 0 } = defineProps<{ step?: number }>();
       </text>
       <text x="365" y="49" text-anchor="middle" font-size="20" fill="var(--c-text-dim)">静止</text>
     </g>
-    <g v-if="step >= 1">
+    <g v-if="step >= 1" class="cc-appear">
       <rect
         x="560"
         y="71"
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-accent-2)"
         stroke-width="2"
       />
@@ -97,7 +113,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-text-dim)"
         stroke-width="2"
       />
@@ -167,7 +183,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-accent-2)"
         stroke-width="2"
       />
@@ -177,7 +193,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-text-dim)"
         stroke-width="2"
       />
@@ -210,7 +226,8 @@ const { step = 0 } = defineProps<{ step?: number }>();
         stroke-linecap="round"
       />
       <path d="M 315 151 L 327 157 L 315 163 Z" fill="var(--c-accent)" />
-      <circle cx="337" cy="157" r="7" fill="var(--c-accent)" opacity="0.4" />
+      <circle cx="337" cy="157" r="7" fill="url(#cc-clay)" opacity="0.55" />
+      <circle cx="334.5" cy="154" r="2.4" fill="#fff" opacity="0.4" />
       <CourseArrow
         :from="{ x: 205, y: 128 }"
         :to="{ x: 275, y: 128 }"
@@ -230,14 +247,14 @@ const { step = 0 } = defineProps<{ step?: number }>();
       </text>
       <text x="365" y="121" text-anchor="middle" font-size="20" fill="var(--c-text-dim)">静止</text>
     </g>
-    <g v-if="step >= 2">
+    <g v-if="step >= 2" class="cc-appear">
       <rect
         x="570"
         y="143"
         width="152"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-accent)"
         stroke-width="2"
       />
@@ -270,7 +287,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-accent-2)"
         stroke-width="2"
       />
@@ -280,7 +297,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-text-dim)"
         stroke-width="2"
       />
@@ -310,7 +327,15 @@ const { step = 0 } = defineProps<{ step?: number }>();
         d="M 287 230 l 6 -8 l 6 16 l 6 -16 l 6 16 l 6 -16 l 6 8"
         fill="none"
         stroke="var(--c-accent)"
-        stroke-width="1.8"
+        stroke-width="7"
+        opacity="0.13"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 287 230 l 6 -8 l 6 16 l 6 -16 l 6 16 l 6 -16 l 6 8"
+        fill="none"
+        stroke="url(#cc-spring)"
+        stroke-width="1.9"
         stroke-linejoin="round"
       />
       <path
@@ -322,14 +347,14 @@ const { step = 0 } = defineProps<{ step?: number }>();
       <text x="245" y="207" text-anchor="middle" font-size="19" fill="var(--c-text-dim)">静止</text>
       <text x="365" y="207" text-anchor="middle" font-size="19" fill="var(--c-text-dim)">静止</text>
     </g>
-    <g v-if="step >= 3">
+    <g v-if="step >= 3" class="cc-appear">
       <rect
         x="552"
         y="215"
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-accent-2)"
         stroke-width="2"
       />
@@ -339,7 +364,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="80"
         height="30"
         rx="5"
-        fill="var(--c-surface-solid)"
+        fill="url(#cc-block)"
         stroke="var(--c-text-dim)"
         stroke-width="2"
       />
@@ -402,3 +427,20 @@ const { step = 0 } = defineProps<{ step?: number }>();
     </g>
   </svg>
 </template>
+
+<style scoped>
+.cc-appear {
+  animation: cc-rise 0.34s ease-out both;
+}
+
+@keyframes cc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>

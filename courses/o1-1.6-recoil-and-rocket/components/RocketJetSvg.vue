@@ -5,6 +5,26 @@ const { showArrows = false } = defineProps<{ showArrows?: boolean }>();
 
 <template>
   <svg viewBox="0 0 900 310" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="rk-body" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f8fafc" />
+        <stop offset="0.45" stop-color="#cbd5e1" />
+        <stop offset="1" stop-color="#64748b" />
+      </linearGradient>
+      <linearGradient id="rk-nose" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f5c66b" />
+        <stop offset="1" stop-color="#b06a14" />
+      </linearGradient>
+      <linearGradient id="rk-fin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f5c66b" />
+        <stop offset="1" stop-color="#a25b12" />
+      </linearGradient>
+      <radialGradient id="rk-glass" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#7dd3fc" />
+        <stop offset="0.5" stop-color="#1e3a5a" />
+        <stop offset="1" stop-color="#0b1626" />
+      </radialGradient>
+    </defs>
     <g fill="var(--c-neutral-300)" opacity="0.55">
       <circle cx="38" cy="40" r="2.4" />
       <circle cx="104" cy="72" r="1.8" />
@@ -20,16 +40,16 @@ const { showArrows = false } = defineProps<{ showArrows?: boolean }>();
     <g>
       <path
         d="M 330 116 L 640 116 C 700 116 754 139 808 164 C 754 189 700 212 640 212 L 330 212 Z"
-        fill="var(--c-neutral-200)"
+        fill="url(#rk-body)"
         stroke="var(--c-neutral-500)"
         stroke-width="2"
       />
-      <path d="M 640 116 C 700 116 754 139 808 164 C 754 189 700 212 640 212 Z" fill="var(--c-accent)" />
+      <path d="M 640 116 C 700 116 754 139 808 164 C 754 189 700 212 640 212 Z" fill="url(#rk-nose)" />
       <path d="M 590 116 C 636 116 680 129 708 148 L 648 148 C 630 136 610 124 590 116 Z" fill="var(--c-accent)" opacity="0.5" />
-      <circle cx="604" cy="164" r="24" fill="var(--c-panel)" stroke="var(--c-physics)" stroke-width="4" />
+      <circle cx="604" cy="164" r="24" fill="url(#rk-glass)" stroke="var(--c-physics)" stroke-width="4" />
       <circle cx="598" cy="158" r="6" fill="#fff" opacity="0.3" />
-      <path d="M 334 116 L 282 76 L 346 92 Z" fill="var(--c-accent)" opacity="0.9" />
-      <path d="M 334 212 L 282 252 L 346 236 Z" fill="var(--c-accent)" opacity="0.9" />
+      <path d="M 334 116 L 282 76 L 346 92 Z" fill="url(#rk-fin)" />
+      <path d="M 334 212 L 282 252 L 346 236 Z" fill="url(#rk-fin)" />
       <path d="M 330 126 L 276 116 L 276 208 L 330 198 Z" fill="var(--c-neutral-500)" stroke="var(--c-neutral-300)" stroke-width="2" />
       <path d="M 276 132 C 214 116 145 132 54 164 C 146 200 222 214 276 196 Z" fill="var(--c-danger)" opacity="0.28" />
       <path d="M 276 146 C 216 140 154 152 100 164 C 154 178 216 188 276 182 Z" fill="var(--c-accent)" opacity="0.82" />
