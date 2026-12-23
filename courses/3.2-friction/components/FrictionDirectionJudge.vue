@@ -22,45 +22,65 @@ const revealed = computed<boolean>(() => picked.value != null);
   <div class="fdj-wrap">
     <div class="fdj-figure">
       <svg viewBox="0 0 560 240" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <rect
-          x="30"
-          y="120"
-          width="500"
-          height="58"
-          rx="29"
-          fill="none"
-          stroke="var(--c-text-dim)"
-          stroke-width="2.2"
-          opacity="0.8"
-        />
-        <circle
-          cx="59"
-          cy="149"
-          r="29"
-          fill="color-mix(in srgb, var(--c-text-dim) 10%, transparent)"
-          stroke="var(--c-text-dim)"
-          stroke-width="1.6"
-          opacity="0.8"
-        />
-        <circle
-          cx="501"
-          cy="149"
-          r="29"
-          fill="color-mix(in srgb, var(--c-text-dim) 10%, transparent)"
-          stroke="var(--c-text-dim)"
-          stroke-width="1.6"
-          opacity="0.8"
-        />
+        <defs>
+          <linearGradient id="fdj-belt" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="color-mix(in srgb, var(--c-neutral-300) 26%, transparent)" />
+            <stop offset="100%" stop-color="color-mix(in srgb, var(--c-neutral-600) 46%, transparent)" />
+          </linearGradient>
+          <linearGradient id="fdj-block" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="color-mix(in srgb, var(--c-accent-light) 34%, transparent)" />
+            <stop offset="100%" stop-color="color-mix(in srgb, var(--c-accent) 10%, transparent)" />
+          </linearGradient>
+        </defs>
+
+        <!-- 传送带机身：深色皮带底面 -->
+        <rect x="30" y="120" width="500" height="58" rx="29" fill="url(#fdj-belt)" stroke="var(--c-neutral-300)" stroke-width="2.6" />
+
+        <!-- 左滚筒：钢蓝渐变轮槽 + 轮辐 + 轮毂（随皮带向右运动而顺时针转） -->
+        <circle cx="59" cy="149" r="29" fill="color-mix(in srgb, var(--c-accent-2) 16%, transparent)" stroke="var(--c-accent-2)" stroke-width="3" />
+        <circle cx="59" cy="149" r="23" fill="none" stroke="color-mix(in srgb, var(--c-accent-2) 55%, transparent)" stroke-width="1.2" />
+        <g class="fdj-spin fdj-spin-l">
+          <g stroke="color-mix(in srgb, var(--c-accent-2) 75%, transparent)" stroke-width="3" stroke-linecap="round">
+            <line x1="65" y1="149" x2="82" y2="149" />
+            <line x1="53" y1="149" x2="36" y2="149" />
+            <line x1="59" y1="155" x2="59" y2="172" />
+            <line x1="59" y1="143" x2="59" y2="126" />
+          </g>
+        </g>
+        <circle cx="59" cy="149" r="6.5" fill="var(--c-bg-soft)" stroke="var(--c-accent-2)" stroke-width="2.2" />
+        <circle cx="59" cy="149" r="2" fill="var(--c-accent-2)" />
+
+        <!-- 右滚筒 -->
+        <circle cx="501" cy="149" r="29" fill="color-mix(in srgb, var(--c-accent-2) 16%, transparent)" stroke="var(--c-accent-2)" stroke-width="3" />
+        <circle cx="501" cy="149" r="23" fill="none" stroke="color-mix(in srgb, var(--c-accent-2) 55%, transparent)" stroke-width="1.2" />
+        <g class="fdj-spin fdj-spin-r">
+          <g stroke="color-mix(in srgb, var(--c-accent-2) 75%, transparent)" stroke-width="3" stroke-linecap="round">
+            <line x1="507" y1="149" x2="524" y2="149" />
+            <line x1="495" y1="149" x2="478" y2="149" />
+            <line x1="501" y1="155" x2="501" y2="172" />
+            <line x1="501" y1="143" x2="501" y2="126" />
+          </g>
+        </g>
+        <circle cx="501" cy="149" r="6.5" fill="var(--c-bg-soft)" stroke="var(--c-accent-2)" stroke-width="2.2" />
+        <circle cx="501" cy="149" r="2" fill="var(--c-accent-2)" />
+
+        <!-- 皮带花纹：上表面向右、下表面向左（与机身“向右匀速运动”一致） -->
+        <g fill="none" stroke="var(--c-accent-light)" stroke-width="2" stroke-linecap="round" opacity="0.75">
+          <line x1="96" y1="126.5" x2="464" y2="126.5" stroke-dasharray="10 10" class="fdj-tread" />
+          <line x1="464" y1="171.5" x2="96" y2="171.5" stroke-dasharray="10 10" class="fdj-tread" />
+        </g>
+
         <rect
           x="118"
           y="72"
           width="74"
           height="48"
           rx="7"
-          fill="color-mix(in srgb, var(--c-accent) 18%, transparent)"
+          fill="url(#fdj-block)"
           stroke="var(--c-accent)"
-          stroke-width="2.2"
+          stroke-width="2.4"
         />
+        <line x1="126" y1="77" x2="176" y2="77" stroke="color-mix(in srgb, var(--c-accent-light) 65%, transparent)" stroke-width="1.6" stroke-linecap="round" />
         <text
           x="155"
           y="102"
@@ -263,5 +283,44 @@ const revealed = computed<boolean>(() => picked.value != null);
 
 .fdj-why {
   color: var(--c-text-dim);
+}
+
+/* 皮带花纹匀速“走带”（上表面向右、下表面向左） */
+.fdj-tread {
+  stroke-dashoffset: 0;
+  animation: fdj-tread-flow 0.5s linear infinite;
+}
+
+/* 两滚筒随皮带顺时针转：转一周对应带面走过一个周长（40px/s × 2π×29px/40px/s ≈ 4.56s） */
+.fdj-spin {
+  transform-box: view-box;
+  animation: fdj-roll 4.56s linear infinite;
+}
+
+.fdj-spin-l {
+  transform-origin: 59px 149px;
+}
+
+.fdj-spin-r {
+  transform-origin: 501px 149px;
+}
+
+@keyframes fdj-tread-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes fdj-roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fdj-tread,
+  .fdj-spin {
+    animation: none;
+  }
 }
 </style>
