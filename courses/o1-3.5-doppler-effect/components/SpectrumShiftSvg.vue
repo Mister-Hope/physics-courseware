@@ -9,6 +9,15 @@
         <stop offset="0.75" stop-color="#eab308" />
         <stop offset="1" stop-color="#ef4444" />
       </linearGradient>
+      <linearGradient id="dp-spectrum-sheen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.16" />
+        <stop offset="0.45" stop-color="#ffffff" stop-opacity="0" />
+        <stop offset="1" stop-color="#020617" stop-opacity="0.18" />
+      </linearGradient>
+      <filter id="dp-spectrum-line-glow" x="-80%" y="-40%" width="260%" height="180%">
+        <feGaussianBlur stdDeviation="2.2" result="blur" />
+        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
     </defs>
 
     <text x="118" y="22" font-size="15" fill="#93c5fd">蓝端</text>
@@ -17,7 +26,10 @@
     <g v-for="row in rows" :key="row.key">
       <text x="12" :y="row.y - 20" font-size="16" fill="var(--c-text)">{{ row.label }}</text>
 
-      <rect x="116" :y="row.y - 15" width="488" height="30" rx="5" fill="url(#dp-spectrum-frame)" opacity="0.28" />
+      <rect x="114" :y="row.y - 17" width="492" height="34" rx="7" fill="#0b1220" opacity="0.55" />
+      <rect x="116" :y="row.y - 15" width="488" height="30" rx="5" fill="url(#dp-spectrum-frame)" opacity="0.42" />
+      <rect x="116" :y="row.y - 15" width="488" height="30" rx="5" fill="url(#dp-spectrum-sheen)" />
+      <rect x="116" :y="row.y - 15" width="488" height="30" rx="5" fill="none" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1" />
 
       <!-- 静止光源 / 实验室中的谱线位置 -->
       <line
@@ -34,7 +46,7 @@
       />
 
       <!-- 该天体谱线：点击后从原位置滑向移动后的位置，并保留色标 -->
-      <g class="dp-spec-shift" :class="{ 'is-shown': showShift }">
+      <g class="dp-spec-shift" :class="{ 'is-shown': showShift }" filter="url(#dp-spectrum-line-glow)">
         <line
           v-for="x in row.rest"
           :key="`move-${x}`"
@@ -44,7 +56,7 @@
           :x2="x"
           :y2="row.y + 15"
           :stroke="row.color"
-          stroke-width="3"
+          stroke-width="3.2"
           :style="{ transform: `translateX(${showShift ? row.dx : 0}px)` }"
         />
       </g>
