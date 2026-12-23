@@ -48,6 +48,16 @@ const labels = computed(() =>
     showAt: index + 1,
   })),
 );
+
+/** 曲线下方极淡的面积，强调“剩余核数随时间衰减”的总量概念 */
+const areas = computed(() => {
+  const points = Array.from({ length: 121 }, (_, index) => {
+    const x = (12.6 * index) / 120;
+    return { x, y: remaining(x) };
+  });
+  points.push({ x: 12.6, y: 0 }, { x: 0, y: 0 });
+  return [{ points, fill: "var(--c-accent)", fillOpacity: 0.08 }];
+});
 </script>
 
 <template>
@@ -57,6 +67,7 @@ const labels = computed(() =>
     :x-axis="xAxis"
     :y-axis="yAxis"
     :curves="curves"
+    :areas="areas"
     :labels="labels"
     :ticks="{ x: halfLives, y: [0.5, 1] }"
     :view="{ width: 470, height: 300 }"

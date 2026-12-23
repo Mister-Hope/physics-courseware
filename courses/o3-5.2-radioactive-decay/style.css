@@ -39,42 +39,59 @@
 }
 
 .decay-ball {
+  --ball: var(--c-accent);
+
+  position: relative;
   display: grid;
   place-items: center;
 
-  border: 1px solid var(--c-border-glow);
+  border: 1px solid color-mix(in srgb, var(--ball) 50%, var(--c-border-glow));
   border-radius: 50%;
 
-  background: color-mix(in srgb, var(--c-accent) 12%, var(--c-surface));
+  background:
+    radial-gradient(circle at 31% 25%, color-mix(in srgb, var(--ball) 30%, white) 0%, transparent 44%),
+    radial-gradient(circle at 70% 88%, rgba(0, 0, 0, 0.18) 0%, transparent 55%),
+    color-mix(in srgb, var(--ball) 12%, var(--c-surface));
   color: var(--c-text);
-  box-shadow: 0 0 1.1rem color-mix(in srgb, var(--c-accent) 12%, transparent);
+  box-shadow:
+    inset 0 0.15rem 0.45rem color-mix(in srgb, white 12%, transparent),
+    0 0 1.25rem color-mix(in srgb, var(--ball) 18%, transparent);
+}
+
+.decay-ball::before {
+  content: "";
+  position: absolute;
+  inset: -0.22rem;
+  border: 1px dashed color-mix(in srgb, var(--ball) 46%, transparent);
+  border-radius: 50%;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .decay-ball--parent {
+  --ball: var(--c-accent);
+
   width: 4.4rem;
   height: 4.4rem;
 }
 
 .decay-ball--daughter {
+  --ball: var(--c-accent-2);
+
   width: 4rem;
   height: 4rem;
-  border-color: color-mix(in srgb, var(--c-accent-2) 45%, var(--c-border));
-
-  background: color-mix(in srgb, var(--c-accent-2) 14%, var(--c-surface));
-  box-shadow: 0 0 1.1rem color-mix(in srgb, var(--c-accent-2) 14%, transparent);
 }
 
 .decay-ball--particle {
+  --ball: var(--c-physics);
+
   width: 3.2rem;
   height: 3.2rem;
-  border-color: color-mix(in srgb, var(--c-physics) 45%, var(--c-border));
-
-  background: color-mix(in srgb, var(--c-physics) 14%, var(--c-surface));
-  box-shadow: 0 0 1rem color-mix(in srgb, var(--c-physics) 14%, transparent);
 }
 
 .decay-arrow {
   color: var(--c-accent);
+  filter: drop-shadow(0 0 0.4rem currentColor);
 }
 
 .decay-plus {

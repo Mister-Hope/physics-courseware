@@ -31,10 +31,11 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
         :key="i"
         class="hl-nucleus"
         :data-state="alive.has(i - 1) ? 'alive' : 'decayed'"
+        :style="{ animationDelay: `${(i - 1) * 0.11}s` }"
       />
     </div>
     <div class="hl-timeline">
-      <div v-for="(n, i) in counts" :key="i" class="hl-stop" :class="{ 'is-pending': step < i }">
+      <div v-for="(n, i) in counts" :key="i" class="hl-stop" :class="{ 'is-pending': step < i, 'is-reached': step >= i }">
         <div class="hl-when"><Latex :tex="dates[i]" /></div>
         <div class="hl-left"><span class="hl-count">{{ n }}</span><span>个未衰变</span></div>
       </div>
@@ -79,7 +80,9 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   height: 0.7rem;
   border-radius: 50%;
 
-  background: var(--c-accent);
+  background:
+    radial-gradient(circle at 34% 28%, #fff6d5 0%, #e2a846 45%, #8a5a10 100%);
+  box-shadow: 0 0 0.45rem color-mix(in srgb, var(--c-accent) 45%, transparent);
 }
 
 .hl-swatch.is-decayed {
@@ -95,18 +98,40 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
 }
 
 .hl-nucleus {
+  display: grid;
+  place-items: center;
+
   width: 2.1rem;
   height: 2.1rem;
-  border: 2px solid transparent;
+  border: 2px solid color-mix(in srgb, var(--c-accent) 36%, transparent);
   border-radius: 50%;
 
-  background: var(--c-accent);
-  box-shadow: 0 0 0.65rem color-mix(in srgb, var(--c-accent) 35%, transparent);
+  background:
+    radial-gradient(circle at 34% 28%, #fff6d5 0%, #e2a846 44%, #8a5a10 100%);
+  box-shadow:
+    inset 0 -0.24rem 0.45rem rgba(0, 0, 0, 0.24),
+    0 0 0.75rem color-mix(in srgb, var(--c-accent) 40%, transparent);
+
+  animation: hl-breathe 2.8s ease-in-out infinite;
 
   transition:
-    background-color 0.25s,
     border-color 0.25s,
-    opacity 0.25s;
+    opacity 0.25s,
+    box-shadow 0.25s;
+}
+
+@keyframes hl-breathe {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 -0.24rem 0.45rem rgba(0, 0, 0, 0.24),
+      0 0 0.65rem color-mix(in srgb, var(--c-accent) 32%, transparent);
+  }
+  50% {
+    box-shadow:
+      inset 0 -0.24rem 0.45rem rgba(0, 0, 0, 0.24),
+      0 0 1rem color-mix(in srgb, var(--c-accent) 55%, transparent);
+  }
 }
 
 .hl-nucleus[data-state="decayed"] {
@@ -116,6 +141,7 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   background: transparent;
   box-shadow: none;
 
+  animation: none;
   opacity: 0.6;
 }
 
@@ -138,6 +164,11 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
 
 .hl-stop.is-pending {
   visibility: hidden;
+}
+
+.hl-stop.is-reached {
+  border-color: color-mix(in srgb, var(--c-accent) 32%, var(--c-border));
+  box-shadow: inset 0 0 0.8rem color-mix(in srgb, var(--c-accent) 6%, transparent);
 }
 
 .hl-when {
