@@ -25,6 +25,12 @@ const {
 <template>
   <div class="mv-fig">
     <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="mc-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      <circle v-if="showMeter || showProbes" cx="480" cy="235" r="30" fill="var(--c-accent)" opacity="0.18" filter="url(#mc-soft)" />
       <text x="350" y="28" text-anchor="middle" font-size="14" fill="var(--c-text-dim)">断开电路，把多用电表（直流电流挡）串联进去</text>
       <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
         <path d="M 80 70 V 167" />
@@ -35,6 +41,17 @@ const {
         <path d="M 480 280 H 80" />
         <path v-if="!(showBreak || showMeter || showProbes)" d="M 480 187 V 280" />
       </g>
+      <path
+        v-if="showProbes"
+        class="mc-flow"
+        d="M 84 268 V 70 H 480 V 280 H 80 V 190"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="3.4"
+        stroke-linecap="round"
+        stroke-dasharray="1 26"
+        opacity="0.9"
+      />
       <g v-if="showBreak || showMeter || showProbes" fill="none" stroke-width="1.6" stroke-linecap="round">
         <path d="M 480 187 V 219" :stroke="showProbes ? '#f87171' : 'var(--c-text)'" />
         <path d="M 480 251 V 280" :stroke="showProbes ? '#94a3b8' : 'var(--c-text)'" />
@@ -60,6 +77,20 @@ const {
 </template>
 
 <style scoped>
+.mc-flow {
+  animation: mc-flow 1.5s linear infinite;
+}
+
+@keyframes mc-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -27;
+  }
+}
+
 .mv-fig {
   width: 100%;
   min-width: 0;

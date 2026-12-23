@@ -14,6 +14,33 @@ const { mode = "current", step = 0 } = defineProps<{
 <template>
   <div class="figure">
     <svg viewBox="0 0 620 270" width="620" height="270" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="sc-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+        <path d="M 70 90 V 147" />
+        <path d="M 70 163 V 220" />
+        <path d="M 70 90 H 216" />
+        <path d="M 264 90 H 396" />
+        <path d="M 444 90 H 550" />
+        <path d="M 550 90 V 220" />
+        <path d="M 550 220 H 70" />
+      </g>
+      <rect x="210" y="72" width="60" height="36" rx="14" fill="var(--c-accent)" opacity="0.16" filter="url(#sc-soft)" />
+      <rect x="390" y="72" width="60" height="36" rx="14" fill="var(--c-accent)" opacity="0.16" filter="url(#sc-soft)" />
+      <path
+        v-if="mode === 'current' && step >= 1"
+        class="sc-flow"
+        d="M 76 90 H 216 M 264 90 H 396 M 444 90 H 550 V 220 H 70 V 90"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="3.4"
+        stroke-linecap="round"
+        stroke-dasharray="1 26"
+        opacity="0.9"
+      />
       <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
         <path d="M 70 90 V 147" />
         <path d="M 70 163 V 220" />
@@ -77,3 +104,19 @@ const { mode = "current", step = 0 } = defineProps<{
     </svg>
   </div>
 </template>
+
+<style scoped>
+.sc-flow {
+  animation: sc-flow 1.5s linear infinite;
+}
+
+@keyframes sc-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -27;
+  }
+}
+</style>

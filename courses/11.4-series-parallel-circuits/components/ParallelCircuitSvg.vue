@@ -14,6 +14,38 @@ const { mode = "current", step = 0 } = defineProps<{
 <template>
   <div class="figure">
     <svg viewBox="0 0 620 270" width="620" height="270" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="pc-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+        <path d="M 70 90 V 147" />
+        <path d="M 70 163 V 220" />
+        <path d="M 70 90 H 550" />
+        <path d="M 550 90 V 220" />
+        <path d="M 550 220 H 70" />
+        <path d="M 220 90 V 131" />
+        <path d="M 220 179 V 220" />
+        <path d="M 350 90 V 131" />
+        <path d="M 350 179 V 220" />
+        <path d="M 480 90 V 131" />
+        <path d="M 480 179 V 220" />
+      </g>
+      <rect x="200" y="128" width="40" height="54" rx="14" fill="var(--c-accent)" opacity="0.16" filter="url(#pc-soft)" />
+      <rect x="330" y="128" width="40" height="54" rx="14" fill="var(--c-accent)" opacity="0.16" filter="url(#pc-soft)" />
+      <rect x="460" y="128" width="40" height="54" rx="14" fill="var(--c-accent)" opacity="0.16" filter="url(#pc-soft)" />
+      <path
+        v-if="mode === 'current' && step >= 1"
+        class="pc-flow"
+        d="M 76 90 H 550 V 220 H 70 V 90 M 220 90 V 131 M 220 179 V 220 M 350 90 V 131 M 350 179 V 220 M 480 90 V 131 M 480 179 V 220"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="3.4"
+        stroke-linecap="round"
+        stroke-dasharray="1 26"
+        opacity="0.9"
+      />
       <g v-if="mode === 'voltage' && step >= 1" fill="none" stroke-linecap="round" stroke-width="9" opacity="0.2">
         <path d="M 70 90 H 550" stroke="var(--c-accent)" />
         <path d="M 220 90 V 131" stroke="var(--c-accent)" />
@@ -113,3 +145,19 @@ const { mode = "current", step = 0 } = defineProps<{
     </svg>
   </div>
 </template>
+
+<style scoped>
+.pc-flow {
+  animation: pc-flow 1.5s linear infinite;
+}
+
+@keyframes pc-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -27;
+  }
+}
+</style>

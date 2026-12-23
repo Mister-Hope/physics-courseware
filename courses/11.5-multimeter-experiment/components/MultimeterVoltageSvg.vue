@@ -18,6 +18,12 @@ const { showMeter = false, showProbes = false } = defineProps<{
 <template>
   <div class="mv-fig">
     <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="mv-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      <circle v-if="showMeter || showProbes" cx="620" cy="175" r="30" fill="var(--c-accent)" opacity="0.18" filter="url(#mv-soft)" />
       <text x="350" y="28" text-anchor="middle" font-size="14" fill="var(--c-text-dim)">多用电表（直流电压挡）并联在小灯泡两端</text>
       <g v-if="showMeter || showProbes">
         <rect x="445" y="44" width="215" height="256" rx="16" fill="rgba(226,168,70,0.05)" stroke="var(--c-accent)" stroke-width="1.2" stroke-dasharray="6 5" />

@@ -5,7 +5,34 @@
 <template>
   <div class="figure">
     <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="欧姆挡内部电路：电源、调零电阻、表头与待测电阻串联">
-      <rect x="20" y="14" width="560" height="152" rx="12" fill="none" stroke="var(--c-border)" stroke-width="1.4" stroke-dasharray="5 5" />
+      <defs>
+        <filter id="om-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <linearGradient id="om-box" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.09" />
+          <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+      <rect x="20" y="14" width="560" height="152" rx="12" fill="url(#om-box)" stroke="var(--c-border)" stroke-width="1.4" stroke-dasharray="5 5" />
+      <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+        <path d="M70 66 V105 M70 121 V160" />
+        <path d="M70 66 H152 M208 66 H288 M332 66 H530" />
+        <path d="M70 160 H530" />
+        <path d="M530 66 H660 V79 M660 133 V160 H530" />
+      </g>
+      <circle cx="310" cy="66" r="30" fill="var(--c-sky)" opacity="0.2" filter="url(#om-soft)" />
+      <rect x="640" y="72" width="40" height="68" rx="16" fill="var(--c-accent)" opacity="0.22" filter="url(#om-soft)" />
+      <path
+        class="om-flow"
+        d="M 76 160 H 656 V 70 H 70 V 105 M 70 121 V 160"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="3.4"
+        stroke-linecap="round"
+        stroke-dasharray="1 26"
+        opacity="0.9"
+      />
       <text x="36" y="38" font-size="15" fill="var(--c-text-dim)">表内电路</text>
 
       <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
@@ -35,6 +62,20 @@
 </template>
 
 <style scoped>
+.om-flow {
+  animation: om-flow 1.6s linear infinite;
+}
+
+@keyframes om-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -27;
+  }
+}
+
 .figure {
   display: flex;
   justify-content: center;
