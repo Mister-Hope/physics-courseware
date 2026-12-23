@@ -62,7 +62,7 @@ const ratio = computed(() => 1 / gamma.value);
 .lc {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.46rem;
 
   width: 100%;
   min-width: 0;
@@ -71,12 +71,43 @@ const ratio = computed(() => 1 / gamma.value);
 .lc-bar-row {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.16rem;
+
+  min-width: 0;
 }
 
 .lc-tag {
-  color: var(--c-text-dim);
+  display: flex;
+  gap: 0.34rem;
+  align-items: baseline;
+
+  color: #cbd5e1;
+
   font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.lc-tag::before {
+  content: "";
+
+  flex: none;
+
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+
+  background: #cbd5e1;
+  box-shadow: 0 0 6px rgb(203 213 225 / 55%);
+  transform: translateY(-0.04rem);
+}
+
+.lc-bar-row:nth-child(2) .lc-tag {
+  color: #fde68a;
+}
+
+.lc-bar-row:nth-child(2) .lc-tag::before {
+  background: #fbbf24;
+  box-shadow: 0 0 7px rgb(251 191 36 / 80%);
 }
 
 .lc-track {
@@ -86,50 +117,107 @@ const ratio = computed(() => 1 / gamma.value);
   align-items: center;
 
   min-width: 0;
-  height: 1.5rem;
+  height: 1.58rem;
+  padding: 0 1px;
+  border-radius: 0.42rem;
+
+  background: linear-gradient(180deg, rgb(15 23 42 / 58%), rgb(15 23 42 / 18%));
+}
+
+.lc-track::before {
+  content: "";
+
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0;
+  left: 0.45rem;
+
+  height: 0.28rem;
+
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(148 163 184 / 42%) 0 1px,
+    transparent 1px 5%
+  );
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 .lc-bar {
   position: relative;
   box-sizing: border-box;
-  height: 0.85rem;
+
+  height: 0.92rem;
   border-radius: 999px;
 }
 
+.lc-bar::after {
+  content: "";
+
+  position: absolute;
+  top: 0.1rem;
+  right: 0.35rem;
+  left: 0.35rem;
+
+  height: 0.2rem;
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 55%), rgb(255 255 255 / 10%));
+  pointer-events: none;
+}
+
 .lc-bar-fixed {
-  border: 1px solid rgb(148 163 184 / 70%);
-  background: linear-gradient(90deg, rgb(148 163 184 / 35%), rgb(148 163 184 / 60%));
+  color: #e2e8f0;
+  border: 1px solid rgb(226 232 240 / 68%);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 14%), transparent 46%),
+    linear-gradient(90deg, #475569 0%, #cbd5e1 24%, #94a3b8 50%, #e2e8f0 78%, #64748b 100%);
+  box-shadow:
+    0 2px 10px rgb(148 163 184 / 22%),
+    inset 0 1px rgb(255 255 255 / 30%);
 }
 
 .lc-bar-moving {
-  border: 1px solid var(--c-accent);
-  background: linear-gradient(90deg, rgb(226 168 70 / 35%), rgb(226 168 70 / 75%));
+  color: #fde68a;
+  border: 1px solid rgb(253 230 138 / 82%);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 18%), transparent 48%),
+    linear-gradient(90deg, #92400e 0%, #f59e0b 27%, #fde68a 52%, #e2a846 76%, #b45309 100%);
+  box-shadow:
+    0 0 16px rgb(251 191 36 / 42%),
+    0 2px 8px rgb(180 83 9 / 35%),
+    inset 0 1px rgb(255 255 255 / 32%);
   transition: width 0.12s linear;
+  animation: lc-glow 2.6s ease-in-out infinite;
 }
 
 .lc-end {
   position: absolute;
-  top: -0.22rem;
+  top: -0.255rem;
 
-  width: 2px;
-  height: 1.28rem;
+  width: 3px;
+  height: 1.43rem;
+  border-radius: 3px;
 
   background: currentcolor;
+  box-shadow:
+    0 0 0 2px rgb(8 15 27 / 62%),
+    0 0 6px currentcolor;
 
-  opacity: 0.55;
+  opacity: 0.96;
 }
 
 .lc-end-l {
-  left: 0;
+  left: -1px;
 }
 
 .lc-end-r {
-  right: 0;
+  right: -1px;
 }
 
 .lc-ctrl {
   display: flex;
-  gap: 0.9rem;
+  gap: 0.6rem;
   align-items: center;
   min-width: 0;
 }
@@ -141,15 +229,44 @@ const ratio = computed(() => 1 / gamma.value);
 
 .lc-read {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.28rem;
   align-items: baseline;
 
-  color: var(--c-accent);
+  padding: 0.07rem 0.36rem;
+  border: 1px solid rgb(226 168 70 / 22%);
+  border-radius: 0.62rem;
 
+  background: linear-gradient(180deg, rgb(226 168 70 / 10%), rgb(226 168 70 / 4%));
+
+  color: #fcd34d;
+
+  font-size: 0.9rem;
   white-space: nowrap;
 }
 
 .lc-sep {
-  color: var(--c-text-dim);
+  color: rgb(253 230 138 / 55%);
+}
+
+@keyframes lc-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 13px rgb(251 191 36 / 32%),
+      0 2px 8px rgb(180 83 9 / 32%),
+      inset 0 1px rgb(255 255 255 / 32%);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgb(251 191 36 / 50%),
+      0 2px 10px rgb(180 83 9 / 38%),
+      inset 0 1px rgb(255 255 255 / 38%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-bar-moving {
+    animation: none;
+  }
 }
 </style>

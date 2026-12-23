@@ -77,6 +77,7 @@ const dots = computed(() => ({
           :key="index"
           class="mu-dot"
           :class="{ 'is-alive': alive }"
+          :style="alive ? { animationDelay: `-${(index % 9) * 0.27}s` } : undefined"
         />
       </div>
     </div>
@@ -101,6 +102,7 @@ const dots = computed(() => ({
           :key="index"
           class="mu-dot"
           :class="{ 'is-alive': alive }"
+          :style="alive ? { animationDelay: `-${(index % 9) * 0.27}s` } : undefined"
         />
       </div>
     </div>
@@ -128,89 +130,161 @@ const dots = computed(() => ({
 .mu {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
 
   width: 100%;
   min-width: 0;
 }
 
 .mu-row {
+  position: relative;
+  overflow: hidden;
+
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
+  gap: 0.75rem;
   align-items: center;
+
+  padding: 0.22rem 0.55rem 0.22rem 0.8rem;
+  border: 1px solid rgb(248 113 113 / 22%);
+  border-radius: 0.92rem;
+
+  background:
+    radial-gradient(ellipse at 88% 50%, rgb(248 113 113 / 8%), transparent 52%),
+    linear-gradient(120deg, rgb(15 23 42 / 88%), rgb(10 17 32 / 58%));
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 4%),
+    0 5px 14px rgb(2 6 23 / 22%);
+}
+
+.mu-row + .mu-row {
+  border-color: rgb(226 168 70 / 26%);
+
+  background:
+    radial-gradient(ellipse at 88% 50%, rgb(251 191 36 / 10%), transparent 52%),
+    linear-gradient(120deg, rgb(15 23 42 / 88%), rgb(10 17 32 / 58%));
+}
+
+.mu-row::before {
+  content: "";
+
+  position: absolute;
+  top: 16%;
+  bottom: 16%;
+  left: 0;
+
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+
+  background: linear-gradient(180deg, #fca5a5, #ef4444);
+  box-shadow: 0 0 8px rgb(248 113 113 / 65%);
+}
+
+.mu-row + .mu-row::before {
+  background: linear-gradient(180deg, #fde68a, #d97706);
+  box-shadow: 0 0 8px rgb(251 191 36 / 70%);
 }
 
 .mu-text {
   display: flex;
   flex-direction: column;
-  gap: 0.08rem;
+  gap: 0.05rem;
   min-width: 0;
 }
 
 .mu-head {
-  color: var(--c-text-dim);
+  color: #cbd5e1;
   font-size: 0.8rem;
   line-height: 1.4;
 }
 
 .mu-tag {
-  margin-right: 0.4rem;
-  padding: 0.02rem 0.4rem;
-  border: 1px solid var(--c-border);
+  margin-right: 0.42rem;
+  padding: 0.025rem 0.46rem;
+  border: 1px solid rgb(248 113 113 / 42%);
   border-radius: 999px;
 
-  color: var(--c-text-dim);
+  background: rgb(248 113 113 / 11%);
+  color: #fca5a5;
 
-  font-size: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .mu-tag-2 {
-  border-color: var(--c-accent);
-  color: var(--c-accent);
+  border-color: rgb(251 191 36 / 52%);
+
+  background: rgb(251 191 36 / 12%);
+  color: #fcd34d;
 }
 
 .mu-dots {
   display: grid;
-  grid-template-columns: repeat(20, 0.72rem);
-  gap: 0.2rem;
+  grid-template-columns: repeat(20, 0.68rem);
+  gap: 0.16rem;
+
+  padding: 0.16rem 0.3rem;
+  border: 1px solid rgb(148 163 184 / 11%);
+  border-radius: 0.62rem;
+
+  background: rgb(2 6 23 / 48%);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 35%);
 }
 
 .mu-dot {
-  width: 0.72rem;
-  height: 0.72rem;
-  border: 1px solid var(--c-border);
+  width: 0.68rem;
+  height: 0.68rem;
+  border: 1px solid rgb(71 85 105 / 72%);
   border-radius: 50%;
+
+  background: radial-gradient(circle at 38% 34%, rgb(51 65 85 / 90%), rgb(15 23 42 / 95%));
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mu-row:first-child .mu-dot.is-alive {
+  border-color: #fca5a5;
+  background: radial-gradient(circle at 35% 32%, #fff1f2 0, #f87171 44%, #b91c1c 100%);
+  box-shadow: 0 0 7px rgb(248 113 113 / 72%);
+  animation: mu-pulse-red 2.3s ease-in-out infinite;
 }
 
 .mu-dot.is-alive {
-  border-color: var(--c-accent);
-  background: var(--c-accent);
-  box-shadow: 0 0 4px rgb(226 168 70 / 55%);
+  border-color: #fde68a;
+  background: radial-gradient(circle at 35% 32%, #fffbeb 0, #fbbf24 44%, #d97706 100%);
+  box-shadow: 0 0 8px rgb(251 191 36 / 78%);
+  animation: mu-pulse-gold 2.3s ease-in-out infinite;
 }
 
 .mu-stat {
-  font-size: 0.8rem;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: nowrap;
 }
 
 .mu-ok {
-  color: var(--c-accent);
+  color: #fcd34d;
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 9px rgb(251 191 36 / 40%);
 }
 
 .mu-bad {
-  color: var(--c-danger);
+  color: #f87171;
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 9px rgb(248 113 113 / 34%);
 }
 
 .mu-ctrl {
   display: flex;
-  gap: 0.9rem;
+  gap: 0.8rem;
   align-items: center;
   min-width: 0;
+
+  padding-top: 0.03rem;
 }
 
 .mu-slider {
@@ -223,12 +297,45 @@ const dots = computed(() => ({
   gap: 0.4rem;
   align-items: baseline;
 
-  color: var(--c-accent);
+  padding: 0.07rem 0.62rem;
+  border: 1px solid rgb(226 168 70 / 25%);
+  border-radius: 999px;
+
+  background: linear-gradient(180deg, rgb(226 168 70 / 11%), rgb(226 168 70 / 4%));
+  color: #fcd34d;
 
   white-space: nowrap;
 }
 
 .mu-sep {
-  color: var(--c-text-dim);
+  color: rgb(253 230 138 / 55%);
+}
+
+@keyframes mu-pulse-gold {
+  0%,
+  100% {
+    box-shadow: 0 0 6px rgb(251 191 36 / 58%);
+  }
+  50% {
+    box-shadow:
+      0 0 12px rgb(251 191 36 / 92%),
+      0 0 4px rgb(254 243 199 / 80%);
+  }
+}
+
+@keyframes mu-pulse-red {
+  0%,
+  100% {
+    box-shadow: 0 0 6px rgb(248 113 113 / 54%);
+  }
+  50% {
+    box-shadow: 0 0 12px rgb(248 113 113 / 88%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-dot.is-alive {
+    animation: none;
+  }
 }
 </style>

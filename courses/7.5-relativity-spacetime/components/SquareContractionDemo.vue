@@ -106,31 +106,65 @@ const ARROWS = [
           role="img"
           :aria-label="`正方形以 0.6c ${item.cap}运动时的长度收缩`"
         >
+          <defs>
+            <linearGradient :id="`sl-bg-${index}`" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#162b4d" />
+              <stop offset="58%" stop-color="#0c1a33" />
+              <stop offset="100%" stop-color="#07101f" />
+            </linearGradient>
+            <linearGradient :id="`sl-fill-${index}`" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.42" />
+              <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#b45309" stop-opacity="0.24" />
+            </linearGradient>
+            <linearGradient :id="`sl-sheen-${index}`" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12" />
+              <stop offset="42%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="128" height="128" rx="20" :fill="`url(#sl-bg-${index})`" />
+          <rect x="1" y="1" width="128" height="128" rx="20" :fill="`url(#sl-sheen-${index})`" />
+          <rect x="1" y="1" width="128" height="128" rx="20" fill="none" stroke="#60a5fa" stroke-opacity="0.3" stroke-width="1.25" />
+          <g stroke="#93c5fd" stroke-opacity="0.13" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round">
+            <line x1="24" y1="65" x2="106" y2="65" />
+            <line x1="65" y1="24" x2="65" y2="106" />
+          </g>
           <polygon
             :points="OUTLINE"
-            fill="none"
+            fill="rgb(148 163 184 / 6%)"
             stroke="#94a3b8"
-            stroke-width="1.6"
+            stroke-opacity="0.8"
+            stroke-width="1.7"
             stroke-dasharray="6 5"
+            stroke-linejoin="round"
           />
           <polygon
             v-if="showResult"
+            class="sl-result"
             :points="item.points"
-            fill="rgba(226,168,70,0.2)"
-            stroke="#e2a846"
-            stroke-width="2.2"
+            :fill="`url(#sl-fill-${index})`"
+            stroke="#fbbf24"
+            stroke-width="2.4"
+            stroke-linejoin="round"
           />
-          <CourseArrow
-            :from="ARROWS[index].from"
-            :to="ARROWS[index].to"
-            stroke="#2dd4bf"
-            stroke-width="2.6"
-          />
+          <g class="sl-arrow">
+            <CourseArrow
+              :from="ARROWS[index].from"
+              :to="ARROWS[index].to"
+              stroke="#2dd4bf"
+              stroke-width="2.8"
+            />
+          </g>
           <text
             :x="ARROWS[index].label.x"
             :y="ARROWS[index].label.y"
-            fill="#2dd4bf"
-            font-size="15"
+            fill="#5eead4"
+            stroke="#07101f"
+            stroke-width="4"
+            paint-order="stroke"
+            stroke-linejoin="round"
+            font-size="15.5"
+            font-weight="600"
             font-family="KaTeX_Math"
             font-style="italic"
             text-anchor="middle"
@@ -140,7 +174,7 @@ const ARROWS = [
         </svg>
       </div>
 
-      <div class="sl-cell">
+      <div class="sl-cell sl-cell-wrong">
         <div class="sl-cap">整体缩小？</div>
         <svg
           class="sl-svg"
@@ -149,23 +183,53 @@ const ARROWS = [
           role="img"
           aria-label="误解：以为正方形各边都等比缩小"
         >
+          <defs>
+            <linearGradient id="sl-bg-w" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#162b4d" />
+              <stop offset="58%" stop-color="#0c1a33" />
+              <stop offset="100%" stop-color="#07101f" />
+            </linearGradient>
+            <linearGradient id="sl-fill-w" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fca5a5" stop-opacity="0.4" />
+              <stop offset="55%" stop-color="#ef4444" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#991b1b" stop-opacity="0.22" />
+            </linearGradient>
+            <linearGradient id="sl-sheen-w" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12" />
+              <stop offset="42%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="128" height="128" rx="20" fill="url(#sl-bg-w)" />
+          <rect x="1" y="1" width="128" height="128" rx="20" fill="url(#sl-sheen-w)" />
+          <rect x="1" y="1" width="128" height="128" rx="20" fill="none" stroke="#60a5fa" stroke-opacity="0.3" stroke-width="1.25" />
+          <g stroke="#93c5fd" stroke-opacity="0.13" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round">
+            <line x1="24" y1="65" x2="106" y2="65" />
+            <line x1="65" y1="24" x2="65" y2="106" />
+          </g>
           <polygon
             :points="OUTLINE"
-            fill="none"
+            fill="rgb(148 163 184 / 6%)"
             stroke="#94a3b8"
-            stroke-width="1.6"
+            stroke-opacity="0.8"
+            stroke-width="1.7"
             stroke-dasharray="6 5"
+            stroke-linejoin="round"
           />
           <polygon
             v-if="showResult"
+            class="sl-result sl-result-wrong"
             :points="WRONG"
-            fill="rgba(248,113,113,0.18)"
+            fill="url(#sl-fill-w)"
             stroke="#f87171"
-            stroke-width="2.2"
+            stroke-width="2.4"
+            stroke-linejoin="round"
           />
-          <g v-if="showResult" stroke="#f87171" stroke-width="3.2" stroke-linecap="round">
-            <line x1="100" y1="16" x2="120" y2="36" />
-            <line x1="120" y1="16" x2="100" y2="36" />
+          <g v-if="showResult" class="sl-cross">
+            <circle cx="110" cy="27" r="14.5" fill="#450a0a" fill-opacity="0.82" stroke="#f87171" stroke-width="1.4" />
+            <g stroke="#fca5a5" stroke-width="3.2" stroke-linecap="round">
+              <line x1="105.3" y1="22.3" x2="114.7" y2="31.7" />
+              <line x1="114.7" y1="22.3" x2="105.3" y2="31.7" />
+            </g>
           </g>
         </svg>
       </div>
@@ -182,7 +246,7 @@ const ARROWS = [
 .sl-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.85rem;
 }
 
 .sl-cell {
@@ -191,9 +255,9 @@ const ARROWS = [
 }
 
 .sl-cap {
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.14rem;
 
-  color: var(--c-text-dim);
+  color: #cbd5e1;
 
   font-weight: 700;
   font-size: 0.85rem;
@@ -204,5 +268,42 @@ const ARROWS = [
   display: block;
   width: 100%;
   height: auto;
+
+  filter: drop-shadow(0 8px 14px rgb(2 6 23 / 42%));
+}
+
+.sl-result {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sl-materialize 0.32s ease-out both;
+}
+
+.sl-result-wrong {
+  filter: drop-shadow(0 0 6px rgb(248 113 113 / 38%));
+}
+
+.sl-arrow {
+  filter: drop-shadow(0 0 4px rgb(45 212 191 / 55%));
+}
+
+.sl-cross {
+  filter: drop-shadow(0 0 5px rgb(248 113 113 / 48%));
+}
+
+@keyframes sl-materialize {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-result {
+    animation: none;
+  }
 }
 </style>
