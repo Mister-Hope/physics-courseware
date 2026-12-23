@@ -13,23 +13,33 @@ const FOOT = { x: 362, y: 224 };
 
 <template>
   <svg viewBox="20 80 520 230" width="340" height="150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雪橇受斜向拉力与阻力在水平地面上移动">
+    <defs>
+      <linearGradient id="sd-snow" x1="30" y1="250" x2="530" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#475569" /><stop offset="0.35" stop-color="#94a3b8" /><stop offset="0.72" stop-color="#cbd5e1" /><stop offset="1" stop-color="#64748b" /></linearGradient>
+      <linearGradient id="sd-body" x1="150" y1="198" x2="270" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#fdba74" /><stop offset="0.42" stop-color="#c2410c" /><stop offset="1" stop-color="#7c2d12" /></linearGradient>
+      <linearGradient id="sd-runner" x1="140" y1="250" x2="280" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#64748b" /><stop offset="0.5" stop-color="#f1f5f9" /><stop offset="1" stop-color="#64748b" /></linearGradient>
+      <radialGradient id="sd-aura" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#e2a846" stop-opacity="0.2" /><stop offset="1" stop-color="#e2a846" stop-opacity="0" /></radialGradient>
+      <filter id="sd-shadow" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#020617" flood-opacity="0.5" /></filter>
+    </defs>
+    <ellipse cx="210" cy="180" rx="152" ry="118" fill="url(#sd-aura)" opacity="0.5" />
     <SurfaceHatch :from="{ x: 24, y: 250 }" :to="{ x: 536, y: 250 }" side="below" :thickness="14" :gap="23" />
-    <rect x="150" y="198" width="120" height="52" rx="8" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="2.4" />
-    <path d="M 268 224 A 58 58 0 0 0 256.3 189.1" fill="none" stroke="var(--c-text-dim)" stroke-width="1.8" />
-    <text x="274" y="203" font-family="KaTeX_Main" font-size="16" fill="var(--c-text-dim)" class="sel-lbl">
-      37
-      <tspan font-size="12" dy="-7">∘</tspan>
+    <line x1="30" y1="250" x2="530" y2="250" stroke="url(#sd-snow)" stroke-width="3" />
+    <path d="M 148 249 H 264 Q 274 249 278 241 L 282 229" fill="none" stroke="url(#sd-runner)" stroke-width="4" stroke-linecap="round" />
+    <path d="M 158 241 H 258" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+    <g filter="url(#sd-shadow)">
+      <path d="M 153 198 H 265 Q 270 198 270 203 V 243 Q 270 250 263 250 H 155 Q 148 250 148 243 V 203 Q 148 198 153 198 Z" fill="url(#sd-body)" stroke="#fdba74" stroke-width="1.8" />
+    </g>
+    <path d="M 155 203 H 263" stroke="#ffedd5" stroke-width="1.6" stroke-linecap="round" opacity="0.58" />
+    <path d="M 166 201 V 247 M 246 201 V 247" stroke="#7c2d12" stroke-width="2" opacity="0.45" />
+    <path d="M 172 205 L 240 242 M 180 205 L 246 238" stroke="#fdba74" stroke-width="1" opacity="0.3" />
+    <circle cx="160" cy="238" r="2.2" fill="#fde68a" opacity="0.8" /><circle cx="160" cy="218" r="2.2" fill="#fde68a" opacity="0.8" />
+    <path d="M 193 204 Q 220 197 250 202 L 250 209 Q 224 205 197 211 Z" fill="#0f172a" opacity="0.32" />
+    <path d="M 268 224 A 58 58 0 0 0 256.3 189.1" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+    <path d="M 300 224 A 58 58 0 0 1 294.7 210.8" fill="none" stroke="#f6c65b" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+    <text x="274" y="203" font-family="KaTeX_Main" font-size="17" fill="#e2e8f0" class="sel-lbl">
+      37<tspan font-size="12" dy="-7">∘</tspan>
     </text>
-    <CourseArrow
-      :from="{ x: 300, y: 300 }"
-      :to="{ x: 520, y: 300 }"
-      stroke="var(--c-velocity)"
-      :stroke-width="2.8"
-      stroke-dasharray="8 6"
-      label="x"
-      :label-dy="-11"
-    />
-    <CourseArrow :from="C" :to="F_TIP" stroke="var(--c-accent)" :stroke-width="3.4" label="F" :label-dx="10" :label-dy="-12" />
+    <CourseArrow :from="{ x: 300, y: 300 }" :to="{ x: 520, y: 300 }" stroke="#60a5fa" :stroke-width="2.8" stroke-dasharray="8 6" label="x" :label-dy="-11" />
+    <CourseArrow :from="C" :to="F_TIP" stroke="#e2a846" :stroke-width="3.6" label="F" :label-dx="10" :label-dy="-12" />
     <CourseArrow :from="C" :to="{ x: 60, y: 224 }" stroke="var(--c-force)" :stroke-width="3" />
     <text x="128" y="208" font-size="19" fill="var(--c-force)" class="sel-lbl">
       <tspan font-family="KaTeX_Math" font-style="italic">F</tspan>
@@ -59,9 +69,5 @@ const FOOT = { x: 362, y: 224 };
 </template>
 
 <style scoped>
-.sel-lbl {
-  paint-order: stroke;
-  stroke: var(--c-bg-soft);
-  stroke-width: 3.4px;
-}
+.sel-lbl { paint-order: stroke; stroke: var(--c-bg-soft); stroke-width: 3.4px; }
 </style>
