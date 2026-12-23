@@ -110,7 +110,8 @@ const totalText = computed((): string => TOTAL.toFixed(3));
   border: 1px solid var(--c-border);
   border-radius: 0.6rem;
 
-  background: var(--c-bg-soft);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(30, 41, 59, 0.25)), var(--c-bg-soft);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
 .em-energy-seg {
@@ -119,11 +120,19 @@ const totalText = computed((): string => TOTAL.toFixed(3));
 }
 
 .em-energy-seg.ep {
-  background: var(--c-accent);
+  background: linear-gradient(180deg, #f6d48a 0%, var(--c-accent) 52%, #a2661d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.22),
+    0 0 14px rgba(226, 168, 70, 0.25);
 }
 
 .em-energy-seg.ek {
-  background: var(--c-accent-2);
+  background: linear-gradient(180deg, #93c5fd 0%, var(--c-accent-2) 52%, #1d4ed8 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.22),
+    0 0 14px rgba(59, 130, 246, 0.25);
 }
 
 .em-energy-legend {
@@ -149,11 +158,11 @@ const totalText = computed((): string => TOTAL.toFixed(3));
 }
 
 .em-energy-legend .ep::before {
-  background: var(--c-accent);
+  background: linear-gradient(180deg, #f6d48a, var(--c-accent));
 }
 
 .em-energy-legend .ek::before {
-  background: var(--c-accent-2);
+  background: linear-gradient(180deg, #93c5fd, var(--c-accent-2));
 }
 
 .em-energy-slider-head {

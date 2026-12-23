@@ -1,6 +1,9 @@
 <!-- 第 11 页（2）：小球在光滑圆弧面上振动；showForces 时画 mg、F_N 与切向的 mg sinθ -->
 <script setup lang="ts">
+import { useId } from "vue";
+
 const { showForces = false } = defineProps<{ showForces?: boolean }>();
+const uid = useId();
 const CX = 230;
 const CY = 36;
 const R = 170;
@@ -18,16 +21,42 @@ const mgTo = { x: ball.x, y: ball.y + 64 };
 
 <template>
   <svg class="em-qual-svg" viewBox="0 0 460 280" role="img" aria-label="小球在光滑圆弧面上振动">
+    <defs>
+      <linearGradient :id="`ab23-${uid}-surface`" x1="0" x2="1">
+        <stop offset="0" stop-color="#64748b" stop-opacity="0.45" />
+        <stop offset="0.5" stop-color="#e2e8f0" />
+        <stop offset="1" stop-color="#64748b" stop-opacity="0.45" />
+      </linearGradient>
+      <radialGradient :id="`ab23-${uid}-ball`" cx="32%" cy="27%" r="76%">
+        <stop offset="0" stop-color="#fff7d6" />
+        <stop offset="0.32" stop-color="#f7c968" />
+        <stop offset="0.75" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#9a5b17" />
+      </radialGradient>
+      <radialGradient :id="`ab23-${uid}-glow`" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f7c968" stop-opacity="0.34" />
+        <stop offset="1" stop-color="#f7c968" stop-opacity="0" />
+      </radialGradient>
+    </defs>
     <path
       :d="`M ${arcLeft.x.toFixed(1)} ${arcLeft.y.toFixed(1)} A ${R} ${R} 0 0 0 ${arcRight.x.toFixed(1)} ${arcRight.y.toFixed(1)}`"
       fill="none"
-      stroke="var(--c-text-dim)"
-      stroke-width="3.5"
+      stroke="var(--c-border-glow)"
+      stroke-width="10"
+      stroke-linecap="round"
+      opacity="0.22"
+    />
+    <path
+      :d="`M ${arcLeft.x.toFixed(1)} ${arcLeft.y.toFixed(1)} A ${R} ${R} 0 0 0 ${arcRight.x.toFixed(1)} ${arcRight.y.toFixed(1)}`"
+      fill="none"
+      :stroke="`url(#ab23-${uid}-surface)`"
+      stroke-width="3.6"
       stroke-linecap="round"
     />
     <text x="230" y="254" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-text-dim)">O</text>
-    <circle :cx="ball.x" :cy="ball.y" :r="BALL_R" fill="var(--c-accent-2)" />
-    <circle :cx="ball.x - 5" :cy="ball.y - 5" r="4.5" fill="var(--c-text)" opacity="0.28" />
+    <circle :cx="ball.x" :cy="ball.y" :r="BALL_R + 14" :fill="`url(#ab23-${uid}-glow)`" />
+    <circle :cx="ball.x" :cy="ball.y" :r="BALL_R" :fill="`url(#ab23-${uid}-ball)`" stroke="#fde68a" stroke-width="1.8" />
+    <ellipse :cx="ball.x - 5" :cy="ball.y - 5" rx="6.4" ry="3.8" :transform="`rotate(-26 ${ball.x} ${ball.y})`" fill="#fff" opacity="0.5" />
     <g v-if="showForces">
       <circle :cx="CX" :cy="CY" r="4" fill="var(--c-text-dim)" />
       <line :x1="CX" :y1="CY" :x2="CX" :y2="CY + R" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.65" />

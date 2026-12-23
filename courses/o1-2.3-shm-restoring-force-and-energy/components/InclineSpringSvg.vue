@@ -1,9 +1,12 @@
 <!-- 第 9 页：斜面上的弹簧振子；showForces 显示 mg、F_N、弹簧力与 mg sinθ，showDisplacement 显示 O 与 x -->
 <script setup lang="ts">
+import { useId } from "vue";
+
 const { showForces = false, showDisplacement = false } = defineProps<{
   showForces?: boolean;
   showDisplacement?: boolean;
 }>();
+const uid = useId();
 
 const A = { x: 38, y: 58 };
 const B = { x: 420, y: 272 };
@@ -49,7 +52,33 @@ const angleArcTo = { x: B.x - 58 * UX, y: B.y - 58 * UY };
 
 <template>
   <svg viewBox="0 0 460 310" class="em-incline-svg" role="img" aria-label="斜面上的弹簧振子示意图">
-    <polygon :points="`${A.x},${A.y} ${B.x},${B.y} ${B.x},300 ${A.x},300`" fill="var(--c-surface)" opacity="0.45" />
+    <defs>
+      <linearGradient :id="`is23-${uid}-slope`" x1="0" y1="0" x2="0.55" y2="1">
+        <stop offset="0" stop-color="#3b82f6" stop-opacity="0.26" />
+        <stop offset="1" stop-color="#1e293b" stop-opacity="0.06" />
+      </linearGradient>
+      <linearGradient :id="`is23-${uid}-metal`" x1="0" x2="1">
+        <stop offset="0" stop-color="#64748b" />
+        <stop offset="0.45" stop-color="#cbd5e1" />
+        <stop offset="1" stop-color="#334155" />
+      </linearGradient>
+      <linearGradient :id="`is23-${uid}-spring`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f8fafc" />
+        <stop offset="0.55" stop-color="#cbd5e1" />
+        <stop offset="1" stop-color="#e2a846" />
+      </linearGradient>
+      <radialGradient :id="`is23-${uid}-ball`" cx="32%" cy="27%" r="76%">
+        <stop offset="0" stop-color="#fff7d6" />
+        <stop offset="0.32" stop-color="#f7c968" />
+        <stop offset="0.75" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#9a5b17" />
+      </radialGradient>
+      <radialGradient :id="`is23-${uid}-glow`" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f7c968" stop-opacity="0.32" />
+        <stop offset="1" stop-color="#f7c968" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <polygon :points="`${A.x},${A.y} ${B.x},${B.y} ${B.x},300 ${A.x},300`" :fill="`url(#is23-${uid}-slope)`" />
     <SurfaceHatch :from="A" :to="B" side="left" />
     <line :x1="A.x" :y1="A.y" :x2="B.x" :y2="B.y" stroke="var(--c-border-glow)" stroke-width="2" />
     <line :x1="B.x - 100" :y1="B.y" :x2="B.x" :y2="B.y" stroke="var(--c-text-mute)" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.7" />
@@ -61,11 +90,14 @@ const angleArcTo = { x: B.x - 58 * UX, y: B.y - 58 * UY };
     />
     <text :x="B.x - 38" :y="B.y - 12" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-text-dim)">θ</text>
     <g :transform="`rotate(${angleDeg} ${support.x} ${support.y})`">
-      <rect :x="support.x - 6" :y="support.y - 24" width="12" height="48" rx="2" fill="var(--c-text-mute)" opacity="0.8" />
+      <rect :x="support.x - 6" :y="support.y - 24" width="12" height="48" rx="2" :fill="`url(#is23-${uid}-metal)`" opacity="0.92" />
+      <rect :x="support.x - 4" :y="support.y - 20" width="2.4" height="40" rx="1.2" fill="#e2e8f0" opacity="0.5" />
     </g>
-    <path :d="springPath" fill="none" stroke="var(--c-accent-2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-    <circle :cx="ball.x" :cy="ball.y" :r="BALL_R" fill="rgba(226, 168, 70, 0.22)" stroke="var(--c-accent)" stroke-width="2.4" />
-    <circle :cx="ball.x - 6" :cy="ball.y - 7" r="4.5" fill="var(--c-accent)" opacity="0.55" />
+    <path :d="springPath" fill="none" :stroke="`url(#is23-${uid}-spring)`" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse :cx="ballOnLine.x" :cy="ballOnLine.y" rx="22" ry="5" :transform="`rotate(${angleDeg} ${ballOnLine.x} ${ballOnLine.y})`" fill="#000" opacity="0.35" />
+    <circle :cx="ball.x" :cy="ball.y" :r="BALL_R + 14" :fill="`url(#is23-${uid}-glow)`" />
+    <circle :cx="ball.x" :cy="ball.y" :r="BALL_R" :fill="`url(#is23-${uid}-ball)`" stroke="#fde68a" stroke-width="2" />
+    <ellipse :cx="ball.x - 6" :cy="ball.y - 7" rx="7" ry="4.2" :transform="`rotate(-26 ${ball.x} ${ball.y})`" fill="#fff" opacity="0.5" />
     <g v-if="showForces">
       <CourseArrow :from="ball" :to="forceMgTo" stroke="var(--c-danger)" stroke-width="3.2" />
       <CourseArrow :from="ball" :to="forceNTo" stroke="var(--c-sky)" stroke-width="3" />
