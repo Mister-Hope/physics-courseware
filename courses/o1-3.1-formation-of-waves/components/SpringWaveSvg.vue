@@ -3,8 +3,16 @@
      step=1 显示振动/传播方向，step=2 标出密部、疏部。 -->
 <template>
   <svg viewBox="0 18 860 226" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="o131-coil" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe6a6" />
+        <stop offset="0.48" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#a76624" />
+      </linearGradient>
+    </defs>
     <line x1="46" :y1="axisY" x2="820" :y2="axisY" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="6 7" opacity="0.32" />
-    <ellipse v-for="(c, idx) in coils" :key="idx" :cx="c.x" :cy="axisY" rx="4.4" ry="33" fill="none" stroke="var(--c-accent)" stroke-width="2.8" />
+    <ellipse v-for="(c, idx) in coils" :key="`glow-${idx}`" :cx="c.x" :cy="axisY" rx="4.4" ry="33" fill="#e2a846" opacity="0.1" />
+    <ellipse v-for="(c, idx) in coils" :key="idx" :cx="c.x" :cy="axisY" rx="4.4" ry="33" fill="none" stroke="url(#o131-coil)" stroke-width="3" />
 
     <!-- 点击 1：振动方向 与 传播方向 -->
     <g v-show="step >= 1">

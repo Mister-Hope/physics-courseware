@@ -3,22 +3,44 @@
      列位置 x_k = 250 + 22k + 10·sin(2πk/10) 由疏密调制得到。 -->
 <template>
   <svg viewBox="0 18 860 234" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="o131-fork" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#a76624" />
+        <stop offset="0.45" stop-color="#f3c66f" />
+        <stop offset="0.72" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#8d5720" />
+      </linearGradient>
+      <linearGradient id="o131-air" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3b82f6" stop-opacity="0.09" />
+        <stop offset="1" stop-color="#3b82f6" stop-opacity="0.015" />
+      </linearGradient>
+      <radialGradient id="o131-molecule" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#dbeafe" />
+        <stop offset="0.35" stop-color="#60a5fa" />
+        <stop offset="1" stop-color="#2563eb" />
+      </radialGradient>
+    </defs>
     <!-- 音叉 -->
-    <path d="M 72 70 V 122 Q 72 144 93 144 Q 114 144 114 122 V 70" fill="none" stroke="var(--c-accent)" stroke-width="8" stroke-linecap="round" />
-    <line x1="93" y1="144" x2="93" y2="196" stroke="var(--c-accent)" stroke-width="8" stroke-linecap="round" />
-    <rect x="69" y="196" width="48" height="12" rx="6" fill="var(--c-accent)" opacity="0.9" />
+    <path d="M 72 70 V 122 Q 72 144 93 144 Q 114 144 114 122 V 70" fill="none" stroke="#e2a846" stroke-width="14" stroke-linecap="round" opacity="0.1" />
+    <path d="M 72 70 V 122 Q 72 144 93 144 Q 114 144 114 122 V 70" fill="none" stroke="url(#o131-fork)" stroke-width="10" stroke-linecap="round" />
+    <path d="M 69.5 73 V 121 M 111.5 73 V 121" fill="none" stroke="#fff4d6" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+    <line x1="93" y1="144" x2="93" y2="196" stroke="#e2a846" stroke-width="13" stroke-linecap="round" opacity="0.1" />
+    <line x1="93" y1="144" x2="93" y2="196" stroke="url(#o131-fork)" stroke-width="9" stroke-linecap="round" />
+    <line x1="90.5" y1="148" x2="90.5" y2="193" stroke="#fff4d6" stroke-width="1.6" stroke-linecap="round" opacity="0.5" />
+    <rect x="69" y="196" width="48" height="12" rx="6" fill="#8d5720" stroke="#f3c66f" stroke-width="1.2" />
+    <line x1="75" y1="199" x2="111" y2="199" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.38" />
     <text x="93" y="246" text-anchor="middle" font-family="Nunito Sans, system-ui, sans-serif" font-size="21" fill="var(--c-accent-light)" font-weight="600">
       音叉
     </text>
 
     <!-- 空气区域 -->
-    <rect x="210" y="74" width="632" height="126" rx="18" fill="none" stroke="var(--c-border)" stroke-width="1.4" />
+    <rect x="210" y="74" width="632" height="126" rx="18" fill="url(#o131-air)" stroke="#64748b" stroke-width="1.4" />
     <text x="828" y="218" text-anchor="end" font-family="Nunito Sans, system-ui, sans-serif" font-size="19" fill="var(--c-text-dim)">空气</text>
 
     <!-- 空气分子：同一列的 5 个点一起左右移动 -->
     <g opacity="0.9">
       <template v-for="(c, ci) in columns" :key="ci">
-        <circle v-for="y in rows" :key="y" :cx="c.x" :cy="y" r="4.1" fill="var(--c-physics)" />
+        <circle v-for="y in rows" :key="y" :cx="c.x" :cy="y" r="4.3" fill="url(#o131-molecule)" />
       </template>
     </g>
 

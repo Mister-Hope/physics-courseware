@@ -2,8 +2,18 @@
      二者方向相互垂直。step=1 显示两个方向，step=2 再标出波峰、波谷。 -->
 <template>
   <svg viewBox="0 0 860 268" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="o131-transverse" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f5d68d" />
+        <stop offset="0.5" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#b8782b" />
+      </linearGradient>
+    </defs>
     <line :x1="x0 - 14" :y1="axisY" :x2="x1 + 14" :y2="axisY" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.4" />
-    <polyline :points="curve" fill="none" stroke="var(--c-accent)" stroke-width="3.6" stroke-linecap="round" />
+    <polyline :points="curve" fill="none" stroke="#e2a846" stroke-width="12" stroke-linecap="round" opacity="0.09" />
+    <polyline :points="curve" fill="none" stroke="url(#o131-transverse)" stroke-width="4.4" stroke-linecap="round" />
+    <polyline :points="curve" fill="none" stroke="#fff3d1" stroke-width="1.1" stroke-linecap="round" opacity="0.3" transform="translate(0 -1.5)" />
+    <line :x1="xMain" y1="62" :x2="xMain" :y2="axisY + amp + 26" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4 6" opacity="0.24" />
     <circle
       v-for="(p, idx) in dots"
       :key="idx"
@@ -13,6 +23,15 @@
       :fill="p.main ? 'var(--c-velocity)' : 'var(--c-physics)'"
       :stroke="p.main ? '#0f1425' : 'none'"
       :stroke-width="p.main ? 1.6 : 0"
+    />
+    <circle
+      v-for="(p, idx) in dots"
+      :key="`shine-${idx}`"
+      :cx="p.x - 1.2"
+      :cy="p.y - 1.3"
+      :r="p.main ? 2 : 1.2"
+      fill="#fff"
+      :opacity="p.main ? 0.6 : 0.32"
     />
 
     <!-- 点击 1：振动方向 与 传播方向 -->

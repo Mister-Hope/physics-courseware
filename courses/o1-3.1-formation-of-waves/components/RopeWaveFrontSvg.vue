@@ -4,18 +4,31 @@
      step=0 只给题干本来就有的波形、P/Q 与传播方向；运动方向箭头在 step=1（Q）、step=2（P）才出现。 -->
 <template>
   <svg viewBox="0 0 900 200" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="o131-rope-front" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f2c879" />
+        <stop offset="0.55" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#b9792a" />
+      </linearGradient>
+    </defs>
     <!-- 平衡位置 -->
     <line x1="34" :y1="axisY" x2="872" :y2="axisY" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.45" />
 
     <!-- 绳波（Q 右侧尚未起振，仍在平衡位置） -->
-    <polyline :points="curve" fill="none" stroke="var(--c-accent)" stroke-width="3.6" stroke-linecap="round" />
+    <polyline :points="curve" fill="none" stroke="#e2a846" stroke-width="11" stroke-linecap="round" opacity="0.09" />
+    <polyline :points="curve" fill="none" stroke="url(#o131-rope-front)" stroke-width="4.2" stroke-linecap="round" />
+    <polyline :points="curve" fill="none" stroke="#fff3d1" stroke-width="1" stroke-linecap="round" opacity="0.32" transform="translate(0 -1.4)" />
 
     <!-- 质点 -->
-    <circle v-for="(p, idx) in dots" :key="idx" :cx="p.x" :cy="p.y" r="4.2" fill="var(--c-physics)" />
+    <circle v-for="(p, idx) in dots" :key="idx" :cx="p.x" :cy="p.y" r="4.8" fill="#14263d" />
+    <circle v-for="(p, idx) in dots" :key="idx" :cx="p.x - 0.8" :cy="p.y - 0.9" r="3.2" fill="#60a5fa" />
+    <circle v-for="(p, idx) in dots" :key="idx" :cx="p.x - 1.6" :cy="p.y - 1.8" r="1.1" fill="#fff" opacity="0.55" />
 
     <!-- P、Q 两质点 -->
     <circle :cx="xP" :cy="axisY" r="7" fill="var(--c-accent-light)" stroke="#0f1425" stroke-width="1.6" />
     <circle :cx="xQ" :cy="axisY" r="7" fill="var(--c-accent-light)" stroke="#0f1425" stroke-width="1.6" />
+    <circle :cx="xP - 2" :cy="axisY - 2" r="2" fill="#fff" opacity="0.55" />
+    <circle :cx="xQ - 2" :cy="axisY - 2" r="2" fill="#fff" opacity="0.55" />
     <text :x="xP" :y="axisY + 60" text-anchor="middle" font-family="KaTeX_Math, Georgia, serif" font-style="italic" font-size="27" fill="var(--c-accent-light)">
       P
     </text>

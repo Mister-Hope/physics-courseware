@@ -3,6 +3,13 @@
      红标记固定在 i=4（x=258）的位置，只上下振动、不随波右移。 -->
 <template>
   <svg viewBox="0 0 820 206" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="o131-rope-lab" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e9b953" />
+        <stop offset="0.55" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#b8782b" />
+      </linearGradient>
+    </defs>
     <!-- 平衡位置参考线 -->
     <line
       :x1="x0"
@@ -19,18 +26,38 @@
     <polyline
       :points="restRope"
       fill="none"
-      stroke="var(--c-text-mute)"
-      stroke-width="3.2"
+      stroke="#64748b"
+      stroke-width="3.6"
       stroke-linecap="round"
+      opacity="0.72"
     />
     <!-- 已经起振的绳段 -->
     <polyline
       v-show="k >= 1"
       :points="activeRope"
       fill="none"
-      stroke="var(--c-accent)"
-      stroke-width="3.6"
+      stroke="#e2a846"
+      stroke-width="10"
       stroke-linecap="round"
+      opacity="0.1"
+    />
+    <polyline
+      v-show="k >= 1"
+      :points="activeRope"
+      fill="none"
+      stroke="url(#o131-rope-lab)"
+      stroke-width="4.2"
+      stroke-linecap="round"
+    />
+    <polyline
+      v-show="k >= 1"
+      :points="activeRope"
+      fill="none"
+      stroke="#fff2c7"
+      stroke-width="1"
+      stroke-linecap="round"
+      opacity="0.34"
+      transform="translate(0 -1.2)"
     />
 
     <!-- 质点：已起振蓝色实心，未起振灰色空心 -->
@@ -60,11 +87,19 @@
     <circle
       :cx="markerX"
       :cy="markerY"
+      r="15"
+      fill="#f87171"
+      opacity="0.12"
+    />
+    <circle
+      :cx="markerX"
+      :cy="markerY"
       r="7.4"
-      fill="var(--c-danger)"
+      fill="#f87171"
       stroke="#0f1425"
       stroke-width="1.6"
     />
+    <circle :cx="markerX - 2.2" :cy="markerY - 2.2" r="2" fill="#fff" opacity="0.55" />
     <text
       :x="markerX"
       y="196"
