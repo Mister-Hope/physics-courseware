@@ -15,7 +15,9 @@
   下标走 tspan（SVG 里嵌不了 <Latex>）。
 -->
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useId } from "vue";
+
+const uid = useId().replaceAll(":", "");
 
 const {
   pole = "N",
@@ -61,8 +63,27 @@ const FLOW_B = { x: 118.35, y: 94.41 };
 
 <template>
   <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" class="coil-magnet-svg">
+    <defs>
+      <radialGradient :id="`cm-${uid}-bg`" cx="50%" cy="48%" r="66%">
+        <stop offset="0%" stop-color="#1b3258" stop-opacity="0.9" />
+        <stop offset="62%" stop-color="var(--c-bg-soft)" stop-opacity="0.75" />
+        <stop offset="100%" stop-color="#080f1f" stop-opacity="0.9" />
+      </radialGradient>
+      <filter :id="`cm-${uid}-magnet`" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="120">
+        <feDropShadow dx="0" dy="1.6" stdDeviation="2" flood-color="#000000" flood-opacity="0.5" />
+      </filter>
+      <filter :id="`cm-${uid}-gold`" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="120">
+        <feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="var(--c-accent)" flood-opacity="0.65" />
+      </filter>
+      <filter :id="`cm-${uid}-teal`" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="120">
+        <feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="var(--c-physics)" flood-opacity="0.65" />
+      </filter>
+    </defs>
+    <rect x="0.8" y="0.8" width="198.4" height="118.4" rx="14" :fill="`url(#cm-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1" />
     <!-- 条形磁体（先画，线圈的匝盖在上面：磁体在线圈里时就是"插在里面"） -->
-    <BarMagnet :x="CX" :y="magnetY" :length="MAGNET_LENGTH" :width="MAGNET_WIDTH" :n-side="nSide" />
+    <g :filter="`url(#cm-${uid}-magnet)`">
+      <BarMagnet :x="CX" :y="magnetY" :length="MAGNET_LENGTH" :width="MAGNET_WIDTH" :n-side="nSide" />
+    </g>
 
     <!-- 线圈（共享 Solenoid：竖放、连续螺旋线；从下端看逆时针 = 俯视逆时针时前侧电流向右） -->
     <Solenoid
@@ -79,7 +100,7 @@ const FLOW_B = { x: 118.35, y: 94.41 };
     />
 
     <!-- 原磁场 B0 -->
-    <g v-if="b0 !== 'none'">
+    <g v-if="b0 !== 'none'" :filter="`url(#cm-${uid}-gold)`">
       <CourseArrow
         :from="{ x: B0_X, y: b0 === 'down' ? FIELD_TOP : FIELD_BOTTOM }"
         :to="{ x: B0_X, y: b0 === 'down' ? FIELD_BOTTOM : FIELD_TOP }"
@@ -94,7 +115,7 @@ const FLOW_B = { x: 118.35, y: 94.41 };
     </g>
 
     <!-- 感应电流的磁场 Bi（虚线，与原磁场区分） -->
-    <g v-if="bi !== 'none'">
+    <g v-if="bi !== 'none'" :filter="`url(#cm-${uid}-gold)`">
       <CourseArrow
         :from="{ x: BI_X, y: bi === 'down' ? FIELD_TOP : FIELD_BOTTOM }"
         :to="{ x: BI_X, y: bi === 'down' ? FIELD_BOTTOM : FIELD_TOP }"
@@ -110,7 +131,7 @@ const FLOW_B = { x: 118.35, y: 94.41 };
     </g>
 
     <!-- 感应电流 I：画在前方导线上（俯视逆时针 = 向右） -->
-    <g v-if="current !== 'none'">
+    <g v-if="current !== 'none'" :filter="`url(#cm-${uid}-teal)`">
       <CourseArrow
         :from="current === 'ccw' ? FLOW_A : FLOW_B"
         :to="current === 'ccw' ? FLOW_B : FLOW_A"
