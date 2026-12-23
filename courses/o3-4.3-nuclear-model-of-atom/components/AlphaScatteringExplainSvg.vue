@@ -2,13 +2,23 @@
 <template>
   <svg viewBox="0 0 540 320" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <marker id="nu-exp-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <radialGradient :id="`${uid}-core-glow`">
+        <stop offset="0" stop-color="#f87171" stop-opacity="0.34" />
+        <stop offset="0.55" stop-color="#f87171" stop-opacity="0.12" />
+        <stop offset="1" stop-color="#f87171" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient :id="`${uid}-core`" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#fef2f2" />
+        <stop offset="0.55" stop-color="#f87171" />
+        <stop offset="1" stop-color="#b91c1c" />
+      </radialGradient>
+      <marker :id="`${uid}-head`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--c-velocity)" />
       </marker>
-      <marker id="nu-exp-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <marker :id="`${uid}-head-accent`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--c-accent)" />
       </marker>
-      <marker id="nu-exp-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <marker :id="`${uid}-head-danger`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--c-danger)" />
       </marker>
     </defs>
@@ -49,9 +59,17 @@
         d="M 24 246 L 290 246 C 372 247 438 262 512 292"
         fill="none"
         stroke="var(--c-velocity)"
+        stroke-width="7"
+        stroke-linecap="round"
+        opacity="0.12"
+      />
+      <path
+        d="M 24 246 L 290 246 C 372 247 438 262 512 292"
+        fill="none"
+        stroke="var(--c-velocity)"
         stroke-width="2"
         stroke-linecap="round"
-        marker-end="url(#nu-exp-head)"
+        :marker-end="paint('head')"
       />
       <text x="330" y="274" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-velocity)">离核很远</text>
       <text x="330" y="296" font-size="15" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">几乎不偏转</text>
@@ -62,9 +80,17 @@
         d="M 24 116 L 342 116 C 368 116 378 94 388 68 C 394 52 402 38 414 24"
         fill="none"
         stroke="var(--c-accent)"
+        stroke-width="7"
+        stroke-linecap="round"
+        opacity="0.12"
+      />
+      <path
+        d="M 24 116 L 342 116 C 368 116 378 94 388 68 C 394 52 402 38 414 24"
+        fill="none"
+        stroke="var(--c-accent)"
         stroke-width="2"
         stroke-linecap="round"
-        marker-end="url(#nu-exp-head-accent)"
+        :marker-end="paint('head-accent')"
       />
       <text x="432" y="58" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-accent)">离核较近</text>
       <text x="432" y="80" font-size="15" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">大角度偏转</text>
@@ -75,22 +101,34 @@
         d="M 24 160 L 310 160 C 352 160 372 172 358 188 C 344 204 292 208 244 208 L 64 210"
         fill="none"
         stroke="var(--c-danger)"
+        stroke-width="7"
+        stroke-linecap="round"
+        opacity="0.12"
+      />
+      <path
+        d="M 24 160 L 310 160 C 352 160 372 172 358 188 C 344 204 292 208 244 208 L 64 210"
+        fill="none"
+        stroke="var(--c-danger)"
         stroke-width="2"
         stroke-linecap="round"
-        marker-end="url(#nu-exp-head-danger)"
+        :marker-end="paint('head-danger')"
       />
       <text x="24" y="142" font-size="16" font-family="system-ui, sans-serif" fill="var(--c-danger)">
         <tspan>几乎正对核：偏转角超过 </tspan><tspan font-family="KaTeX_Main">90°</tspan>
       </text>
     </g>
     <!-- 原子核（示意放大） -->
-    <circle cx="380" cy="150" r="24" fill="var(--c-danger)" fill-opacity="0.12" />
-    <circle cx="380" cy="150" r="8.5" fill="var(--c-danger)" />
+    <circle cx="380" cy="150" r="34" :fill="paint('core-glow')" />
+    <circle cx="380" cy="150" r="8.5" :fill="paint('core')" />
     <text x="426" y="170" font-size="18" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text)">+Ze</text>
     <text x="426" y="192" font-size="16" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">原子核</text>
   </svg>
 </template>
 
 <script setup lang="ts">
+import { useId } from "vue";
+
 const { step = 0 } = defineProps<{ step?: number }>();
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 </script>

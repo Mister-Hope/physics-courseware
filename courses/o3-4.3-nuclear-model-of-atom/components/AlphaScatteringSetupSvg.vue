@@ -1,27 +1,52 @@
 <!-- 4.3 第 4 页 α 粒子散射实验装置：铅块包围的放射源 R、细通道、金箔 F、真空腔、可转动的显微镜 M 与荧光屏 S -->
 <template>
   <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient :id="`${uid}-chamber`" cx="0.5" cy="0.5" r="0.72">
+        <stop offset="0" stop-color="#1e293b" stop-opacity="0.42" />
+        <stop offset="0.75" stop-color="#0f172a" stop-opacity="0.28" />
+        <stop offset="1" stop-color="#020617" stop-opacity="0.12" />
+      </radialGradient>
+      <linearGradient :id="`${uid}-lead`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#475569" />
+        <stop offset="0.5" stop-color="#334155" />
+        <stop offset="1" stop-color="#1e293b" />
+      </linearGradient>
+      <linearGradient :id="`${uid}-foil`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fde68a" />
+        <stop offset="0.5" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#b45309" />
+      </linearGradient>
+      <radialGradient :id="`${uid}-core`" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#fef2f2" />
+        <stop offset="0.55" stop-color="#f87171" />
+        <stop offset="1" stop-color="#b91c1c" />
+      </radialGradient>
+      <radialGradient :id="`${uid}-core-glow`">
+        <stop offset="0" stop-color="#f87171" stop-opacity="0.3" />
+        <stop offset="1" stop-color="#f87171" stop-opacity="0" />
+      </radialGradient>
+    </defs>
     <rect
       x="20"
       y="28"
       width="520"
       height="244"
       rx="18"
-      fill="var(--c-surface)"
-      fill-opacity="0.35"
+      :fill="paint('chamber')"
       stroke="var(--c-line)"
       stroke-width="1.1"
       stroke-dasharray="7 6"
     />
     <text x="34" y="50" font-size="16" font-family="system-ui, sans-serif" fill="var(--c-text-mute)">真空</text>
-    <rect x="36" y="106" width="84" height="88" rx="7" fill="var(--c-neutral-700)" stroke="var(--c-line)" stroke-width="1.4" />
+    <rect x="36" y="106" width="84" height="88" rx="7" :fill="paint('lead')" stroke="var(--c-line)" stroke-width="1.4" />
     <rect x="50" y="120" width="56" height="60" rx="5" fill="var(--c-bg)" />
     <rect x="104" y="146" width="18" height="8" fill="var(--c-bg)" />
-    <circle cx="78" cy="150" r="13" fill="var(--c-danger)" fill-opacity="0.15" />
-    <circle cx="78" cy="150" r="6.5" fill="var(--c-danger)" />
+    <circle cx="78" cy="150" r="22" :fill="paint('core-glow')" />
+    <circle cx="78" cy="150" r="6.5" :fill="paint('core')" />
     <text x="78" y="98" text-anchor="middle" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">铅块</text>
     <text x="78" y="184" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text)">R</text>
-    <rect x="300" y="80" width="6" height="140" rx="2" fill="var(--c-accent)" fill-opacity="0.85" stroke="var(--c-accent)" stroke-width="1" />
+    <rect x="300" y="80" width="6" height="140" rx="2" :fill="paint('foil')" stroke="var(--c-accent)" stroke-width="1" />
     <text x="292" y="66" text-anchor="end" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">金箔</text>
     <text x="298" y="66" font-size="18" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text)">F</text>
     <g class="nu-hide" :class="{ 'nu-show': step >= 1 }">
@@ -62,7 +87,11 @@
 </template>
 
 <script setup lang="ts">
+import { useId } from "vue";
+
 const { step = 0 } = defineProps<{ step?: number }>();
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 </script>
 
 <style scoped>

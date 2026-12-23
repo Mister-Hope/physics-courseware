@@ -2,15 +2,30 @@
 <template>
   <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <marker id="nu-track-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <linearGradient :id="`${uid}-foil`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fde68a" />
+        <stop offset="0.5" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#b45309" />
+      </linearGradient>
+      <radialGradient :id="`${uid}-core-glow`">
+        <stop offset="0" stop-color="#f87171" stop-opacity="0.34" />
+        <stop offset="0.55" stop-color="#f87171" stop-opacity="0.12" />
+        <stop offset="1" stop-color="#f87171" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient :id="`${uid}-core`" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#fef2f2" />
+        <stop offset="0.55" stop-color="#f87171" />
+        <stop offset="1" stop-color="#b91c1c" />
+      </radialGradient>
+      <marker :id="`${uid}-head`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--c-velocity)" />
       </marker>
-      <marker id="nu-track-head-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <marker :id="`${uid}-head-danger`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--c-danger)" />
       </marker>
     </defs>
     <g v-if="mode === 'foil'">
-      <rect x="178" y="30" width="7" height="260" rx="2.5" fill="var(--c-accent)" fill-opacity="0.8" stroke="var(--c-accent)" stroke-width="1" />
+      <rect x="178" y="30" width="7" height="260" rx="2.5" :fill="paint('foil')" stroke="var(--c-accent)" stroke-width="1" />
       <text x="192" y="282" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">金箔</text>
       <text x="232" y="282" font-size="18" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text)">F</text>
       <CourseArrow :from="{ x: 10, y: 190 }" :to="{ x: 172, y: 190 }" stroke="var(--c-velocity)" :stroke-width="2" :head-size="9" />
@@ -42,11 +57,11 @@
       </g>
     </g>
     <g v-if="mode === 'nucleus'">
-      <circle cx="300" cy="150" r="26" fill="var(--c-danger)" fill-opacity="0.12" />
-      <circle cx="300" cy="150" r="10" fill="var(--c-danger)" />
+      <circle cx="300" cy="150" r="36" :fill="paint('core-glow')" />
+      <circle cx="300" cy="150" r="10" :fill="paint('core')" />
       <text x="300" y="96" text-anchor="middle" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">原子核</text>
       <text x="318" y="146" font-size="18" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text)">+Ze</text>
-      <path d="M 10 52 C 190 54 360 60 542 66" fill="none" stroke="var(--c-velocity)" stroke-width="1.7" marker-end="url(#nu-track-head)" />
+      <path d="M 10 52 C 190 54 360 60 542 66" fill="none" stroke="var(--c-velocity)" stroke-width="1.7" :marker-end="paint('head')" />
       <text x="386" y="26" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text)">离核远</text>
       <text x="386" y="48" font-size="16" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">几乎不偏</text>
       <g class="nu-hide" :class="{ 'nu-show': step >= 2 }">
@@ -55,14 +70,14 @@
           fill="none"
           stroke="var(--c-velocity)"
           stroke-width="1.7"
-          marker-end="url(#nu-track-head)"
+          :marker-end="paint('head')"
         />
         <path
           d="M 10 140 C 170 142 250 146 278 150 C 250 156 170 160 10 168"
           fill="none"
           stroke="var(--c-danger)"
           stroke-width="1.7"
-          marker-end="url(#nu-track-head-danger)"
+          :marker-end="paint('head-danger')"
         />
         <text x="360" y="246" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text)">离核近</text>
         <text x="360" y="268" font-size="16" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">大角度偏转</text>
@@ -74,7 +89,11 @@
 </template>
 
 <script setup lang="ts">
+import { useId } from "vue";
+
 const { mode = "foil", step = 0 } = defineProps<{ mode?: "foil" | "nucleus"; step?: number }>();
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 </script>
 
 <style scoped>
