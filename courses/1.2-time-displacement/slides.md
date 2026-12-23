@@ -320,7 +320,7 @@ layout: base-flex
   <span>从 0 走到 2，和从 −2 走到 0，位移一样吗？</span>
 </div>
 
-<div class="grid grid-cols-2 gap-8 mt-5">
+<div class="grid grid-cols-2 gap-8 mt-3">
 
 <v-clicks>
 
@@ -342,7 +342,7 @@ layout: base-flex
 
 <v-click>
 
-<div class="tip-hint mt-6 mx-auto max-w-4xl">
+<div class="tip-hint mt-4 mx-auto max-w-4xl">
   两次位移都是 <Latex tex="+2\ \text{m}" />：<span class="text-accent font-semibold">方向相同、大小相同</span>——位移相等，与起点、终点在哪无关。
   <v-click>
     <div class="mt-1">位移是<span class="text-accent-2">矢量</span>：只要两条位移<span class="text-accent">平行、等长、同向</span>，它们就<span class="text-accent">相等</span>。</div>
