@@ -5,6 +5,7 @@
     <text x="250" y="52" text-anchor="middle" font-size="18" font-weight="600" fill="var(--c-physics)">电源内部</text>
     <text x="250" y="92" text-anchor="middle" font-family="KaTeX_Main" font-size="20" fill="var(--c-physics)">+</text>
     <text x="250" y="288" text-anchor="middle" font-family="KaTeX_Main" font-size="20" fill="var(--c-physics)">−</text>
+    <circle class="ne-halo" cx="250" cy="200" r="30" fill="var(--c-physics)" opacity="0.14" />
     <circle cx="250" cy="200" r="12" fill="var(--c-physics)" opacity="0.22" />
     <circle cx="250" cy="200" r="6.5" fill="var(--c-physics)" />
     <text x="274" y="207" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="var(--c-physics)">q</text>
@@ -19,3 +20,20 @@
 <script setup lang="ts">
 defineProps<{ showNonElectric?: boolean }>();
 </script>
+
+<style scoped>
+.ne-halo {
+  animation: ne-halo 2.4s ease-in-out infinite;
+}
+
+@keyframes ne-halo {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+
+  50% {
+    opacity: 0.24;
+  }
+}
+</style>

@@ -28,6 +28,33 @@ const brightness = computed(() => {
   <div class="dpc">
     <div class="dpc-left">
       <svg viewBox="0 0 480 250" xmlns="http://www.w3.org/2000/svg" class="dpc-svg">
+        <defs>
+          <filter id="dpc-soft" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+        </defs>
+        <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+          <path d="M48 52 V 131" />
+          <path d="M48 149 V 236" />
+          <path d="M48 52 H 116" />
+          <path d="M164 52 H 186" />
+          <path d="M218 52 H 400" />
+          <path d="M290 52 V 115" />
+          <path d="M290 145 V 236" />
+          <path d="M400 52 V 113" />
+          <path d="M400 165 V 236" />
+          <path d="M48 236 H 400" />
+        </g>
+        <path
+          class="dpc-flow"
+          d="M 52 52 H 116 M 164 52 H 186 M 218 52 H 400 V 113 M 400 165 V 236 H 48 V 149 M 48 131 V 52 M 290 52 V 115 M 290 145 V 236"
+          fill="none"
+          stroke="var(--c-accent)"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-dasharray="1 24"
+          opacity="0.88"
+        />
         <!-- 导线：电阻矩形两端、电表圆周、电池极板处断开 -->
         <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
           <path d="M48 52 V 131" />
@@ -47,6 +74,7 @@ const brightness = computed(() => {
         <CircuitBattery :x="48" :y="140" orientation="vertical" polarity emf="E" />
         <CircuitResistor :x="140" :y="52" />
         <CircuitMeter :x="202" :y="52" kind="a" />
+        <circle :cx="290" :cy="130" :r="22 + brightness * 0.2" fill="var(--c-accent)" :opacity="0.08 + brightness * 0.002" filter="url(#dpc-soft)" />
         <CircuitBulb :x="290" :y="130" orientation="vertical" r="14" label="L" />
         <CircuitRheostat :x="400" :y="139" orientation="vertical" :slider="(R3 - 2) / 18" />
         <text
@@ -175,6 +203,20 @@ const brightness = computed(() => {
 </template>
 
 <style scoped>
+.dpc-flow {
+  animation: dpc-flow 1.6s linear infinite;
+}
+
+@keyframes dpc-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+
 .dpc {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);

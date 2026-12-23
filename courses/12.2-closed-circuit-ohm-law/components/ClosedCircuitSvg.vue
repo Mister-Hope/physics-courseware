@@ -1,6 +1,32 @@
 <!-- 第 3 页：闭合电路 = 外电路 + 内电路；showZones 时画出两侧虚线框与标注 -->
 <template>
   <svg viewBox="0 0 640 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="cc-soft" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="7" />
+      </filter>
+    </defs>
+    <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+      <path d="M140 90 H236" />
+      <path d="M284 90 H520" />
+      <path d="M140 240 H520" />
+      <path d="M520 90 V153" />
+      <path d="M520 177 V240" />
+      <path d="M140 90 V157" />
+      <path d="M140 173 V240" />
+    </g>
+    <rect x="236" y="68" width="48" height="30" rx="12" fill="var(--c-accent)" opacity="0.15" filter="url(#cc-soft)" />
+    <circle cx="520" cy="165" r="36" fill="var(--c-accent)" opacity="0.16" filter="url(#cc-soft)" />
+    <path
+      class="cc-flow"
+      d="M 144 90 H 520 V 153 M 520 177 V 240 H 140 V 90"
+      fill="none"
+      stroke="var(--c-accent)"
+      stroke-width="3.4"
+      stroke-linecap="round"
+      stroke-dasharray="1 26"
+      opacity="0.9"
+    />
     <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
       <path d="M140 90 H236" />
       <path d="M284 90 H520" />
@@ -27,3 +53,19 @@
 <script setup lang="ts">
 defineProps<{ showZones?: boolean }>();
 </script>
+
+<style scoped>
+.cc-flow {
+  animation: cc-flow 1.5s linear infinite;
+}
+
+@keyframes cc-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -27;
+  }
+}
+</style>

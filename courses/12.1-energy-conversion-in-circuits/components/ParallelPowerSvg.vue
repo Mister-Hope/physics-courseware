@@ -7,6 +7,33 @@
 
 <template>
   <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="ppw-soft" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="7" />
+      </filter>
+    </defs>
+    <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+      <path d="M 90 55 H 380" />
+      <path d="M 90 185 H 380" />
+      <path d="M 90 55 V 112" />
+      <path d="M 90 128 V 185" />
+      <path d="M 240 55 V 106" />
+      <path d="M 240 154 V 185" />
+      <path d="M 380 55 V 106" />
+      <path d="M 380 154 V 185" />
+    </g>
+    <rect x="222" y="110" width="36" height="44" rx="14" fill="var(--c-accent)" opacity="0.16" filter="url(#ppw-soft)" />
+    <rect x="362" y="110" width="36" height="44" rx="14" fill="var(--c-accent)" opacity="0.16" filter="url(#ppw-soft)" />
+    <path
+      class="ppw-flow"
+      d="M 94 55 H 380 V 106 M 380 154 V 185 H 90 V 128 M 90 112 V 55 M 240 55 V 106 M 240 154 V 185"
+      fill="none"
+      stroke="var(--c-accent)"
+      stroke-width="3.4"
+      stroke-linecap="round"
+      stroke-dasharray="1 26"
+      opacity="0.9"
+    />
     <!-- 两条导轨 + 三条支路的导线（止于电源极板与电阻矩形边） -->
     <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
       <path d="M 90 55 H 380" />
@@ -70,3 +97,19 @@
     <CourseArrow :from="{ x: 58, y: 180 }" :to="{ x: 58, y: 60 }" stroke="var(--c-velocity)" stroke-width="2.6" label="U" :label-dx="-16" :label-dy="0" />
   </svg>
 </template>
+
+<style scoped>
+.ppw-flow {
+  animation: ppw-flow 1.5s linear infinite;
+}
+
+@keyframes ppw-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -27;
+  }
+}
+</style>

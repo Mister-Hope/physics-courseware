@@ -4,6 +4,13 @@
 
 <template>
   <svg viewBox="0 0 210 190" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="ms-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.3" />
+        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle cx="170" cy="105" r="44" fill="url(#ms-glow)" class="ms-pulse" />
     <!-- 回路：上导线 — 右侧（电动机支路）— 下导线 — 左侧（电源支路） -->
     <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
       <path d="M 40 45 H 170" />
@@ -13,6 +20,24 @@
       <path d="M 40 45 V 92" />
       <path d="M 40 108 V 165" />
     </g>
+    <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+      <path d="M 40 45 H 170" />
+      <path d="M 170 45 V 81" />
+      <path d="M 170 129 V 165" />
+      <path d="M 170 165 H 40" />
+      <path d="M 40 45 V 92" />
+      <path d="M 40 108 V 165" />
+    </g>
+    <path
+      class="ms-flow"
+      d="M 46 45 H 170 V 81 M 170 129 V 165 H 40 V 45"
+      fill="none"
+      stroke="var(--c-accent)"
+      stroke-width="3.2"
+      stroke-linecap="round"
+      stroke-dasharray="1 24"
+      opacity="0.9"
+    />
     <!-- 电源：长板为正极（上）、短板为负极（下）；导线止于两根极板 -->
     <CircuitBattery :x="40" :y="100" orientation="vertical" polarity />
     <!-- 电动机 -->
@@ -27,3 +52,34 @@
     <text x="170" y="184" text-anchor="middle" font-size="14" fill="var(--c-text-dim)">电动机</text>
   </svg>
 </template>
+
+<style scoped>
+.ms-flow {
+  animation: ms-flow 1.5s linear infinite;
+}
+
+@keyframes ms-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+
+.ms-pulse {
+  animation: ms-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ms-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+</style>
