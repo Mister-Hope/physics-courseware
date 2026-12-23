@@ -10,16 +10,14 @@ const DATA = [
   { x: 1.2, y: 4.844 },
 ];
 
+const fit = [
+  { x: 0, y: 0 },
+  { x: 1.25, y: 5.04 },
+];
+
 const curves = [
-  {
-    points: [
-      { x: 0, y: 0 },
-      { x: 1.25, y: 5.04 },
-    ],
-    color: "var(--c-accent)",
-    width: 2.8,
-    showAt: 1,
-  },
+  { points: fit, color: "var(--c-accent)", width: 7, opacity: 0.12, showAt: 1 },
+  { points: fit, color: "var(--c-accent)", width: 2.8, showAt: 1 },
 ];
 
 const labels = DATA.map((p) => ({
