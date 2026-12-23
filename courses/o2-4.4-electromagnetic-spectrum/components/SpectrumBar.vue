@@ -101,7 +101,13 @@ const boundaries = [
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
 
-  background: var(--c-bg-soft);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 46%),
+    linear-gradient(125deg, #15233e, #0c1426 58%, #111a2e);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -16px 26px rgba(3, 7, 18, 0.42),
+    0 14px 32px rgba(2, 6, 18, 0.34);
 }
 
 .em-seg {
@@ -121,7 +127,8 @@ const boundaries = [
 
   transition:
     opacity 0.35s ease,
-    filter 0.35s ease;
+    filter 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .em-seg:last-child {
@@ -131,6 +138,11 @@ const boundaries = [
 .em-seg-on {
   opacity: 1;
   filter: saturate(1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 26px rgba(255, 255, 255, 0.07),
+    inset 0 -14px 24px rgba(4, 8, 20, 0.28);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.24);
 }
 
 .em-seg-name,
