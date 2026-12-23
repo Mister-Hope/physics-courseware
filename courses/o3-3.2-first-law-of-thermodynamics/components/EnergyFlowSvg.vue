@@ -1,8 +1,10 @@
 <!-- 3.2 第 6 页：按 Q、W 的实际取值画出能量进出系统的方向，并标出 ΔU 的符号 -->
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useId } from "vue";
 
 const { q, w, deltaU } = defineProps<{ q: number; w: number; deltaU: number }>();
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 
 const heatColor = computed<string>(() => (q > 0 ? "var(--c-accent)" : q < 0 ? "var(--c-danger)" : "var(--c-text-dim)"));
 const workColor = computed<string>(() => (w > 0 ? "var(--c-sky)" : w < 0 ? "var(--c-velocity)" : "var(--c-text-dim)"));
@@ -15,6 +17,19 @@ const signedU = computed<string>(() => (deltaU > 0 ? `+${deltaU}` : `${deltaU}`)
 
 <template>
   <svg viewBox="0 0 440 280" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient :id="`${uid}-state`">
+        <stop offset="0" :stop-color="stateColor" stop-opacity="0.18" />
+        <stop offset="0.65" :stop-color="stateColor" stop-opacity="0.08" />
+        <stop offset="1" :stop-color="stateColor" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient :id="`${uid}-mol`" cx="0.35" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#f1f5f9" />
+        <stop offset="0.55" stop-color="#cbd5e1" />
+        <stop offset="1" stop-color="#64748b" />
+      </radialGradient>
+    </defs>
+    <circle cx="225" cy="162" r="92" :fill="paint('state')" />
     <!-- 左侧：热传递 -->
     <rect
       x="14"
@@ -41,7 +56,7 @@ const signedU = computed<string>(() => (deltaU > 0 ? `+${deltaU}` : `${deltaU}`)
 
     <!-- 中间：热力学系统 -->
     <rect x="164" y="98" width="122" height="128" rx="22" :fill="stateTint" :stroke="stateColor" stroke-width="2.4" />
-    <g fill="var(--c-neutral-300)" opacity="0.86">
+    <g :fill="paint('mol')" opacity="0.92">
       <circle cx="188" cy="124" r="4.5" />
       <circle cx="213" cy="117" r="4.5" />
       <circle cx="241" cy="123" r="4.5" />
