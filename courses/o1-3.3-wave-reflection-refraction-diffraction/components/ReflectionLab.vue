@@ -125,15 +125,17 @@ const render = (now: number): void => {
         // 入射：cos(A + B)；反射：cos(A − B)，界面 y=YB 上两者相位相同
         const field = x < PIXEL_X0 ? cx * cy - sx * sy : cx * cy + sx * sy;
         if (field >= 0) {
+          // 峰顶叠一层偏白的热核高光，让波前有发光的层次
+          const hot = field ** 4 * 44;
           // oxlint-disable-next-line max-depth -- 入射/反射各两种符号，四种配色共用同一个像素循环
           if (x < PIXEL_X0) {
-            data[index] = baseR + 228 * field;
-            data[index + 1] = baseG + 156 * field;
-            data[index + 2] = baseB + 38 * field;
+            data[index] = baseR + 228 * field + hot;
+            data[index + 1] = baseG + 156 * field + hot * 0.86;
+            data[index + 2] = baseB + 38 * field + hot * 0.72;
           } else {
-            data[index] = baseR + 80 * field;
-            data[index + 1] = baseG + 145 * field;
-            data[index + 2] = baseB + 212 * field;
+            data[index] = baseR + 80 * field + hot * 0.72;
+            data[index + 1] = baseG + 145 * field + hot * 0.86;
+            data[index + 2] = baseB + 212 * field + hot;
           }
         } else if (x < PIXEL_X0) {
           const k = -field;
@@ -176,6 +178,28 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         role="img"
         aria-label="平面波在挡板上反射的动态示意图"
       >
+        <defs>
+          <filter id="rfl-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="306">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
+          <radialGradient id="rfl-core">
+            <stop offset="0%" stop-color="#fffdf0" stop-opacity="0.95" />
+            <stop offset="34%" stop-color="#ffe8b0" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#f6bd66" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient
+            id="rfl-interface"
+            gradientUnits="userSpaceOnUse"
+            x1="24"
+            y1="0"
+            x2="536"
+            y2="0"
+          >
+            <stop offset="0%" stop-color="#f6bd66" stop-opacity="0" />
+            <stop offset="50%" stop-color="#fff7d6" stop-opacity="0.78" />
+            <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+          </linearGradient>
+        </defs>
         <SurfaceHatch
           :from="{ x: 0, y: YB }"
           :to="{ x: W, y: YB }"
@@ -188,8 +212,25 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           :y1="YB"
           :x2="W - 24"
           :y2="YB"
+          stroke="url(#rfl-interface)"
+          stroke-width="8"
+          opacity="0.32"
+        />
+        <line
+          :x1="24"
+          :y1="YB"
+          :x2="W - 24"
+          :y2="YB"
           stroke="var(--c-neutral-300)"
           stroke-width="2.4"
+        />
+        <line
+          :x1="24"
+          :y1="YB"
+          :x2="W - 24"
+          :y2="YB"
+          stroke="url(#rfl-interface)"
+          stroke-width="2.2"
         />
         <line
           :x1="X0"
@@ -215,6 +256,17 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           法线
         </text>
 
+        <line
+          :x1="incidentStart.x"
+          :y1="incidentStart.y"
+          :x2="X0"
+          :y2="YB"
+          stroke="#f6bd66"
+          stroke-width="9"
+          stroke-linecap="round"
+          opacity="0.24"
+          filter="url(#rfl-soft)"
+        />
         <CourseArrow
           :from="incidentStart"
           :to="{ x: X0, y: YB }"
@@ -222,6 +274,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           :stroke-width="2.6"
         />
         <circle :cx="X0" :cy="YB - 2" r="4.2" fill="var(--c-text)" />
+        <circle :cx="X0" :cy="YB - 2" r="21" fill="url(#rfl-core)" />
 
         <text
           :x="(incidentStart.x + X0) / 2 - 46"
@@ -236,6 +289,17 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           入射波
         </text>
         <g :opacity="step >= 1 ? 1 : 0">
+          <line
+            :x1="X0"
+            :y1="YB"
+            :x2="reflectedEnd.x"
+            :y2="reflectedEnd.y"
+            stroke="#7dd3fc"
+            stroke-width="9"
+            stroke-linecap="round"
+            opacity="0.24"
+            filter="url(#rfl-soft)"
+          />
           <CourseArrow
             :from="{ x: X0, y: YB }"
             :to="reflectedEnd"
@@ -257,6 +321,22 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         </g>
 
         <g :opacity="step >= 2 ? 1 : 0">
+          <path
+            :d="incidentArc"
+            fill="none"
+            stroke="#f7c873"
+            stroke-width="8"
+            opacity="0.3"
+            filter="url(#rfl-soft)"
+          />
+          <path
+            :d="reflectedArc"
+            fill="none"
+            stroke="#93ddff"
+            stroke-width="8"
+            opacity="0.3"
+            filter="url(#rfl-soft)"
+          />
           <path :d="incidentArc" fill="none" stroke="#f7c873" stroke-width="2.4" />
           <path :d="reflectedArc" fill="none" stroke="#93ddff" stroke-width="2.4" />
           <text

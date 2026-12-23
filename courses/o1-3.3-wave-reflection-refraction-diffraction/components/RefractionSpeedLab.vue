@@ -73,15 +73,62 @@ const ratioText = computed(() => ratio.value.toFixed(2));
             <stop offset="0%" stop-color="rgb(245 158 11 / 14%)" />
             <stop offset="100%" stop-color="rgb(245 158 11 / 5%)" />
           </linearGradient>
+          <radialGradient id="speed-deep-aura">
+            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="speed-shallow-aura">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient
+            id="speed-deep-crest"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="52"
+            x2="0"
+            y2="176"
+          >
+            <stop offset="0%" stop-color="#e0f2fe" />
+            <stop offset="50%" stop-color="#7dd3fc" />
+            <stop offset="100%" stop-color="#2b9fe0" />
+          </linearGradient>
+          <linearGradient
+            id="speed-shallow-crest"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="52"
+            x2="0"
+            y2="176"
+          >
+            <stop offset="0%" stop-color="#fff1c4" />
+            <stop offset="50%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#d97706" />
+          </linearGradient>
+          <linearGradient
+            id="speed-interface"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="22"
+            x2="0"
+            y2="204"
+          >
+            <stop offset="0%" stop-color="#93c5fd" />
+            <stop offset="46%" stop-color="#e0f2fe" />
+            <stop offset="54%" stop-color="#fef3c7" />
+            <stop offset="100%" stop-color="#fbbf24" />
+          </linearGradient>
         </defs>
         <rect x="20" y="34" width="260" height="158" rx="14" fill="url(#speed-deep-bg)" />
         <rect x="280" y="34" width="260" height="158" rx="14" fill="url(#speed-shallow-bg)" />
+        <ellipse cx="150" cy="112" rx="118" ry="72" fill="url(#speed-deep-aura)" />
+        <ellipse cx="410" cy="112" rx="118" ry="72" fill="url(#speed-shallow-aura)" />
         <line
           :x1="XI"
           y1="22"
           :x2="XI"
           y2="204"
-          stroke="var(--c-neutral-300)"
+          stroke="url(#speed-interface)"
           stroke-width="2"
           opacity="0.9"
         />
@@ -92,10 +139,46 @@ const ratioText = computed(() => ratio.value.toFixed(2));
           浅水区
         </text>
 
-        <g stroke="#7dd3fc" stroke-width="3.4" stroke-linecap="round" opacity="0.9">
+        <g stroke="#7dd3fc" stroke-width="12" stroke-linecap="round" opacity="0.08">
+          <line v-for="(x, i) in deepCrests" :key="`deep-halo-${i}`" :x1="x" y1="52" :x2="x" y2="176" />
+        </g>
+        <g stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" opacity="0.18">
+          <line v-for="(x, i) in deepCrests" :key="`deep-glow-${i}`" :x1="x" y1="52" :x2="x" y2="176" />
+        </g>
+        <g
+          stroke="url(#speed-deep-crest)"
+          stroke-width="3.4"
+          stroke-linecap="round"
+          opacity="0.95"
+        >
           <line v-for="(x, i) in deepCrests" :key="`deep-${i}`" :x1="x" y1="52" :x2="x" y2="176" />
         </g>
-        <g stroke="#fbbf24" stroke-width="3.4" stroke-linecap="round" opacity="0.92">
+        <g stroke="#fbbf24" stroke-width="12" stroke-linecap="round" opacity="0.08">
+          <line
+            v-for="(x, i) in shallowCrests"
+            :key="`shallow-halo-${i}`"
+            :x1="x"
+            y1="52"
+            :x2="x"
+            y2="176"
+          />
+        </g>
+        <g stroke="#fbbf24" stroke-width="6" stroke-linecap="round" opacity="0.18">
+          <line
+            v-for="(x, i) in shallowCrests"
+            :key="`shallow-glow-${i}`"
+            :x1="x"
+            y1="52"
+            :x2="x"
+            y2="176"
+          />
+        </g>
+        <g
+          stroke="url(#speed-shallow-crest)"
+          stroke-width="3.4"
+          stroke-linecap="round"
+          opacity="0.95"
+        >
           <line
             v-for="(x, i) in shallowCrests"
             :key="`shallow-${i}`"

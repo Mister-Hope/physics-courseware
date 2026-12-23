@@ -132,13 +132,14 @@ const render = (now: number): void => {
         const field = (cosX[x] ?? 0) * cy - (sinX[x] ?? 0) * sy;
         const index = (rowStart + x) * 4;
         const k = Math.abs(field);
+        const hot = k ** 4 * 42;
         if (top) {
           // 深水区：冷蓝
           // oxlint-disable-next-line max-depth -- 深水/浅水各两种位移符号，四种配色共用同一个像素循环
           if (field >= 0) {
-            data[index] = 12 + 80 * k;
-            data[index + 1] = 18 + 145 * k;
-            data[index + 2] = 34 + 210 * k;
+            data[index] = 12 + 80 * k + hot;
+            data[index + 1] = 18 + 145 * k + hot * 0.86;
+            data[index + 2] = 34 + 210 * k + hot * 0.72;
           } else {
             data[index] = 12 + 18 * k;
             data[index + 1] = 18 + 30 * k;
@@ -146,9 +147,9 @@ const render = (now: number): void => {
           }
         } else if (field >= 0) {
           // 浅水区：暖金
-          data[index] = 12 + 226 * k;
-          data[index + 1] = 18 + 154 * k;
-          data[index + 2] = 34 + 36 * k;
+          data[index] = 12 + 226 * k + hot;
+          data[index + 1] = 18 + 154 * k + hot * 0.86;
+          data[index + 2] = 34 + 36 * k + hot * 0.72;
         } else {
           data[index] = 12 + 22 * k;
           data[index + 1] = 18 + 28 * k;
@@ -184,6 +185,37 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         role="img"
         aria-label="水波从深水区斜射入浅水区的动态波前示意图"
       >
+        <defs>
+          <filter id="rfr-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="280">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
+          <radialGradient id="rfr-core">
+            <stop offset="0%" stop-color="#fffdf0" stop-opacity="0.95" />
+            <stop offset="34%" stop-color="#ffe8b0" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#f6c26a" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient
+            id="rfr-interface"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="280"
+          >
+            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.7" />
+            <stop offset="50%" stop-color="#fff7d6" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#f6c26a" stop-opacity="0.7" />
+          </linearGradient>
+        </defs>
+        <line
+          :x1="0"
+          :y1="YB"
+          :x2="W"
+          :y2="YB"
+          stroke="url(#rfr-interface)"
+          stroke-width="8"
+          opacity="0.3"
+        />
         <line
           :x1="0"
           :y1="YB"
@@ -192,6 +224,14 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           stroke="var(--c-neutral-300)"
           stroke-width="2"
           opacity="0.9"
+        />
+        <line
+          :x1="0"
+          :y1="YB"
+          :x2="W"
+          :y2="YB"
+          stroke="url(#rfr-interface)"
+          stroke-width="2.2"
         />
         <line
           :x1="X0"
@@ -230,6 +270,17 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           浅水区
         </text>
 
+        <line
+          :x1="incidentStart.x"
+          :y1="incidentStart.y"
+          :x2="X0"
+          :y2="YB"
+          stroke="#93ddff"
+          stroke-width="9"
+          stroke-linecap="round"
+          opacity="0.26"
+          filter="url(#rfr-soft)"
+        />
         <CourseArrow
           :from="incidentStart"
           :to="{ x: X0, y: YB }"
@@ -237,6 +288,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           :stroke-width="2.6"
         />
         <circle :cx="X0" :cy="YB" r="4.2" fill="var(--c-text)" />
+        <circle :cx="X0" :cy="YB" r="21" fill="url(#rfr-core)" />
 
         <text
           :x="(incidentStart.x + X0) / 2 - 48"
@@ -251,6 +303,17 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           入射波
         </text>
         <g :opacity="step >= 1 ? 1 : 0">
+          <line
+            :x1="X0"
+            :y1="YB"
+            :x2="refractedEnd.x"
+            :y2="refractedEnd.y"
+            stroke="#f6c26a"
+            stroke-width="9"
+            stroke-linecap="round"
+            opacity="0.26"
+            filter="url(#rfr-soft)"
+          />
           <CourseArrow
             :from="{ x: X0, y: YB }"
             :to="refractedEnd"
@@ -272,6 +335,22 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         </g>
 
         <g :opacity="step >= 2 ? 1 : 0">
+          <path
+            :d="arc1"
+            fill="none"
+            stroke="#a9e3ff"
+            stroke-width="8"
+            opacity="0.3"
+            filter="url(#rfr-soft)"
+          />
+          <path
+            :d="arc2"
+            fill="none"
+            stroke="#ffd58a"
+            stroke-width="8"
+            opacity="0.3"
+            filter="url(#rfr-soft)"
+          />
           <path :d="arc1" fill="none" stroke="#a9e3ff" stroke-width="2.2" />
           <path :d="arc2" fill="none" stroke="#ffd58a" stroke-width="2.2" />
           <text
