@@ -38,6 +38,13 @@ const curvePoints = computed(() => {
 <template>
   <div class="strobe-graph">
     <svg viewBox="0 0 520 78" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="sg21-ghost" cx="0.36" cy="0.3" r="0.75">
+          <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95" />
+          <stop offset="0.45" stop-color="#f5c35a" stop-opacity="0.5" />
+          <stop offset="1" stop-color="#b06c1d" stop-opacity="0.18" />
+        </radialGradient>
+      </defs>
       <line
         x1="20"
         y1="36"
@@ -63,8 +70,8 @@ const curvePoints = computed(() => {
         :cx="spot.cx"
         cy="36"
         r="10"
-        fill="rgba(226, 168, 70, 0.08)"
-        stroke="var(--c-accent)"
+        fill="url(#sg21-ghost)"
+        stroke="var(--c-accent-light)"
         stroke-width="1.6"
         :opacity="spot.opacity"
       />
@@ -81,6 +88,15 @@ const curvePoints = computed(() => {
     >
       <template #overlay="{ x, y }">
         <g :style="{ visibility: step >= 2 ? 'visible' : 'hidden' }">
+          <circle
+            v-for="(dot, index) in dots"
+            :key="`halo-${index}`"
+            :cx="x(dot.t)"
+            :cy="y(dot.x)"
+            r="11"
+            fill="var(--c-accent)"
+            opacity="0.16"
+          />
           <circle
             v-for="(dot, index) in dots"
             :key="index"

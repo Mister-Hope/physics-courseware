@@ -34,6 +34,15 @@ const checkDots = computed(() =>
       <g v-if="showDots" :style="{ visibility: step >= 2 ? 'visible' : 'hidden' }">
         <circle
           v-for="dot in checkDots"
+          :key="`halo-${dot.t}`"
+          :cx="x(dot.t)"
+          :cy="y(dot.x)"
+          r="11"
+          fill="var(--c-accent)"
+          opacity="0.16"
+        />
+        <circle
+          v-for="dot in checkDots"
           :key="dot.t"
           :cx="x(dot.t)"
           :cy="y(dot.x)"
