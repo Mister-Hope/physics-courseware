@@ -105,6 +105,8 @@ const drawArrow = (x: number, alpha: number): void => {
   ctx.fillStyle = `rgba(255, 225, 164, ${alpha})`;
   ctx.lineWidth = 2.4;
   ctx.lineCap = "round";
+  ctx.shadowColor = "rgba(255, 206, 122, 0.55)";
+  ctx.shadowBlur = 9;
   ctx.beginPath();
   ctx.moveTo(x, 90);
   ctx.lineTo(end, 90);
@@ -128,6 +130,13 @@ const draw = (): void => {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
+  const ambient = ctx.createRadialGradient(sourceX, Y, 8, sourceX, Y, W * 0.6);
+  ambient.addColorStop(0, "rgba(255, 190, 92, 0.14)");
+  ambient.addColorStop(0.46, "rgba(255, 190, 92, 0.04)");
+  ambient.addColorStop(1, "rgba(255, 190, 92, 0)");
+  ctx.fillStyle = ambient;
+  ctx.fillRect(0, 0, W, H);
+
   ctx.save();
   ctx.strokeStyle = "rgba(148, 163, 184, 0.26)";
   ctx.setLineDash([4, 6]);
@@ -146,18 +155,41 @@ const draw = (): void => {
     if (r <= 0 || r > 1100) continue;
     const alpha = Math.max(0.14, 0.78 - r / 1500) * sceneAlpha;
     if (alpha <= 0) continue;
-    ctx.strokeStyle = `rgba(234, 178, 83, ${alpha})`;
-    ctx.lineWidth = 2.1;
+
+    const sheen = ctx.createLinearGradient(wave.x - r, Y - r, wave.x + r, Y + r);
+    sheen.addColorStop(0, `rgba(255, 233, 182, ${alpha})`);
+    sheen.addColorStop(0.5, `rgba(238, 180, 86, ${alpha})`);
+    sheen.addColorStop(1, `rgba(184, 121, 39, ${alpha})`);
     ctx.beginPath();
     ctx.arc(wave.x, Y, r, 0, Math.PI * 2);
+    ctx.strokeStyle = sheen;
+    ctx.globalAlpha = 0.22;
+    ctx.lineWidth = 9;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 1.7 + Math.max(0, 1 - r / 700) * 0.9;
     ctx.stroke();
   }
   ctx.restore();
+
+  for (const ox of [38, 730]) {
+    const observerGlow = ctx.createRadialGradient(ox, Y, 0, ox, Y, 20);
+    observerGlow.addColorStop(0, "rgba(96, 165, 250, 0.5)");
+    observerGlow.addColorStop(1, "rgba(96, 165, 250, 0)");
+    ctx.fillStyle = observerGlow;
+    ctx.beginPath();
+    ctx.arc(ox, Y, 20, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   // 观察者 B（后方）
   ctx.fillStyle = "#60a5fa";
   ctx.beginPath();
   ctx.arc(38, Y, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+  ctx.beginPath();
+  ctx.arc(35.6, Y - 2.8, 1.8, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "rgba(233, 239, 251, 0.86)";
   ctx.font = "italic 15px KaTeX_Math, serif";
@@ -171,6 +203,10 @@ const draw = (): void => {
   ctx.fillStyle = "#60a5fa";
   ctx.beginPath();
   ctx.arc(730, Y, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+  ctx.beginPath();
+  ctx.arc(727.6, Y - 2.8, 1.8, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "rgba(233, 239, 251, 0.86)";
   ctx.font = "italic 15px KaTeX_Math, serif";
@@ -197,6 +233,11 @@ const draw = (): void => {
   ctx.beginPath();
   ctx.arc(sourceX, Y, 3, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = "rgba(255, 224, 150, 0.45)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(sourceX, Y, 13 + 2 * Math.sin(rafCtxTime * Math.PI * 4), 0, Math.PI * 2);
+  ctx.stroke();
 
   drawArrow(sourceX + 13, 0.85);
   ctx.fillStyle = "rgba(233, 239, 251, 0.86)";

@@ -115,6 +115,13 @@ const draw = (): void => {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
+  const ambient = ctx.createRadialGradient(44, Y, 8, 44, Y, W * 0.62);
+  ambient.addColorStop(0, "rgba(226, 168, 70, 0.16)");
+  ambient.addColorStop(0.42, "rgba(226, 168, 70, 0.05)");
+  ambient.addColorStop(1, "rgba(226, 168, 70, 0)");
+  ctx.fillStyle = ambient;
+  ctx.fillRect(0, 0, W, H);
+
   ctx.save();
   ctx.strokeStyle = "rgba(148, 163, 184, 0.24)";
   ctx.lineWidth = 1;
@@ -136,14 +143,33 @@ const draw = (): void => {
     if (x > W - 8) break;
     const frontGlow = ctx.createLinearGradient(0, Y - 58, 0, Y + 58);
     frontGlow.addColorStop(0, "rgba(226, 168, 70, 0)");
-    frontGlow.addColorStop(0.5, `rgba(242, 186, 94, ${0.82 * waveAlpha})`);
+    frontGlow.addColorStop(0.24, `rgba(226, 168, 70, ${0.16 * waveAlpha})`);
+    frontGlow.addColorStop(0.5, `rgba(255, 222, 148, ${0.95 * waveAlpha})`);
+    frontGlow.addColorStop(0.76, `rgba(226, 168, 70, ${0.16 * waveAlpha})`);
     frontGlow.addColorStop(1, "rgba(226, 168, 70, 0)");
     ctx.strokeStyle = frontGlow;
-    ctx.lineWidth = 3.2;
     ctx.beginPath();
     ctx.moveTo(x, Y - 58);
     ctx.lineTo(x, Y + 58);
+    ctx.globalAlpha = 0.24;
+    ctx.lineWidth = 10;
     ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 2.8;
+    ctx.stroke();
+
+    const bead = ctx.createRadialGradient(x, Y, 0, x, Y, 9);
+    bead.addColorStop(0, `rgba(255, 244, 212, ${0.95 * waveAlpha})`);
+    bead.addColorStop(0.32, `rgba(244, 188, 91, ${0.34 * waveAlpha})`);
+    bead.addColorStop(1, "rgba(244, 188, 91, 0)");
+    ctx.fillStyle = bead;
+    ctx.beginPath();
+    ctx.arc(x, Y, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = `rgba(255, 248, 224, ${0.92 * waveAlpha})`;
+    ctx.beginPath();
+    ctx.arc(x, Y, 1.9, 0, Math.PI * 2);
+    ctx.fill();
   }
   ctx.restore();
 
@@ -196,6 +222,11 @@ const draw = (): void => {
   ctx.beginPath();
   ctx.arc(44, Y, 6, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = "rgba(255, 224, 150, 0.45)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(44, Y, 10 + 2.4 * Math.sin(elapsed * Math.PI * 4), 0, Math.PI * 2);
+  ctx.stroke();
   ctx.fillStyle = "rgba(233, 239, 251, 0.84)";
   ctx.font = "15px sans-serif";
   ctx.textAlign = "center";
@@ -208,6 +239,11 @@ const draw = (): void => {
     Math.abs(x0 + Math.round((observerX - x0) / LAMBDA_PX) * LAMBDA_PX - observerX) < 5;
   if (nearFront && speed.value > 0.001) {
     ctx.save();
+    ctx.strokeStyle = "rgba(96, 165, 250, 0.2)";
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.arc(observerX, Y, 18, 0, Math.PI * 2);
+    ctx.stroke();
     ctx.strokeStyle = "rgba(96, 165, 250, 0.55)";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -230,6 +266,10 @@ const draw = (): void => {
   ctx.beginPath();
   ctx.arc(observerX, Y, 4, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+  ctx.beginPath();
+  ctx.arc(observerX - 2.2, Y - 2.6, 1.5, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = "rgba(233, 239, 251, 0.84)";
   ctx.font = "15px sans-serif";
   ctx.textAlign = "center";
@@ -245,6 +285,8 @@ const draw = (): void => {
     ctx.fillStyle = "rgba(147, 197, 253, 0.95)";
     ctx.lineWidth = 2.4;
     ctx.lineCap = "round";
+    ctx.shadowColor = "rgba(147, 197, 253, 0.55)";
+    ctx.shadowBlur = 8;
     ctx.beginPath();
     ctx.moveTo(ax, 100);
     ctx.lineTo(bx, 100);
