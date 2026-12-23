@@ -249,6 +249,9 @@ const nuCTex = computed<string>(
   border-color: var(--c-accent);
   background: rgb(226 168 70 / 16%);
   color: var(--c-accent);
+  box-shadow:
+    0 0 0 1px rgb(226 168 70 / 22%),
+    0 0 18px rgb(226 168 70 / 12%);
 }
 
 .ek-chart {
@@ -295,7 +298,7 @@ const nuCTex = computed<string>(
   border: 1px solid rgb(148 163 184 / 18%);
   border-radius: 0.7rem;
 
-  background: rgb(255 255 255 / 4%);
+  background: linear-gradient(160deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 2%));
 }
 
 .ek-label {

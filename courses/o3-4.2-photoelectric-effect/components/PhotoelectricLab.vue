@@ -124,6 +124,9 @@ const ekPercent = computed(() => Math.max(0, hnuPercent.value - w0Percent.value)
   border-color: var(--c-accent);
   background: rgb(226 168 70 / 16%);
   color: var(--c-accent);
+  box-shadow:
+    0 0 0 1px rgb(226 168 70 / 22%),
+    0 0 18px rgb(226 168 70 / 12%);
 }
 
 .lab-w0 {
@@ -140,7 +143,8 @@ const ekPercent = computed(() => Math.max(0, hnuPercent.value - w0Percent.value)
   height: 22px;
   border-radius: 6px;
 
-  background: rgb(148 163 184 / 12%);
+  background: linear-gradient(90deg, rgb(148 163 184 / 15%), rgb(148 163 184 / 6%));
+  box-shadow: inset 0 0 0 1px rgb(148 163 184 / 18%);
 }
 
 .lab-bar-w0,
@@ -153,11 +157,12 @@ const ekPercent = computed(() => Math.max(0, hnuPercent.value - w0Percent.value)
 .lab-bar-w0 {
   left: 0;
   border-radius: 6px 0 0 6px;
-  background: rgb(226 168 70 / 55%);
+  background: linear-gradient(90deg, rgb(180 83 9 / 45%), rgb(253 230 138 / 68%));
 }
 
 .lab-bar-ek {
-  background: rgb(96 165 250 / 75%);
+  background: linear-gradient(90deg, rgb(59 130 246 / 60%), rgb(125 211 252 / 86%));
+  box-shadow: 0 0 16px rgb(96 165 250 / 35%);
 }
 
 .lab-bar-mark {
@@ -214,7 +219,7 @@ const ekPercent = computed(() => Math.max(0, hnuPercent.value - w0Percent.value)
   border: 1px solid rgb(148 163 184 / 18%);
   border-radius: 0.8rem;
 
-  background: rgb(255 255 255 / 4%);
+  background: linear-gradient(160deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 2%));
 }
 
 .lab-label {
