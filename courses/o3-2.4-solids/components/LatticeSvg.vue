@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useId } from "vue";
 
 type Mode = "nacl" | "amorphous" | "graphene" | "grains";
 interface Ion {
@@ -39,6 +39,9 @@ interface Link {
   x2: number;
   y2: number;
 }
+
+const uid = useId().replaceAll(":", "");
+const gid = (name: string): string => `${uid}-${name}`;
 
 const { mode = "nacl", showCell = false } = defineProps<{
   mode?: Mode;
@@ -111,12 +114,12 @@ const buildAmorphous = (): { points: Point[]; links: Link[] } => {
 const amorphous = computed(buildAmorphous);
 
 const buildHexagons = (): Hex[] => {
-  const size = 26;
+  const size = 30;
   const stepX = size * 1.5;
   const stepY = size * Math.sqrt(3);
   const result: Hex[] = [];
   for (let row = 0; row < 3; row += 1) {
-    for (let col = 0; col < 14; col += 1) {
+    for (let col = 0; col < 15; col += 1) {
       const cx = 100 + col * stepX;
       const cy = 70 + row * stepY + (col % 2 === 0 ? 0 : stepY / 2);
       const points: string[] = [];
@@ -130,6 +133,18 @@ const buildHexagons = (): Hex[] => {
   return result;
 };
 const hexagons = computed(buildHexagons);
+
+// 石墨烯的每个顶点只画一次原子，避免相邻六边形重叠描点。
+const grapheneNodes = computed(() => {
+  const seen = new Map<string, { key: string; x: number; y: number }>();
+  for (const hex of hexagons.value) {
+    for (const pair of hex.points.split(" ")) {
+      const [x, y] = pair.split(",").map(Number);
+      seen.set(pair, { key: pair, x, y });
+    }
+  }
+  return [...seen.values()];
+});
 
 const grainDefs = [
   { key: "g1", points: "54,64 150,38 238,76 214,170 112,192 44,132", color: "var(--c-sky)", angle: 24 },
@@ -151,6 +166,33 @@ const grains: Grain[] = grainDefs.map((grain) => {
 
 <template>
   <svg :viewBox="showCell ? '0 0 320 200' : '0 0 840 280'" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient :id="gid('na')" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="#fecaca" />
+        <stop offset="45%" stop-color="#f87171" />
+        <stop offset="100%" stop-color="#b91c1c" />
+      </radialGradient>
+      <radialGradient :id="gid('cl')" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="#bfdbfe" />
+        <stop offset="45%" stop-color="#60a5fa" />
+        <stop offset="100%" stop-color="#1d4ed8" />
+      </radialGradient>
+      <linearGradient :id="gid('bg')" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1e293b" stop-opacity="0.78" />
+        <stop offset="100%" stop-color="#0b1220" stop-opacity="0.55" />
+      </linearGradient>
+      <radialGradient :id="gid('glow-sky')" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient :id="gid('glow-gold')" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e2a846" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#e2a846" stop-opacity="0" />
+      </radialGradient>
+      <filter :id="gid('soft-glow')" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="5" />
+      </filter>
+    </defs>
     <defs v-if="mode === 'grains'">
       <template v-for="grain in grains" :key="`def-${grain.key}`">
         <pattern
@@ -166,18 +208,25 @@ const grains: Grain[] = grainDefs.map((grain) => {
       </template>
     </defs>
 
+    <rect v-if="!showCell" x="22" y="8" width="796" height="264" rx="20" :fill="`url(#${gid('bg')})`" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1.2" />
+    <ellipse v-if="!showCell && mode === 'nacl'" cx="376" cy="146" rx="332" ry="122" :fill="`url(#${gid('glow-sky')})`" />
+    <ellipse v-if="!showCell && mode === 'graphene'" cx="420" cy="126" rx="318" ry="104" :fill="`url(#${gid('glow-gold')})`" opacity="0.8" />
+
     <g v-if="mode === 'nacl'">
-      <line v-for="bond in bonds" :key="bond.key" :x1="bond.x1" :y1="bond.y1" :x2="bond.x2" :y2="bond.y2" stroke="var(--c-line)" stroke-width="1.2" />
+      <line v-for="bond in bonds" :key="bond.key" :x1="bond.x1" :y1="bond.y1" :x2="bond.x2" :y2="bond.y2" stroke="var(--c-line)" stroke-width="1.5" />
       <circle
         v-for="ion in ions"
         :key="ion.key"
         :cx="ion.x"
         :cy="ion.y"
-        r="8"
-        :fill="ion.plus ? 'var(--c-force)' : 'var(--c-velocity)'"
-        stroke="var(--c-bg)"
-        stroke-width="1.5"
+        r="8.6"
+        :fill="ion.plus ? `url(#${gid('na')})` : `url(#${gid('cl')})`"
+        stroke="rgba(9, 13, 26, 0.75)"
+        stroke-width="1.4"
       />
+      <g v-if="!showCell" font-size="11" font-weight="700" text-anchor="middle" fill="rgba(255, 255, 255, 0.88)">
+        <text v-for="ion in ions" :key="`sign-${ion.key}`" :x="ion.x" :y="ion.y + 3.6">{{ ion.plus ? "+" : "−" }}</text>
+      </g>
       <g v-if="showCell">
         <rect x="92" y="32" width="62" height="62" rx="3" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-dasharray="6 4" />
         <g v-click="1">
@@ -206,18 +255,29 @@ const grains: Grain[] = grainDefs.map((grain) => {
         stroke-width="1.5"
         opacity="0.8"
       />
-      <circle v-for="point in amorphous.points" :key="`c-${point.key}`" :cx="point.x" :cy="point.y" r="4.6" fill="var(--c-text-dim)" opacity="0.9" />
+      <g fill="var(--c-sky)" opacity="0.92">
+        <circle v-for="point in amorphous.points" :key="`c-${point.key}`" :cx="point.x" :cy="point.y" r="5" />
+        <circle v-for="point in amorphous.points" :key="`h-${point.key}`" :cx="point.x - 1.4" :cy="point.y - 1.5" r="1.5" fill="rgba(255, 255, 255, 0.55)" />
+      </g>
     </g>
 
     <g v-else-if="mode === 'graphene'">
-      <polygon v-for="hex in hexagons" :key="hex.key" :points="hex.points" fill="none" stroke="var(--c-accent-2)" stroke-width="2" />
+      <polygon v-for="hex in hexagons" :key="hex.key" :points="hex.points" fill="rgba(226, 168, 70, 0.055)" stroke="var(--c-accent-2)" stroke-width="2.2" stroke-linejoin="round" />
+      <g fill="var(--c-accent-2)">
+        <circle v-for="node in grapheneNodes" :key="node.key" :cx="node.x" :cy="node.y" r="4.8" />
+      </g>
+      <g fill="rgba(255, 255, 255, 0.55)">
+        <circle v-for="node in grapheneNodes" :key="`hl-${node.key}`" :cx="node.x - 1.2" :cy="node.y - 1.2" r="1.35" />
+      </g>
     </g>
 
     <g v-else>
       <template v-for="grain in grains" :key="grain.key">
+        <polygon :points="grain.points" :fill="grain.color" opacity="0.34" :filter="`url(#${gid('soft-glow')})`" />
         <polygon :points="grain.points" :fill="`url(#grain-pattern-${grain.key})`" />
-        <polygon :points="grain.points" :fill="grain.color" opacity="0.08" />
+        <polygon :points="grain.points" :fill="grain.color" opacity="0.12" />
         <polygon :points="grain.points" fill="none" :stroke="grain.color" stroke-width="2.6" stroke-linejoin="round" />
+        <circle :cx="grain.cx" :cy="grain.cy" r="5" :fill="grain.color" opacity="0.75" />
         <g v-click="1">
           <line
             :x1="grain.cx - 16"

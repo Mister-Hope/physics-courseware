@@ -47,17 +47,41 @@ const liquidRods = [
 
 <template>
   <svg viewBox="0 0 440 252" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="6" y="16" width="140" height="146" rx="8" fill="rgba(226,168,70,0.08)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
-    <rect x="152" y="16" width="140" height="146" rx="8" fill="rgba(226,168,70,0.08)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
-    <rect x="298" y="16" width="136" height="146" rx="8" fill="rgba(226,168,70,0.08)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
+    <defs>
+      <linearGradient id="lc-panel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e2a846" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#e2a846" stop-opacity="0.03" />
+      </linearGradient>
+      <linearGradient id="lc-rod-crystal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff3c4" />
+        <stop offset="48%" stop-color="#e2a846" />
+        <stop offset="100%" stop-color="#92400e" />
+      </linearGradient>
+      <linearGradient id="lc-rod-nematic" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef3c7" />
+        <stop offset="52%" stop-color="#fbbf24" />
+        <stop offset="100%" stop-color="#b45309" />
+      </linearGradient>
+      <linearGradient id="lc-rod-liquid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fde68a" />
+        <stop offset="55%" stop-color="#e2a846" />
+        <stop offset="100%" stop-color="#92400e" />
+      </linearGradient>
+    </defs>
+    <rect x="6" y="16" width="140" height="146" rx="8" fill="url(#lc-panel)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
+    <rect x="152" y="16" width="140" height="146" rx="8" fill="url(#lc-panel)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
+    <rect x="298" y="16" width="136" height="146" rx="8" fill="url(#lc-panel)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
+    <path d="M 16 24 Q 76 19 136 24 M 162 24 Q 222 19 282 24 M 308 24 Q 366 19 424 24" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1.2" stroke-linecap="round" />
 
-    <g fill="var(--c-accent)">
+    <g fill="url(#lc-rod-crystal)">
       <rect v-for="(rod, index) in crystalRods" :key="`c${index}`" :x="rod.x" :y="rod.y" width="26" height="7" rx="3.5" />
+      <rect v-for="(rod, index) in crystalRods" :key="`ch${index}`" :x="rod.x + 4" :y="rod.y + 1.5" width="16" height="1.4" rx="0.7" fill="rgba(255, 255, 255, 0.36)" />
     </g>
-    <g v-if="step >= 2" fill="var(--c-accent-light)">
+    <g v-if="step >= 2" fill="url(#lc-rod-nematic)">
       <rect v-for="(rod, index) in nematicRods" :key="`n${index}`" :x="rod.x + 146" :y="rod.y" width="26" height="7" rx="3.5" />
+      <rect v-for="(rod, index) in nematicRods" :key="`nh${index}`" :x="rod.x + 150" :y="rod.y + 1.5" width="16" height="1.4" rx="0.7" fill="rgba(255, 255, 255, 0.34)" />
     </g>
-    <g v-if="step >= 3" fill="var(--c-accent)">
+    <g v-if="step >= 3" fill="url(#lc-rod-liquid)">
       <rect
         v-for="(rod, index) in liquidRods"
         :key="`f${index}`"

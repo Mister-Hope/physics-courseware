@@ -123,8 +123,16 @@ const drawBar = (context: CanvasRenderingContext2D, label: string, T: number, y:
   context.fillStyle = "rgba(148, 163, 184, 0.16)";
   rounded(context, { x: bx, y, w: bw, h: bh, r: bh / 2 });
   context.fill();
-  context.fillStyle = rgba(c, 0.94);
-  rounded(context, { x: bx, y, w: Math.max(bh, (bw * T) / 410), h: bh, r: bh / 2 });
+  const w = Math.max(bh, (bw * T) / 410);
+  const fill = context.createLinearGradient(bx, 0, bx + w, 0);
+  fill.addColorStop(0, rgba(c, 0.5));
+  fill.addColorStop(0.65, rgba(c, 0.88));
+  fill.addColorStop(1, rgba(c, 1));
+  context.fillStyle = fill;
+  rounded(context, { x: bx, y, w, h: bh, r: bh / 2 });
+  context.fill();
+  context.fillStyle = "rgba(255, 255, 255, 0.18)";
+  rounded(context, { x: bx + 4, y: y + 1.6, w: Math.max(0, w - 8), h: 2.2, r: 1.1 });
   context.fill();
 };
 
@@ -137,11 +145,22 @@ const drawChambers = (context: CanvasRenderingContext2D, TA: number, TB: number)
     ["B", cB],
   ] as const) {
     const box = side === "A" ? LEFT : RIGHT;
-    context.fillStyle = rgba(c, 0.075);
+    const fill = context.createLinearGradient(0, Y.top, 0, Y.bottom);
+    fill.addColorStop(0, rgba(c, 0.19));
+    fill.addColorStop(0.55, rgba(c, 0.085));
+    fill.addColorStop(1, rgba(c, 0.025));
+    context.fillStyle = fill;
     rounded(context, { x: box.x0, y: Y.top, w: box.x1 - box.x0, h: Y.bottom - Y.top, r: 12 });
     context.fill();
-    context.strokeStyle = "rgba(148, 163, 184, 0.38)";
+    context.strokeStyle = rgba(c, 0.46);
     context.lineWidth = 1.5;
+    context.stroke();
+    // 玻璃顶边的一条高光
+    context.beginPath();
+    context.moveTo(box.x0 + 14, Y.top + 8);
+    context.quadraticCurveTo((box.x0 + box.x1) / 2, Y.top + 1.5, box.x1 - 14, Y.top + 8);
+    context.strokeStyle = "rgba(255, 255, 255, 0.14)";
+    context.lineWidth = 1.4;
     context.stroke();
     context.fillStyle = rgba(c, 0.95);
     context.font = '700 21px "Nunito Sans", sans-serif';
@@ -156,41 +175,72 @@ const drawMolecules = (context: CanvasRenderingContext2D, TA: number, TB: number
   for (const p of particles) {
     const T = p.side === "A" ? TA : TB;
     const c = colorAt(T);
+    // 拖影让分子的运动方向与快慢一眼可见
+    context.beginPath();
+    context.moveTo(p.x - Math.cos(p.angle) * 8, p.y - Math.sin(p.angle) * 8);
+    context.lineTo(p.x, p.y);
+    context.strokeStyle = rgba(c, 0.24);
+    context.lineWidth = R * 1.5;
+    context.lineCap = "round";
+    context.stroke();
+
+    context.save();
+    context.shadowColor = rgba(c, 0.55);
+    context.shadowBlur = 7;
     context.beginPath();
     context.arc(p.x, p.y, R, 0, Math.PI * 2);
-    context.fillStyle = rgba(c, 0.94);
+    context.fillStyle = rgba(c, 0.96);
+    context.fill();
+    context.restore();
+
+    context.beginPath();
+    context.arc(p.x - R * 0.32, p.y - R * 0.36, R * 0.28, 0, Math.PI * 2);
+    context.fillStyle = "rgba(255, 255, 255, 0.5)";
     context.fill();
   }
+};
+
+const drawHeatArrow = (context: CanvasRenderingContext2D, gap: number): void => {
+  const a = Math.min(0.9, Math.max(0.15, gap / 280));
+  context.save();
+  context.shadowColor = rgba(GOLD, 0.6);
+  context.shadowBlur = 8;
+  context.strokeStyle = rgba(GOLD, a);
+  context.fillStyle = rgba(GOLD, a);
+  context.lineWidth = 2.4;
+  context.beginPath();
+  context.moveTo(393, 116);
+  context.lineTo(492, 116);
+  context.stroke();
+  context.beginPath();
+  context.moveTo(500, 116);
+  context.lineTo(488, 108);
+  context.lineTo(488, 124);
+  context.closePath();
+  context.fill();
+  context.font = '600 15px "Nunito Sans", "Noto Sans SC", sans-serif';
+  context.textAlign = "center";
+  context.textBaseline = "bottom";
+  context.fillText("热量", 443, 110);
+  context.restore();
 };
 
 const drawPartition = (context: CanvasRenderingContext2D, TA: number, TB: number): void => {
   // 固定的导热隔板
   const gap = Math.abs(TA - TB);
-  context.fillStyle = gap > 1.5 ? rgba(GOLD, 0.82) : "rgba(148, 163, 184, 0.72)";
+  context.save();
+  context.shadowColor = gap > 1.5 ? rgba(GOLD, 0.55) : "rgba(148, 163, 184, 0.3)";
+  context.shadowBlur = gap > 1.5 ? 9 : 3;
+  const pgrad = context.createLinearGradient(447, 0, 453, 0);
+  pgrad.addColorStop(0, gap > 1.5 ? rgba(GOLD, 0.95) : "rgba(148, 163, 184, 0.85)");
+  pgrad.addColorStop(1, gap > 1.5 ? rgba(GOLD, 0.65) : "rgba(148, 163, 184, 0.6)");
+  context.fillStyle = pgrad;
   rounded(context, { x: 447, y: Y.top + 2, w: 6, h: Y.bottom - Y.top - 4, r: 3 });
   context.fill();
+  context.restore();
 
   // 传热方向：热量由高温的 A 流向低温的 B（只有点击后才出现）
-  if (active && gap > 0.8) {
-    const a = Math.min(0.9, Math.max(0.15, gap / 280));
-    context.strokeStyle = rgba(GOLD, a);
-    context.fillStyle = rgba(GOLD, a);
-    context.lineWidth = 2.4;
-    context.beginPath();
-    context.moveTo(393, 116);
-    context.lineTo(492, 116);
-    context.stroke();
-    context.beginPath();
-    context.moveTo(500, 116);
-    context.lineTo(488, 108);
-    context.lineTo(488, 124);
-    context.closePath();
-    context.fill();
-    context.font = '600 15px "Nunito Sans", "Noto Sans SC", sans-serif';
-    context.textAlign = "center";
-    context.textBaseline = "bottom";
-    context.fillText("热量", 443, 110);
-  }
+  if (active && gap > 0.8) drawHeatArrow(context, gap);
 };
 
 const drawBars = (context: CanvasRenderingContext2D, TA: number, TB: number): void => {
