@@ -5,6 +5,28 @@ const { step = 0 } = defineProps<{ step?: number }>();
 
 <template>
   <svg viewBox="0 0 900 270" role="img" aria-label="气垫导轨、滑块、光电门和数字计时器">
+    <defs>
+      <linearGradient id="at-rail" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e2e8f0" />
+        <stop offset="0.28" stop-color="#94a3b8" />
+        <stop offset="0.62" stop-color="#64748b" />
+        <stop offset="1" stop-color="#334155" />
+      </linearGradient>
+      <linearGradient id="at-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fef3c7" />
+        <stop offset="0.32" stop-color="#f5bd5b" />
+        <stop offset="1" stop-color="#c47722" />
+      </linearGradient>
+      <linearGradient id="at-blue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#dbeafe" />
+        <stop offset="0.32" stop-color="#7cb8fb" />
+        <stop offset="1" stop-color="#366ac8" />
+      </linearGradient>
+      <linearGradient id="at-device" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#334155" />
+        <stop offset="1" stop-color="#0f172a" />
+      </linearGradient>
+    </defs>
     <SurfaceHatch :from="{ x: 40, y: 246 }" :to="{ x: 860, y: 246 }" side="below" />
     <rect
       v-if="step >= 1"
@@ -22,7 +44,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
       width="792"
       height="28"
       rx="14"
-      fill="var(--c-surface)"
+      fill="url(#at-rail)"
       stroke="var(--c-text)"
       stroke-width="2"
     />
@@ -37,7 +59,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="22"
         height="62"
         rx="4"
-        fill="var(--c-surface-solid)"
+        fill="url(#at-gold)"
         stroke="var(--c-text)"
         stroke-width="1.6"
       />
@@ -47,7 +69,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="74"
         height="12"
         rx="4"
-        fill="var(--c-surface-solid)"
+        fill="url(#at-blue)"
         stroke="var(--c-text)"
         stroke-width="1.6"
       />
@@ -57,7 +79,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="22"
         height="62"
         rx="4"
-        fill="var(--c-surface-solid)"
+        fill="url(#at-gold)"
         stroke="var(--c-text)"
         stroke-width="1.6"
       />
@@ -67,7 +89,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="74"
         height="12"
         rx="4"
-        fill="var(--c-surface-solid)"
+        fill="url(#at-blue)"
         stroke="var(--c-text)"
         stroke-width="1.6"
       />
@@ -103,33 +125,33 @@ const { step = 0 } = defineProps<{ step?: number }>();
       <path
         d="M 300 174 V 94 H 346 V 174"
         fill="none"
-        stroke="var(--c-text-mute)"
+        stroke="#94a3b8"
         stroke-width="3"
         stroke-linecap="round"
       />
       <path
         d="M 622 174 V 94 H 668 V 174"
         fill="none"
-        stroke="var(--c-text-mute)"
+        stroke="#94a3b8"
         stroke-width="3"
         stroke-linecap="round"
       />
-      <text x="323" y="84" text-anchor="middle" font-size="20" fill="var(--c-text-dim)">
+      <text x="323" y="84" text-anchor="middle" font-size="20" fill="#cbd5e1">
         光电门 1
       </text>
-      <text x="645" y="84" text-anchor="middle" font-size="20" fill="var(--c-text-dim)">
+      <text x="645" y="84" text-anchor="middle" font-size="20" fill="#cbd5e1">
         光电门 2
       </text>
-      <path d="M 650 94 V 36 H 720" fill="none" stroke="var(--c-text-mute)" stroke-width="1.4" />
+      <path d="M 650 94 V 36 H 720" fill="none" stroke="#94a3b8" stroke-width="1.4" />
       <rect
         x="720"
         y="12"
         width="154"
         height="70"
         rx="8"
-        fill="var(--c-surface)"
-        stroke="var(--c-border)"
-        stroke-width="1.4"
+        fill="url(#at-device)"
+        stroke="#94a3b8"
+        stroke-width="1.6"
       />
       <rect
         x="730"
@@ -151,7 +173,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
       >
         0.0083 s
       </text>
-      <text x="797" y="70" text-anchor="middle" font-size="20" fill="var(--c-text-dim)">
+      <text x="797" y="70" text-anchor="middle" font-size="20" fill="#cbd5e1">
         数字计时器
       </text>
     </g>
@@ -217,10 +239,11 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="112"
         height="36"
         rx="7"
-        fill="var(--c-surface-solid)"
+        fill="url(#at-gold)"
         stroke="var(--c-accent-2)"
-        stroke-width="2"
+        stroke-width="2.2"
       />
+      <rect x="137" y="116" width="94" height="5" rx="2.5" fill="#fff" opacity="0.35" />
       <rect
         x="160"
         y="80"
@@ -238,7 +261,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         font-size="25"
         font-family="KaTeX_Math"
         font-style="italic"
-        fill="var(--c-accent-2)"
+        fill="#3b2208"
       >
         A
       </text>
@@ -249,7 +272,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         font-size="22"
         font-family="KaTeX_Math"
         font-style="italic"
-        fill="var(--c-text-dim)"
+        fill="#e2e8f0"
       >
         d
       </text>
@@ -259,10 +282,11 @@ const { step = 0 } = defineProps<{ step?: number }>();
         width="112"
         height="36"
         rx="7"
-        fill="var(--c-surface-solid)"
-        stroke="var(--c-text-dim)"
-        stroke-width="2"
+        fill="url(#at-blue)"
+        stroke="#bfdbfe"
+        stroke-width="2.2"
       />
+      <rect x="467" y="116" width="94" height="5" rx="2.5" fill="#fff" opacity="0.4" />
       <rect
         x="490"
         y="80"
@@ -280,7 +304,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
         font-size="25"
         font-family="KaTeX_Math"
         font-style="italic"
-        fill="var(--c-text-dim)"
+        fill="#10204a"
       >
         B
       </text>

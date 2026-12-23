@@ -34,22 +34,32 @@ const springPath = computed(() => {
       :line-width="2.2"
       :hatch-width="1.1"
     />
-    <line x1="52" y1="92" x2="118" y2="92" stroke="var(--c-text-dim)" stroke-width="2.6" stroke-linecap="round" />
-    <circle cx="85" cy="118" r="27" fill="var(--c-surface-solid)" stroke="var(--c-accent-2)" stroke-width="2.6" />
-    <circle cx="85" cy="118" r="8" fill="var(--c-accent)" opacity="0.9" />
-    <line x1="85" y1="118" x2="85" y2="144" stroke="var(--c-text-dim)" stroke-width="2.6" stroke-linecap="round" />
-    <line x1="85" y1="144" x2="155" y2="147" stroke="var(--c-text-dim)" stroke-width="2.6" stroke-linecap="round" />
-    <circle cx="85" cy="144" r="4" fill="var(--c-text-dim)" />
-    <circle cx="155" cy="147" r="4" fill="var(--c-text-dim)" />
-    <line x1="85" y1="144" x2="85" y2="170" stroke="var(--c-text-dim)" stroke-width="2.2" />
-    <path :d="springPath" fill="none" stroke="var(--c-accent)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-    <rect x="400" y="118" width="64" height="52" rx="8" fill="var(--c-surface-solid)" stroke="var(--c-accent-2)" stroke-width="2.4" />
+    <ellipse cx="85" cy="171" rx="32" ry="6" fill="#000" opacity="0.34" />
+    <circle cx="85" cy="118" r="34" fill="#93c5fd" opacity="0.1" />
+    <line x1="52" y1="92" x2="118" y2="92" stroke="#94a3b8" stroke-width="3.6" stroke-linecap="round" />
+    <line x1="55" y1="90" x2="115" y2="90" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity="0.4" />
+    <circle cx="85" cy="118" r="27" fill="#233b5e" stroke="#93c5fd" stroke-width="2.6" />
+    <circle cx="85" cy="118" r="20" fill="none" stroke="#93c5fd" stroke-width="1.4" opacity="0.45" />
+    <circle cx="85" cy="118" r="8" fill="#c7862b" stroke="#fde68a" stroke-width="1.8" />
+    <circle cx="83" cy="116" r="3" fill="#fff" opacity="0.55" />
+    <line x1="85" y1="118" x2="85" y2="144" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round" />
+    <line x1="85" y1="144" x2="155" y2="147" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round" />
+    <circle cx="85" cy="144" r="5" fill="#e2a846" stroke="#fde68a" stroke-width="1.4" />
+    <circle cx="155" cy="147" r="5" fill="#e2a846" stroke="#fde68a" stroke-width="1.4" />
+    <line x1="85" y1="144" x2="85" y2="170" stroke="#94a3b8" stroke-width="2.8" />
+    <path :d="springPath" fill="none" stroke="#e2a846" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.16" />
+    <path :d="springPath" fill="none" stroke="#e9b248" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path :d="springPath" fill="none" stroke="#fde68a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+    <ellipse cx="432" cy="172" rx="37" ry="6" fill="#000" opacity="0.36" />
+    <rect x="400" y="118" width="64" height="52" rx="10" fill="#1e3a5f" stroke="#93c5fd" stroke-width="2.4" />
+    <rect x="407" y="124" width="50" height="6" rx="3" fill="#fff" opacity="0.2" />
+    <rect x="407" y="158" width="50" height="4" rx="2" fill="#0f172a" opacity="0.35" />
     <line x1="432" y1="118" x2="432" y2="170" stroke="var(--c-accent-2)" stroke-width="1" opacity="0.35" />
     <path d="M 55 100 A 32 32 0 0 1 84 86" fill="none" stroke="var(--c-accent)" stroke-width="2.2" />
     <polygon points="84,86 76,88 80,95" fill="var(--c-accent)" />
-    <text x="85" y="208" text-anchor="middle" font-size="22" fill="var(--c-text-dim)">电动机</text>
-    <text x="271" y="196" text-anchor="middle" font-size="22" fill="var(--c-text-dim)">弹簧</text>
-    <text x="432" y="208" text-anchor="middle" font-size="22" fill="var(--c-text-dim)">物块</text>
+    <text x="85" y="208" text-anchor="middle" font-size="22" fill="#cbd5e1">电动机</text>
+    <text x="271" y="196" text-anchor="middle" font-size="22" fill="#cbd5e1">弹簧</text>
+    <text x="432" y="208" text-anchor="middle" font-size="22" fill="#cbd5e1">物块</text>
     <g v-if="showForce">
       <CourseArrow :from="{ x: 178, y: 132 }" :to="{ x: 158, y: 132 }" stroke="var(--c-accent)" :stroke-width="3" :head-size="9" />
       <CourseArrow :from="{ x: 182, y: 132 }" :to="{ x: 202, y: 132 }" stroke="var(--c-accent)" :stroke-width="3" :head-size="9" />

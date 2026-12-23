@@ -1,6 +1,23 @@
 <!-- 第 2、4 页：A、B 两车碰撞。碰撞前/中/后由 state 切换，可叠加系统边界和内力。 -->
 <template>
   <svg viewBox="0 0 800 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A、B 两车碰撞前、碰撞中和碰撞后的示意">
+    <defs>
+      <linearGradient id="col-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fde68a" />
+        <stop offset="0.35" stop-color="#f3b64f" />
+        <stop offset="1" stop-color="#b6691f" />
+      </linearGradient>
+      <linearGradient id="col-blue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#bfdbfe" />
+        <stop offset="0.35" stop-color="#60a5fa" />
+        <stop offset="1" stop-color="#1d4ed8" />
+      </linearGradient>
+      <radialGradient id="col-wheel" cx="38%" cy="32%" r="72%">
+        <stop offset="0" stop-color="#cbd5e1" />
+        <stop offset="0.45" stop-color="#475569" />
+        <stop offset="1" stop-color="#171d2b" />
+      </radialGradient>
+    </defs>
     <text v-if="!showSystem" x="24" y="34" fill="var(--c-text-dim)" font-family="sans-serif" font-size="27">
       {{ stageLabel }}
     </text>
@@ -29,14 +46,16 @@
     </g>
 
     <g>
-      <circle cx="283" cy="274" r="14" fill="var(--c-neutral-900)" stroke="var(--c-accent-2)" stroke-width="2" />
-      <circle cx="350" cy="274" r="14" fill="var(--c-neutral-900)" stroke="var(--c-accent-2)" stroke-width="2" />
-      <circle cx="439" cy="274" r="14" fill="var(--c-neutral-900)" stroke="var(--c-accent)" stroke-width="2" />
-      <circle cx="506" cy="274" r="14" fill="var(--c-neutral-900)" stroke="var(--c-accent)" stroke-width="2" />
-      <rect x="238" y="168" width="146" height="96" rx="14" fill="var(--c-accent-2-soft)" stroke="var(--c-accent-2)" stroke-width="2.6" />
-      <rect x="394" y="168" width="146" height="96" rx="14" fill="var(--c-accent-soft)" stroke="var(--c-accent)" stroke-width="2.6" />
-      <text x="311" y="230" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="36" text-anchor="middle">B</text>
-      <text x="467" y="230" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="36" text-anchor="middle">A</text>
+      <circle cx="283" cy="274" r="15" fill="url(#col-wheel)" stroke="var(--c-accent-2)" stroke-width="2" />
+      <circle cx="350" cy="274" r="15" fill="url(#col-wheel)" stroke="var(--c-accent-2)" stroke-width="2" />
+      <circle cx="439" cy="274" r="15" fill="url(#col-wheel)" stroke="var(--c-accent)" stroke-width="2" />
+      <circle cx="506" cy="274" r="15" fill="url(#col-wheel)" stroke="var(--c-accent)" stroke-width="2" />
+      <rect x="238" y="168" width="146" height="96" rx="16" fill="url(#col-blue)" stroke="var(--c-accent-2)" stroke-width="2.2" />
+      <rect x="394" y="168" width="146" height="96" rx="16" fill="url(#col-gold)" stroke="var(--c-accent)" stroke-width="2.2" />
+      <rect x="250" y="174" width="122" height="9" rx="4.5" fill="#fff" opacity="0.3" />
+      <rect x="406" y="174" width="122" height="9" rx="4.5" fill="#fff" opacity="0.32" />
+      <text x="311" y="230" fill="#10204a" font-family="KaTeX_Math" font-style="italic" font-size="36" text-anchor="middle">B</text>
+      <text x="467" y="230" fill="#3b2208" font-family="KaTeX_Math" font-style="italic" font-size="36" text-anchor="middle">A</text>
     </g>
 
     <g v-if="state === 'during'">

@@ -43,8 +43,35 @@ const coils = computed(() => {
 
 <template>
   <svg viewBox="0 0 900 250" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="so21-metal" x1="0" x2="1">
+        <stop offset="0" stop-color="#64748b" />
+        <stop offset="0.45" stop-color="#cbd5e1" />
+        <stop offset="1" stop-color="#334155" />
+      </linearGradient>
+      <linearGradient id="so21-rail" x1="0" x2="1">
+        <stop offset="0" stop-color="#334155" stop-opacity="0.35" />
+        <stop offset="0.5" stop-color="#cbd5e1" stop-opacity="0.72" />
+        <stop offset="1" stop-color="#475569" stop-opacity="0.32" />
+      </linearGradient>
+      <linearGradient id="so21-spring" x1="0" x2="1">
+        <stop offset="0" stop-color="#94a3b8" />
+        <stop offset="0.5" stop-color="#f8fafc" />
+        <stop offset="1" stop-color="#e2a846" />
+      </linearGradient>
+      <radialGradient id="so21-ball" cx="32%" cy="27%" r="76%">
+        <stop offset="0" stop-color="#fff7d6" />
+        <stop offset="0.3" stop-color="#f7c968" />
+        <stop offset="0.72" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#9a5b17" />
+      </radialGradient>
+      <radialGradient id="so21-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f7c968" stop-opacity="0.3" />
+        <stop offset="1" stop-color="#f7c968" stop-opacity="0" />
+      </radialGradient>
+    </defs>
     <!-- 固定端与光滑杆 -->
-    <rect x="24" y="40" width="18" height="144" rx="2" fill="var(--c-text-dim)" opacity="0.35" />
+    <rect x="24" y="40" width="18" height="144" rx="3" fill="url(#so21-metal)" opacity="0.88" />
     <g stroke="var(--c-text-dim)" stroke-width="1.6" opacity="0.4">
       <line x1="24" y1="50" x2="10" y2="62" />
       <line x1="24" y1="82" x2="10" y2="94" />
@@ -52,7 +79,8 @@ const coils = computed(() => {
       <line x1="24" y1="146" x2="10" y2="158" />
       <line x1="24" y1="178" x2="10" y2="190" />
     </g>
-    <line x1="42" y1="112" x2="862" y2="112" stroke="var(--c-text-dim)" stroke-width="3" opacity="0.25" />
+    <line x1="42" y1="112" x2="862" y2="112" stroke="url(#so21-rail)" stroke-width="3.4" />
+    <line x1="42" y1="120" x2="862" y2="120" stroke="#0f172a" stroke-width="2" opacity="0.35" />
     <!-- 平衡位置的竖直虚线（在小球上下两段画出，避免压进小球里） -->
     <g stroke="var(--c-text-dim)" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.65">
       <line x1="400" y1="28" x2="400" y2="82" />
@@ -61,10 +89,12 @@ const coils = computed(() => {
     <text x="400" y="22" text-anchor="middle" fill="var(--c-text-dim)" font-family="KaTeX_Main" font-size="20">平衡位置</text>
     <text x="388" y="210" text-anchor="end" fill="var(--c-text-dim)" font-family="KaTeX_Math" font-style="italic" font-size="26">O</text>
     <!-- 弹簧 -->
-    <polyline :points="coils" fill="none" stroke="var(--c-text-dim)" stroke-width="2.6" stroke-linejoin="round" />
+    <polyline :points="coils" fill="none" stroke="url(#so21-spring)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" />
     <!-- 小球 -->
-    <circle :cx="ballX" :cy="ballY" :r="RADIUS" fill="rgba(226, 168, 70, 0.2)" stroke="var(--c-accent)" stroke-width="2.6" />
-    <circle :cx="ballX - 8" :cy="ballY - 9" r="5" fill="var(--c-accent)" opacity="0.5" />
+    <circle :cx="ballX" :cy="ballY" r="48" fill="url(#so21-glow)" />
+    <ellipse :cx="ballX" :cy="ballY + 40" rx="32" ry="6" fill="#000" opacity="0.35" />
+    <circle :cx="ballX" :cy="ballY" :r="RADIUS" fill="url(#so21-ball)" stroke="#fde68a" stroke-width="1.8" />
+    <ellipse :cx="ballX - 8" :cy="ballY - 10" rx="9" ry="5.5" :transform="`rotate(-28 ${ballX} ${ballY})`" fill="#fff" opacity="0.5" />
     <!-- 坐标轴 -->
     <g v-if="showAxis">
       <CourseArrow :from="{ x: 400, y: AXIS_Y }" :to="{ x: 854, y: AXIS_Y }" stroke="var(--c-text-dim)" stroke-width="1.8" />

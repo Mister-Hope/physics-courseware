@@ -78,8 +78,11 @@ const xMid = computed((): number => (EQ_X + ballX.value) / 2);
     >
       F
     </text>
-    <circle :cx="ballX" cy="96" :r="BALL_R" fill="rgba(226, 168, 70, 0.22)" stroke="var(--c-accent)" stroke-width="2.6" />
-    <circle :cx="ballX - 6" cy="88" r="4" fill="var(--c-accent)" opacity="0.55" />
+    <ellipse :cx="ballX" :cy="96 + BALL_R + 3" :rx="BALL_R * 0.9" ry="4" fill="#000" opacity="0.38" />
+    <circle :cx="ballX" cy="96" :r="BALL_R + 12" fill="#f7c968" opacity="0.08" />
+    <circle :cx="ballX" cy="96" :r="BALL_R" fill="#c7862b" stroke="#fde68a" stroke-width="1.8" />
+    <circle :cx="ballX - 3" cy="92" :r="BALL_R - 5" fill="#e9b248" opacity="0.9" />
+    <ellipse :cx="ballX - 6" cy="88" rx="8" ry="4.5" fill="#fff" opacity="0.52" />
     <text x="250" y="166" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-text-dim)">O</text>
     <text v-if="showPoints" :x="ballX" y="166" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-accent)">
       {{ pointLabel }}

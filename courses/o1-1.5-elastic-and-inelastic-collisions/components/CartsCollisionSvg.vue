@@ -42,16 +42,39 @@ const railTicks = Array.from({ length: 26 }, (_, i) => 46 + i * 32);
 
 <template>
   <svg viewBox="0 0 900 236" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="ec-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fef3c7" />
+        <stop offset="0.34" stop-color="#f5bd5b" />
+        <stop offset="1" stop-color="#b96a1d" />
+      </linearGradient>
+      <linearGradient id="ec-blue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#dbeafe" />
+        <stop offset="0.34" stop-color="#7cb8fb" />
+        <stop offset="1" stop-color="#2f63bd" />
+      </linearGradient>
+      <radialGradient id="ec-wheel" cx="36%" cy="30%" r="72%">
+        <stop offset="0" stop-color="#e2e8f0" />
+        <stop offset="0.42" stop-color="#64748b" />
+        <stop offset="1" stop-color="#1e293b" />
+      </radialGradient>
+      <linearGradient id="ec-rail" x1="0" x2="1">
+        <stop offset="0" stop-color="var(--c-text-mute)" stop-opacity="0.15" />
+        <stop offset="0.5" stop-color="var(--c-text-mute)" stop-opacity="0.95" />
+        <stop offset="1" stop-color="var(--c-text-mute)" stop-opacity="0.15" />
+      </linearGradient>
+    </defs>
     <text x="22" y="32" font-size="24" fill="var(--c-text-dim)">{{ stageLabel }}</text>
 
-    <line :x1="36" :y1="RAIL_Y" :x2="864" :y2="RAIL_Y" stroke="var(--c-text-mute)" stroke-width="2.6" />
+    <line :x1="36" :y1="RAIL_Y" :x2="864" :y2="RAIL_Y" stroke="url(#ec-rail)" stroke-width="3" />
     <line v-for="x in railTicks" :key="x" :x1="x" :y1="RAIL_Y" :x2="x - 9" :y2="RAIL_Y + 10" stroke="var(--c-text-mute)" stroke-width="1.5" opacity="0.55" />
 
     <g v-for="cart in carts" :key="cart.key">
-      <rect :x="cart.x" :y="BODY_Y" :width="CART_W" :height="CART_H" rx="8" fill="var(--c-surface)" :stroke="cart.color" stroke-width="2.4" />
-      <circle :cx="cart.x + 30" :cy="WHEEL_Y" r="11" fill="var(--c-text-dim)" />
-      <circle :cx="cart.x + 94" :cy="WHEEL_Y" r="11" fill="var(--c-text-dim)" />
-      <text :x="cart.x + CART_W / 2" :y="BODY_Y + 36" font-family="KaTeX_Math" font-style="italic" font-size="28" :fill="cart.color" text-anchor="middle">
+      <rect :x="cart.x" :y="BODY_Y" :width="CART_W" :height="CART_H" rx="10" :fill="cart.key === 'A' ? 'url(#ec-gold)' : 'url(#ec-blue)'" :stroke="cart.color" stroke-width="2.2" />
+      <rect :x="cart.x + 9" :y="BODY_Y + 7" :width="CART_W - 18" height="8" rx="4" fill="#fff" opacity="0.33" />
+      <circle :cx="cart.x + 30" :cy="WHEEL_Y" r="12" fill="url(#ec-wheel)" :stroke="cart.color" stroke-width="1.8" />
+      <circle :cx="cart.x + 94" :cy="WHEEL_Y" r="12" fill="url(#ec-wheel)" :stroke="cart.color" stroke-width="1.8" />
+      <text :x="cart.x + CART_W / 2" :y="BODY_Y + 36" font-family="KaTeX_Math" font-style="italic" font-size="28" :fill="cart.key === 'A' ? '#3b2208' : '#10204a'" text-anchor="middle">
         {{ cart.label }}
       </text>
     </g>
