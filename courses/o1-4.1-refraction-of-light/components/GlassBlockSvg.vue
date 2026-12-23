@@ -6,8 +6,29 @@
         <stop offset="0" stop-color="#60a5fa" stop-opacity="0.22" />
         <stop offset="1" stop-color="#3b82f6" stop-opacity="0.07" />
       </linearGradient>
+      <linearGradient id="gb-sheen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#eff6ff" stop-opacity="0.2" />
+        <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.02" />
+        <stop offset="1" stop-color="#1d4ed8" stop-opacity="0.16" />
+      </linearGradient>
+      <radialGradient id="gb-pin-gold" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#fff2c2" />
+        <stop offset="0.5" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#92400e" />
+      </radialGradient>
+      <radialGradient id="gb-pin-blue" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#e0f2fe" />
+        <stop offset="0.5" stop-color="#60a5fa" />
+        <stop offset="1" stop-color="#1d4ed8" />
+      </radialGradient>
     </defs>
-    <rect x="150" y="110" width="200" height="130" rx="4" fill="url(#gb-glass)" stroke="var(--c-neutral-300)" stroke-width="2.4" />
+    <rect x="155" y="118" width="202" height="128" rx="8" fill="#0f172a" opacity="0.4" />
+    <rect x="150" y="110" width="200" height="130" rx="5" fill="url(#gb-glass)" />
+    <rect x="150" y="110" width="200" height="130" rx="5" fill="url(#gb-sheen)" />
+    <path d="M 159 114 H 230 L 156 169 V 118 Q 156 114 159 114 Z" fill="#ffffff" opacity="0.1" />
+    <line x1="154" y1="113" x2="346" y2="113" stroke="#e0f2fe" stroke-width="2" opacity="0.38" />
+    <rect x="150" y="110" width="200" height="130" rx="5" fill="none" stroke="#bfdbfe" stroke-width="2.4" opacity="0.78" />
+    <rect x="154" y="114" width="192" height="122" rx="3" fill="none" stroke="#60a5fa" stroke-width="1" opacity="0.28" />
     <text x="164" y="140" fill="var(--c-text-dim)" font-size="20">玻璃砖</text>
     <g v-if="showConstruction">
       <line :x1="O1.x" y1="46" :x2="O1.x" y2="184" stroke="var(--c-text-mute)" stroke-width="1.6" stroke-dasharray="7 6" />
@@ -29,10 +50,14 @@
       <text :x="O1.x + 8" y="213" fill="var(--c-accent-2)" font-size="20" text-anchor="end">折射光线</text>
       <text x="372" y="300" fill="var(--c-accent)" font-size="20">出射光线</text>
     </g>
-    <circle :cx="pinA.x" :cy="pinA.y" r="4.5" fill="var(--c-accent)" />
-    <circle :cx="pinB.x" :cy="pinB.y" r="4.5" fill="var(--c-accent)" />
-    <circle :cx="pinC.x" :cy="pinC.y" r="4.5" fill="var(--c-accent-2)" />
-    <circle :cx="pinD.x" :cy="pinD.y" r="4.5" fill="var(--c-accent-2)" />
+    <circle :cx="pinA.x" :cy="pinA.y" r="11" fill="#e2a846" opacity="0.12" />
+    <circle :cx="pinB.x" :cy="pinB.y" r="11" fill="#e2a846" opacity="0.12" />
+    <circle :cx="pinC.x" :cy="pinC.y" r="11" fill="#60a5fa" opacity="0.14" />
+    <circle :cx="pinD.x" :cy="pinD.y" r="11" fill="#60a5fa" opacity="0.14" />
+    <circle :cx="pinA.x" :cy="pinA.y" r="5" fill="url(#gb-pin-gold)" stroke="#fff3c4" stroke-width="0.8" />
+    <circle :cx="pinB.x" :cy="pinB.y" r="5" fill="url(#gb-pin-gold)" stroke="#fff3c4" stroke-width="0.8" />
+    <circle :cx="pinC.x" :cy="pinC.y" r="5" fill="url(#gb-pin-blue)" stroke="#e0f2fe" stroke-width="0.8" />
+    <circle :cx="pinD.x" :cy="pinD.y" r="5" fill="url(#gb-pin-blue)" stroke="#e0f2fe" stroke-width="0.8" />
     <text :x="pinA.x - 10" :y="pinA.y - 5" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="22" text-anchor="end">A</text>
     <text :x="pinB.x - 10" :y="pinB.y - 5" fill="var(--c-accent)" font-family="KaTeX_Math" font-style="italic" font-size="22" text-anchor="end">B</text>
     <text :x="pinC.x + 10" :y="pinC.y + 6" fill="var(--c-accent-2)" font-family="KaTeX_Math" font-style="italic" font-size="22">C</text>

@@ -3,13 +3,29 @@
   <svg viewBox="55 8 340 350" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="ob-oil" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e2a846" stop-opacity="0.32" />
-        <stop offset="1" stop-color="#e2a846" stop-opacity="0.12" />
+        <stop offset="0" stop-color="#f5c66d" stop-opacity="0.46" />
+        <stop offset="0.18" stop-color="#e2a846" stop-opacity="0.3" />
+        <stop offset="1" stop-color="#a16207" stop-opacity="0.16" />
       </linearGradient>
+      <linearGradient id="ob-steel" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#cbd5e1" stop-opacity="0.13" />
+        <stop offset="0.22" stop-color="#64748b" stop-opacity="0.08" />
+        <stop offset="0.8" stop-color="#94a3b8" stop-opacity="0.12" />
+        <stop offset="1" stop-color="#e2e8f0" stop-opacity="0.18" />
+      </linearGradient>
+      <radialGradient id="ob-point" cx="34%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.48" stop-color="#e2e8f0" />
+        <stop offset="1" stop-color="#64748b" />
+      </radialGradient>
     </defs>
-    <rect :x="A.x" :y="A.y" :width="d" :height="d" rx="6" fill="none" stroke="var(--c-neutral-300)" stroke-width="2.4" />
+    <rect :x="A.x + 5" :y="A.y + 9" :width="d" :height="d" rx="10" fill="#020617" opacity="0.25" />
+    <rect :x="A.x" :y="A.y" :width="d" :height="d" rx="8" :fill="'url(#ob-steel)'" stroke="#cbd5e1" stroke-width="2.6" opacity="1" />
+    <rect :x="A.x + 5" :y="A.y + 5" :width="d - 10" :height="d - 10" rx="5" fill="none" stroke="#e2e8f0" stroke-width="1" opacity="0.16" />
     <rect :x="A.x + 3" :y="O.y" :width="d - 6" :height="B.y - O.y - 3" rx="3" fill="url(#ob-oil)" />
-    <line :x1="A.x" :y1="O.y" :x2="B.x" :y2="O.y" stroke="var(--c-accent)" stroke-width="2" opacity="0.8" />
+    <rect :x="A.x + 7" :y="O.y + 4" :width="6" :height="B.y - O.y - 12" rx="3" fill="#fde68a" opacity="0.12" />
+    <line :x1="A.x + 4" :y1="O.y" :x2="B.x - 4" :y2="O.y" stroke="#e2a846" stroke-width="7" opacity="0.12" />
+    <line :x1="A.x + 4" :y1="O.y" :x2="B.x - 4" :y2="O.y" stroke="#f6c667" stroke-width="2.1" opacity="0.95" />
     <line :x1="A.x" :y1="A.y" :x2="B.x" :y2="B.y" stroke="var(--c-text-mute)" stroke-width="1.9" stroke-dasharray="7 6" />
     <g v-if="step >= 1">
       <line :x1="O.x" y1="20" :x2="O.x" y2="342" stroke="var(--c-text-mute)" stroke-width="1.7" stroke-dasharray="7 6" />
@@ -24,18 +40,21 @@
         θ<tspan font-size="15" dy="4">2</tspan>
       </text>
       <text :x="O.x + 10" y="26" fill="var(--c-text-dim)" font-family="KaTeX_Math" font-style="italic" font-size="21">N</text>
-      <text :x="O.x + 10" y="348" fill="var(--c-text-dim)" font-family="KaTeX_Math" font-style="italic" font-size="21">N'</text>
+      <text :x="O.x - 10" y="349" text-anchor="end" fill="var(--c-text-dim)" font-family="KaTeX_Math" font-style="italic" font-size="21">N'</text>
       <circle :cx="O.x" :cy="O.y" r="4.4" fill="var(--c-text)" />
       <text :x="O.x + 10" :y="O.y - 8" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="21">O</text>
       <text :x="O.x + 20" :y="O.y + 26" fill="var(--c-text-dim)" font-size="18">油</text>
     </g>
     <g v-if="step >= 2">
       <line :x1="Np.x" :y1="B.y" :x2="C.x" :y2="B.y" stroke="var(--c-physics)" stroke-width="4.5" stroke-linecap="round" />
-      <text :x="(Np.x + C.x) / 2" y="340" fill="var(--c-physics)" font-size="20" text-anchor="middle">CN'</text>
+      <text :x="(Np.x + C.x) / 2" y="333" fill="#93c5fd" font-size="19" text-anchor="middle">CN'</text>
     </g>
-    <circle :cx="A.x" :cy="A.y" r="4.6" fill="var(--c-accent)" />
-    <circle :cx="B.x" :cy="B.y" r="4.6" fill="var(--c-accent-2)" />
-    <circle :cx="C.x" :cy="C.y" r="4.6" fill="var(--c-physics)" />
+    <circle :cx="A.x" :cy="A.y" r="11" fill="#e2a846" opacity="0.12" />
+    <circle :cx="B.x" :cy="B.y" r="11" fill="#60a5fa" opacity="0.14" />
+    <circle :cx="C.x" :cy="C.y" r="11" fill="#60a5fa" opacity="0.14" />
+    <circle :cx="A.x" :cy="A.y" r="4.8" fill="#e2a846" stroke="#fff2c2" stroke-width="1" />
+    <circle :cx="B.x" :cy="B.y" r="4.8" fill="#60a5fa" stroke="#e0f2fe" stroke-width="1" />
+    <circle :cx="C.x" :cy="C.y" r="4.8" fill="#60a5fa" stroke="#e0f2fe" stroke-width="1" />
     <text :x="A.x - 10" :y="A.y + 4" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="22" text-anchor="end">A</text>
     <text :x="B.x + 12" :y="B.y + 8" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="22">B</text>
     <text :x="C.x + 12" :y="C.y + 2" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="22">C</text>
