@@ -1,17 +1,22 @@
 <template>
   <!-- 第 9 页左图（加速）：v₁ 短、v₂ 长且同向，Δv 与 v 同向 -->
-  <svg viewBox="40 22 268 134" style="width: 100%; max-width: 400px; height: auto">
-    <line x1="52" y1="56" x2="141" y2="56" stroke="var(--c-accent)" stroke-width="4.6" stroke-linecap="round" />
-    <path d="M 148 56 L 134 48 L 134 64 Z" fill="var(--c-accent)" />
-    <line x1="52" y1="84" x2="253" y2="84" stroke="var(--c-velocity)" stroke-width="4.6" stroke-linecap="round" />
-    <path d="M 260 84 L 246 76 L 246 92 Z" fill="var(--c-velocity)" />
-    <line x1="52" y1="56" x2="52" y2="84" stroke="color-mix(in srgb, var(--c-text-dim) 55%, transparent)" stroke-width="1.3" stroke-dasharray="4 4" />
-    <line x1="148" y1="56" x2="148" y2="124" stroke="color-mix(in srgb, var(--c-accent) 50%, transparent)" stroke-width="1.3" stroke-dasharray="5 4" />
-    <line x1="260" y1="84" x2="260" y2="124" stroke="color-mix(in srgb, var(--c-velocity) 50%, transparent)" stroke-width="1.3" stroke-dasharray="5 4" />
-    <line x1="148" y1="124" x2="253" y2="124" stroke="var(--c-physics)" stroke-width="4.6" stroke-linecap="round" />
-    <path d="M 260 124 L 246 116 L 246 132 Z" fill="var(--c-physics)" />
-    <text x="100" y="44" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" style="font-size: 19px" fill="var(--c-accent)">v₁</text>
-    <text x="100" y="74" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" style="font-size: 19px" fill="var(--c-velocity)">v₂</text>
-    <text x="204" y="150" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" style="font-size: 19px" fill="var(--c-physics)">Δv</text>
+  <svg viewBox="0 0 320 160" width="100%" style="display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto" xmlns="http://www.w3.org/2000/svg">
+    <!-- v₁（暖金，短） -->
+    <line x1="32" y1="40" x2="118" y2="40" stroke="var(--c-accent)" stroke-width="18" stroke-linecap="round" opacity="0.12" />
+    <CourseArrow :from="{ x: 32, y: 40 }" :to="{ x: 132, y: 40 }" :head-size="14" stroke="var(--c-accent)" stroke-width="5" />
+    <!-- v₂（浅蓝，长，与 v₁ 同向） -->
+    <line x1="32" y1="80" x2="224" y2="80" stroke="var(--c-velocity)" stroke-width="18" stroke-linecap="round" opacity="0.12" />
+    <CourseArrow :from="{ x: 32, y: 80 }" :to="{ x: 238, y: 80 }" :head-size="14" stroke="var(--c-velocity)" stroke-width="5" />
+    <!-- 两端对齐的虚线垂线：定出「多出来的那一段」 -->
+    <line x1="132" y1="40" x2="132" y2="122" stroke="color-mix(in srgb, var(--c-accent) 60%, transparent)" stroke-width="1.5" stroke-dasharray="5 4" />
+    <line x1="238" y1="80" x2="238" y2="122" stroke="color-mix(in srgb, var(--c-velocity) 60%, transparent)" stroke-width="1.5" stroke-dasharray="5 4" />
+    <!-- Δv（青绿）：长度 = v₂ − v₁，方向与 v 相同（向右） -->
+    <line x1="132" y1="122" x2="224" y2="122" stroke="var(--c-physics)" stroke-width="18" stroke-linecap="round" opacity="0.12" />
+    <CourseArrow :from="{ x: 132, y: 122 }" :to="{ x: 238, y: 122 }" :head-size="14" stroke="var(--c-physics)" stroke-width="5" />
+    <circle cx="132" cy="122" r="3" fill="var(--c-physics)" />
+    <!-- 标注 -->
+    <text x="82" y="26" text-anchor="middle" font-size="19" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">v₁</text>
+    <text x="165" y="66" text-anchor="middle" font-size="19" font-family="KaTeX_Math" font-style="italic" fill="var(--c-velocity)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">v₂</text>
+    <text x="185" y="150" text-anchor="middle" font-size="19" font-family="KaTeX_Math" font-style="italic" fill="var(--c-physics)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Δv</text>
   </svg>
 </template>
