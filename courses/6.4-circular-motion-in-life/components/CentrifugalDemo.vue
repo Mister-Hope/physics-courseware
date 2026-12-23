@@ -104,15 +104,44 @@ const state = computed(() => {
       role="img"
       aria-label="拖动滑块改变实际受力的大小，观察物体轨迹形状的变化"
     >
+      <defs>
+        <radialGradient id="centri-arena" cx="50%" cy="46%" r="54%">
+          <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.13" />
+          <stop offset="58%" stop-color="var(--c-physics)" stop-opacity="0.055" />
+          <stop offset="88%" stop-color="var(--c-velocity)" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.02" />
+        </radialGradient>
+        <radialGradient id="centri-startBall" cx="34%" cy="30%" r="82%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="48%" stop-color="var(--c-neutral-200)" />
+          <stop offset="100%" stop-color="var(--c-neutral-500)" />
+        </radialGradient>
+        <radialGradient id="centri-hub" cx="38%" cy="34%" r="78%">
+          <stop offset="0%" stop-color="var(--c-neutral-200)" />
+          <stop offset="100%" stop-color="var(--c-neutral-600)" />
+        </radialGradient>
+        <radialGradient id="centri-orbitGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0" />
+          <stop offset="70%" stop-color="var(--c-velocity)" stop-opacity="0.04" />
+          <stop offset="90%" stop-color="var(--c-velocity)" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- 转动参考系：径向渐染盘面 + 外轨柔光 + 同心辅助圈 + 虚线参考轨道（λ=1） -->
+      <circle :cx="CX" :cy="CY" :r="R0 + 18" fill="url(#centri-orbitGlow)" />
+      <circle :cx="CX" :cy="CY" :r="R0" fill="url(#centri-arena)" />
+      <circle :cx="CX" :cy="CY" :r="R0" fill="none" stroke="var(--c-velocity)" stroke-width="13" opacity="0.07" />
+      <circle :cx="CX" :cy="CY" :r="R0 - 38" fill="none" stroke="var(--c-velocity-light)" stroke-width="1.1" stroke-dasharray="2.4 7" opacity="0.3" />
+      <circle :cx="CX" :cy="CY" :r="R0 - 76" fill="none" stroke="var(--c-velocity-light)" stroke-width="1" stroke-dasharray="2.4 7" opacity="0.22" />
       <circle
         :cx="CX"
         :cy="CY"
         :r="R0"
         fill="none"
-        stroke="var(--c-text-dim)"
-        stroke-width="1.6"
-        stroke-dasharray="7 6"
-        opacity="0.5"
+        stroke="var(--c-neutral-300)"
+        stroke-width="1.8"
+        stroke-dasharray="8 7"
+        opacity="0.62"
       />
       <text
         x="104"
@@ -151,6 +180,18 @@ const state = computed(() => {
       >
         r
       </text>
+      <!-- 轨迹：同色柔光外晕 + 亮色主线（同步沿路径描边渐入）；颜色随实际受力/所需向心力之比切换 -->
+      <path
+        class="centri-traj"
+        :d="trace.d"
+        pathLength="1"
+        stroke-dasharray="1"
+        fill="none"
+        :stroke="state.color"
+        stroke-width="13"
+        opacity="0.16"
+        stroke-linecap="round"
+      />
       <path
         class="centri-traj"
         :d="trace.d"
@@ -161,25 +202,46 @@ const state = computed(() => {
         stroke-width="3.2"
         stroke-linecap="round"
       />
+      <!-- 轨迹末点：脉动光晕 + 金属质感亮点 -->
+      <circle
+        class="centri-end-halo"
+        :cx="trace.end.x"
+        :cy="trace.end.y"
+        r="11"
+        :fill="state.color"
+      />
       <circle
         :cx="trace.end.x"
         :cy="trace.end.y"
-        r="4.6"
+        r="6.4"
         :fill="state.color"
         stroke="var(--c-bg-soft)"
         stroke-width="1.6"
       />
-      <circle :cx="CX" :cy="CY" r="4.6" fill="var(--c-text-dim)" />
+      <circle
+        :cx="trace.end.x - 1.9"
+        :cy="trace.end.y - 2"
+        r="1.8"
+        fill="#ffffff"
+        opacity="0.78"
+      />
+      <!-- 圆心 O：双圈轮毂 -->
+      <circle :cx="CX" :cy="CY" r="11" fill="var(--c-velocity)" opacity="0.13" />
+      <circle :cx="CX" :cy="CY" r="6" fill="url(#centri-hub)" stroke="var(--c-neutral-300)" stroke-width="1.2" />
+      <circle :cx="CX" :cy="CY" r="2.6" fill="var(--c-neutral-200)" />
       <text
         :x="CX + 11"
         :y="CY + 23"
         font-family="KaTeX_Main"
         font-size="18"
-        fill="var(--c-text-dim)"
+        fill="var(--c-neutral-300)"
       >
         O
       </text>
-      <circle :cx="start.x" :cy="start.y" r="6.5" fill="var(--c-text)" />
+      <!-- 起点小球：柔光晕 + 珠光立体球 + 高光 -->
+      <circle :cx="start.x" :cy="start.y" r="15" fill="var(--c-velocity)" opacity="0.2" />
+      <circle :cx="start.x" :cy="start.y" r="7.2" fill="url(#centri-startBall)" stroke="var(--c-neutral-200)" stroke-width="0.9" />
+      <circle :cx="start.x - 2.2" :cy="start.y - 2.4" r="2" fill="#ffffff" opacity="0.88" />
       <CourseArrow
         :from="start"
         :to="{ x: start.x + 78, y: start.y }"
@@ -242,6 +304,32 @@ const state = computed(() => {
 
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/* 轨迹末点光晕呼吸：颜色跟随 λ 判定，弱动效不干扰读数 */
+.centri-end-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: centri-end-pulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes centri-end-pulse {
+  from {
+    opacity: 0.1;
+    transform: scale(0.82);
+  }
+
+  to {
+    opacity: 0.34;
+    transform: scale(1.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .centri-traj,
+  .centri-end-halo {
+    animation: none;
   }
 }
 

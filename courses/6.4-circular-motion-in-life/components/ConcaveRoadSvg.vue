@@ -88,35 +88,98 @@ const groundGradientId = `concave-ground-${useId()}`;
           <stop offset="0" stop-color="color-mix(in srgb, var(--c-text-dim) 18%, transparent)" />
           <stop offset="1" stop-color="color-mix(in srgb, var(--c-text-dim) 2%, transparent)" />
         </linearGradient>
+        <linearGradient id="concave-roadBand" x1="0" y1="180" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="var(--c-neutral-600)" />
+          <stop offset="38%" stop-color="var(--c-neutral-700)" />
+          <stop offset="100%" stop-color="#111827" />
+        </linearGradient>
+        <linearGradient id="concave-surface" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="var(--c-neutral-500)" />
+          <stop offset="34%" stop-color="var(--c-neutral-300)" />
+          <stop offset="50%" stop-color="#f8fafc" />
+          <stop offset="66%" stop-color="var(--c-neutral-300)" />
+          <stop offset="100%" stop-color="var(--c-neutral-500)" />
+        </linearGradient>
+        <linearGradient id="concave-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#93c5fd" />
+          <stop offset="24%" stop-color="var(--c-velocity-light)" />
+          <stop offset="62%" stop-color="var(--c-velocity)" />
+          <stop offset="100%" stop-color="#1d4ed8" />
+        </linearGradient>
+        <linearGradient id="concave-roof" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1d4ed8" />
+          <stop offset="32%" stop-color="var(--c-velocity)" />
+          <stop offset="66%" stop-color="var(--c-velocity-light)" />
+          <stop offset="100%" stop-color="var(--c-velocity)" />
+        </linearGradient>
+        <linearGradient id="concave-glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e0f2fe" />
+          <stop offset="48%" stop-color="#7dd3fc" />
+          <stop offset="100%" stop-color="#0c4a6e" />
+        </linearGradient>
+        <radialGradient id="concave-tire" cx="38%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="var(--c-neutral-200)" />
+          <stop offset="46%" stop-color="var(--c-neutral-500)" />
+          <stop offset="100%" stop-color="#0b1220" />
+        </radialGradient>
+        <radialGradient id="concave-rim" cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="60%" stop-color="var(--c-neutral-300)" />
+          <stop offset="100%" stop-color="var(--c-neutral-600)" />
+        </radialGradient>
       </defs>
-      <!-- 路面：土体渐隐 + 有厚度的路面板 + 路面线 -->
+      <!-- 路面：土体渐隐 + 有厚度的路面板（金属灰蓝渐变）+ 顶面高光/反光车道虚线 -->
       <path :d="groundPath" :fill="`url(#${groundGradientId})`" />
-      <path :d="roadBandPath" fill="color-mix(in srgb, var(--c-text-dim) 24%, transparent)" />
-      <path :d="surfacePath" fill="none" stroke="var(--c-text-dim)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path :d="roadBandPath" fill="url(#concave-roadBand)" />
+      <path :d="surfacePath" fill="none" stroke="var(--c-velocity)" stroke-width="15" opacity="0.07" stroke-linecap="round" stroke-linejoin="round" />
+      <path :d="surfacePath" fill="none" stroke="url(#concave-surface)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path :d="surfacePath" transform="translate(0 7.2)" fill="none" stroke="var(--c-accent-light)" stroke-width="1.6" stroke-dasharray="11 11" opacity="0.58" stroke-linecap="round" />
+      <path :d="surfacePath" transform="translate(0 10.6)" fill="none" stroke="var(--c-neutral-500)" stroke-width="0.9" opacity="0.35" />
       <!-- 汽车：停在谷底，车轮贴在路面上 -->
       <g>
+        <ellipse cx="230" :cy="wheelY + WHEEL_R + 1" rx="49" ry="3.4" fill="#020617" opacity="0.4" />
+        <!-- 车身：金属蓝渐变 + 上缘高光/下缘暗影 + 灯与门线 -->
         <rect
           x="182"
           :y="bodyTop"
           width="96"
           :height="bodyBottom - bodyTop"
           rx="9"
-          fill="color-mix(in srgb, var(--c-velocity) 22%, transparent)"
-          stroke="var(--c-velocity)"
+          fill="url(#concave-body)"
+          stroke="#bfdbfe"
           stroke-width="2.4"
         />
+        <line x1="192" :y1="bodyTop + 3.4" x2="268" :y2="bodyTop + 3.4" stroke="#ffffff" stroke-width="1.4" opacity="0.6" stroke-linecap="round" />
+        <line x1="186" :y1="bodyBottom - 3.2" x2="274" :y2="bodyBottom - 3.2" stroke="#0b1220" stroke-width="1.6" opacity="0.35" stroke-linecap="round" />
+        <line x1="230" :y1="bodyTop + 3" x2="230" :y2="bodyBottom - 3" stroke="#0b1220" stroke-width="1.1" opacity="0.35" />
+        <rect x="184" y="bodyTop+7" width="6" height="4" rx="2" fill="#fde68a" stroke="#f59e0b" stroke-width="0.7" />
+        <rect x="270" y="bodyTop+7" width="6" height="4" rx="2" fill="#fb7185" stroke="#e11d48" stroke-width="0.7" />
+        <!-- 车顶与车窗：蓝白渐变 + 天蓝玻璃反光 -->
         <path
           :d="`M 199 ${bodyTop} L 209 ${cabinTop} L 249 ${cabinTop} L 259 ${bodyTop}`"
-          fill="color-mix(in srgb, var(--c-velocity) 22%, transparent)"
-          stroke="var(--c-velocity)"
+          fill="url(#concave-roof)"
+          stroke="#bfdbfe"
           stroke-width="2.4"
           stroke-linejoin="round"
         />
-        <path :d="`M 206 ${bodyTop - 3} L 214 ${cabinTop + 5} L 244 ${cabinTop + 5} L 252 ${bodyTop - 3} Z`" fill="rgba(191,219,254,0.28)" />
-        <circle cx="196" :cy="wheelY" :r="WHEEL_R" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="2.4" />
-        <circle cx="264" :cy="wheelY" :r="WHEEL_R" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="2.4" />
-        <circle cx="196" :cy="wheelY" r="4.4" fill="color-mix(in srgb, var(--c-text-dim) 90%, transparent)" />
-        <circle cx="264" :cy="wheelY" r="4.4" fill="color-mix(in srgb, var(--c-text-dim) 90%, transparent)" />
+        <line x1="211" :y1="cabinTop + 2.6" x2="247" :y2="cabinTop + 2.6" stroke="#ffffff" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
+        <path :d="`M 207 ${bodyTop - 2.6} L 214.5 ${cabinTop + 5} L 244.5 ${cabinTop + 5} L 252 ${bodyTop - 2.6} Z`" fill="url(#concave-glass)" stroke="#e0f2fe" stroke-width="0.9" />
+        <line x1="213" :y1="cabinTop + 7.4" x2="229" :y2="bodyTop - 4" stroke="#ffffff" stroke-width="1.4" opacity="0.48" stroke-linecap="round" />
+        <line x1="234" :y1="cabinTop + 7.4" x2="244" :y2="bodyTop - 4" stroke="#ffffff" stroke-width="1.1" opacity="0.34" stroke-linecap="round" />
+        <!-- 车轮：径向胎面 + 轮毂/辐条/高光 -->
+        <g v-for="cx in [196, 264]" :key="cx">
+          <circle :cx="cx" :cy="wheelY" :r="WHEEL_R + 1.5" fill="#020617" opacity="0.28" />
+          <circle :cx="cx" :cy="wheelY" :r="WHEEL_R" fill="url(#concave-tire)" stroke="var(--c-neutral-300)" stroke-width="2.2" />
+          <circle :cx="cx" :cy="wheelY" r="7.4" fill="none" stroke="#e2e8f0" stroke-width="1" opacity="0.65" />
+          <g stroke="#e2e8f0" stroke-width="1" opacity="0.66">
+            <line :x1="cx - 6.8" :y1="wheelY" :x2="cx + 6.8" :y2="wheelY" />
+            <line :x1="cx" :y1="wheelY - 6.8" :x2="cx" :y2="wheelY + 6.8" />
+            <line :x1="cx - 4.8" :y1="wheelY - 4.8" :x2="cx + 4.8" :y2="wheelY + 4.8" />
+            <line :x1="cx - 4.8" :y1="wheelY + 4.8" :x2="cx + 4.8" :y2="wheelY - 4.8" />
+          </g>
+          <circle :cx="cx" :cy="wheelY" r="4.2" fill="url(#concave-rim)" stroke="#ffffff" stroke-width="0.6" />
+          <circle :cx="cx - 1.3" :cy="wheelY - 1.4" r="1.1" fill="#ffffff" opacity="0.9" />
+        </g>
       </g>
       <!-- 受力分析：点击后才出现（visibility 占位，不顶跑已有元素） -->
       <g :class="{ 'bridge-hidden': !showForces }">

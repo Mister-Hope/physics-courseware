@@ -51,10 +51,18 @@ const trajectory = (lambda: number): string => {
   return points.map((pt, i) => `${i === 0 ? "M" : "L"} ${(CX + pt.x * K).toFixed(1)} ${(CY + pt.y * K).toFixed(1)}`).join(" ");
 };
 
+const endOf = (d: string): { x: number; y: number } => {
+  const parts = d.split(" ");
+  return { x: Number(parts[parts.length - 2]), y: Number(parts[parts.length - 1]) };
+};
+const circlePath = trajectory(1);
+const outwardPath = trajectory(0.62);
+const inwardPath = trajectory(1.5);
+
 const cases = [
-  { key: "circle", color: "#60a5fa", path: trajectory(1), note: "力恰好 → 圆周" },
-  { key: "outward", color: "#e2a846", path: trajectory(0.62), note: "力偏小 → 远离" },
-  { key: "inward", color: "#2dd4bf", path: trajectory(1.5), note: "力偏大 → 靠近" },
+  { key: "circle", color: "#60a5fa", path: circlePath, end: endOf(circlePath), note: "力恰好 → 圆周" },
+  { key: "outward", color: "#e2a846", path: outwardPath, end: endOf(outwardPath), note: "力偏小 → 远离" },
+  { key: "inward", color: "#2dd4bf", path: inwardPath, end: endOf(inwardPath), note: "力偏大 → 靠近" },
 ];
 
 /** 三条轨迹的公共起点（圆最高点） */
@@ -73,23 +81,41 @@ const legend = { x: CX - 76, swatch: 22, textX: CX - 46, firstY: CY - 86, gap: 2
       role="img"
       aria-label="同一起点、同一初速度下，实际受力小于、等于、大于所需向心力时，三段轨迹分别向外张开、沿圆周、向内收拢"
     >
-      <circle :cx="CX" :cy="CY" :r="R" fill="none" stroke="var(--c-text-dim)" stroke-width="2.2" stroke-dasharray="9 9" opacity="0.45" />
+      <defs>
+        <radialGradient id="cmp-arena" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="color-mix(in srgb, var(--c-velocity) 9%, transparent)" />
+          <stop offset="100%" stop-color="transparent" />
+        </radialGradient>
+        <radialGradient id="cmp-start">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="55%" stop-color="#bfdbfe" />
+          <stop offset="100%" stop-color="#60a5fa" />
+        </radialGradient>
+        <radialGradient id="cmp-hub">
+          <stop offset="0%" stop-color="var(--c-neutral-200)" />
+          <stop offset="100%" stop-color="var(--c-text-dim)" />
+        </radialGradient>
+      </defs>
+      <circle :cx="CX" :cy="CY" :r="R + 30" fill="url(#cmp-arena)" />
+      <circle :cx="CX" :cy="CY" :r="R" fill="none" stroke="color-mix(in srgb, var(--c-text-dim) 12%, transparent)" stroke-width="2.2" stroke-dasharray="9 9" />
+      <circle :cx="CX" :cy="CY" :r="R" fill="none" stroke="var(--c-text-dim)" stroke-width="2.4" stroke-dasharray="2 16" opacity="0.55" />
+      <g v-for="item in cases" :key="`glow-${item.key}`">
+        <path :d="item.path" fill="none" :stroke="item.color" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="0.13" />
+      </g>
+      <g v-for="item in cases" :key="item.key">
+        <path :d="item.path" fill="none" :stroke="item.color" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" />
+        <circle :cx="item.end.x" :cy="item.end.y" :r="10" :fill="item.color" opacity="0.2" />
+        <circle :cx="item.end.x" :cy="item.end.y" :r="4.4" :fill="item.color" stroke="var(--c-bg)" stroke-width="1.4" />
+        <circle :cx="item.end.x - 1.2" :cy="item.end.y - 1.4" r="1.4" fill="#ffffff" opacity="0.75" />
+      </g>
 
-      <path
-        v-for="item in cases"
-        :key="item.key"
-        :d="item.path"
-        fill="none"
-        :stroke="item.color"
-        stroke-width="5.1"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
+      <circle :cx="CX" :cy="CY" r="13" fill="color-mix(in srgb, var(--c-velocity) 16%, transparent)" />
+      <circle :cx="CX" :cy="CY" r="8" fill="url(#cmp-hub)" />
+      <text :x="CX - 20" :y="CY + 10" font-family="KaTeX_Main" font-size="18" fill="var(--c-text-dim)" text-anchor="middle">O</text>
 
-      <circle :cx="CX" :cy="CY" r="8" fill="var(--c-text-dim)" />
-      <text :x="CX - 18" :y="CY + 12" font-family="KaTeX_Main" font-size="18" fill="var(--c-text-dim)" text-anchor="middle">O</text>
-
-      <circle :cx="start.x" :cy="start.y" r="9.6" fill="var(--c-text)" stroke="var(--c-bg-soft)" stroke-width="3" />
+      <circle class="cmp-start-halo" :cx="start.x" :cy="start.y" r="18" fill="color-mix(in srgb, var(--c-velocity) 24%, transparent)" />
+      <circle :cx="start.x" :cy="start.y" r="10.4" fill="url(#cmp-start)" stroke="var(--c-bg-soft)" stroke-width="2.6" />
+      <circle :cx="start.x - 3" :cy="start.y - 3" r="2.4" fill="#ffffff" opacity="0.85" />
       <CourseArrow :from="start" :to="vTip" stroke="var(--c-velocity)" :stroke-width="5.1" label="v" :label-dx="55" :label-dy="-6" />
 
       <g v-for="(item, i) in cases" :key="item.key">
@@ -107,3 +133,27 @@ const legend = { x: CX - 76, swatch: 22, textX: CX - 46, firstY: CY - 86, gap: 2
     </svg>
   </div>
 </template>
+
+<style scoped>
+.cmp-start-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cmp-pulse 2.4s ease-in-out infinite;
+}
+@keyframes cmp-pulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-start-halo {
+    animation: none;
+  }
+}
+</style>

@@ -51,15 +51,53 @@ const stars = [
 <template>
   <div>
     <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="航天器绕地球做匀速圆周运动，航天员受力分析">
-      <!-- 背景星点 -->
+      <defs>
+        <radialGradient id="ship-spaceHaze" cx="50%" cy="88%" r="70%">
+          <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.24" />
+          <stop offset="52%" stop-color="var(--c-physics)" stop-opacity="0.085" />
+          <stop offset="100%" stop-color="#090d1a" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ship-hull" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8fafc" />
+          <stop offset="18%" stop-color="#dbeafe" />
+          <stop offset="46%" stop-color="#93c5fd" />
+          <stop offset="68%" stop-color="var(--c-velocity)" />
+          <stop offset="100%" stop-color="#1e3a8a" />
+        </linearGradient>
+        <linearGradient id="ship-nozzle" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8a5a16" />
+          <stop offset="45%" stop-color="var(--c-accent)" />
+          <stop offset="100%" stop-color="var(--c-accent-light)" />
+        </linearGradient>
+        <radialGradient id="ship-glass" cx="38%" cy="32%" r="76%">
+          <stop offset="0%" stop-color="#f0f9ff" />
+          <stop offset="26%" stop-color="#bae6fd" />
+          <stop offset="58%" stop-color="#38bdf8" />
+          <stop offset="100%" stop-color="#0c4a6e" />
+        </radialGradient>
+        <radialGradient id="ship-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.42" />
+          <stop offset="58%" stop-color="var(--c-accent)" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- 太空径向蓝紫微光 -->
+      <rect x="0" y="0" :width="VB.w" :height="VB.h" fill="url(#ship-spaceHaze)" />
+      <!-- 背景星点（少数亮星带十字星芒） -->
       <g fill="var(--c-neutral-200)">
         <circle v-for="s in stars" :key="`${s.x}-${s.y}`" :cx="s.x" :cy="s.y" :r="s.r" :opacity="s.o" />
+      </g>
+      <g fill="none" stroke="#e0f2fe" stroke-width="0.7" opacity="0.42" stroke-linecap="round">
+        <line v-for="s in stars.filter((p, i) => i === 3 || i === 0 || i === 7)" :key="`spark-${s.x}-${s.y}`" :x1="s.x - 4" :y1="s.y" :x2="s.x + 4" :y2="s.y" />
+        <line v-for="s in stars.filter((p, i) => i === 3 || i === 0 || i === 7)" :key="`sparkv-${s.x}-${s.y}`" :x1="s.x" :y1="s.y - 4" :x2="s.x" :y2="s.y + 4" />
       </g>
       <!-- 地球：共享天体图元（球心在画布下方，视口里只露出上缘一段弧） -->
       <CelestialEarth :x="O.x" :y="O.y" :r="R_EARTH" />
       <text x="114" y="232" font-size="20" fill="#bfdbfe">地球</text>
-      <!-- 飞船的圆形轨道（虚线弧，飞船在其最高点；只画画布内那一段） -->
-      <path :d="ORBIT_ARC" fill="none" stroke="color-mix(in srgb, var(--c-text-dim) 34%, transparent)" stroke-width="1.8" stroke-dasharray="7 8" />
+      <!-- 飞船的圆形轨道（冷蓝柔光底 + 亮蓝虚线弧，飞船在其最高点；只画画布内那一段） -->
+      <path :d="ORBIT_ARC" fill="none" stroke="var(--c-velocity)" stroke-width="17" opacity="0.08" />
+      <path :d="ORBIT_ARC" fill="none" stroke="var(--c-velocity-light)" stroke-width="2.4" stroke-dasharray="9 8" opacity="0.66" />
+      <path :d="ORBIT_ARC" fill="none" stroke="var(--c-accent)" stroke-width="7" opacity="0.06" transform="translate(0 5)" />
       <!-- 半径 R 与地心 O：点击后出现；画在飞船之下，上半段被舱体自然遮住 -->
       <g :class="{ 'orbit-hidden': !showForces }">
         <line
@@ -78,28 +116,57 @@ const stars = [
       </g>
       <!-- 飞船：舱体 + 尾部喷口 + 舷窗 + 舱内航天员（几何中心即受力点） -->
       <g :transform="`translate(${ship.x} ${ship.y})`">
-        <line x1="-34" y1="-20" x2="-42" y2="-38" stroke="var(--c-text-dim)" stroke-width="2" stroke-linecap="round" />
-        <circle cx="-42" cy="-38" r="2.8" fill="var(--c-accent)" />
+        <!-- 喷口尾焰柔光（航天器沿切向向右飞行，尾焰向左）；只作运动线索，不参与受力 -->
+        <ellipse cx="-65" cy="0" rx="20" ry="7" fill="url(#ship-glow)" opacity="0.7" />
+        <path d="M -56 -4.6 Q -72 0 -56 4.6 Z" fill="var(--c-accent-light)" opacity="0.58" />
+        <path d="M -56 -2.3 Q -65 0 -56 2.3 Z" fill="#ffffff" opacity="0.68" />
+        <!-- 通信天线与金色信号球 -->
+        <line x1="-34" y1="-20" x2="-42" y2="-38" stroke="var(--c-neutral-300)" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="-42" cy="-38" r="8" fill="var(--c-accent)" opacity="0.2" />
+        <circle cx="-42" cy="-38" r="3.2" fill="var(--c-accent-light)" stroke="#fff7e6" stroke-width="0.8" />
+        <!-- 尾部喷口：金色渐变金属 -->
         <path
           d="M -46 -8 L -56 -13 L -56 13 L -46 8 Z"
-          fill="color-mix(in srgb, var(--c-text-dim) 45%, transparent)"
-          stroke="var(--c-text-dim)"
-          stroke-width="1.8"
+          fill="url(#ship-nozzle)"
+          stroke="var(--c-accent-light)"
+          stroke-width="1.6"
           stroke-linejoin="round"
         />
+        <line x1="-54.2" y1="-10.2" x2="-54.2" y2="10.2" stroke="#fff7e6" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
+        <!-- 舱体：外层柔光 + 蓝白金属渐变机身 + 下腹暗部 + 高光带 + 铆钉 -->
+        <rect x="-48" y="-25" width="96" height="50" rx="19" fill="none" stroke="var(--c-velocity)" stroke-width="8" opacity="0.14" />
         <rect
           x="-46"
           y="-23"
           width="92"
           height="46"
           rx="17"
-          fill="color-mix(in srgb, var(--c-surface-solid) 85%, transparent)"
-          stroke="var(--c-neutral-300)"
+          fill="url(#ship-hull)"
+          stroke="#dbeafe"
           stroke-width="2.4"
         />
-        <circle cx="0" cy="0" r="16" fill="color-mix(in srgb, var(--c-velocity) 16%, transparent)" stroke="var(--c-velocity-light)" stroke-width="2" />
+        <rect x="-43" y="12" width="86" height="8" rx="4" fill="#0b1220" opacity="0.34" />
+        <line x1="-34" y1="-19.2" x2="31" y2="-19.2" stroke="#ffffff" stroke-width="1.6" opacity="0.66" stroke-linecap="round" />
+        <g fill="var(--c-accent-light)" stroke="#8a5a16" stroke-width="0.6">
+          <circle cx="-36" cy="-12" r="2" />
+          <circle cx="-36" cy="0" r="2" />
+          <circle cx="-36" cy="12" r="2" />
+          <circle cx="36" cy="-12" r="2" />
+          <circle cx="-35.2" cy="-12.7" r="0.7" fill="#ffffff" stroke="none" />
+          <circle cx="-35.2" cy="-0.7" r="0.7" fill="#ffffff" stroke="none" />
+          <circle cx="-35.2" cy="11.3" r="0.7" fill="#ffffff" stroke="none" />
+          <circle cx="36.8" cy="-12.7" r="0.7" fill="#ffffff" stroke="none" />
+        </g>
+        <path d="M 12 -15 L 36 -9 L 36 -6 L 12 -11 Z" fill="#ffffff" opacity="0.36" />
+        <!-- 驾驶舱玻璃：径向天蓝渐变舷窗 + 内圈反光 + 舱内航天员剪影 -->
+        <circle cx="0" cy="0" r="19" fill="#0b1220" opacity="0.36" />
+        <circle cx="0" cy="0" r="16" fill="url(#ship-glass)" stroke="var(--c-velocity-light)" stroke-width="2.4" />
+        <circle cx="0" cy="0" r="13.4" fill="none" stroke="#e0f2fe" stroke-width="1" opacity="0.55" />
+        <path d="M -13.2 -6.8 A 16 16 0 0 1 -5 -15.2" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.72" stroke-linecap="round" />
         <circle cx="0" cy="-4" r="5" fill="var(--c-text)" />
+        <path d="M -5 -5.2 A 5 5 0 0 1 5 -5.2 L 4.2 -3.4 L 0 -2.2 L -4.2 -3.4 Z" fill="var(--c-accent-light)" opacity="0.9" />
         <path d="M -6.5 8 A 6.5 6.5 0 0 1 6.5 8 Z" fill="var(--c-text)" />
+        <path d="M -4.6 6.6 L 0 4.6 L 4.6 6.6" fill="none" stroke="var(--c-accent-light)" stroke-width="1.1" opacity="0.85" />
       </g>
       <!-- 航天员受到的力：mg（指向地心，长）与座舱支持力 F_N（背离地心，短） -->
       <g :class="{ 'orbit-hidden': !showForces }">

@@ -75,17 +75,65 @@ const thetaArc = Array.from({ length: 17 }, (_, i) => {
     <svg viewBox="36 4 312 269" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="弯道横截面：外轨高于内轨，标出倾角与火车受到的力">
       <defs>
         <linearGradient id="banked-slab" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="color-mix(in srgb, var(--c-neutral-600) 95%, transparent)" />
-          <stop offset="1" stop-color="rgba(23,33,55,0.92)" />
+          <stop offset="0%" stop-color="var(--c-neutral-500)" />
+          <stop offset="28%" stop-color="var(--c-neutral-700)" />
+          <stop offset="100%" stop-color="#131c30" />
+        </linearGradient>
+        <linearGradient id="banked-ballast" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--c-neutral-300)" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="var(--c-neutral-500)" stop-opacity="0.12" />
+        </linearGradient>
+        <linearGradient id="banked-rail-outer" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8fafc" />
+          <stop offset="35%" stop-color="var(--c-neutral-200)" />
+          <stop offset="100%" stop-color="var(--c-neutral-500)" />
+        </linearGradient>
+        <linearGradient id="banked-rail-inner" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--c-neutral-200)" />
+          <stop offset="40%" stop-color="var(--c-text-dim)" />
+          <stop offset="100%" stop-color="var(--c-neutral-700)" />
+        </linearGradient>
+        <linearGradient id="banked-bogie" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--c-neutral-500)" />
+          <stop offset="100%" stop-color="var(--c-neutral-700)" />
         </linearGradient>
         <linearGradient id="banked-car" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="color-mix(in srgb, var(--c-velocity) 36%, transparent)" />
-          <stop offset="1" stop-color="color-mix(in srgb, var(--c-accent-2-glow) 20%, transparent)" />
+          <stop offset="0%" stop-color="#7cc4ff" />
+          <stop offset="22%" stop-color="var(--c-velocity-light)" />
+          <stop offset="62%" stop-color="var(--c-velocity)" />
+          <stop offset="100%" stop-color="#1e40af" />
         </linearGradient>
+        <linearGradient id="banked-window" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+          <stop offset="52%" stop-color="#7dd3fc" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.85" />
+        </linearGradient>
+        <linearGradient id="banked-stripe" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.2" />
+          <stop offset="30%" stop-color="var(--c-accent-light)" />
+          <stop offset="70%" stop-color="var(--c-accent)" />
+          <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.2" />
+        </linearGradient>
+        <radialGradient id="banked-wheel" cx="38%" cy="32%" r="72%">
+          <stop offset="0%" stop-color="var(--c-neutral-200)" />
+          <stop offset="42%" stop-color="var(--c-neutral-500)" />
+          <stop offset="100%" stop-color="#0b1220" />
+        </radialGradient>
+        <radialGradient id="banked-hub" cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="55%" stop-color="var(--c-neutral-300)" />
+          <stop offset="100%" stop-color="var(--c-neutral-600)" />
+        </radialGradient>
       </defs>
       <!-- 路基断面 + 两条钢轨 + 车厢（整体绕原点转 -15°，外轨那一端抬高） -->
       <g :transform="`translate(${P.x} ${P.y}) rotate(-15)`">
+        <!-- 路基：渐变混凝土 + 顶面高光 + 枕木底纹与斜线阴影 -->
         <rect :x="SLAB.left" y="0" :width="SLAB.right - SLAB.left" :height="SLAB.thick" fill="url(#banked-slab)" />
+        <rect :x="SLAB.left" y="0" :width="SLAB.right - SLAB.left" height="4.2" fill="url(#banked-ballast)" />
+        <line :x1="SLAB.left" y1="1.1" :x2="SLAB.right" y2="1.1" stroke="#ffffff" stroke-width="0.9" opacity="0.3" />
+        <g stroke="var(--c-neutral-500)" stroke-width="2.6" stroke-linecap="round" opacity="0.5">
+          <line v-for="tx in 14" :key="tx" :x1="SLAB.left + 12 + (tx - 1) * 21" y1="5.2" :x2="SLAB.left + 12 + (tx - 1) * 21" y2="12.6" />
+        </g>
         <SurfaceHatch
           :from="{ x: SLAB.left, y: SLAB.thick }"
           :to="{ x: SLAB.right, y: SLAB.thick }"
@@ -96,38 +144,53 @@ const thetaArc = Array.from({ length: 17 }, (_, i) => {
           :line-width="1.6"
           :hatch-width="1.1"
         />
-        <!-- 内轨（低）与外轨（高） -->
-        <rect :x="INNER_RAIL" :y="-RAIL_H" :width="RAIL_W" :height="RAIL_H" fill="var(--c-text-dim)" />
-        <rect :x="INNER_RAIL" :y="-RAIL_H" :width="RAIL_W" height="2.6" fill="var(--c-neutral-300)" />
-        <rect :x="OUTER_RAIL" :y="-RAIL_H" :width="RAIL_W" :height="RAIL_H" fill="var(--c-neutral-300)" />
-        <rect :x="OUTER_RAIL" :y="-RAIL_H" :width="RAIL_W" height="2.6" fill="var(--c-text)" />
-        <!-- 车厢：车轮 → 转向架 → 车厢体 -->
-        <circle
-          v-for="wheel in WHEELS"
-          :key="wheel.x"
-          :cx="wheel.x"
-          :cy="wheel.y"
-          :r="WHEEL_R"
-          fill="var(--c-surface-solid)"
-          :stroke="wheel.stroke"
-          stroke-width="1.8"
-        />
-        <rect
-          :x="BOGIE.x"
-          :y="BOGIE.y"
-          :width="BOGIE.w"
-          :height="BOGIE.h"
-          rx="4"
-          fill="var(--c-surface-solid)"
-          stroke="color-mix(in srgb, var(--c-text-dim) 45%, transparent)"
-          stroke-width="1.2"
-        />
-        <rect :x="CAR.x" :y="CAR.y" :width="CAR.w" :height="CAR.h" :rx="CAR.r" fill="url(#banked-car)" stroke="var(--c-velocity)" stroke-width="2.4" />
-        <rect :x="CAR.x + 12" :y="CAR.y + 7" :width="CAR.w - 24" height="22" rx="6" fill="rgba(191,219,254,0.13)" />
+        <!-- 内轨（低）与外轨（高）：金属断面渐变 + 轨顶镜面亮线 -->
+        <rect :x="INNER_RAIL - 2" y="0" :width="RAIL_W + 4" height="3" rx="1" fill="#020617" opacity="0.5" />
+        <rect :x="INNER_RAIL" :y="-RAIL_H" :width="RAIL_W" :height="RAIL_H" rx="1.6" fill="url(#banked-rail-inner)" />
+        <rect :x="INNER_RAIL" :y="-RAIL_H" :width="RAIL_W" height="2.4" rx="1.2" fill="var(--c-neutral-200)" opacity="0.92" />
+        <rect :x="OUTER_RAIL - 2" y="0" :width="RAIL_W + 4" height="3" rx="1" fill="#020617" opacity="0.5" />
+        <rect :x="OUTER_RAIL" :y="-RAIL_H" :width="RAIL_W" :height="RAIL_H" rx="1.6" fill="url(#banked-rail-outer)" />
+        <rect :x="OUTER_RAIL" :y="-RAIL_H" :width="RAIL_W" height="2.6" rx="1.2" fill="#ffffff" opacity="0.95" />
+        <!-- 车厢投影、车轮（金属轮毂/辐条）、转向架 -->
+        <rect :x="CAR.x + 4" :y="CAR.y + CAR.h - 2" :width="CAR.w - 8" height="9" rx="4.5" fill="#020617" opacity="0.4" />
+        <g v-for="wheel in WHEELS" :key="wheel.x">
+          <circle :cx="wheel.x" :cy="wheel.y" :r="WHEEL_R + 2.4" :fill="wheel.stroke" opacity="0.2" />
+          <circle :cx="wheel.x" :cy="wheel.y" :r="WHEEL_R" fill="url(#banked-wheel)" :stroke="wheel.stroke" stroke-width="1.8" />
+          <circle :cx="wheel.x" :cy="wheel.y" r="8.2" fill="none" stroke="#e2e8f0" stroke-width="1.2" opacity="0.7" />
+          <g stroke="#cbd5e1" stroke-width="1" opacity="0.6">
+            <line :x1="wheel.x - 7.4" :y1="wheel.y" :x2="wheel.x + 7.4" :y2="wheel.y" />
+            <line :x1="wheel.x" :y1="wheel.y - 7.4" :x2="wheel.x" :y2="wheel.y + 7.4" />
+            <line :x1="wheel.x - 5.2" :y1="wheel.y - 5.2" :x2="wheel.x + 5.2" :y2="wheel.y + 5.2" />
+            <line :x1="wheel.x - 5.2" :y1="wheel.y + 5.2" :x2="wheel.x + 5.2" :y2="wheel.y - 5.2" />
+          </g>
+          <circle :cx="wheel.x" :cy="wheel.y" r="4" fill="url(#banked-hub)" stroke="#e2e8f0" stroke-width="0.8" />
+          <circle :cx="wheel.x - 1.2" :cy="wheel.y - 1.4" r="1.2" fill="#ffffff" opacity="0.8" />
+        </g>
+        <rect :x="BOGIE.x" :y="BOGIE.y" :width="BOGIE.w" :height="BOGIE.h" rx="5" fill="url(#banked-bogie)" stroke="var(--c-neutral-500)" stroke-width="1.3" />
+        <line :x1="BOGIE.x + 8" :y1="BOGIE.y + 3" :x2="BOGIE.x + BOGIE.w - 8" :y2="BOGIE.y + 3" stroke="#ffffff" stroke-width="1.2" opacity="0.35" stroke-linecap="round" />
+        <g fill="var(--c-neutral-700)" stroke="var(--c-neutral-300)" stroke-width="0.9" opacity="0.8">
+          <circle :cx="BOGIE.x + 18" :cy="BOGIE.y + 15" r="5.5" />
+          <circle :cx="BOGIE.x + BOGIE.w - 18" :cy="BOGIE.y + 15" r="5.5" />
+        </g>
+        <!-- 车厢体：金属蓝径向高光渐变 + 顶/底高光 + 车窗 + 金色腰带 + 车灯 -->
+        <rect :x="CAR.x" :y="CAR.y" :width="CAR.w" :height="CAR.h" :rx="CAR.r" fill="url(#banked-car)" stroke="var(--c-velocity-light)" stroke-width="2.6" />
+        <rect :x="CAR.x + 5" :y="CAR.y + 4" :width="CAR.w - 10" height="8" rx="4" fill="#ffffff" opacity="0.24" />
+        <line :x1="CAR.x + 14" :y1="CAR.y + 6.4" :x2="CAR.x + CAR.w - 30" :y2="CAR.y + 6.4" stroke="#ffffff" stroke-width="1.6" opacity="0.55" stroke-linecap="round" />
+        <g fill="url(#banked-window)" stroke="#e0f2fe" stroke-width="0.9" stroke-opacity="0.55">
+          <rect v-for="wx in 4" :key="wx" :x="CAR.x + 14 + (wx - 1) * 36" :y="CAR.y + 16" width="27" :height="CAR.h * 0.39" rx="6" />
+        </g>
+        <g stroke="#ffffff" stroke-width="1.1" opacity="0.38" stroke-linecap="round">
+          <line v-for="wx in 4" :key="`g${wx}`" :x1="CAR.x + 19 + (wx - 1) * 36" :y1="CAR.y + 21" :x2="CAR.x + 29 + (wx - 1) * 36" :y2="CAR.y + 37" />
+        </g>
+        <rect :x="CAR.x + 7" :y="CAR.y + CAR.h - 17" :width="CAR.w - 14" height="4.6" rx="2.3" fill="url(#banked-stripe)" opacity="0.92" />
+        <rect :x="CAR.x + 7" :y="CAR.y + CAR.h - 8.5" :width="CAR.w - 14" height="3" rx="1.5" fill="#0b1220" opacity="0.42" />
+        <circle :cx="CAR.x + CAR.w - 9" :cy="CAR.y + CAR.h - 15" r="4.4" fill="#fde68a" stroke="#f59e0b" stroke-width="0.8" />
+        <circle :cx="CAR.x + CAR.w - 11" :cy="CAR.y + CAR.h - 15" r="1.9" fill="#fffbeb" />
       </g>
-      <!-- 倾角 θ：水平参考虚线 + 圆弧 + 标注 -->
-      <line :x1="P.x" :y1="P.y" :x2="thetaRef.x" :y2="thetaRef.y" stroke="var(--c-text-dim)" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.7" />
-      <path :d="thetaArc" fill="none" stroke="var(--c-accent)" stroke-width="2.2" />
+      <!-- 倾角 θ：水平参考虚线 + 金色角弧柔光 + 主弧 + 标注 -->
+      <line :x1="P.x" :y1="P.y" :x2="thetaRef.x" :y2="thetaRef.y" stroke="var(--c-neutral-300)" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.75" />
+      <path :d="thetaArc" fill="none" stroke="var(--c-accent)" stroke-width="8" opacity="0.16" />
+      <path :d="thetaArc" fill="none" stroke="var(--c-accent-light)" stroke-width="2.4" />
       <text
         x="112"
         y="228"

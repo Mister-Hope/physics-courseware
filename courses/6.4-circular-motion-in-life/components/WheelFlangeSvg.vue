@@ -85,6 +85,8 @@ const arcAround = (center: { x: number; y: number }, radius: number, from: numbe
 
 const outerPath = arcPath(R_OUT, -HALF_ANGLE, HALF_ANGLE);
 const innerPath = arcPath(R_IN, -HALF_ANGLE, HALF_ANGLE);
+/** 道床中线的圆弧（铺在枕木下，连成一条完整路基带） */
+const bedPath = arcPath((R_OUT + R_IN) / 2, -HALF_ANGLE, HALF_ANGLE);
 
 /** 枕木：沿半径方向跨在两轨之间、两端各伸出一截（浅色、画在钢轨下面） */
 const sleepers = Array.from({ length: SLEEPER_COUNT }, (_, i) => {
@@ -166,35 +168,82 @@ const caption = { x: 100, y: 104 };
     >
       <defs>
         <linearGradient id="wheel-flange-car" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="color-mix(in srgb, var(--c-velocity) 26%, transparent)" />
-          <stop offset="1" stop-color="color-mix(in srgb, var(--c-accent-2) 9%, transparent)" />
+          <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.44" />
+          <stop offset="42%" stop-color="var(--c-velocity-light)" stop-opacity="0.3" />
+          <stop offset="76%" stop-color="var(--c-accent-2)" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0.38" />
         </linearGradient>
+        <linearGradient id="wheel-flange-rail-inner" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="var(--c-neutral-600)" />
+          <stop offset="45%" stop-color="var(--c-neutral-500)" />
+          <stop offset="100%" stop-color="var(--c-neutral-600)" />
+        </linearGradient>
+        <linearGradient id="wheel-flange-rail-outer" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="var(--c-neutral-500)" />
+          <stop offset="48%" stop-color="#f8fafc" />
+          <stop offset="100%" stop-color="var(--c-neutral-300)" />
+        </linearGradient>
+        <radialGradient id="wheel-flange-tire" cx="38%" cy="32%" r="74%">
+          <stop offset="0%" stop-color="var(--c-neutral-300)" />
+          <stop offset="40%" stop-color="var(--c-neutral-600)" />
+          <stop offset="100%" stop-color="#0b1220" />
+        </radialGradient>
+        <radialGradient id="wheel-flange-rim" cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="55%" stop-color="var(--c-neutral-300)" />
+          <stop offset="100%" stop-color="var(--c-neutral-500)" />
+        </radialGradient>
       </defs>
-      <!-- 枕木 -->
-      <g stroke="color-mix(in srgb, var(--c-text-dim) 34%, transparent)" stroke-width="6" stroke-linecap="round">
+      <!-- 道床：沿弯道铺开的深色路基底带 + 冷蓝边缘渐隐 -->
+      <path :d="bedPath" fill="none" stroke="#141d2e" stroke-width="88" stroke-linecap="round" opacity="0.96" />
+      <path :d="innerPath" fill="none" stroke="var(--c-velocity)" stroke-width="30" stroke-linecap="round" opacity="0.11" />
+      <path :d="outerPath" fill="none" stroke="var(--c-velocity)" stroke-width="30" stroke-linecap="round" opacity="0.11" />
+      <!-- 枕木：深色底 + 受光上沿 -->
+      <g stroke="var(--c-neutral-600)" stroke-width="7" stroke-linecap="round">
         <line v-for="(sleeper, i) in sleepers" :key="`sleeper-${i}`" :x1="sleeper.from.x" :y1="sleeper.from.y" :x2="sleeper.to.x" :y2="sleeper.to.y" />
       </g>
-      <!-- 内轨与外轨：深色轨腰 + 浅色轨面（外轨更亮，是要被挤压的那条） -->
-      <path :d="innerPath" fill="none" stroke="color-mix(in srgb, var(--c-neutral-500) 55%, transparent)" :stroke-width="RAIL_W" stroke-linecap="round" />
-      <path :d="outerPath" fill="none" stroke="color-mix(in srgb, var(--c-neutral-500) 55%, transparent)" :stroke-width="RAIL_W" stroke-linecap="round" />
-      <path :d="innerPath" fill="none" stroke="var(--c-text-dim)" stroke-width="7" stroke-linecap="round" />
-      <path :d="outerPath" fill="none" stroke="var(--c-neutral-300)" stroke-width="7" stroke-linecap="round" />
-      <!-- 前后两个轮对：轮轴 + 四个车轮；轮缘点击后才画出来 -->
-      <g stroke="var(--c-neutral-500)" stroke-width="3" stroke-linecap="round">
+      <g stroke="var(--c-neutral-300)" stroke-width="3.4" stroke-linecap="round" opacity="0.38">
+        <line v-for="(sleeper, i) in sleepers" :key="`sleeper-hi-${i}`" :x1="sleeper.from.x" :y1="sleeper.from.y" :x2="sleeper.to.x" :y2="sleeper.to.y" />
+      </g>
+      <!-- 内轨与外轨：金属渐变轨腰 + 亮色轨面 + 镜面高光（外轨更亮，是要被挤压的那条） -->
+      <path :d="innerPath" fill="none" stroke="#020617" stroke-width="RAIL_W + 5" stroke-linecap="round" opacity="0.5" />
+      <path :d="outerPath" fill="none" stroke="#020617" stroke-width="RAIL_W + 5" stroke-linecap="round" opacity="0.5" />
+      <path :d="innerPath" fill="none" stroke="url(#wheel-flange-rail-inner)" :stroke-width="RAIL_W" stroke-linecap="round" />
+      <path :d="outerPath" fill="none" stroke="url(#wheel-flange-rail-outer)" :stroke-width="RAIL_W" stroke-linecap="round" />
+      <path :d="innerPath" fill="none" stroke="var(--c-neutral-300)" stroke-width="5.2" stroke-linecap="round" opacity="0.92" />
+      <path :d="outerPath" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" opacity="0.96" />
+      <path :d="innerPath" fill="none" stroke="var(--c-neutral-200)" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
+      <path :d="outerPath" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+      <!-- 前后两个轮对：金属轮轴 + 四个径向渐变车轮；轮缘点击后才画出来 -->
+      <g stroke="var(--c-neutral-500)" stroke-width="4.2" stroke-linecap="round">
         <line v-for="axle in axles" :key="axle.key" :x1="axle.from.x" :y1="axle.from.y" :x2="axle.to.x" :y2="axle.to.y" />
       </g>
+      <g stroke="#94a3b8" stroke-width="1" opacity="0.65">
+        <line v-for="axle in axles" :key="`axle-hi-${axle.key}`" :x1="axle.from.x" :y1="axle.from.y - 1.2" :x2="axle.to.x" :y2="axle.to.y - 1.2" />
+      </g>
       <g v-for="wheel in wheels" :key="wheel.key">
+        <circle :cx="wheel.center.x" :cy="wheel.center.y" :r="R_TREAD + 2.2" fill="#020617" opacity="0.35" />
         <circle
           :cx="wheel.center.x"
           :cy="wheel.center.y"
           :r="R_TREAD"
-          fill="var(--c-neutral-700)"
-          :stroke="wheel.outer ? '#cbd5e1' : '#94a3b8'"
+          fill="url(#wheel-flange-tire)"
+          :stroke="wheel.outer ? '#e2e8f0' : '#94a3b8'"
           stroke-width="2.2"
         />
-        <path :class="{ 'turn-hidden': !showForces }" :d="wheel.flange" fill="none" stroke="var(--c-accent)" stroke-width="4.6" stroke-linecap="round" />
+        <circle :cx="wheel.center.x" :cy="wheel.center.y" r="7.4" fill="none" stroke="#cbd5e1" stroke-width="1" opacity="0.55" />
+        <g :stroke="wheel.outer ? '#e2e8f0' : '#94a3b8'" stroke-width="1" opacity="0.6">
+          <line :x1="wheel.center.x - 6.4" :y1="wheel.center.y" :x2="wheel.center.x + 6.4" :y2="wheel.center.y" />
+          <line :x1="wheel.center.x" :y1="wheel.center.y - 6.4" :x2="wheel.center.x" :y2="wheel.center.y + 6.4" />
+          <line :x1="wheel.center.x - 4.5" :y1="wheel.center.y - 4.5" :x2="wheel.center.x + 4.5" :y2="wheel.center.y + 4.5" />
+          <line :x1="wheel.center.x - 4.5" :y1="wheel.center.y + 4.5" :x2="wheel.center.x + 4.5" :y2="wheel.center.y - 4.5" />
+        </g>
+        <circle :cx="wheel.center.x" :cy="wheel.center.y" r="4.6" fill="url(#wheel-flange-rim)" :stroke="wheel.outer ? '#f8fafc' : '#cbd5e1'" stroke-width="0.7" />
+        <circle :cx="wheel.center.x - 1.2" :cy="wheel.center.y - 1.3" r="1.2" fill="#ffffff" opacity="0.9" />
+        <path :class="{ 'turn-hidden': !showForces }" :d="wheel.flange" fill="none" stroke="var(--c-accent)" stroke-width="11" stroke-linecap="round" opacity="0.22" />
+        <path :class="{ 'turn-hidden': !showForces }" :d="wheel.flange" fill="none" stroke="var(--c-accent-light)" stroke-width="4.6" stroke-linecap="round" />
       </g>
-      <!-- 车厢：半透明，能透出下面的车轮与轨道 -->
+      <!-- 车厢：半透明玻璃蓝金属顶棚（能透出下面车轮与轨道）+ 高光边 + 车顶压筋/空调包 -->
       <rect
         :x="CAR.x - CAR.halfWidth"
         :y="CAR.y - CAR.halfLength"
@@ -202,9 +251,26 @@ const caption = { x: 100, y: 104 };
         :height="CAR.halfLength * 2"
         rx="18"
         fill="url(#wheel-flange-car)"
-        stroke="var(--c-velocity)"
-        stroke-width="2.4"
+        stroke="var(--c-velocity-light)"
+        stroke-width="2.6"
       />
+      <rect
+        :x="CAR.x - CAR.halfWidth + 5"
+        :y="CAR.y - CAR.halfLength + 5"
+        :width="CAR.halfWidth * 2 - 10"
+        :height="CAR.halfLength * 2 - 10"
+        rx="14"
+        fill="none"
+        stroke="#dbeafe"
+        stroke-width="1"
+        opacity="0.28"
+      />
+      <line :x1="CAR.x - CAR.halfWidth + 16" :y1="CAR.y - CAR.halfLength + 6.4" :x2="CAR.x + CAR.halfWidth - 16" :y2="CAR.y - CAR.halfLength + 6.4" stroke="#ffffff" stroke-width="1.4" opacity="0.46" stroke-linecap="round" />
+      <g stroke="var(--c-velocity-light)" stroke-width="1.1" opacity="0.25" stroke-linecap="round">
+        <line v-for="ry in 4" :key="`rib-${ry}`" :x1="CAR.x - CAR.halfWidth + 21" :y1="CAR.y + 14 + ry * 11" :x2="CAR.x + CAR.halfWidth - 21" :y2="CAR.y + 14 + ry * 11" />
+      </g>
+      <rect :x="CAR.x - 23" :y="CAR.y + 19" :width="46" :height="24" rx="8" fill="color-mix(in srgb, var(--c-velocity) 35%, transparent)" stroke="var(--c-velocity-light)" stroke-width="0.9" opacity="0.55" />
+      <rect :x="CAR.x - 26" :y="CAR.y + 49" :width="52" :height="17" rx="6" fill="color-mix(in srgb, var(--c-accent) 18%, transparent)" stroke="var(--c-accent)" stroke-width="0.8" opacity="0.5" />
       <text :x="carLabel.x" :y="carLabel.y" text-anchor="middle" font-size="16" fill="var(--c-velocity-light)">车</text>
       <!-- 接触点与弹力：外轨对轮缘的弹力沿半径指向圆心 -->
       <g :class="{ 'turn-hidden': !showForces }">

@@ -64,9 +64,24 @@ const Olabel: Point = { x: O.x - 18, y: O.y + 26 };
           <stop offset="0.55" stop-color="var(--c-text)" />
           <stop offset="1" stop-color="var(--c-text-dim)" />
         </radialGradient>
+        <radialGradient id="tangent-ball-aura">
+          <stop offset="0%" stop-color="color-mix(in srgb, var(--c-accent) 34%, transparent)" />
+          <stop offset="100%" stop-color="transparent" />
+        </radialGradient>
+        <linearGradient id="tangent-orbit" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="color-mix(in srgb, var(--c-velocity) 75%, transparent)" />
+          <stop offset="50%" stop-color="color-mix(in srgb, var(--c-text-dim) 70%, transparent)" />
+          <stop offset="100%" stop-color="color-mix(in srgb, var(--c-accent) 28%, transparent)" />
+        </linearGradient>
+        <radialGradient id="tangent-hub">
+          <stop offset="0%" stop-color="var(--c-accent-light)" />
+          <stop offset="100%" stop-color="var(--c-accent)" />
+        </radialGradient>
       </defs>
-      <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="var(--c-text-dim)" stroke-width="2" stroke-dasharray="9 8" opacity="0.65" />
-      <circle :cx="O.x" :cy="O.y" r="4.5" fill="var(--c-text-dim)" />
+      <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="color-mix(in srgb, var(--c-velocity) 16%, transparent)" stroke-width="10" />
+      <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="url(#tangent-orbit)" stroke-width="2.4" stroke-dasharray="10 8" stroke-linecap="round" />
+      <circle :cx="O.x" :cy="O.y" r="10" fill="color-mix(in srgb, var(--c-text-dim) 20%, transparent)" />
+      <circle :cx="O.x" :cy="O.y" r="4.5" fill="url(#tangent-hub)" />
       <text :x="Olabel.x" :y="Olabel.y" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="var(--c-text-dim)">O</text>
       <g :class="{ 'centri-hidden': !showEscape }">
         <line
@@ -84,6 +99,7 @@ const Olabel: Point = { x: O.x - 18, y: O.y + 26 };
         <CourseArrow :from="V_TIP" :to="ESCAPE_TIP" stroke="var(--c-accent)" :stroke-width="3.4" stroke-dasharray="12 8" />
         <text :x="escapeLabel.x" :y="escapeLabel.y" text-anchor="middle" font-size="17" fill="var(--c-accent)">沿切线飞出</text>
       </g>
+      <circle :cx="P.x" :cy="P.y" r="25" fill="url(#tangent-ball-aura)" />
       <circle
         :cx="P.x"
         :cy="P.y"
