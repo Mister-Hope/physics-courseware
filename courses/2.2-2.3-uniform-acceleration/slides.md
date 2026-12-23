@@ -940,7 +940,7 @@ title: '逐差法：一条纸带求加速度'
 ---
 
 <div class="page-grow">
-<div style="max-width:34rem;margin-inline:auto">
+<div style="width:100%;max-width:56rem;margin-inline:auto">
 <TapeSixSegments />
 </div>
 
