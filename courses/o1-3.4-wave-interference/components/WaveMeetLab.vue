@@ -32,11 +32,10 @@ const smoothstep = (progress: number): number => {
   return p * p * (3 - 2 * p);
 };
 
+/* oxlint-disable-next-line max-statements -- 三层脉冲共用一条逐点路径，背景渐变与光晕都挂在这同一条采样循环上 */
 const draw = (t: number): void => {
   if (!ctx) return;
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = "#08101f";
-  ctx.fillRect(0, 0, W, H);
 
   ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
   ctx.lineWidth = 1.3;
@@ -55,12 +54,13 @@ const draw = (t: number): void => {
   const lanes: {
     y: number;
     color: string;
+    light: string;
     dash: number[];
     value: (g1: number, g2: number) => number;
   }[] = [
-    { y: LANES[0], color: "#e2a846", dash: [], value: (g1) => g1 },
-    { y: LANES[1], color: "#60a5fa", dash: [], value: (_g1, g2) => g2 },
-    { y: LANES[2], color: "#eef4ff", dash: [], value: (g1, g2) => g1 + g2 },
+    { y: LANES[0], color: "#e2a846", light: "#ffedc2", dash: [], value: (g1) => g1 },
+    { y: LANES[1], color: "#60a5fa", light: "#cfe6ff", dash: [], value: (_g1, g2) => g2 },
+    { y: LANES[2], color: "#eef4ff", light: "#ffffff", dash: [], value: (g1, g2) => g1 + g2 },
   ];
 
   for (const lane of lanes) {
@@ -71,9 +71,20 @@ const draw = (t: number): void => {
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = lane.color;
-    ctx.lineWidth = lane.value === lanes[2].value ? 4 : 3.2;
+    const lineWidth = lane.value === lanes[2].value ? 4 : 3.2;
+    const sheen = ctx.createLinearGradient(0, lane.y - AMP, 0, lane.y);
+    sheen.addColorStop(0, lane.light);
+    sheen.addColorStop(0.55, lane.color);
+    sheen.addColorStop(1, lane.color);
+    ctx.strokeStyle = sheen;
     ctx.lineJoin = "round";
+    if (fade > 0.01) {
+      ctx.globalAlpha = 0.18 * fade;
+      ctx.lineWidth = lineWidth + 6;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    ctx.lineWidth = lineWidth;
     ctx.stroke();
   }
   ctx.setLineDash([]);
@@ -153,7 +164,7 @@ onBeforeUnmount(() => {
   width: 100%;
   border-radius: 0.9rem;
 
-  background: #08101f;
+  background: radial-gradient(ellipse at 50% 52%, #0c1d31 0%, #081422 55%, #060e1a 100%);
   box-shadow: inset 0 0 0 1px rgb(148 163 184 / 16%);
 }
 

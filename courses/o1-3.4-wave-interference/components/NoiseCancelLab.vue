@@ -29,17 +29,24 @@ const strokeWave = (level: number, color: string, sign: number): void => {
     if (x === START_X) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   }
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 3.2;
+  const sheen = ctx.createLinearGradient(0, level - AMP, 0, level + AMP);
+  sheen.addColorStop(0, sign > 0 ? "#ffedc2" : "#cfe6ff");
+  sheen.addColorStop(0.55, color);
+  sheen.addColorStop(1, color);
+  ctx.strokeStyle = sheen;
   ctx.lineJoin = "round";
+  ctx.globalAlpha = 0.16;
+  ctx.lineWidth = 10;
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = 3.2;
   ctx.stroke();
 };
 
+/* oxlint-disable-next-line max-statements -- 三层波形共用同一条相位曲线，合成线需要三层柔光描边 */
 const draw = (): void => {
   if (!ctx) return;
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = "#08101f";
-  ctx.fillRect(0, 0, W, H);
 
   ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
   ctx.lineWidth = 1.3;
@@ -67,6 +74,13 @@ const draw = (): void => {
   ctx.moveTo(START_X, LANES[2]);
   ctx.lineTo(W, LANES[2]);
   ctx.strokeStyle = "#eef4ff";
+  ctx.globalAlpha = 0.12;
+  ctx.lineWidth = 14;
+  ctx.stroke();
+  ctx.globalAlpha = 0.24;
+  ctx.lineWidth = 7;
+  ctx.stroke();
+  ctx.globalAlpha = 1;
   ctx.lineWidth = 3.8;
   ctx.stroke();
 };
@@ -140,7 +154,7 @@ onBeforeUnmount(() => {
   width: 100%;
   border-radius: 0.9rem;
 
-  background: #08101f;
+  background: radial-gradient(ellipse at 50% 52%, #0c1d31 0%, #081422 55%, #060e1a 100%);
   box-shadow: inset 0 0 0 1px rgb(148 163 184 / 16%);
 }
 

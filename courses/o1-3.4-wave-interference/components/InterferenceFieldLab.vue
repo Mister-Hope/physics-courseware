@@ -183,11 +183,54 @@ defineExpose({ probe });
         class="wi-pd-canvas"
       />
       <svg class="wi-pd-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
+        <defs>
+          <filter
+            id="wi-pd-soft"
+            filterUnits="userSpaceOnUse"
+            x="-16"
+            y="-16"
+            width="572"
+            height="332"
+          >
+            <feGaussianBlur stdDeviation="2.4" />
+          </filter>
+          <radialGradient id="wi-pd-halo-gold">
+            <stop offset="0" stop-color="#fff2c2" stop-opacity="0.8" />
+            <stop offset="0.38" stop-color="#e2a846" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="wi-pd-halo-white">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.72" />
+            <stop offset="0.42" stop-color="#9fcaff" stop-opacity="0.28" />
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle :cx="sources.s1x" :cy="SY" r="24" fill="url(#wi-pd-halo-gold)" />
+        <circle :cx="sources.s2x" :cy="SY" r="24" fill="url(#wi-pd-halo-gold)" />
+        <circle :cx="probe.x" :cy="probe.y" r="24" fill="url(#wi-pd-halo-white)" />
+        <g class="wi-pd-rays" filter="url(#wi-pd-soft)" opacity="0.7">
+          <line :x1="sources.s1x" :y1="SY" :x2="probe.x" :y2="probe.y" stroke="#e2a846" />
+          <line :x1="sources.s2x" :y1="SY" :x2="probe.x" :y2="probe.y" stroke="#60a5fa" />
+        </g>
         <g class="wi-pd-rays">
           <line :x1="sources.s1x" :y1="SY" :x2="probe.x" :y2="probe.y" stroke="#e2a846" />
           <line :x1="sources.s2x" :y1="SY" :x2="probe.x" :y2="probe.y" stroke="#60a5fa" />
         </g>
         <g v-if="reveal" class="wi-pd-condition-lines">
+          <g class="wi-pd-curve-glow" filter="url(#wi-pd-soft)" opacity="0.62">
+            <path
+              v-for="curve in weakCurves"
+              :key="`glow-${curve.key}`"
+              :d="curve.d"
+              class="wi-curve-weak"
+            />
+            <path
+              v-for="curve in strongCurves"
+              :key="`glow-${curve.key}`"
+              :d="curve.d"
+              class="wi-curve-strong"
+            />
+          </g>
           <path v-for="curve in weakCurves" :key="curve.key" :d="curve.d" class="wi-curve-weak" />
           <path
             v-for="curve in strongCurves"

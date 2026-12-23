@@ -78,11 +78,13 @@ export const paintInterferenceField = (
     const targetR = oscillation >= 0 ? 247 : 54;
     const targetG = oscillation >= 0 ? 188 : 118;
     const targetB = oscillation >= 0 ? 86 : 184;
+    // 只在位移峰值处叠一层白芯高光，节线（e=0）仍保持全暗，不改变亮度表示振幅的关系。
+    const sheen = Math.abs(oscillation) ** 6 * 58;
 
     const p = i * 4;
-    data[p] = baseR + (targetR - baseR) * blend;
-    data[p + 1] = baseG + (targetG - baseG) * blend;
-    data[p + 2] = baseB + (targetB - baseB) * blend;
+    data[p] = Math.min(255, baseR + (targetR - baseR) * blend + sheen);
+    data[p + 1] = Math.min(255, baseG + (targetG - baseG) * blend + sheen);
+    data[p + 2] = Math.min(255, baseB + (targetB - baseB) * blend + sheen);
     data[p + 3] = 255;
   }
 };

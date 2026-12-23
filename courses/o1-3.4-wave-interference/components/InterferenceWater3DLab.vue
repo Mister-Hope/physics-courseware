@@ -297,6 +297,7 @@ const drawSurface = (): void => {
       Math.min(HEIGHT_STEPS - 1, Math.round(((z / (2 * AMP) + 1) / 2) * (HEIGHT_STEPS - 1))),
     );
     const fill = palette[ampIndex * HEIGHT_STEPS + heightIndex];
+    const crest = Math.max(0, z / (2 * AMP));
 
     ctx.beginPath();
     ctx.moveTo(screenX[topLeft], screenY[topLeft]);
@@ -306,6 +307,10 @@ const drawSurface = (): void => {
     ctx.closePath();
     ctx.fillStyle = fill;
     ctx.fill();
+    if (crest > 0.35) {
+      ctx.fillStyle = `rgba(255, 246, 210, ${((crest - 0.35) ** 2 * 0.34).toFixed(3)})`;
+      ctx.fill();
+    }
   }
 
   ctx.beginPath();
@@ -381,6 +386,22 @@ const drawProbeAndSources = (): void => {
   );
   const firstColor = "rgb(247 201 112)";
   const secondColor = "rgb(133 215 245)";
+
+  const halo = (x: number, y: number, radius: number, rgb: string): void => {
+    if (!ctx) return;
+    const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    glow.addColorStop(0, `rgba(${rgb}, 0.42)`);
+    glow.addColorStop(0.45, `rgba(${rgb}, 0.18)`);
+    glow.addColorStop(1, `rgba(${rgb}, 0)`);
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+    ctx.fillStyle = glow;
+    ctx.fill();
+  };
+
+  halo(firstSource[0], firstSource[1], 26, "247, 201, 112");
+  halo(secondSource[0], secondSource[1], 26, "133, 215, 245");
+  halo(surfaceProbe[0], surfaceProbe[1], 22, "235, 243, 255");
 
   const drawPath = (source: [number, number], color: string): void => {
     if (!ctx) return;

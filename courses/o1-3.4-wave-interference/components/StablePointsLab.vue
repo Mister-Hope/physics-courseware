@@ -73,9 +73,13 @@ const drawTrace = (ctx: CanvasRenderingContext2D, kind: "M" | "N", currentPhase:
       else ctx.lineTo(x, y);
     }
     ctx.strokeStyle = stroke.color;
-    ctx.lineWidth = stroke.width;
     ctx.setLineDash(stroke.dash);
     ctx.lineJoin = "round";
+    ctx.globalAlpha = 0.18;
+    ctx.lineWidth = stroke.width + 5;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = stroke.width;
     ctx.stroke();
   }
   ctx.setLineDash([]);
@@ -89,8 +93,15 @@ const drawTrace = (ctx: CanvasRenderingContext2D, kind: "M" | "N", currentPhase:
   ctx.stroke();
 
   const { sum } = valueAt(currentPhase);
+  const dotY = mid - sum * TRACE_AMP;
+  ctx.globalAlpha = 0.24;
   ctx.beginPath();
-  ctx.arc(cursorX, mid - sum * TRACE_AMP, 5, 0, Math.PI * 2);
+  ctx.arc(cursorX, dotY, 11, 0, Math.PI * 2);
+  ctx.fillStyle = "#eef4ff";
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.beginPath();
+  ctx.arc(cursorX, dotY, 5, 0, Math.PI * 2);
   ctx.fillStyle = "#eef4ff";
   ctx.fill();
 };
@@ -169,6 +180,25 @@ onBeforeUnmount(() => {
         class="wi-stable-field"
       />
       <svg class="wi-stable-overlay" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
+        <defs>
+          <radialGradient id="wi-st-halo-source">
+            <stop offset="0" stop-color="#fff2c2" stop-opacity="0.8" />
+            <stop offset="0.38" stop-color="#e2a846" stop-opacity="0.36" />
+            <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="wi-st-halo-strong">
+            <stop offset="0" stop-color="#fff8dc" stop-opacity="0.7" />
+            <stop offset="0.42" stop-color="#f0c66f" stop-opacity="0.3" />
+            <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="wi-st-halo-weak">
+            <stop offset="0" stop-color="#eaf5ff" stop-opacity="0.7" />
+            <stop offset="0.42" stop-color="#8fc6ff" stop-opacity="0.28" />
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle :cx="S1X" :cy="SY" r="23" fill="url(#wi-st-halo-source)" />
+        <circle :cx="S2X" :cy="SY" r="23" fill="url(#wi-st-halo-source)" />
         <circle
           :cx="S1X"
           :cy="SY"
@@ -207,6 +237,8 @@ onBeforeUnmount(() => {
           S<tspan dy="4" font-size="15">2</tspan>
         </text>
 
+        <circle :cx="M.x" :cy="M.y" r="25" fill="url(#wi-st-halo-strong)" />
+        <circle :cx="N.x" :cy="N.y" r="25" fill="url(#wi-st-halo-weak)" />
         <circle :cx="M.x" :cy="M.y" r="10" fill="none" stroke="#eef4ff" stroke-width="2.6" />
         <circle :cx="M.x" :cy="M.y" r="3.2" fill="#eef4ff" />
         <text
@@ -334,14 +366,17 @@ onBeforeUnmount(() => {
 
 .wi-dot-1 {
   background: #e2a846;
+  box-shadow: 0 0 8px rgb(226 168 70 / 45%);
 }
 
 .wi-dot-2 {
   background: #60a5fa;
+  box-shadow: 0 0 8px rgb(96 165 250 / 45%);
 }
 
 .wi-dot-sum {
   background: #eef4ff;
+  box-shadow: 0 0 8px rgb(238 244 255 / 40%);
 }
 
 .wi-trace-head {
