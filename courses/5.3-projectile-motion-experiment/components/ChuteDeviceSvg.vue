@@ -72,7 +72,7 @@ const IMPACT = { x: RELEASE.x + SPAN_X * IMPACT_T, y: PLATE_Y };
     <!-- 复写纸 / 白纸上缘：紫色薄层 + 高光 -->
     <rect x="212" y="42" width="258" height="20" fill="url(#cdsCopy)" />
     <line x1="214" y1="43" x2="468" y2="43" stroke="#ddd6fe" stroke-width="1.2" opacity="0.6" />
-    <g fill="var(--c-neutral-400)" stroke="var(--c-neutral-600)" stroke-width="0.8">
+    <g fill="var(--c-neutral-500)" stroke="var(--c-neutral-600)" stroke-width="0.8">
       <circle cx="206" cy="36" r="2.6" />
       <circle cx="476" cy="36" r="2.6" />
       <circle cx="206" cy="322" r="2.6" />

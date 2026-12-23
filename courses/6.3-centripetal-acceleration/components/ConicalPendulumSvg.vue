@@ -203,7 +203,7 @@ const rLabel = { x: (C.x + (C.x - R)) / 2, y: C.y - 10 };
     <!-- 悬点套环、圆心亮点、立体摆球（保留原 21 单位外圈） -->
     <circle :cx="O.x" :cy="O.y" r="10" fill="var(--c-accent)" opacity="0.2" />
     <circle :cx="O.x" :cy="O.y" r="5.5" fill="var(--c-bg-soft)" stroke="var(--c-neutral-200)" stroke-width="1.4" />
-    <circle :cx="O.x" :cy="O.y" r="2.2" fill="var(--c-neutral-100)" />
+    <circle :cx="O.x" :cy="O.y" r="2.2" fill="var(--c-neutral-200)" />
     <circle :cx="C.x" :cy="C.y" r="9" fill="var(--c-velocity)" opacity="0.2" />
     <circle :cx="C.x" :cy="C.y" r="4" fill="var(--c-bg-soft)" stroke="var(--c-velocity-light)" stroke-width="1.4" />
     <circle :cx="C.x" :cy="C.y" r="1.8" fill="var(--c-velocity-light)" />

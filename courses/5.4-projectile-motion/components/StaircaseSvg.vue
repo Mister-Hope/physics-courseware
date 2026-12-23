@@ -53,9 +53,9 @@ const stairPath = stairPoints.map((point, i) => `${i === 0 ? "M" : "L"} ${point.
           <stop offset="100%" stop-color="var(--c-neutral-700)" stop-opacity="0.55" />
         </linearGradient>
         <linearGradient id="stEdge" x1="140" y1="140" x2="452" y2="320" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="var(--c-neutral-100)" />
+          <stop offset="0%" stop-color="var(--c-neutral-200)" />
           <stop offset="50%" stop-color="var(--c-neutral-300)" />
-          <stop offset="100%" stop-color="var(--c-neutral-400)" />
+          <stop offset="100%" stop-color="var(--c-neutral-500)" />
         </linearGradient>
         <linearGradient id="stSide" x1="0" y1="320" x2="0" y2="345" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="var(--c-neutral-600)" stop-opacity="0.5" />

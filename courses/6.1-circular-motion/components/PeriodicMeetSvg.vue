@@ -17,7 +17,7 @@ const dirEnd = at(0.48);
 <template>
   <div class="periodic-meet">
     <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小球A沿圆形轨道做匀速圆周运动，小球B从a点正上方高h处自由下落">
-      <ellipse :cx="O.x" :cy="O.y" :rx="RX" :ry="RY" fill="none" stroke="var(--c-neutral-400)" stroke-width="3" />
+      <ellipse :cx="O.x" :cy="O.y" :rx="RX" :ry="RY" fill="none" stroke="var(--c-neutral-500)" stroke-width="3" />
       <ellipse :cx="O.x" :cy="O.y" :rx="RX - 10" :ry="RY - 8" fill="none" stroke="color-mix(in srgb, var(--c-text-dim) 28%, transparent)" stroke-width="1.5" />
       <CourseArrow :from="dirStart" :to="dirEnd" stroke="var(--c-accent)" :stroke-width="3" />
       <line :x1="a.x" :y1="78" :x2="a.x" :y2="219" stroke="var(--c-text-dim)" stroke-width="2.4" stroke-dasharray="7 6" />

@@ -37,7 +37,7 @@ const N = { x: 305.7, y: 205 };
       </radialGradient>
     </defs>
     <!-- 天花板支架与悬点 -->
-    <rect x="180" y="34" width="140" height="10" rx="4" fill="url(#cpCeil)" stroke="var(--c-neutral-400)" stroke-width="1.2" />
+    <rect x="180" y="34" width="140" height="10" rx="4" fill="url(#cpCeil)" stroke="var(--c-neutral-500)" stroke-width="1.2" />
     <line x1="184" y1="35.7" x2="316" y2="35.7" stroke="#ffffff" stroke-width="1.2" opacity="0.45" stroke-linecap="round" />
     <rect x="242" y="42" width="16" height="9" rx="2" fill="var(--c-neutral-600)" stroke="var(--c-neutral-300)" stroke-width="1.2" />
     <circle :cx="P.x" :cy="P.y" r="5.5" fill="var(--c-neutral-600)" stroke="var(--c-neutral-200)" stroke-width="1.2" />

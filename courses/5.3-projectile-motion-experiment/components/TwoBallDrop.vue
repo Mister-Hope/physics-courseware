@@ -77,7 +77,7 @@ const pathD = ((): string => {
       </linearGradient>
       <linearGradient id="tbdHammer" x1="158" y1="0" x2="230" y2="0" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--c-neutral-300)" />
-        <stop offset="60%" stop-color="var(--c-neutral-400)" />
+        <stop offset="60%" stop-color="var(--c-neutral-500)" />
         <stop offset="100%" stop-color="var(--c-accent-light)" />
       </linearGradient>
       <radialGradient id="tbdBallA" cx="34%" cy="30%" r="78%">
@@ -113,7 +113,7 @@ const pathD = ((): string => {
       :thickness="12"
       :gap="20"
     />
-    <rect x="72" y="255" width="62" height="8" rx="4" fill="url(#tbdBase)" stroke="var(--c-neutral-400)" stroke-width="0.9" />
+    <rect x="72" y="255" width="62" height="8" rx="4" fill="url(#tbdBase)" stroke="var(--c-neutral-500)" stroke-width="0.9" />
     <!-- 支架立柱：金属拉丝高光 -->
     <rect x="96" y="40" width="14" height="222" rx="6" fill="url(#tbdPost)" stroke="var(--c-neutral-500)" stroke-width="0.8" />
     <line x1="99.5" y1="46" x2="99.5" y2="252" stroke="#ffffff" stroke-width="1.6" opacity="0.28" stroke-linecap="round" />
@@ -122,7 +122,7 @@ const pathD = ((): string => {
     <line x1="103" y1="78" x2="240" y2="78" stroke="url(#tbdPlate)" stroke-width="5.4" stroke-linecap="round" />
     <line x1="110" y1="76" x2="232" y2="76" stroke="#fff7d6" stroke-width="1.2" opacity="0.65" stroke-linecap="round" />
     <!-- 小锤：握柄转轴 + 金属锤头 -->
-    <rect x="158" y="38" width="30" height="17" rx="5" fill="var(--c-neutral-600)" stroke="var(--c-neutral-400)" stroke-width="0.9" />
+    <rect x="158" y="38" width="30" height="17" rx="5" fill="var(--c-neutral-600)" stroke="var(--c-neutral-500)" stroke-width="0.9" />
     <line x1="188" y1="46" x2="226" y2="14" stroke="url(#tbdHammer)" stroke-width="5.4" stroke-linecap="round" />
     <line x1="190" y1="44" x2="224" y2="15" stroke="#ffffff" stroke-width="1" opacity="0.4" stroke-linecap="round" />
     <circle cx="173" cy="46.5" r="3.6" fill="var(--c-accent-light)" stroke="var(--c-accent)" stroke-width="1" />

@@ -49,7 +49,7 @@ const FB = arrowToCenter(B, 80);
     <text x="252" y="34" font-family="KaTeX_Main" font-size="17" fill="var(--c-accent-light)" text-anchor="middle" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">匀速转动</text>
     <circle :cx="O.x" :cy="O.y" r="9" fill="var(--c-accent)" opacity="0.2" />
     <circle :cx="O.x" :cy="O.y" r="5" fill="var(--c-bg-soft)" stroke="var(--c-neutral-200)" stroke-width="1.4" />
-    <circle :cx="O.x" :cy="O.y" r="2.2" fill="var(--c-neutral-100)" />
+    <circle :cx="O.x" :cy="O.y" r="2.2" fill="var(--c-neutral-200)" />
     <text :x="O.x - 12" :y="O.y + 22" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-neutral-300)" text-anchor="end">O</text>
     <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="var(--c-neutral-300)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.75" />
     <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="var(--c-neutral-300)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.75" />
