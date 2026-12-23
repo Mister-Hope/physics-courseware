@@ -1,6 +1,9 @@
 <!-- 4.4 P10：能级跃迁与巴耳末系谱线联动——初态只显示能级与谱线；点击一条谱线，才画出对应的 n→2 跃迁箭头并给出读数（真实公式计算） -->
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
+
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 
 /** 里德伯常量，单位 m⁻¹ */
 const RYDBERG = 1.097e7;
@@ -91,6 +94,24 @@ const labelFill = (n: number): string => {
 <template>
   <div class="hs-link">
     <svg viewBox="0 0 880 272" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient :id="`${uid}-band`" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.07" />
+          <stop offset="0.3" stop-color="#3b82f6" stop-opacity="0.06" />
+          <stop offset="0.55" stop-color="#22c55e" stop-opacity="0.06" />
+          <stop offset="0.8" stop-color="#eab308" stop-opacity="0.06" />
+          <stop offset="1" stop-color="#ef4444" stop-opacity="0.07" />
+        </linearGradient>
+        <filter :id="`${uid}-aura`" x="-120%" y="-120%" width="340%" height="340%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+        <filter :id="`${uid}-soft`" x="-80%" y="-120%" width="260%" height="340%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+        <filter :id="`${uid}-arrow-blur`" x="-150%" y="-30%" width="400%" height="160%">
+          <feGaussianBlur stdDeviation="3.2" />
+        </filter>
+      </defs>
       <text x="60" y="34" font-size="14" fill="var(--c-text-dim)">激发态</text>
       <text x="60" y="266" font-size="14" fill="var(--c-text-dim)">基态</text>
       <text
@@ -112,7 +133,27 @@ const labelFill = (n: number): string => {
         fill="var(--c-bg-soft)"
         stroke="var(--c-border)"
       />
+      <rect x="542" y="50" width="296" height="154" rx="3" :fill="paint('band')" />
       <g v-for="level in LEVELS" :key="level.n">
+        <rect
+          v-if="current && (level.n === selected || level.n === 2)"
+          x="56"
+          :y="level.y - 4"
+          width="360"
+          height="8"
+          rx="4"
+          :fill="barFill(level.n)"
+          opacity="0.45"
+          :filter="paint('soft')"
+        >
+          <animate
+            v-if="level.n === selected"
+            attributeName="opacity"
+            values="0.3;0.55;0.3"
+            dur="2.6s"
+            repeatCount="indefinite"
+          />
+        </rect>
         <rect
           x="60"
           :y="level.y - 1.4"
@@ -172,6 +213,19 @@ const labelFill = (n: number): string => {
           :opacity="line.n === selected ? 0.22 : 0.1"
         />
         <rect
+          v-if="line.n === selected"
+          :x="line.x - 24"
+          y="50"
+          width="48"
+          height="152"
+          rx="20"
+          :fill="line.color"
+          opacity="0.24"
+          :filter="paint('aura')"
+        >
+          <animate attributeName="opacity" values="0.18;0.34;0.18" dur="2.8s" repeatCount="indefinite" />
+        </rect>
+        <rect
           :x="line.x - (line.n === selected ? 2.25 : 1.5)"
           y="52"
           :width="line.n === selected ? 4.5 : 3"
@@ -179,9 +233,27 @@ const labelFill = (n: number): string => {
           :fill="line.color"
           :opacity="line.n === selected ? 1 : 0.62"
         />
+        <rect
+          :x="line.x - 0.7"
+          y="56"
+          width="1.4"
+          height="140"
+          rx="0.7"
+          fill="#ffffff"
+          :opacity="line.n === selected ? 0.5 : 0.16"
+        />
       </g>
       <g v-if="current">
         <circle :cx="LANES[current.n]" :cy="levelY(current.n) + 2" r="4" :fill="current.color" />
+        <g :filter="paint('arrow-blur')" opacity="0.55">
+          <CourseArrow
+            :from="{ x: LANES[current.n], y: levelY(current.n) + 6 }"
+            :to="{ x: LANES[current.n], y: 126 }"
+            :stroke="current.color"
+            :stroke-width="3.2"
+            :head-size="10"
+          />
+        </g>
         <CourseArrow
           :from="{ x: LANES[current.n], y: levelY(current.n) + 6 }"
           :to="{ x: LANES[current.n], y: 126 }"

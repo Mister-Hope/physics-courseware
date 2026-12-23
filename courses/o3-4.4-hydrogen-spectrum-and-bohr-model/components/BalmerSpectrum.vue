@@ -1,6 +1,9 @@
 <!-- 4.4 P4：氢原子可见光区四条谱线——初态不选中任何一条；点击谱线才显示对应跃迁、能量差与波长（由巴耳末公式真实计算） -->
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
+
+const uid = useId().replaceAll(":", "");
+const paint = (name: string): string => `url(#${uid}-${name})`;
 
 /** 里德伯常量，单位 m⁻¹ */
 const RYDBERG = 1.097e7;
@@ -52,6 +55,21 @@ const pick = (n: number): void => {
 <template>
   <div class="hs-spectrum">
     <svg viewBox="0 0 900 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter :id="`${uid}-aura`" x="-120%" y="-120%" width="340%" height="340%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+        <filter :id="`${uid}-soft`" x="-90%" y="-90%" width="280%" height="280%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+        <linearGradient :id="`${uid}-band`" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.06" />
+          <stop offset="0.3" stop-color="#3b82f6" stop-opacity="0.05" />
+          <stop offset="0.55" stop-color="#22c55e" stop-opacity="0.05" />
+          <stop offset="0.8" stop-color="#eab308" stop-opacity="0.05" />
+          <stop offset="1" stop-color="#ef4444" stop-opacity="0.06" />
+        </linearGradient>
+      </defs>
       <rect
         x="30"
         y="64"
@@ -61,6 +79,7 @@ const pick = (n: number): void => {
         fill="var(--c-bg-soft)"
         stroke="var(--c-border)"
       />
+      <rect x="32" y="66" width="836" height="48" rx="5" :fill="paint('band')" />
       <text
         v-if="!current"
         x="480"
@@ -92,6 +111,19 @@ const pick = (n: number): void => {
           {{ line.name }}
         </text>
         <rect
+          v-if="line.n === selected"
+          :x="line.x - 24"
+          y="58"
+          width="48"
+          height="64"
+          rx="22"
+          :fill="line.color"
+          opacity="0.3"
+          :filter="paint('aura')"
+        >
+          <animate attributeName="opacity" values="0.24;0.42;0.24" dur="2.8s" repeatCount="indefinite" />
+        </rect>
+        <rect
           :x="line.x - (line.n === selected ? 9 : 5.5)"
           y="68"
           :width="line.n === selected ? 18 : 11"
@@ -99,6 +131,7 @@ const pick = (n: number): void => {
           rx="8"
           :fill="line.color"
           :opacity="line.n === selected ? 0.24 : 0.1"
+          :filter="line.n === selected ? paint('soft') : undefined"
         />
         <rect
           :x="line.x - (line.n === selected ? 2.25 : 1.5)"
