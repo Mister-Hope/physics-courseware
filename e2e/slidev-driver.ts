@@ -341,7 +341,53 @@ export async function gotoSlide(page: Page, no: number, clicks: number): Promise
       snapshot.page === no && snapshot.clicks === (clicks === 0 ? 0 : snapshot.clicksTotal),
   );
 
+  await waitForSlideVisible(page, no);
   await settle(page);
+}
+
+/**
+ * 等目标页真正可见（至少有一个可测量的可见元素）。
+ *
+ * `nav.currentPage` 会先于 Vue 的 DOM 更新完成：CI 负载高时，导航等待一通过就立刻测量， 可能扫到 0
+ * 个元素（报“页面可能没渲染出来”）。这里等目标页及其内容可见后，再交给 `settle` 做几何稳定。
+ */
+async function waitForSlideVisible(page: Page, no: number): Promise<void> {
+  await page
+    .waitForFunction(
+      (target) => {
+        const root = document.querySelector(`.slidev-page[data-slidev-no="${target}"]`);
+        if (!root) return false;
+
+        const isVisible = (element: Element): boolean => {
+          let opacity = 1;
+          let current: Element | null = element;
+
+          while (current) {
+            const style = getComputedStyle(current);
+
+            if (style.display === "none" || style.visibility === "hidden") return false;
+
+            opacity *= Number.parseFloat(style.opacity) || 0;
+            if (opacity < 0.05) return false;
+            if (current === root) break;
+            current = current.parentElement;
+          }
+
+          return true;
+        };
+
+        if (!isVisible(root)) return false;
+
+        return [...root.querySelectorAll("*")].some((element) => {
+          const rect = element.getBoundingClientRect();
+
+          return rect.width > 0.5 && rect.height > 0.5 && isVisible(element);
+        });
+      },
+      no,
+      { timeout: 45_000, polling: 100 },
+    )
+    .catch(() => undefined);
 }
 
 /**
@@ -406,6 +452,7 @@ export async function gotoSlideStep(
   // （真踩过：`--after=200` 与稳定帧 sha256 完全相同，因为 600ms+settle 早就把 0.4s 的过渡跑完了）
   if (options.settle === false) return;
 
+  await waitForSlideVisible(page, no);
   // v-click 动画 0.5s；之后再做几何稳定等待，避免量到入场中途
   await page.waitForTimeout(600);
   await settle(page);
