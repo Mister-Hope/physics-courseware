@@ -60,6 +60,18 @@ const vernierRight = computed(() => getX(reading + divisions * perDivision.value
 <template>
   <div class="figure">
     <svg :viewBox="`0 0 ${width} ${height}`" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vc-main" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--c-text)" stop-opacity="0.11" />
+          <stop offset="1" stop-color="var(--c-text)" stop-opacity="0.02" />
+        </linearGradient>
+        <linearGradient id="vc-vernier" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--c-text)" stop-opacity="0.18" />
+          <stop offset="0.45" stop-color="var(--c-text)" stop-opacity="0.04" />
+          <stop offset="1" stop-color="var(--c-text)" stop-opacity="0.12" />
+        </linearGradient>
+      </defs>
+      <rect :x="left - 16" :y="mainY - 46" :width="width - left - 4" height="52" rx="8" fill="url(#vc-main)" stroke="var(--c-line)" stroke-width="0.8" />
       <line :x1="left - 14" :y1="mainY" :x2="width - 12" :y2="mainY" stroke="var(--c-text)" stroke-width="1.6" />
       <g v-for="mark in mainMarks" :key="`main-${mark.mm}`">
         <line :x1="mark.x" :y1="mainY" :x2="mark.x" :y2="mainY - (mark.size ? 28 : 18)" stroke="var(--c-text)" :stroke-width="mark.size ? 2.2 : 1.4" />
@@ -74,7 +86,7 @@ const vernierRight = computed(() => getX(reading + divisions * perDivision.value
         :width="vernierRight - vernierLeft"
         height="52"
         rx="6"
-        fill="var(--c-panel)"
+        fill="url(#vc-vernier)"
         stroke="var(--c-line)"
         stroke-width="1.4"
       />

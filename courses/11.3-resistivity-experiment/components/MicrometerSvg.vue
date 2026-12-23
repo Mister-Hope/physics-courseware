@@ -71,10 +71,22 @@ const alignHigh = computed(() => Math.ceil(result.value.thimbleGrids));
 <template>
   <div class="figure">
     <svg :viewBox="`0 0 ${width} ${height}`" xmlns="http://www.w3.org/2000/svg">
-      <rect x="16" y="58" :width="edgeX - 16" height="184" rx="10" fill="var(--c-panel)" stroke="var(--c-line)" stroke-width="1.4" />
+      <defs>
+        <linearGradient id="mm-sleeve" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--c-text)" stop-opacity="0.13" />
+          <stop offset="0.35" stop-color="var(--c-text)" stop-opacity="0.03" />
+          <stop offset="1" stop-color="var(--c-text)" stop-opacity="0.10" />
+        </linearGradient>
+        <linearGradient id="mm-thimble" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="var(--c-text)" stop-opacity="0.02" />
+          <stop offset="0.55" stop-color="var(--c-text)" stop-opacity="0.12" />
+          <stop offset="1" stop-color="var(--c-text)" stop-opacity="0.04" />
+        </linearGradient>
+      </defs>
+      <rect x="16" y="58" :width="edgeX - 16" height="184" rx="10" fill="url(#mm-sleeve)" stroke="var(--c-line)" stroke-width="1.4" />
       <path
         :d="`M ${edgeX} 22 L ${edgeX + 18} 14 L ${width - 8} 14 L ${width - 8} 286 L ${edgeX + 18} 286 L ${edgeX} 278 Z`"
-        fill="var(--c-panel)"
+        fill="url(#mm-thimble)"
         stroke="var(--c-line)"
         stroke-width="1.4"
       />

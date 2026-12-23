@@ -9,6 +9,20 @@
     class="block w-full h-auto"
     aria-hidden="true"
   >
+    <defs>
+      <linearGradient id="wc-copper" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="var(--c-accent-light)" stop-opacity="0.9" />
+        <stop offset="38%" stop-color="var(--c-accent)" stop-opacity="0.55" />
+        <stop offset="62%" stop-color="var(--c-accent)" stop-opacity="0.2" />
+        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.55" />
+      </linearGradient>
+      <linearGradient id="wc-copper-wide" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="var(--c-accent-light)" stop-opacity="0.95" />
+        <stop offset="30%" stop-color="var(--c-accent)" stop-opacity="0.62" />
+        <stop offset="58%" stop-color="var(--c-accent)" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.6" />
+      </linearGradient>
+    </defs>
     <text
       x="96"
       y="47"
@@ -34,8 +48,8 @@
       y="34"
       width="360"
       height="12"
-      rx="3"
-      fill="rgba(96,165,250,0.12)"
+      rx="6"
+      fill="url(#wc-copper)"
       stroke="var(--c-text)"
       stroke-width="1.6"
     />
@@ -44,11 +58,13 @@
       y="120"
       width="360"
       height="34"
-      rx="3"
-      fill="rgba(96,165,250,0.12)"
+      rx="10"
+      fill="url(#wc-copper-wide)"
       stroke="var(--c-text)"
       stroke-width="1.6"
     />
+    <line x1="130" y1="38" x2="470" y2="38" stroke="var(--c-text)" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
+    <line x1="130" y1="127" x2="470" y2="127" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
     <g stroke="var(--c-text-dim)" stroke-width="1.3" stroke-linecap="round">
       <line x1="120" y1="70" x2="480" y2="70" />
       <line x1="120" y1="63" x2="120" y2="77" />

@@ -22,6 +22,8 @@ const segments = [
 const showVoltmeter = computed(() => step >= 1);
 
 const activeIndex = computed(() => Math.min(Math.max(step - 1, 0), segments.length - 1));
+
+const activeCx = computed(() => segments[activeIndex.value]?.cx ?? 130);
 </script>
 
 <template>
@@ -31,6 +33,24 @@ const activeIndex = computed(() => Math.min(Math.max(step - 1, 0), segments.leng
     class="block w-full h-auto"
     aria-hidden="true"
   >
+    <defs>
+      <filter id="sfc-soft" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="6" />
+      </filter>
+    </defs>
+    <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+      <path d="M 70 50 H 106" />
+      <path d="M 154 50 H 196" />
+      <path d="M 244 50 H 286" />
+      <path d="M 334 50 H 376" />
+      <path d="M 424 50 H 490" />
+      <path d="M 70 50 V 92" />
+      <path d="M 70 108 V 150" />
+      <path d="M 70 150 H 170" />
+      <path d="M 210 150 H 439" />
+      <path d="M 471 150 H 490" />
+      <path d="M 490 150 V 50" />
+    </g>
     <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
       <path d="M 70 50 H 106" />
       <path d="M 154 50 H 196" />
@@ -93,6 +113,10 @@ const activeIndex = computed(() => Math.min(Math.max(step - 1, 0), segments.leng
       S
     </text>
     <CircuitMeter kind="a" :x="455" :y="150" />
+    <g v-if="showVoltmeter" pointer-events="none">
+      <rect :x="activeCx - 34" y="32" width="68" height="36" rx="14" fill="var(--c-accent)" opacity="0.26" filter="url(#sfc-soft)" />
+      <circle :cx="activeCx" cy="95" r="30" fill="var(--c-accent)" opacity="0.18" filter="url(#sfc-soft)" />
+    </g>
     <CircuitResistor
       :x="130"
       :y="50"

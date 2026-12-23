@@ -19,6 +19,35 @@ const sliderX = computed(() => 276 + slider * 48);
 <template>
   <div class="figure">
     <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="rc-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+      <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+        <path d="M 70 84 H 130" />
+        <path d="M 170 84 H 276" />
+        <path d="M 324 84 H 570" />
+        <path d="M 570 84 V 148" />
+        <path d="M 570 180 V 244" />
+        <path d="M 570 244 H 324" />
+        <path d="M 276 244 H 70" />
+        <path d="M 70 244 V 172" />
+        <path d="M 70 156 V 84" />
+      </g>
+      <path
+        class="rc-flow"
+        d="M 176 84 H 270 M 330 84 H 566 V 148 M 570 180 V 240 H 326 M 270 244 H 76 V 172 M 70 156 V 90 M 76 84 H 124"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="3.4"
+        stroke-linecap="round"
+        stroke-dasharray="1 24"
+        opacity="0.9"
+      />
+      <circle cx="570" cy="164" r="34" fill="var(--c-sky)" opacity="0.16" filter="url(#rc-soft)" />
+      <circle cx="300" cy="168" r="32" fill="var(--c-sky)" opacity="0.14" filter="url(#rc-soft)" />
+      <rect x="254" y="226" width="92" height="34" rx="16" fill="var(--c-accent)" opacity="0.28" filter="url(#rc-soft)" />
       <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
         <path d="M 70 84 H 130" />
         <path d="M 170 84 H 276" />
@@ -57,3 +86,19 @@ const sliderX = computed(() => 276 + slider * 48);
     </svg>
   </div>
 </template>
+
+<style scoped>
+.rc-flow {
+  animation: rc-flow 1.4s linear infinite;
+}
+
+@keyframes rc-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+</style>

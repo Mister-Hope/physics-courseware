@@ -33,20 +33,30 @@ const flameH = computed(() => 14 + 20 * ((temperature.value - TEMP_COLD) / 800))
         class="block w-full h-auto"
         aria-hidden="true"
       >
+        <defs>
+          <radialGradient id="fh-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--c-accent-light)" stop-opacity="0.7" />
+            <stop offset="55%" stop-color="var(--c-accent)" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <circle
           :cx="550"
           :cy="100"
           :r="glowR"
-          fill="rgba(251,191,36,0.16)"
+          fill="url(#fh-glow)"
           :style="{ opacity: glowOpacity }"
         />
-        <circle
-          :cx="550"
-          :cy="100"
-          :r="glowR * 0.68"
-          fill="rgba(251,191,36,0.28)"
-          :style="{ opacity: glowOpacity }"
-        />
+        <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+          <path d="M 70 40 H 120" />
+          <path d="M 160 40 H 550" />
+          <path d="M 70 40 V 92" />
+          <path d="M 70 108 V 160" />
+          <path d="M 70 160 H 276" />
+          <path d="M 324 160 H 550" />
+          <path d="M 550 160 V 112" />
+          <path d="M 550 88 V 40" />
+        </g>
         <g fill="none" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round">
           <path d="M 70 40 H 120" />
           <path d="M 160 40 H 550" />
