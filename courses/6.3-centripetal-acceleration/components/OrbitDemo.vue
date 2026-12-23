@@ -76,6 +76,18 @@ const accTip = computed(() => {
   };
 });
 
+/** 卫星身后最近 46° 的轨道尾迹（随角度实时重算，闭合到当前卫星位置） */
+const trailPath = computed(() => {
+  const a0 = (angle.value - 46) * D2R;
+  const a1 = angle.value * D2R;
+  const sx = CX + R * Math.cos(a0);
+  const sy = CY + R * Math.sin(a0);
+  const ex = CX + R * Math.cos(a1);
+  const ey = CY + R * Math.sin(a1);
+
+  return `M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${R} ${R} 0 0 1 ${ex.toFixed(2)} ${ey.toFixed(2)}`;
+});
+
 /** A 画在箭头中点、沿切线背离 v 的一侧：让开速度箭头与卫星太阳翼 */
 const aLabel = computed(() => {
   const a = angle.value * D2R;
@@ -118,16 +130,55 @@ onUnmounted(() => cancelAnimationFrame(raf));
     aria-label="天宫二号绕地球做匀速圆周运动：速度方向始终沿切线、大小不变"
     @click="spin"
   >
+    <defs>
+      <linearGradient id="odPanel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e0f2fe" />
+        <stop offset="45%" stop-color="var(--c-velocity-light)" />
+        <stop offset="100%" stop-color="var(--c-velocity)" />
+      </linearGradient>
+      <linearGradient id="odPanelShade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#0b1220" stop-opacity="0.35" />
+      </linearGradient>
+      <radialGradient id="odBody" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#fff7e6" />
+        <stop offset="45%" stop-color="var(--c-accent-light)" />
+        <stop offset="100%" stop-color="var(--c-accent)" />
+      </radialGradient>
+      <radialGradient id="odGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="odEarthHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0" />
+        <stop offset="62%" stop-color="var(--c-velocity)" stop-opacity="0.07" />
+        <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <!-- 地球外圈大气辉光（不遮挡共享地球图元） -->
+    <circle :cx="CX" :cy="CY" :r="R - 6" fill="url(#odEarthHalo)" />
+    <!-- 轨道：冷蓝柔光底 + 金色虚线主轨 + 卫星身后渐隐尾迹 -->
+    <circle
+      :cx="CX"
+      :cy="CY"
+      :r="R"
+      fill="none"
+      stroke="var(--c-velocity)"
+      stroke-width="13"
+      opacity="0.09"
+    />
     <circle
       :cx="CX"
       :cy="CY"
       :r="R"
       fill="none"
       stroke="var(--c-accent-2)"
-      stroke-width="2.6"
+      stroke-width="2.8"
       stroke-dasharray="10 9"
-      opacity="0.6"
+      opacity="0.72"
     />
+    <path :d="trailPath" fill="none" stroke="var(--c-accent)" stroke-width="13" opacity="0.1" stroke-linecap="round" />
+    <path :d="trailPath" fill="none" stroke="var(--c-accent-light)" stroke-width="4.2" opacity="0.42" stroke-linecap="round" />
     <CelestialEarth :x="CX" :y="CY" :r="EARTH_R" />
     <text
       :x="CX"
@@ -148,19 +199,35 @@ onUnmounted(() => cancelAnimationFrame(raf));
       :stroke-width="3.6"
     />
     <g :transform="satelliteTransform">
+      <!-- 卫星本体柔光 -->
+      <circle cx="0" cy="0" r="30" fill="url(#odGlow)" opacity="0.7" />
+      <!-- 太阳翼：金属蓝渐变 + 白色上沿 + 电池片分格 -->
       <polygon
-        points="-8,-5.4 -24,-6.4 -24,6.4 -8,5.4"
-        fill="var(--c-accent-2-glow)"
+        points="-8,-5.4 -26,-6.6 -26,6.6 -8,5.4"
+        fill="url(#odPanel)"
         stroke="var(--c-velocity-light)"
         stroke-width="1.2"
       />
       <polygon
-        points="8,-5.4 24,-6.4 24,6.4 8,5.4"
-        fill="var(--c-accent-2-glow)"
+        points="8,-5.4 26,-6.6 26,6.6 8,5.4"
+        fill="url(#odPanel)"
         stroke="var(--c-velocity-light)"
         stroke-width="1.2"
       />
-      <rect x="-9" y="-7" width="18" height="14" rx="3" fill="var(--c-accent)" />
+      <polygon points="-8,-5.4 -26,-6.6 -26,6.6 -8,5.4" fill="url(#odPanelShade)" />
+      <polygon points="8,-5.4 26,-6.6 26,6.6 8,5.4" fill="url(#odPanelShade)" />
+      <g stroke="#0b1220" stroke-width="0.9" opacity="0.4">
+        <line x1="-17" y1="-6.1" x2="-17" y2="6.1" />
+        <line x1="17" y1="-6.1" x2="17" y2="6.1" />
+        <line x1="-25" y1="0" x2="-9" y2="0" />
+        <line x1="9" y1="0" x2="25" y2="0" />
+      </g>
+      <!-- 金色舱体：径向渐变 + 白描边 + 高光与天线 -->
+      <rect x="-9.4" y="-7.4" width="18.8" height="14.8" rx="3.4" fill="url(#odBody)" stroke="#fff3d1" stroke-width="0.9" />
+      <line x1="-5.4" y1="-4.6" x2="5.4" y2="-4.6" stroke="#ffffff" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff" opacity="0.5" />
+      <line x1="0" y1="7.4" x2="0" y2="12.5" stroke="var(--c-accent-light)" stroke-width="1.4" stroke-linecap="round" />
+      <circle cx="0" cy="13.2" r="1.8" fill="var(--c-accent-light)" />
     </g>
     <text
       :x="nameLabel.x"

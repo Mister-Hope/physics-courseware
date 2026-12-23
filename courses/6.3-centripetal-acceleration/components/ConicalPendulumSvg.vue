@@ -74,10 +74,38 @@ const rLabel = { x: (C.x + (C.x - R)) / 2, y: C.y - 10 };
     role="img"
     aria-label="圆锥摆：小球在水平面内做圆周运动，绳与竖直方向的夹角为 θ"
   >
-    <line :x1="O.x" :y1="O.y" :x2="O.x" :y2="axisEnd" stroke="var(--c-text-dim)" stroke-width="2.2" stroke-dasharray="7 6" opacity="0.65" />
-    <ellipse :cx="C.x" :cy="C.y" :rx="R" :ry="RY" fill="none" stroke="var(--c-physics)" stroke-width="3" stroke-dasharray="9 8" opacity="0.6" />
-    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="var(--c-neutral-200)" stroke-width="2.8" />
-    <path :d="thetaArc" fill="none" stroke="var(--c-accent-light)" stroke-width="2.6" />
+    <defs>
+      <radialGradient id="cp63Disc" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--c-physics)" stop-opacity="0.12" />
+        <stop offset="70%" stop-color="var(--c-physics)" stop-opacity="0.045" />
+        <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0.09" />
+      </radialGradient>
+      <linearGradient id="cp63String" x1="140" y1="34" x2="269" y2="187" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--c-neutral-200)" />
+        <stop offset="58%" stop-color="var(--c-neutral-200)" />
+        <stop offset="100%" stop-color="var(--c-velocity-light)" />
+      </linearGradient>
+      <radialGradient id="cp63Bob" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#fff7e6" />
+        <stop offset="42%" stop-color="var(--c-accent-light)" />
+        <stop offset="82%" stop-color="var(--c-accent)" />
+        <stop offset="100%" stop-color="#8a5a16" />
+      </radialGradient>
+      <radialGradient id="cp63Halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <!-- 水平面圆周：冷蓝/紫渐染盘面 + 柔光椭圆轨迹 -->
+    <ellipse :cx="C.x" :cy="C.y" :rx="R" :ry="RY" fill="url(#cp63Disc)" />
+    <line :x1="O.x" :y1="O.y" :x2="O.x" :y2="axisEnd" stroke="var(--c-neutral-300)" stroke-width="2.2" stroke-dasharray="7 6" opacity="0.7" />
+    <ellipse :cx="C.x" :cy="C.y" :rx="R" :ry="RY" fill="none" stroke="var(--c-physics)" stroke-width="11" opacity="0.1" />
+    <ellipse :cx="C.x" :cy="C.y" :rx="R" :ry="RY" fill="none" stroke="var(--c-velocity-light)" stroke-width="3.2" stroke-dasharray="9 8" opacity="0.82" />
+    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="var(--c-velocity)" stroke-width="9" opacity="0.12" stroke-linecap="round" />
+    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="url(#cp63String)" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="142" y1="36" x2="266.8" y2="184.5" stroke="#ffffff" stroke-width="0.9" opacity="0.42" stroke-linecap="round" />
+    <path :d="thetaArc" fill="none" stroke="var(--c-accent)" stroke-width="8" opacity="0.16" stroke-linecap="round" />
+    <path :d="thetaArc" fill="none" stroke="var(--c-accent-light)" stroke-width="2.6" stroke-linecap="round" />
     <text
       :x="thetaLabel.x"
       :y="thetaLabel.y"
@@ -172,10 +200,16 @@ const rLabel = { x: (C.x + (C.x - R)) / 2, y: C.y - 10 };
         <tspan font-family="KaTeX_Main" font-style="normal" font-size="16" dy="6">n</tspan>
       </text>
     </g>
-    <circle :cx="O.x" :cy="O.y" r="5" fill="var(--c-text-dim)" />
-    <circle :cx="C.x" :cy="C.y" r="3.6" fill="var(--c-text-dim)" />
-    <circle :cx="B.x" :cy="B.y" r="14" fill="none" stroke="color-mix(in srgb, var(--c-accent) 30%, transparent)" stroke-width="2.5" />
-    <circle :cx="B.x" :cy="B.y" r="10.5" fill="var(--c-accent)" />
-    <circle :cx="B.x - 3.4" :cy="B.y - 3.4" r="4.2" fill="rgba(255,255,255,0.45)" />
+    <!-- 悬点套环、圆心亮点、立体摆球（保留原 21 单位外圈） -->
+    <circle :cx="O.x" :cy="O.y" r="10" fill="var(--c-accent)" opacity="0.2" />
+    <circle :cx="O.x" :cy="O.y" r="5.5" fill="var(--c-bg-soft)" stroke="var(--c-neutral-200)" stroke-width="1.4" />
+    <circle :cx="O.x" :cy="O.y" r="2.2" fill="var(--c-neutral-100)" />
+    <circle :cx="C.x" :cy="C.y" r="9" fill="var(--c-velocity)" opacity="0.2" />
+    <circle :cx="C.x" :cy="C.y" r="4" fill="var(--c-bg-soft)" stroke="var(--c-velocity-light)" stroke-width="1.4" />
+    <circle :cx="C.x" :cy="C.y" r="1.8" fill="var(--c-velocity-light)" />
+    <circle :cx="B.x" :cy="B.y" r="27" fill="url(#cp63Halo)" />
+    <circle :cx="B.x" :cy="B.y" r="14" fill="none" stroke="var(--c-accent)" stroke-width="2.5" opacity="0.34" />
+    <circle :cx="B.x" :cy="B.y" r="10.5" fill="url(#cp63Bob)" stroke="var(--c-accent-light)" stroke-width="1.2" />
+    <ellipse :cx="B.x - 3.6" :cy="B.y - 4" rx="3.4" ry="2.2" fill="#ffffff" opacity="0.72" transform="rotate(-25 265.4 183)" />
   </svg>
 </template>

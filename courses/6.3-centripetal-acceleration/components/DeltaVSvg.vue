@@ -146,13 +146,40 @@ const panels = [0, 1, 2, 3].map((i) => {
     role="img"
     aria-label="分四步作出速度的变化量 Δv，并看出它指向圆心"
   >
+    <defs>
+      <radialGradient id="dvDisc" cx="42%" cy="36%" r="68%">
+        <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.13" />
+        <stop offset="56%" stop-color="var(--c-physics)" stop-opacity="0.06" />
+        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.1" />
+      </radialGradient>
+      <radialGradient id="dvPoint" cx="34%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="55%" stop-color="var(--c-neutral-200)" />
+        <stop offset="100%" stop-color="var(--c-neutral-400)" />
+      </radialGradient>
+      <radialGradient id="dvHub" cx="40%" cy="35%" r="75%">
+        <stop offset="0%" stop-color="var(--c-neutral-100)" />
+        <stop offset="100%" stop-color="var(--c-neutral-400)" />
+      </radialGradient>
+    </defs>
     <g v-for="(p, i) in panels" v-show="i <= step" :key="i" :transform="`translate(${p.x} 0)`">
+      <!-- 圆轨迹：径向冷蓝渐染盘面 + 轮缘柔光 + 亮蓝虚线 -->
+      <circle :cx="CX" :cy="CY" :r="R + 4" fill="none" stroke="var(--c-velocity)" stroke-width="10" opacity="0.08" />
+      <circle :cx="CX" :cy="CY" :r="R" fill="url(#dvDisc)" />
       <circle :cx="CX" :cy="CY" :r="R" fill="none" stroke="var(--c-physics)" stroke-width="2.4" stroke-dasharray="8 7" opacity="0.55" />
-      <line :x1="CX" :y1="CY" :x2="p.A.x" :y2="p.A.y" stroke="var(--c-text-dim)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.45" />
-      <line :x1="CX" :y1="CY" :x2="p.B.x" :y2="p.B.y" stroke="var(--c-text-dim)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.45" />
-      <circle :cx="CX" :cy="CY" r="3.4" fill="var(--c-text-dim)" />
-      <circle :cx="p.A.x" :cy="p.A.y" r="5" fill="var(--c-text)" />
-      <circle :cx="p.B.x" :cy="p.B.y" r="5" fill="var(--c-text)" />
+      <line :x1="CX" :y1="CY" :x2="p.A.x" :y2="p.A.y" stroke="var(--c-neutral-300)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5" />
+      <line :x1="CX" :y1="CY" :x2="p.B.x" :y2="p.B.y" stroke="var(--c-neutral-300)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5" />
+      <!-- 圆心双圈 O 点 -->
+      <circle :cx="CX" :cy="CY" r="8" fill="var(--c-velocity)" opacity="0.16" />
+      <circle :cx="CX" :cy="CY" r="4.4" fill="var(--c-bg-soft)" stroke="var(--c-neutral-200)" stroke-width="1.2" />
+      <circle :cx="CX" :cy="CY" r="2" fill="var(--c-neutral-100)" />
+      <!-- A、B 两位置点：柔光晕 + 珠光立体点 + 白高光 -->
+      <circle :cx="p.A.x" :cy="p.A.y" r="10" fill="var(--c-velocity)" opacity="0.2" />
+      <circle :cx="p.A.x" :cy="p.A.y" r="5.2" fill="url(#dvPoint)" stroke="var(--c-neutral-100)" stroke-width="0.8" />
+      <circle :cx="p.A.x - 1.6" :cy="p.A.y - 1.8" r="1.6" fill="#ffffff" opacity="0.8" />
+      <circle :cx="p.B.x" :cy="p.B.y" r="10" fill="var(--c-velocity)" opacity="0.2" />
+      <circle :cx="p.B.x" :cy="p.B.y" r="5.2" fill="url(#dvPoint)" stroke="var(--c-neutral-100)" stroke-width="0.8" />
+      <circle :cx="p.B.x - 1.6" :cy="p.B.y - 1.8" r="1.6" fill="#ffffff" opacity="0.8" />
       <CourseArrow
         v-for="(a, k) in p.arrows"
         :key="k"
