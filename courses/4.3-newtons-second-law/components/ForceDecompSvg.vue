@@ -4,8 +4,8 @@ const { showDecomp = false } = defineProps<{ showDecomp?: boolean }>();
 
 <template>
   <!-- 第 6 页：物块所受合外力 F 的正交分解——合力 F 与两个分力 F1 / F2 一律用金色、都从物块几何中心出发，虚线矩形表示分解关系；
-       红色加速度 a 与分加速度 a1 / a2 与对应力箭头严格平行、起点都是物块中心右上的 (113,82)，长度按对应力箭头的 70% 缩短，
-       箭头更细更淡，不与金色力箭头糊在一起。
+       红色加速度 a 与分加速度 a1 / a2 与对应力箭头严格平行，三者从物块右侧旁的同一点 (156,74) 出发（略小一号、70% 长度），
+       整组加速度画在力箭头的旁侧，与金色力箭头留出明确间隔，不再贴线重叠。
        合力 F 属题干常显；两个分力、虚线矩形与全部加速度箭头由 showDecomp 控制（点击后才出）。
        带下角标的标签一律写成「字母紧跟 <tspan>」的同一行，并用 prettier-ignore 挡住 oxfmt 的换行（换行会在字母与角标之间渲染出一个空格）。 -->
   <svg viewBox="0 0 420 320" width="100%" style="max-width: 420px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -45,9 +45,12 @@ const { showDecomp = false } = defineProps<{ showDecomp?: boolean }>();
       />
       <CourseArrow :from="{ x: 105, y: 90 }" :to="{ x: 338, y: 90 }" stroke="var(--c-accent)" :stroke-width="2.8" />
       <CourseArrow :from="{ x: 105, y: 90 }" :to="{ x: 105, y: 245 }" stroke="var(--c-accent)" :stroke-width="2.8" />
-      <CourseArrow :from="{ x: 113, y: 82 }" :to="{ x: 276, y: 82 }" stroke="var(--c-force)" :stroke-width="2.2" opacity="0.9" />
-      <CourseArrow :from="{ x: 113, y: 82 }" :to="{ x: 113, y: 191 }" stroke="var(--c-force)" :stroke-width="2.2" opacity="0.9" />
-      <CourseArrow :from="{ x: 113, y: 82 }" :to="{ x: 276, y: 191 }" stroke="var(--c-force)" :stroke-width="2.4" opacity="0.9" />
+      <!-- 加速度整组画在力的旁侧：共用起点 (156,74)，与 F / F1 / F2 的起点 (105,90) 错开 -->
+      <circle cx="156" cy="74" r="6" fill="var(--c-force)" opacity="0.14" />
+      <CourseArrow :from="{ x: 156, y: 74 }" :to="{ x: 319.1, y: 74 }" stroke="var(--c-force)" :stroke-width="2.2" opacity="0.92" />
+      <CourseArrow :from="{ x: 156, y: 74 }" :to="{ x: 156, y: 182.5 }" stroke="var(--c-force)" :stroke-width="2.2" opacity="0.92" />
+      <CourseArrow :from="{ x: 156, y: 74 }" :to="{ x: 319.1, y: 182.5 }" stroke="var(--c-force)" :stroke-width="2.4" opacity="0.92" />
+      <circle cx="156" cy="74" r="2.6" fill="var(--c-force)" />
       <!-- prettier-ignore -->
       <text
         x="300"
@@ -76,8 +79,8 @@ const { showDecomp = false } = defineProps<{ showDecomp?: boolean }>();
       >F<tspan font-size="14" dy="4">2</tspan></text>
       <!-- prettier-ignore -->
       <text
-        x="230"
-        y="68"
+        x="237.5"
+        y="60"
         font-family="KaTeX_Math"
         font-style="italic"
         font-size="20"
@@ -89,20 +92,20 @@ const { showDecomp = false } = defineProps<{ showDecomp?: boolean }>();
       >a<tspan font-size="14" dy="4">1</tspan></text>
       <!-- prettier-ignore -->
       <text
-        x="126"
-        y="165"
+        x="144"
+        y="168"
         font-family="KaTeX_Math"
         font-style="italic"
         font-size="20"
         fill="var(--c-force)"
-        text-anchor="start"
+        text-anchor="end"
         stroke="var(--c-bg-soft)"
         stroke-width="3"
         paint-order="stroke"
       >a<tspan font-size="14" dy="4">2</tspan></text>
       <text
-        x="285"
-        y="178"
+        x="268"
+        y="124"
         font-family="KaTeX_Math"
         font-style="italic"
         font-size="20"
