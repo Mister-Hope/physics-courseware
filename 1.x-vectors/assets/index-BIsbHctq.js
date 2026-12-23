@@ -1,0 +1,1 @@
+import{t as e}from"./1.x-vectors-se5yWpUn.js";e();

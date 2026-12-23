@@ -1,0 +1,1 @@
+import{t as e}from"./o3-3.3-law-of-energy-conservation-jcytkXWz.js";e();

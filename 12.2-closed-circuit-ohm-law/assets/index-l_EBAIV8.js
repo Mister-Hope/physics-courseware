@@ -1,0 +1,1 @@
+import{t as e}from"./12.2-closed-circuit-ohm-law-zJY5A3qG.js";e();

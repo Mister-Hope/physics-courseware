@@ -1,0 +1,1 @@
+import{t as e}from"./3.2-friction-B7M4O2G2.js";e();

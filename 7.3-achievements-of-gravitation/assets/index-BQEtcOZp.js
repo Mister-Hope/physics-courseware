@@ -1,0 +1,1 @@
+import{t as e}from"./7.3-achievements-of-gravitation-BqU7FhMd.js";e();

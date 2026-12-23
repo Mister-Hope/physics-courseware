@@ -1,0 +1,1 @@
+import{n as e}from"/shared/assets/rolldown-runtime-CGguqr29.js";var t,n;function r(){return(r=e((()=>{t=[246,178,138,114],n={twoOne:t[0]-t[1],threeTwo:t[1]-t[2]}})))()}export{t as n,r,n as t};

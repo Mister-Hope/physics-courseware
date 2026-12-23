@@ -1,0 +1,1 @@
+import{t as e}from"./1.4-acceleration-DBCnNec9.js";e();

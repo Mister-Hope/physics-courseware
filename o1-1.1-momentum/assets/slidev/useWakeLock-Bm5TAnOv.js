@@ -1,0 +1,1 @@
+import{n as e}from"/shared/assets/rolldown-runtime-CGguqr29.js";import{P as t,mt as n}from"../o1-1.1-momentum-CPT30BHU.js";import{$ as r,t as i}from"../modules/vue-FGUr56q3.js";import{b as a,n as o}from"./dist-_LJLNe_c.js";function s(){let{request:e,release:t}=a();r(n,n=>{n?e(`screen`):t()},{immediate:!0})}function c(){return(c=e((()=>{o(),i(),t()})))()}export{s as n,c as t};

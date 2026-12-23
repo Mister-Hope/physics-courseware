@@ -1,0 +1,1 @@
+import{t as e}from"./10.2-potential-difference-CXMvzY0P.js";e();

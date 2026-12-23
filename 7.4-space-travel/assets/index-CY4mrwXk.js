@@ -1,0 +1,1 @@
+import{t as e}from"./7.4-space-travel-BxMoOeKd.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./o3-2.2-isothermal-process-of-gas-BAMY7riE.js";e();

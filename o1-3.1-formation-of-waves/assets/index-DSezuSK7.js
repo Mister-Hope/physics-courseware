@@ -1,0 +1,1 @@
+import{t as e}from"./o1-3.1-formation-of-waves-70Sx9WJu.js";e();

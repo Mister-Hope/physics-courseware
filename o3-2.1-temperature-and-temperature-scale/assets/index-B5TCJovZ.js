@@ -1,0 +1,1 @@
+import{t as e}from"./o3-2.1-temperature-and-temperature-scale-CDvRlblN.js";e();

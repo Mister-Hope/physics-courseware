@@ -1,0 +1,1 @@
+import{t as e}from"./8.2-gravitational-potential-energy-DYg6nn-z.js";e();

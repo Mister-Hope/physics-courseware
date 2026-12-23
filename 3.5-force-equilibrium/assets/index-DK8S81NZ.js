@@ -1,0 +1,1 @@
+import{t as e}from"./3.5-force-equilibrium-CQga803g.js";e();

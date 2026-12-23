@@ -1,0 +1,1 @@
+import{t as e}from"./5.3-projectile-motion-experiment-B4UdNZVZ.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./4.3-newtons-second-law-aJx6LV_V.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./1.1-motion-description-BapXdOMW.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./8.3-kinetic-energy-theorem-DziIkAi9.js";e();

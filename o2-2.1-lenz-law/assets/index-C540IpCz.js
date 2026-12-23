@@ -1,0 +1,1 @@
+import{t as e}from"./o2-2.1-lenz-law-C8EVa59e.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./3.1-gravity-elastic-force-D59IkGUa.js";e();

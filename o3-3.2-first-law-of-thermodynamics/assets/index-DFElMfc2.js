@@ -1,0 +1,1 @@
+import{t as e}from"./o3-3.2-first-law-of-thermodynamics-Cf7pMkx-.js";e();

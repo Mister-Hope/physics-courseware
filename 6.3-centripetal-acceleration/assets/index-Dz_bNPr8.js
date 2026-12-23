@@ -1,0 +1,1 @@
+import{t as e}from"./6.3-centripetal-acceleration-CurI2fko.js";e();

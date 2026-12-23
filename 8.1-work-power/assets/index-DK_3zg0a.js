@@ -1,0 +1,1 @@
+import{t as e}from"./8.1-work-power-uKlrFujQ.js";e();

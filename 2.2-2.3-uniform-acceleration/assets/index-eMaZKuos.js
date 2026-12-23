@@ -1,0 +1,1 @@
+import{t as e}from"./2.2-2.3-uniform-acceleration-DhgJHsLo.js";e();

@@ -1,0 +1,1 @@
+.vec-glow[data-v-e3376832]{filter:drop-shadow(0 0 4px color-mix(in srgb, var(--c-physics) 45%, transparent))}.arc-flow[data-v-e3376832]{animation:2.8s linear infinite vccFlow-e3376832}@keyframes vccFlow-e3376832{0%{stroke-dashoffset:25px}to{stroke-dashoffset:-25px}}@media (prefers-reduced-motion:reduce){.arc-flow[data-v-e3376832]{animation:none}}

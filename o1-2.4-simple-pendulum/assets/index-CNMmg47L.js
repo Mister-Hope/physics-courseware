@@ -1,0 +1,1 @@
+import{t as e}from"./o1-2.4-simple-pendulum-rRTWWks_.js";e();

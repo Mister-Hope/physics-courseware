@@ -1,0 +1,1 @@
+import{t as e}from"./3.4-force-composition-decomposition-Bw_ugVbw.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./o1-2.2-describing-simple-harmonic-motion-BvDi4a6w.js";e();

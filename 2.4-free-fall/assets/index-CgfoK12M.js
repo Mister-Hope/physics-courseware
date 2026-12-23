@@ -1,0 +1,1 @@
+import{t as e}from"./2.4-free-fall-cQOw8ksV.js";e();

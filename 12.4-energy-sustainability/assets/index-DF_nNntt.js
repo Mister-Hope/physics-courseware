@@ -1,0 +1,1 @@
+import{t as e}from"./12.4-energy-sustainability-D4YtXGle.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./7.2-law-of-universal-gravitation-f4BrxzDx.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./1.3-velocity-CHWxcDrT.js";e();

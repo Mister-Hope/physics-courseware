@@ -1,0 +1,1 @@
+import{t as e}from"./o3-4.2-photoelectric-effect-BStpmqzh.js";e();

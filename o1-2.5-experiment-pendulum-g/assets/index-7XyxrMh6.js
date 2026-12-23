@@ -1,0 +1,1 @@
+import{t as e}from"./o1-2.5-experiment-pendulum-g-0g75Umrz.js";e();

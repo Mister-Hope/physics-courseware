@@ -1,0 +1,1 @@
+import{t as e}from"./5.4-projectile-motion-Dahqk9Eb.js";e();

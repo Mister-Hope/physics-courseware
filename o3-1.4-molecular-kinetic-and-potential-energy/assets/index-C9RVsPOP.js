@@ -1,0 +1,1 @@
+import{t as e}from"./o3-1.4-molecular-kinetic-and-potential-energy-DW4J2Qqt.js";e();

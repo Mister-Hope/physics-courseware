@@ -1,0 +1,1 @@
+import{t as e}from"./4.5-newton-laws-application-Cp-sqKDM.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./o1-2.1-simple-harmonic-motion-C9rHwdIR.js";e();

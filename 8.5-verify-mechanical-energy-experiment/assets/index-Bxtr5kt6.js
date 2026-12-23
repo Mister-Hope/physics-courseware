@@ -1,0 +1,1 @@
+import{t as e}from"./8.5-verify-mechanical-energy-experiment-BArKeKBk.js";e();

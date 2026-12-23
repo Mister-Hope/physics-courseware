@@ -1,0 +1,1 @@
+import{t as e}from"./1.2-time-displacement-84brjf4j.js";e();

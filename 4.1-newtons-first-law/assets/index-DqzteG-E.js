@@ -1,0 +1,1 @@
+import{t as e}from"./4.1-newtons-first-law-DXtvEj7R.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./6.4-circular-motion-in-life-Q6GoXZH8.js";e();

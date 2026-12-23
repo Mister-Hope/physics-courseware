@@ -1,0 +1,1 @@
+import{t as e}from"./o1-1.2-impulse-momentum-theorem-BhGik1UG.js";e();

@@ -1,0 +1,1 @@
+import{t as e}from"./4.2-acceleration-force-mass-DEj31ixK.js";e();

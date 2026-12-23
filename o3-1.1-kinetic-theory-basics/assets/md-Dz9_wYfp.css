@@ -1,0 +1,1 @@
+.bp-ping[data-v-a9ca50c4]{transform-box:fill-box;transform-origin:50%;animation:2.2s ease-out infinite bp-ping-a9ca50c4}.bp-trail[data-v-a9ca50c4]{animation:4s ease-in-out infinite alternate bp-breathe-a9ca50c4}@keyframes bp-ping-a9ca50c4{0%{opacity:.85;transform:scale(.8)}to{opacity:0;transform:scale(1.7)}}@keyframes bp-breathe-a9ca50c4{0%{opacity:.5}to{opacity:1}}

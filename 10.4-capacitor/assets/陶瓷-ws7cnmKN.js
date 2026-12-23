@@ -1,0 +1,1 @@
+import{n as e}from"/shared/assets/rolldown-runtime-CGguqr29.js";var t;function n(){return(n=e((()=>{t=`/10.4-capacitor/assets/%E9%99%B6%E7%93%B7-gLDGqIsJ.png`})))()}export{t as n,n as t};
