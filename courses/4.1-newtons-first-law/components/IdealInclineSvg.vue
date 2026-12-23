@@ -292,6 +292,23 @@ onUnmounted(() => cancelAnimationFrame(raf));
 <template>
   <!-- 第 5 页：伽利略理想斜面实验——三条轨道逐条演示；最后小球在水平面上永不停息地匀速滚下去 -->
   <svg class="fig-incline" viewBox="0 100 1120 260" xmlns="http://www.w3.org/2000/svg" @click="advance">
+    <defs>
+      <linearGradient id="ideal41-wedge" x1="0" y1="0" x2="0.55" y2="1">
+        <stop offset="0" stop-color="var(--c-physics)" stop-opacity="0.3" />
+        <stop offset="0.55" stop-color="var(--c-physics)" stop-opacity="0.09" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.07" />
+      </linearGradient>
+      <radialGradient id="ideal41-ball" cx="0.35" cy="0.3" r="0.78">
+        <stop offset="0" stop-color="#fffbd6" />
+        <stop offset="0.42" stop-color="#f7d98b" />
+        <stop offset="0.78" stop-color="var(--c-accent)" />
+        <stop offset="1" stop-color="#9a6418" />
+      </radialGradient>
+      <radialGradient id="ideal41-glow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.45" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
     <!-- 1. 无限长水平地面主线与循环左移的地面斜剖线（实现无尽轨道效果） -->
     <g
       :transform="`translate(${-groundTickOffset}, 0)`"
@@ -308,7 +325,18 @@ onUnmounted(() => cancelAnimationFrame(raf));
       <!-- 左侧斜面三角底座暗影衬托 -->
       <polygon
         :points="`${LEFT_TOP.x},${LEFT_TOP.y} ${LEFT_TOP.x},${VERTEX.y} ${VERTEX.x},${VERTEX.y}`"
-        fill="color-mix(in srgb, var(--c-text-dim) 8%, transparent)"
+        fill="url(#ideal41-wedge)"
+        stroke="color-mix(in srgb, var(--c-physics) 24%, transparent)"
+        stroke-width="1"
+      />
+      <line
+        x1="143.5"
+        y1="151.2"
+        x2="259.6"
+        y2="320.2"
+        stroke="color-mix(in srgb, var(--c-neutral-50) 22%, transparent)"
+        stroke-width="1.1"
+        stroke-linecap="round"
       />
       <line
         :x1="LEFT_TOP.x"
@@ -416,7 +444,8 @@ onUnmounted(() => cancelAnimationFrame(raf));
 
     <!-- 4. 在轨道上方持续滚动的立体金属小球 -->
     <g :transform="`translate(${ball.x}, ${ball.y})`">
-      <circle :r="BALL_R" fill="var(--c-accent)" stroke="#fef08a" stroke-width="1.5" />
+      <circle :r="BALL_R * 2" fill="url(#ideal41-glow)" opacity="0.55" />
+      <circle :r="BALL_R" fill="url(#ideal41-ball)" stroke="#fef3c7" stroke-width="1.4" />
       <g :transform="`rotate(${ballAngle})`">
         <line x1="-8" y1="0" x2="8" y2="0" stroke="color-mix(in srgb, var(--c-bg-soft) 45%, transparent)" stroke-width="1.8" stroke-linecap="round" />
         <line x1="0" y1="-8" x2="0" y2="8" stroke="color-mix(in srgb, var(--c-bg-soft) 45%, transparent)" stroke-width="1.8" stroke-linecap="round" />
