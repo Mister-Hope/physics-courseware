@@ -9,6 +9,56 @@
       aria-hidden="true"
     >
       <defs>
+        <linearGradient id="mh-panel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d2b45" stop-opacity="0.86" />
+          <stop offset="0.5" stop-color="#0d1729" stop-opacity="0.78" />
+          <stop offset="1" stop-color="#070d18" stop-opacity="0.92" />
+        </linearGradient>
+        <linearGradient id="mh-ring" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cbd5e1" />
+          <stop offset="0.32" stop-color="#64748b" />
+          <stop offset="0.68" stop-color="#94a3b8" />
+          <stop offset="1" stop-color="#334155" />
+        </linearGradient>
+        <linearGradient id="mh-wheel-rim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fde68a" stop-opacity="0.9" />
+          <stop offset="0.5" stop-color="#e2a846" stop-opacity="0.36" />
+          <stop offset="1" stop-color="#92400e" stop-opacity="0.75" />
+        </linearGradient>
+        <radialGradient id="mh-wheel-face" cx="42%" cy="34%" r="76%">
+          <stop offset="0" stop-color="#31445f" />
+          <stop offset="0.62" stop-color="#162133" />
+          <stop offset="1" stop-color="#0a1220" />
+        </radialGradient>
+        <radialGradient id="mh-knob" cx="38%" cy="32%" r="76%">
+          <stop offset="0" stop-color="#e2a846" stop-opacity="0.72" />
+          <stop offset="0.45" stop-color="#3b2f1f" />
+          <stop offset="1" stop-color="#0f172a" />
+        </radialGradient>
+        <radialGradient id="mh-soft-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#d9f99d" stop-opacity="0.85" />
+          <stop offset="0.6" stop-color="#7ee787" stop-opacity="0.3" />
+          <stop offset="1" stop-color="#7ee787" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="mh-vignette" cx="50%" cy="46%" r="54%">
+          <stop offset="0.56" stop-color="#020617" stop-opacity="0" />
+          <stop offset="0.86" stop-color="#020617" stop-opacity="0.45" />
+          <stop offset="1" stop-color="#020617" stop-opacity="0.92" />
+        </radialGradient>
+        <radialGradient id="mh-aligned-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.22" />
+          <stop offset="0.55" stop-color="#2dd4bf" stop-opacity="0.08" />
+          <stop offset="1" stop-color="#2dd4bf" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="mh-fringe-fill" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#4ade80" />
+          <stop offset="0.5" stop-color="#eaffc4" />
+          <stop offset="1" stop-color="#4ade80" />
+        </linearGradient>
+        <linearGradient id="mh-rail" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#dbeafe" stop-opacity="0.8" />
+          <stop offset="1" stop-color="#60a5fa" stop-opacity="0.2" />
+        </linearGradient>
         <clipPath id="mh-field-clip">
           <circle cx="156" cy="122" r="86" />
         </clipPath>
@@ -21,16 +71,22 @@
         width="732"
         height="224"
         rx="30"
-        fill="#0b1222"
-        fill-opacity="0.58"
+        fill="url(#mh-panel)"
         stroke="#94a3b8"
         stroke-opacity="0.24"
         stroke-width="1.4"
       />
+      <line x1="48" y1="12.5" x2="712" y2="12.5" stroke="#e2e8f0" stroke-opacity="0.2" stroke-width="1" />
+      <g fill="#334155" stroke="#64748b" stroke-width="0.8">
+        <circle cx="38" cy="34" r="3.2" />
+        <circle cx="722" cy="34" r="3.2" />
+        <circle cx="38" cy="210" r="3.2" />
+        <circle cx="722" cy="210" r="3.2" />
+      </g>
 
       <!-- 目镜视野：按干涉强度 cos² 逐条绘制亮暗条纹 -->
       <circle cx="156" cy="122" r="86" fill="#060c18" />
-      <g clip-path="url(#mh-field-clip)">
+      <g clip-path="url(#mh-field-clip)" style="filter: drop-shadow(0 0 4px rgba(126, 231, 135, 0.35))">
         <rect
           v-for="(band, index) in fringeBands"
           :key="index"
@@ -38,17 +94,36 @@
           y="30"
           width="1.55"
           height="184"
-          fill="#7ee787"
+          fill="url(#mh-fringe-fill)"
           :opacity="band.opacity"
         />
         <rect x="70" y="73" width="172" height="98" fill="url(#mh-soft-glow)" opacity="0.22" />
+        <circle cx="156" cy="122" r="86" fill="url(#mh-vignette)" />
+        <path
+          d="M 78 84 A 86 86 0 0 1 148 37"
+          fill="none"
+          stroke="#e2e8f0"
+          stroke-width="7"
+          stroke-linecap="round"
+          opacity="0.11"
+        />
         <!-- 分划板中心刻线 -->
         <g :transform="`translate(${reticleX} 0)`">
+          <line x1="0" y1="30" x2="0" y2="214" stroke="#60a5fa" stroke-width="6" opacity="0.2" />
           <line x1="0" y1="30" x2="0" y2="214" stroke="#93c5fd" stroke-width="1.8" />
           <path d="M -5.5 41 L 5.5 41 L 0 51 Z" fill="#93c5fd" />
         </g>
       </g>
-      <circle cx="156" cy="122" r="95" fill="none" stroke="#64748b" stroke-width="5" />
+      <circle cx="156" cy="122" r="96" fill="none" stroke="#0f172a" stroke-width="8" opacity="0.7" />
+      <circle cx="156" cy="122" r="95" fill="none" stroke="url(#mh-ring)" stroke-width="5" />
+      <path
+        d="M 68 78 A 95 95 0 0 1 139 27"
+        fill="none"
+        stroke="#f8fafc"
+        stroke-width="2"
+        stroke-linecap="round"
+        opacity="0.4"
+      />
       <circle
         cx="156"
         cy="122"
@@ -77,10 +152,11 @@
         width="176"
         height="56"
         rx="12"
-        fill="#0f172a"
+        fill="#0b1220"
         stroke="#475569"
         stroke-width="1.4"
       />
+      <rect x="302" y="99" width="164" height="46" rx="8" fill="none" stroke="#94a3b8" stroke-opacity="0.12" />
       <line
         x1="308"
         y1="122"
@@ -101,20 +177,28 @@
         stroke-linecap="round"
       />
       <circle :cx="rackX" cy="122" r="5" fill="#93c5fd" :opacity="aligned ? 1 : 0.45" />
-      <circle v-if="aligned" cx="384" cy="122" r="35" fill="#2dd4bf" opacity="0.09" />
+      <circle v-if="aligned" cx="384" cy="122" r="40" fill="url(#mh-aligned-glow)" />
 
       <!-- 手轮：转过的刻度随读数变化 -->
-      <circle cx="608" cy="122" r="79" fill="none" stroke="#64748b" stroke-width="4" />
-      <circle v-if="aligned" cx="608" cy="122" r="89" fill="#2dd4bf" opacity="0.08" />
+      <circle cx="608" cy="122" r="79" fill="none" stroke="#1e293b" stroke-width="7" opacity="0.8" />
+      <circle cx="608" cy="122" r="79" fill="none" stroke="url(#mh-ring)" stroke-width="4" />
+      <circle v-if="aligned" cx="608" cy="122" r="95" fill="url(#mh-aligned-glow)" />
+      <path
+        d="M 541 89 A 79 79 0 0 1 588 44"
+        fill="none"
+        stroke="#f8fafc"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        opacity="0.28"
+      />
       <g :transform="`rotate(${handAngle} 608 122)`">
         <circle
           cx="608"
           cy="122"
           r="70"
-          fill="#142033"
-          stroke="#e2a846"
-          stroke-opacity="0.68"
-          stroke-width="1.8"
+          fill="url(#mh-wheel-face)"
+          stroke="url(#mh-wheel-rim)"
+          stroke-width="2"
         />
         <line
           v-for="tick in 60"
@@ -140,7 +224,9 @@
           opacity="0.28"
           :transform="`rotate(${spoke} 608 122)`"
         />
-        <circle cx="608" cy="122" r="15" fill="#1e293b" stroke="#e2a846" stroke-width="1.6" />
+        <circle cx="608" cy="122" r="17" fill="#0f172a" opacity="0.8" />
+        <circle cx="608" cy="122" r="15" fill="url(#mh-knob)" stroke="#e2a846" stroke-width="1.6" />
+        <circle cx="605" cy="118" r="2.2" fill="#fde68a" opacity="0.55" />
       </g>
       <!-- 固定指示标记 -->
       <path d="M 601 36 L 615 36 L 608 48 Z" fill="#e2a846" />

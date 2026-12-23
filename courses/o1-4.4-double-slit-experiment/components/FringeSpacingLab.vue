@@ -9,9 +9,25 @@
             <stop offset="1" stop-color="#0b1323" />
           </linearGradient>
           <radialGradient id="fsl-center" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#fef3c7" stop-opacity="0.16" />
-            <stop offset="1" stop-color="#fef3c7" stop-opacity="0" />
+            <stop offset="0" :stop-color="lightColor" stop-opacity="0.2" />
+            <stop offset="0.55" :stop-color="lightColor" stop-opacity="0.07" />
+            <stop offset="1" :stop-color="lightColor" stop-opacity="0" />
           </radialGradient>
+          <linearGradient id="fsl-bar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" :stop-color="lightColor" stop-opacity="0.08" />
+            <stop offset="0.45" :stop-color="lightColor" stop-opacity="0.96" />
+            <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.92" />
+            <stop offset="0.55" :stop-color="lightColor" stop-opacity="0.96" />
+            <stop offset="1" :stop-color="lightColor" stop-opacity="0.08" />
+          </linearGradient>
+          <linearGradient id="fsl-screen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.05" />
+            <stop offset="0.5" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="1" stop-color="#020617" stop-opacity="0.22" />
+          </linearGradient>
+          <filter id="fsl-bloom" x="-12%" y="-30%" width="124%" height="160%">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
         </defs>
         <rect
           x="12"
@@ -24,17 +40,44 @@
           stroke-width="1.6"
         />
         <rect x="20" y="16" width="720" height="126" rx="10" fill="url(#fsl-center)" />
-        <rect
-          v-for="bar in bars"
-          :key="bar.k"
-          :x="bar.x - bar.w / 2"
-          y="23"
-          :width="bar.w"
-          height="112"
-          :rx="bar.w / 2"
-          :fill="lightColor"
-          :opacity="bar.opacity"
-        />
+        <g filter="url(#fsl-bloom)" opacity="0.62">
+          <rect
+            v-for="bar in bars"
+            :key="`glow-${bar.k}`"
+            :x="bar.x - bar.w / 2 - 2.6"
+            y="24"
+            :width="bar.w + 5.2"
+            height="110"
+            :rx="(bar.w + 5.2) / 2"
+            :fill="lightColor"
+            :opacity="bar.opacity * 0.5"
+          />
+        </g>
+        <g>
+          <rect
+            v-for="bar in bars"
+            :key="bar.k"
+            :x="bar.x - bar.w / 2"
+            y="23"
+            :width="bar.w"
+            height="112"
+            :rx="bar.w / 2"
+            fill="url(#fsl-bar)"
+            :opacity="bar.opacity"
+          />
+          <rect
+            v-for="bar in bars"
+            :key="`core-${bar.k}`"
+            :x="bar.x - 0.75"
+            y="34"
+            width="1.5"
+            height="90"
+            rx="0.75"
+            fill="#ffffff"
+            :opacity="bar.opacity * 0.62"
+          />
+        </g>
+        <rect x="20" y="16" width="720" height="126" rx="10" fill="url(#fsl-screen)" />
         <rect
           x="20"
           y="16"

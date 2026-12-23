@@ -17,7 +17,7 @@
         :key="row.id"
         :class="{ 'is-hidden': index === 0 ? step < 1 : step < 2 }"
       >
-        <td>{{ index + 1 }}</td>
+        <td><span class="ds-row-no">{{ index + 1 }}</span></td>
         <td class="num">{{ row.x1 }}</td>
         <td class="num">{{ row.x2 }}</td>
         <td class="num">{{ row.spacing }}</td>
@@ -63,3 +63,56 @@ const rows = readings.map((item) => {
 
 const average = (rows.reduce((sum, row) => sum + Number(row.lambda), 0) / rows.length).toFixed(1);
 </script>
+
+<style scoped>
+.ds-table {
+  box-shadow:
+    0 24px 48px -30px rgb(0 0 0 / 85%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+
+.ds-table thead th {
+  background: linear-gradient(180deg, rgb(59 130 246 / 16%), rgb(15 23 42 / 20%));
+  letter-spacing: 0.01em;
+}
+
+.ds-table thead th:last-child {
+  color: #fde68a;
+  text-shadow: 0 0 18px rgb(253 230 138 / 35%);
+}
+
+.ds-table tbody tr:nth-child(even) td {
+  background-color: rgb(148 163 184 / 3.5%);
+}
+
+.ds-table tbody td:first-child {
+  width: 4.2rem;
+}
+
+.ds-row-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+
+  border: 1px solid rgb(148 163 184 / 28%);
+  border-radius: 999px;
+
+  background: rgb(148 163 184 / 10%);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.ds-table .hl {
+  text-shadow: 0 0 16px rgb(250 204 21 / 30%);
+  background-image: linear-gradient(90deg, transparent, rgb(250 204 21 / 5.5%));
+}
+
+.ds-table tbody tr:last-child td {
+  border-top: 1px solid rgb(250 204 21 / 22%);
+  background-color: rgb(250 204 21 / 4%);
+  font-weight: 600;
+}
+</style>

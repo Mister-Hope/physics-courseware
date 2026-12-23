@@ -18,6 +18,44 @@
         <stop offset="0.62" stop-color="#fde68a" stop-opacity="0.55" />
         <stop offset="1" stop-color="#86efac" stop-opacity="0.5" />
       </linearGradient>
+      <linearGradient id="dsb-cone" x1="382" y1="0" x2="756" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#a7f3d0" stop-opacity="0.26" />
+        <stop offset="0.5" stop-color="#86efac" stop-opacity="0.12" />
+        <stop offset="1" stop-color="#86efac" stop-opacity="0.03" />
+      </linearGradient>
+      <linearGradient id="dsb-lens" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#dbeafe" stop-opacity="0.66" />
+        <stop offset="0.5" stop-color="#60a5fa" stop-opacity="0.28" />
+        <stop offset="1" stop-color="#3b82f6" stop-opacity="0.58" />
+      </linearGradient>
+      <linearGradient id="dsb-filter" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#22c55e" stop-opacity="0.3" />
+        <stop offset="0.5" stop-color="#bbf7d0" stop-opacity="0.68" />
+        <stop offset="1" stop-color="#22c55e" stop-opacity="0.32" />
+      </linearGradient>
+      <linearGradient id="dsb-metal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f1f5f9" />
+        <stop offset="0.5" stop-color="#94a3b8" />
+        <stop offset="1" stop-color="#475569" />
+      </linearGradient>
+      <linearGradient id="dsb-fringe" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4ade80" stop-opacity="0.2" />
+        <stop offset="0.5" stop-color="#f0fdf4" stop-opacity="1" />
+        <stop offset="1" stop-color="#4ade80" stop-opacity="0.2" />
+      </linearGradient>
+      <linearGradient id="dsb-screen-wash" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#86efac" stop-opacity="0" />
+        <stop offset="0.5" stop-color="#86efac" stop-opacity="0.24" />
+        <stop offset="1" stop-color="#86efac" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="dsb-slit-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ecfccb" stop-opacity="0.95" />
+        <stop offset="0.4" stop-color="#86efac" stop-opacity="0.45" />
+        <stop offset="1" stop-color="#86efac" stop-opacity="0" />
+      </radialGradient>
+      <filter id="dsb-bloom" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="2.4" />
+      </filter>
       <clipPath id="dsb-tube-clip">
         <rect x="386" y="96" width="366" height="122" />
       </clipPath>
@@ -42,9 +80,12 @@
       stroke-width="2"
       stroke-linecap="round"
     />
+    <line x1="46" y1="213" x2="854" y2="213" stroke="#94a3b8" stroke-width="1" opacity="0.3" />
 
     <!-- 传播中的光束（流动虚线） -->
     <g :opacity="active === 0 || active === 2 ? 0.9 : 0.42">
+      <line x1="100" y1="135" x2="276" y2="135" stroke="#fbbf24" stroke-width="16" opacity="0.16" filter="url(#dsb-bloom)" />
+      <line x1="292" y1="135" x2="366" y2="135" stroke="#86efac" stroke-width="15" opacity="0.16" filter="url(#dsb-bloom)" />
       <line
         x1="102"
         y1="135"
@@ -81,7 +122,8 @@
 
     <!-- 双缝出射的两列波（等距圆形波前） -->
     <g clip-path="url(#dsb-tube-clip)" :opacity="active === 0 || active === 2 ? 1 : 0.22">
-      <g fill="none" stroke="#86efac">
+      <ellipse cx="556" cy="137" rx="186" ry="58" fill="#86efac" opacity="0.07" filter="url(#dsb-bloom)" />
+      <g fill="none" stroke="#86efac" style="filter: drop-shadow(0 0 2px rgba(134, 239, 172, 0.4))">
         <circle
           v-for="(r, i) in waveRadii"
           :key="`a-${r}`"
@@ -105,8 +147,8 @@
           :style="{ animationDelay: `${-i * 0.45 - 0.22}s` }"
         />
       </g>
-      <path d="M 382 127 L 756 70 L 756 200 Z" fill="#86efac" opacity="0.05" />
-      <path d="M 382 143 L 756 70 L 756 200 Z" fill="#86efac" opacity="0.05" />
+      <path d="M 382 127 L 756 70 L 756 200 Z" fill="url(#dsb-cone)" />
+      <path d="M 382 143 L 756 70 L 756 200 Z" fill="url(#dsb-cone)" />
     </g>
 
     <!-- 1 光源 -->
@@ -124,6 +166,7 @@
         stroke-width="2"
       />
       <rect x="48" y="121" width="25" height="28" rx="6" fill="#fbbf24" opacity="0.65" />
+      <circle cx="96" cy="135" r="25" fill="#fbbf24" opacity="0.2" filter="url(#dsb-bloom)" />
       <circle cx="96" cy="135" r="12" fill="#fef3c7" opacity="0.95" />
       <line
         x1="72"
@@ -144,11 +187,11 @@
         cy="135"
         rx="10"
         ry="41"
-        fill="#60a5fa"
-        fill-opacity="0.2"
+        fill="url(#dsb-lens)"
         stroke="#93c5fd"
         stroke-width="2.2"
       />
+      <path d="M 147 109 Q 143 135 147 161" fill="none" stroke="#eff6ff" stroke-width="1.4" opacity="0.6" />
       <path
         d="M 146 112 Q 152 135 146 158"
         fill="none"
@@ -166,7 +209,7 @@
         stroke-linecap="round"
       />
       <rect x="138" y="206" width="28" height="8" rx="3" fill="#64748b" />
-      <circle v-if="active === 3" cx="152" cy="135" r="51" fill="#60a5fa" opacity="0.08" />
+      <circle v-if="active === 3" cx="152" cy="135" r="60" fill="#60a5fa" opacity="0.1" filter="url(#dsb-bloom)" />
     </g>
 
     <!-- 1 滤光片（绿色） -->
@@ -177,11 +220,11 @@
         width="16"
         height="94"
         rx="4"
-        fill="#4ade80"
-        fill-opacity="0.35"
+        fill="url(#dsb-filter)"
         stroke="#86efac"
         stroke-width="2"
       />
+      <line x1="217.5" y1="96" x2="217.5" y2="174" stroke="#f0fdf4" stroke-width="1.4" opacity="0.55" />
       <line
         x1="221"
         y1="182"
@@ -197,8 +240,8 @@
 
     <!-- 1 单缝：线光源 -->
     <g :opacity="active === 0 || active === 1 ? 1 : 0.36">
-      <rect x="279" y="76" width="12" height="55" rx="2.5" fill="#cbd5e1" />
-      <rect x="279" y="139" width="12" height="67" rx="2.5" fill="#cbd5e1" />
+      <rect x="279" y="76" width="12" height="55" rx="2.5" fill="url(#dsb-metal)" />
+      <rect x="279" y="139" width="12" height="67" rx="2.5" fill="url(#dsb-metal)" />
       <line
         x1="285"
         y1="176"
@@ -214,9 +257,9 @@
 
     <!-- 2 双缝：两个相干光源 -->
     <g :opacity="active === 0 || active === 2 ? 1 : 0.36">
-      <rect x="370" y="70" width="13" height="51" rx="2.5" fill="#cbd5e1" />
-      <rect x="370" y="133" width="13" height="9" rx="2" fill="#cbd5e1" />
-      <rect x="370" y="150" width="13" height="60" rx="2.5" fill="#cbd5e1" />
+      <rect x="370" y="70" width="13" height="51" rx="2.5" fill="url(#dsb-metal)" />
+      <rect x="370" y="133" width="13" height="9" rx="2" fill="url(#dsb-metal)" />
+      <rect x="370" y="150" width="13" height="60" rx="2.5" fill="url(#dsb-metal)" />
       <line
         x1="376"
         y1="176"
@@ -227,8 +270,10 @@
         stroke-linecap="round"
       />
       <rect x="360" y="206" width="34" height="8" rx="3" fill="#64748b" />
-      <circle cx="376" cy="127" r="3.4" fill="#fef9c3" />
-      <circle cx="376" cy="143" r="3.4" fill="#fef9c3" />
+      <circle cx="376" cy="127" r="13" fill="url(#dsb-slit-glow)" />
+      <circle cx="376" cy="143" r="13" fill="url(#dsb-slit-glow)" />
+      <circle cx="376" cy="127" r="3.6" fill="#fefce8" />
+      <circle cx="376" cy="143" r="3.6" fill="#fefce8" />
     </g>
 
     <!-- 2 遮光筒与毛玻璃屏 -->
@@ -268,6 +313,7 @@
         stroke-opacity="0.55"
         stroke-width="2"
       />
+      <rect x="762" y="58" width="18" height="160" rx="6" fill="url(#dsb-screen-wash)" />
       <rect
         v-for="(f, i) in screenFringes"
         :key="i"
@@ -276,8 +322,9 @@
         width="14"
         :height="f.h"
         :rx="f.h / 2"
-        fill="#86efac"
+        fill="url(#dsb-fringe)"
         :opacity="f.opacity"
+        class="dsb-fringe"
       />
       <rect
         x="760"
@@ -339,6 +386,10 @@ const screenFringes = Array.from({ length: 13 }, (_, index) => {
 
 .dsb-flow-slow {
   animation-duration: 1.6s;
+}
+
+.dsb-fringe {
+  filter: drop-shadow(0 0 2px rgba(134, 239, 172, 0.65));
 }
 
 .dsb-pulse {
