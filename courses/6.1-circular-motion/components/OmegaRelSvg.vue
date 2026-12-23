@@ -29,14 +29,36 @@ const rLabel = { x: (O.x + A.x) / 2 - 17, y: (O.y + A.y) / 2 + 13 };
 
 <template>
   <svg viewBox="30 18 220 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.28" />
+    <defs>
+      <radialGradient id="orDisc" cx="50%" cy="45%" r="62%">
+        <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.1" />
+        <stop offset="72%" stop-color="var(--c-velocity)" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0.12" />
+      </radialGradient>
+      <radialGradient id="orBall" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#fff7e6" />
+        <stop offset="48%" stop-color="var(--c-accent-light)" />
+        <stop offset="100%" stop-color="var(--c-accent)" />
+      </radialGradient>
+    </defs>
+    <circle :cx="O.x" :cy="O.y" :r="R" fill="url(#orDisc)" />
+    <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.32" />
+    <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="var(--c-accent)" stroke-width="11" opacity="0.07" />
+    <path :d="arcAB" fill="none" stroke="var(--c-accent)" stroke-width="14" opacity="0.16" stroke-linecap="round" />
     <path :d="arcAB" fill="none" stroke="var(--c-accent)" stroke-width="6" stroke-linecap="round" />
-    <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="currentColor" stroke-width="2" opacity="0.8" />
-    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45" />
-    <path :d="angleArc" fill="none" stroke="var(--c-velocity)" stroke-width="3.2" stroke-linecap="round" />
-    <circle :cx="A.x" :cy="A.y" r="5" fill="var(--c-accent)" />
-    <circle :cx="B.x" :cy="B.y" r="5" fill="var(--c-accent)" />
-    <circle :cx="O.x" :cy="O.y" r="3.5" fill="currentColor" opacity="0.8" />
+    <path :d="arcAB" fill="none" stroke="#fff0cf" stroke-width="1.4" opacity="0.55" stroke-linecap="round" transform="translate(0 -1.8)" />
+    <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="var(--c-velocity)" stroke-width="7" opacity="0.09" stroke-linecap="round" />
+    <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="currentColor" stroke-width="2" opacity="0.82" />
+    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="var(--c-velocity)" stroke-width="7" opacity="0.09" stroke-linecap="round" />
+    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.48" />
+    <path :d="angleArc" fill="none" stroke="var(--c-velocity)" stroke-width="10" opacity="0.16" stroke-linecap="round" />
+    <path :d="angleArc" fill="none" stroke="var(--c-velocity-light)" stroke-width="3.2" stroke-linecap="round" />
+    <circle :cx="A.x" :cy="A.y" r="11" fill="var(--c-accent)" opacity="0.24" />
+    <circle :cx="A.x" :cy="A.y" r="5" fill="url(#orBall)" stroke="#ffffff" stroke-width="0.9" />
+    <circle :cx="B.x" :cy="B.y" r="11" fill="var(--c-accent)" opacity="0.24" />
+    <circle :cx="B.x" :cy="B.y" r="5" fill="url(#orBall)" stroke="#ffffff" stroke-width="0.9" />
+    <circle :cx="O.x" :cy="O.y" r="6" fill="var(--c-bg-soft)" stroke="currentColor" stroke-width="1.2" opacity="0.9" />
+    <circle :cx="O.x" :cy="O.y" r="2.6" fill="currentColor" opacity="0.9" />
     <text :x="O.x - 8" :y="O.y + 19" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="currentColor">O</text>
     <text :x="A.x - 19" :y="A.y + 5" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">A</text>
     <text :x="B.x + 9" :y="B.y + 5" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">B</text>

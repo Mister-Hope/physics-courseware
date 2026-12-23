@@ -66,20 +66,35 @@ const chainWrap2 = chainPts(G2, TH, -TH, 32)
 
 <template>
   <svg viewBox="26 58 302 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle :cx="G1.x" :cy="G1.y" :r="G1.r" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.6" />
-    <line v-for="(t, i) in teeth1" :key="`t1-${i}`" :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" stroke="currentColor" stroke-width="1.4" opacity="0.4" />
-    <circle :cx="G2.x" :cy="G2.y" :r="G2.r" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.6" />
-    <line v-for="(t, i) in teeth2" :key="`t2-${i}`" :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" stroke="currentColor" stroke-width="1.4" opacity="0.4" />
-    <line :x1="P1.x" :y1="P1.y" :x2="P2.x" :y2="P2.y" stroke="var(--c-velocity)" stroke-width="3" opacity="0.85" />
-    <line :x1="P1b.x" :y1="P1b.y" :x2="P2b.x" :y2="P2b.y" stroke="var(--c-velocity)" stroke-width="3" opacity="0.85" />
-    <path :d="chainWrap1" fill="none" stroke="var(--c-velocity)" stroke-width="3" opacity="0.85" stroke-linecap="round" />
-    <path :d="chainWrap2" fill="none" stroke="var(--c-velocity)" stroke-width="3" opacity="0.85" stroke-linecap="round" />
-    <circle :cx="G1.x" :cy="G1.y" r="2.8" fill="currentColor" opacity="0.45" />
-    <circle :cx="G2.x" :cy="G2.y" r="2.4" fill="currentColor" opacity="0.45" />
+    <!-- 牙盘（大齿轮）：暖金染色 + 轮缘柔光 + 实心齿 -->
+    <circle :cx="G1.x" :cy="G1.y" :r="G1.r" fill="color-mix(in srgb, var(--c-accent) 9%, transparent)" stroke="var(--c-accent)" stroke-width="8" opacity="0.16" />
+    <circle :cx="G1.x" :cy="G1.y" :r="G1.r" fill="none" stroke="var(--c-accent-light)" stroke-width="2.6" opacity="0.85" />
+    <line v-for="(t, i) in teeth1" :key="`t1-${i}`" :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" stroke="var(--c-accent)" stroke-width="2.8" opacity="0.8" stroke-linecap="round" />
+    <circle :cx="G1.x" :cy="G1.y" :r="G1.r - 10" fill="none" stroke="var(--c-accent)" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.4" />
+    <!-- 飞轮（小齿轮）：冷蓝染色 -->
+    <circle :cx="G2.x" :cy="G2.y" :r="G2.r" fill="color-mix(in srgb, var(--c-velocity) 12%, transparent)" stroke="var(--c-velocity)" stroke-width="8" opacity="0.18" />
+    <circle :cx="G2.x" :cy="G2.y" :r="G2.r" fill="none" stroke="var(--c-velocity-light)" stroke-width="2.4" opacity="0.85" />
+    <line v-for="(t, i) in teeth2" :key="`t2-${i}`" :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" stroke="var(--c-velocity)" stroke-width="2.4" opacity="0.75" stroke-linecap="round" />
+    <!-- 链条：柔光底 + 亮色链身 -->
+    <line :x1="P1.x" :y1="P1.y" :x2="P2.x" :y2="P2.y" stroke="var(--c-velocity)" stroke-width="9" opacity="0.14" />
+    <line :x1="P1b.x" :y1="P1b.y" :x2="P2b.x" :y2="P2b.y" stroke="var(--c-velocity)" stroke-width="9" opacity="0.14" />
+    <path :d="chainWrap1" fill="none" stroke="var(--c-velocity)" stroke-width="9" opacity="0.14" stroke-linecap="round" />
+    <path :d="chainWrap2" fill="none" stroke="var(--c-velocity)" stroke-width="9" opacity="0.14" stroke-linecap="round" />
+    <line :x1="P1.x" :y1="P1.y" :x2="P2.x" :y2="P2.y" stroke="var(--c-velocity-light)" stroke-width="3" opacity="0.95" stroke-linecap="round" />
+    <line :x1="P1b.x" :y1="P1b.y" :x2="P2b.x" :y2="P2b.y" stroke="var(--c-velocity-light)" stroke-width="3" opacity="0.95" stroke-linecap="round" />
+    <path :d="chainWrap1" fill="none" stroke="var(--c-velocity-light)" stroke-width="3" opacity="0.95" stroke-linecap="round" />
+    <path :d="chainWrap2" fill="none" stroke="var(--c-velocity-light)" stroke-width="3" opacity="0.95" stroke-linecap="round" />
+    <circle :cx="G1.x" :cy="G1.y" r="9" fill="var(--c-bg-soft)" stroke="var(--c-accent-light)" stroke-width="1.6" opacity="0.95" />
+    <circle :cx="G2.x" :cy="G2.y" r="6" fill="var(--c-bg-soft)" stroke="var(--c-velocity-light)" stroke-width="1.4" opacity="0.95" />
+    <circle :cx="G1.x" :cy="G1.y" r="2.8" fill="currentColor" opacity="0.65" />
+    <circle :cx="G2.x" :cy="G2.y" r="2.4" fill="currentColor" opacity="0.65" />
     <line :x1="G1.x" :y1="G1.y" :x2="A.x" :y2="A.y" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.5" />
-    <circle :cx="A.x" :cy="A.y" r="5" fill="var(--c-accent)" />
-    <circle :cx="B.x" :cy="B.y" r="4.5" fill="var(--c-velocity)" />
-    <circle :cx="C.x" :cy="C.y" r="4.5" fill="currentColor" opacity="0.95" />
+    <circle :cx="A.x" :cy="A.y" r="11" fill="var(--c-accent)" opacity="0.26" />
+    <circle :cx="A.x" :cy="A.y" r="5" fill="var(--c-accent-light)" stroke="#ffffff" stroke-width="1" />
+    <circle :cx="B.x" :cy="B.y" r="10" fill="var(--c-velocity)" opacity="0.26" />
+    <circle :cx="B.x" :cy="B.y" r="4.5" fill="var(--c-velocity-light)" stroke="#ffffff" stroke-width="1" />
+    <circle :cx="C.x" :cy="C.y" r="9" fill="currentColor" opacity="0.16" />
+    <circle :cx="C.x" :cy="C.y" r="4.5" fill="currentColor" opacity="0.95" stroke="#ffffff" stroke-width="0.8" />
     <text
       :x="A.x - 19"
       :y="A.y + 5"

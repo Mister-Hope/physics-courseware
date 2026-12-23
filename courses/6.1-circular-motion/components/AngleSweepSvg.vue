@@ -28,18 +28,38 @@ const thetaLabel = toXY(101, 64);
 
 <template>
   <svg viewBox="42 36 214 212" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.28" />
-    <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="currentColor" stroke-width="2" opacity="0.8" />
-    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="currentColor" stroke-width="2" opacity="0.8" />
+    <defs>
+      <radialGradient id="asDisc" cx="50%" cy="45%" r="62%">
+        <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.1" />
+        <stop offset="72%" stop-color="var(--c-velocity)" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0.12" />
+      </radialGradient>
+      <radialGradient id="asBall" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#fff7e6" />
+        <stop offset="48%" stop-color="var(--c-accent-light)" />
+        <stop offset="100%" stop-color="var(--c-accent)" />
+      </radialGradient>
+    </defs>
+    <circle :cx="O.x" :cy="O.y" :r="R" fill="url(#asDisc)" />
+    <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.32" />
+    <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="var(--c-velocity)" stroke-width="7" opacity="0.09" stroke-linecap="round" />
+    <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="currentColor" stroke-width="2" opacity="0.82" />
+    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="var(--c-velocity)" stroke-width="7" opacity="0.09" stroke-linecap="round" />
+    <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="currentColor" stroke-width="2" opacity="0.82" />
     <g v-if="showSolved">
-      <path :d="angleArc" fill="none" stroke="var(--c-velocity)" stroke-width="3.2" stroke-linecap="round" />
-      <text :x="thetaLabel.x" :y="thetaLabel.y" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-velocity)">
+      <circle :cx="O.x" :cy="O.y" :r="46" fill="var(--c-velocity)" opacity="0.07" />
+      <path :d="angleArc" fill="none" stroke="var(--c-velocity)" stroke-width="10" opacity="0.16" stroke-linecap="round" />
+      <path :d="angleArc" fill="none" stroke="var(--c-velocity-light)" stroke-width="3.2" stroke-linecap="round" />
+      <text :x="thetaLabel.x" :y="thetaLabel.y" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-velocity-light)" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">
         Δθ
       </text>
     </g>
-    <circle :cx="A.x" :cy="A.y" r="5" fill="var(--c-accent)" />
-    <circle :cx="B.x" :cy="B.y" r="5" fill="var(--c-accent)" />
-    <circle :cx="O.x" :cy="O.y" r="3.5" fill="currentColor" opacity="0.8" />
+    <circle :cx="A.x" :cy="A.y" r="11" fill="var(--c-accent)" opacity="0.24" />
+    <circle :cx="A.x" :cy="A.y" r="5" fill="url(#asBall)" stroke="#ffffff" stroke-width="0.9" />
+    <circle :cx="B.x" :cy="B.y" r="11" fill="var(--c-accent)" opacity="0.24" />
+    <circle :cx="B.x" :cy="B.y" r="5" fill="url(#asBall)" stroke="#ffffff" stroke-width="0.9" />
+    <circle :cx="O.x" :cy="O.y" r="6" fill="var(--c-bg-soft)" stroke="currentColor" stroke-width="1.2" opacity="0.9" />
+    <circle :cx="O.x" :cy="O.y" r="2.6" fill="currentColor" opacity="0.9" />
     <text :x="O.x - 8" :y="O.y + 19" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="currentColor">O</text>
     <text :x="A.x - 18" :y="A.y + 13" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">A</text>
     <text :x="B.x + 9" :y="B.y + 11" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">B</text>

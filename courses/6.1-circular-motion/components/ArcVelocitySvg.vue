@@ -47,24 +47,45 @@ const dsLabel = toXY(121, 70);
 
 <template>
   <svg viewBox="27 24 231 222" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.28" />
-    <path :d="arcMN" fill="none" stroke="currentColor" stroke-width="2.6" opacity="0.75" stroke-linecap="round" />
+    <defs>
+      <radialGradient id="avDisc" cx="50%" cy="45%" r="62%">
+        <stop offset="0%" stop-color="var(--c-velocity)" stop-opacity="0.1" />
+        <stop offset="70%" stop-color="var(--c-velocity)" stop-opacity="0.045" />
+        <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0.12" />
+      </radialGradient>
+      <radialGradient id="avBall" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#fff7e6" />
+        <stop offset="48%" stop-color="var(--c-accent-light)" />
+        <stop offset="100%" stop-color="var(--c-accent)" />
+      </radialGradient>
+    </defs>
+    <circle :cx="O.x" :cy="O.y" :r="R" fill="url(#avDisc)" />
+    <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.32" />
+    <path :d="arcMN" fill="none" stroke="currentColor" stroke-width="8" opacity="0.08" stroke-linecap="round" />
+    <path :d="arcMN" fill="none" stroke="currentColor" stroke-width="2.6" opacity="0.78" stroke-linecap="round" />
     <g v-if="showSolved">
       <line :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.45" />
       <line :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.45" />
-      <path :d="arcAB" fill="none" stroke="var(--c-accent)" stroke-width="5" stroke-linecap="round" />
-      <circle :cx="B.x" :cy="B.y" r="4" fill="currentColor" opacity="0.85" />
+      <path :d="arcAB" fill="none" stroke="var(--c-accent)" stroke-width="13" opacity="0.16" stroke-linecap="round" />
+      <path :d="arcAB" fill="none" stroke="var(--c-accent)" stroke-width="5.2" stroke-linecap="round" />
+      <path :d="arcAB" fill="none" stroke="#fff0cf" stroke-width="1.3" opacity="0.55" stroke-linecap="round" transform="translate(0 -1.6)" />
+      <circle :cx="B.x" :cy="B.y" r="10" fill="var(--c-accent)" opacity="0.24" />
+      <circle :cx="B.x" :cy="B.y" r="4" fill="var(--c-accent-light)" stroke="#ffffff" stroke-width="0.8" />
       <CourseArrow :from="vFrom" :to="tangentTip" stroke="var(--c-accent)" :stroke-width="3" stroke-linecap="round" label="v" :label-dx="-13" :label-dy="-7" />
-      <text :x="dsLabel.x" :y="dsLabel.y" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">Δs</text>
+      <text :x="dsLabel.x" :y="dsLabel.y" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">Δs</text>
     </g>
-    <circle :cx="A.x" :cy="A.y" r="5" fill="var(--c-accent)" />
-    <circle :cx="O.x" :cy="O.y" r="3.5" fill="currentColor" opacity="0.8" />
+    <circle :cx="A.x" :cy="A.y" r="11" fill="var(--c-accent)" opacity="0.24" />
+    <circle :cx="A.x" :cy="A.y" r="5" fill="url(#avBall)" stroke="#ffffff" stroke-width="0.9" />
+    <circle :cx="O.x" :cy="O.y" r="6" fill="var(--c-bg-soft)" stroke="currentColor" stroke-width="1.2" opacity="0.9" />
+    <circle :cx="O.x" :cy="O.y" r="2.6" fill="currentColor" opacity="0.9" />
+    <circle :cx="M.x" :cy="M.y" r="9" fill="currentColor" opacity="0.12" />
     <circle :cx="M.x" :cy="M.y" r="4" fill="currentColor" opacity="0.85" />
+    <circle :cx="N.x" :cy="N.y" r="9" fill="currentColor" opacity="0.12" />
     <circle :cx="N.x" :cy="N.y" r="4" fill="currentColor" opacity="0.85" />
     <text :x="O.x - 6" :y="O.y + 19" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="currentColor">O</text>
     <text :x="M.x - 17" :y="M.y + 7" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="currentColor">M</text>
     <text :x="N.x + 9" :y="N.y + 8" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="currentColor">N</text>
     <text :x="A.x - 11" :y="A.y + 5" text-anchor="end" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">A</text>
-    <text v-if="showSolved" :x="B.x + 11" :y="B.y + 7" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="currentColor">B</text>
+    <text v-if="showSolved" :x="B.x + 11" :y="B.y + 7" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent-light)">B</text>
   </svg>
 </template>
