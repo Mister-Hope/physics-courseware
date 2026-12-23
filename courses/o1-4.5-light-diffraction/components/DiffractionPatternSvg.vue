@@ -26,15 +26,71 @@
         <stop offset="1" stop-color="#ef4444" />
       </linearGradient>
     </defs>
+    <defs>
+      <filter id="dps-bloom" x="-15%" y="-18%" width="130%" height="136%">
+        <feGaussianBlur stdDeviation="3.2" />
+      </filter>
+      <radialGradient id="dps-backdrop" cx="50%" cy="50%" r="58%">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.1" />
+        <stop offset="0.6" stop-color="var(--c-accent)" stop-opacity="0.04" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="dps-bar" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.78" />
+        <stop offset="0.24" stop-color="var(--c-accent)" stop-opacity="0.98" />
+        <stop offset="0.5" stop-color="var(--c-accent-light)" stop-opacity="1" />
+        <stop offset="0.76" stop-color="var(--c-accent)" stop-opacity="0.98" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.78" />
+      </linearGradient>
+      <linearGradient id="dps-sheen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.07" />
+        <stop offset="0.45" stop-color="#ffffff" stop-opacity="0" />
+        <stop offset="1" stop-color="#020617" stop-opacity="0.26" />
+      </linearGradient>
+    </defs>
     <rect x="1" y="1" width="838" height="222" rx="12" fill="var(--c-neutral-900)" stroke="var(--c-border)" stroke-width="1.4" />
+    <rect x="1" y="1" width="838" height="222" rx="12" fill="url(#dps-backdrop)" pointer-events="none" />
     <g v-if="mode === 'white'">
+      <g filter="url(#dps-bloom)" opacity="0.6">
+        <rect x="683" y="54" width="108" height="116" rx="4" fill="url(#df-spectrum-right)" opacity="0.55" />
+        <rect x="49" y="54" width="108" height="116" rx="4" fill="url(#df-spectrum-left)" opacity="0.55" />
+        <rect x="519" y="36" width="154" height="152" rx="4" fill="url(#df-spectrum-right)" opacity="0.9" />
+        <rect x="167" y="36" width="154" height="152" rx="4" fill="url(#df-spectrum-left)" opacity="0.9" />
+        <rect x="345" y="22" width="150" height="180" rx="4" fill="url(#df-white-center)" opacity="0.98" />
+      </g>
       <rect x="683" y="54" width="108" height="116" rx="4" fill="url(#df-spectrum-right)" opacity="0.55" />
       <rect x="49" y="54" width="108" height="116" rx="4" fill="url(#df-spectrum-left)" opacity="0.55" />
       <rect x="519" y="36" width="154" height="152" rx="4" fill="url(#df-spectrum-right)" opacity="0.9" />
       <rect x="167" y="36" width="154" height="152" rx="4" fill="url(#df-spectrum-left)" opacity="0.9" />
       <rect x="345" y="22" width="150" height="180" rx="4" fill="url(#df-white-center)" opacity="0.98" />
     </g>
-    <rect v-for="(b, i) in bars" v-else :key="i" :x="b.x" :y="b.y" :width="b.w" :height="b.h" :rx="b.rx" fill="var(--c-accent)" :opacity="b.o" />
+    <g v-else>
+      <g filter="url(#dps-bloom)" opacity="0.38">
+        <rect
+          v-for="(b, i) in bars"
+          :key="`glow-${i}`"
+          :x="b.x"
+          :y="b.y"
+          :width="b.w"
+          :height="b.h"
+          :rx="b.rx"
+          fill="var(--c-accent)"
+          :opacity="b.o"
+        />
+      </g>
+      <rect
+        v-for="(b, i) in bars"
+        :key="i"
+        :x="b.x"
+        :y="b.y"
+        :width="b.w"
+        :height="b.h"
+        :rx="b.rx"
+        fill="url(#dps-bar)"
+        :opacity="b.o"
+      />
+    </g>
+    <rect x="1" y="1" width="838" height="222" rx="12" fill="url(#dps-sheen)" pointer-events="none" />
   </svg>
 </template>
 

@@ -2,6 +2,29 @@
 <template>
   <svg class="dfc-svg" viewBox="0 0 900 274" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="声波绕门与可见光通过宽缝的对比示意">
     <defs>
+      <filter id="dfc-bloom" x="-12%" y="-12%" width="124%" height="124%">
+        <feGaussianBlur stdDeviation="4" />
+      </filter>
+      <linearGradient id="dfc-wide-wave" x1="0" y1="72" x2="0" y2="226" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.22" />
+        <stop offset="0.5" stop-color="var(--c-accent-2)" stop-opacity="1" />
+        <stop offset="1" stop-color="var(--c-accent-2)" stop-opacity="0.22" />
+      </linearGradient>
+      <linearGradient id="dfc-narrow-wave" x1="0" y1="72" x2="0" y2="226" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.2" />
+        <stop offset="0.5" stop-color="var(--c-accent)" stop-opacity="1" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.2" />
+      </linearGradient>
+      <radialGradient id="dfc-wide-door-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="var(--c-accent-2)" stop-opacity="0.3" />
+        <stop offset="0.55" stop-color="var(--c-accent-2)" stop-opacity="0.1" />
+        <stop offset="1" stop-color="var(--c-accent-2)" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="dfc-narrow-door-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.32" />
+        <stop offset="0.55" stop-color="var(--c-accent)" stop-opacity="0.1" />
+        <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0" />
+      </radialGradient>
       <clipPath id="dfc-wide-clip">
         <rect x="19" y="19" width="422" height="234" rx="10" />
       </clipPath>
@@ -14,8 +37,13 @@
       <rect x="457" y="17" width="426" height="238" rx="12" />
     </g>
     <g clip-path="url(#dfc-wide-clip)" fill="none" stroke-linecap="round">
-      <line v-for="x in wideIncoming" :key="'wi' + x" :x1="x" y1="72" :x2="x" y2="226" stroke="var(--c-accent-2)" stroke-width="3.2" opacity="0.72" />
-      <line v-for="x in wideOutgoing" :key="'wo' + x" :x1="x" y1="121" :x2="x" y2="179" stroke="var(--c-accent-2)" stroke-width="3.2" opacity="0.88" />
+      <circle cx="226" cy="150" r="72" fill="url(#dfc-wide-door-glow)" stroke="none" />
+      <g filter="url(#dfc-bloom)" opacity="0.6">
+        <line v-for="x in wideIncoming" :key="'wig' + x" :x1="x" y1="72" :x2="x" y2="226" stroke="var(--c-accent-2)" stroke-width="7" opacity="0.4" />
+        <line v-for="x in wideOutgoing" :key="'wog' + x" :x1="x" y1="121" :x2="x" y2="179" stroke="var(--c-accent-2)" stroke-width="7" opacity="0.45" />
+      </g>
+      <line v-for="x in wideIncoming" :key="'wi' + x" :x1="x" y1="72" :x2="x" y2="226" stroke="url(#dfc-wide-wave)" stroke-width="3.2" opacity="0.85" />
+      <line v-for="x in wideOutgoing" :key="'wo' + x" :x1="x" y1="121" :x2="x" y2="179" stroke="url(#dfc-wide-wave)" stroke-width="3.2" opacity="0.95" />
       <g stroke="var(--c-neutral-300)" stroke-width="5.5">
         <line x1="226" y1="68" x2="226" y2="117" />
         <line x1="226" y1="183" x2="226" y2="232" />
@@ -23,8 +51,13 @@
       <path d="M 240 150 H 406" stroke="var(--c-accent-2)" stroke-width="1.6" opacity="0.5" stroke-dasharray="5 8" />
     </g>
     <g clip-path="url(#dfc-narrow-clip)" fill="none" stroke-linecap="round">
-      <line v-for="x in narrowIncoming" :key="'ni' + x" :x1="x" y1="72" :x2="x" y2="226" stroke="var(--c-accent)" stroke-width="3.2" opacity="0.72" />
-      <path v-for="(r, i) in arcs" :key="'a' + r" :d="arcPath(r)" stroke="var(--c-accent)" :stroke-width="i < 3 ? 3.2 : 2.6" :opacity="i < 3 ? 0.9 : 0.68" />
+      <circle cx="696" cy="150" r="86" fill="url(#dfc-narrow-door-glow)" stroke="none" />
+      <g filter="url(#dfc-bloom)" opacity="0.6">
+        <line v-for="x in narrowIncoming" :key="'nig' + x" :x1="x" y1="72" :x2="x" y2="226" stroke="var(--c-accent)" stroke-width="7" opacity="0.36" />
+        <path v-for="(r, i) in arcs" :key="'ag' + r" :d="arcPath(r)" stroke="var(--c-accent)" :stroke-width="i < 3 ? 7 : 6" :opacity="i < 3 ? 0.48 : 0.32" />
+      </g>
+      <line v-for="x in narrowIncoming" :key="'ni' + x" :x1="x" y1="72" :x2="x" y2="226" stroke="url(#dfc-narrow-wave)" stroke-width="3.2" opacity="0.85" />
+      <path v-for="(r, i) in arcs" :key="'a' + r" :d="arcPath(r)" stroke="var(--c-accent)" :stroke-width="i < 3 ? 3.2 : 2.6" :opacity="i < 3 ? 0.95 : 0.72" />
       <g stroke="var(--c-neutral-300)" stroke-width="5.5">
         <line x1="696" y1="68" x2="696" y2="139" />
         <line x1="696" y1="161" x2="696" y2="232" />

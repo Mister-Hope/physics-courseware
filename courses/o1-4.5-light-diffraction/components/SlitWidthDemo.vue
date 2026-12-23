@@ -21,6 +21,20 @@
           stroke-width="1.4"
         />
         <defs>
+          <filter id="swd-bloom" x="-4%" y="-16%" width="108%" height="132%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+          <linearGradient id="swd-shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.08" />
+            <stop offset="0.3" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="0.72" stop-color="#020617" stop-opacity="0" />
+            <stop offset="1" stop-color="#020617" stop-opacity="0.32" />
+          </linearGradient>
+          <linearGradient id="swd-frame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e2e8f0" stop-opacity="0.16" />
+            <stop offset="0.5" stop-color="#e2e8f0" stop-opacity="0" />
+            <stop offset="1" stop-color="#020617" stop-opacity="0.4" />
+          </linearGradient>
           <linearGradient id="swd-intensity" x1="0" y1="0" x2="1" y2="0">
             <stop
               v-for="(p, i) in stops"
@@ -31,7 +45,21 @@
             />
           </linearGradient>
         </defs>
-        <rect x="20" y="26" width="800" height="156" fill="url(#swd-intensity)" />
+        <rect x="20" y="26" width="800" height="156" rx="8" fill="url(#swd-intensity)" opacity="0.6" filter="url(#swd-bloom)" />
+        <rect x="20" y="26" width="800" height="156" rx="8" fill="url(#swd-intensity)" />
+        <rect x="20" y="26" width="800" height="156" rx="8" fill="url(#swd-shade)" pointer-events="none" />
+        <rect
+          x="20"
+          y="26"
+          width="800"
+          height="156"
+          rx="8"
+          fill="none"
+          stroke="url(#swd-frame)"
+          stroke-width="1.2"
+          pointer-events="none"
+        />
+        <line x1="20" y1="25.4" x2="820" y2="25.4" stroke="#e2e8f0" stroke-width="1" opacity="0.18" />
         <line
           x1="20"
           y1="195"
