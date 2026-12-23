@@ -285,6 +285,7 @@ clicks: 4
 ---
 title: 守恒条件的判断
 clicks: 2
+class: cond-page
 ---
 <div class="page-grow flex flex-col">
 
@@ -313,6 +314,7 @@ B：不计空气阻力，只受重力，只有重力做功。
 ---
 title: 守恒条件的判断
 clicks: 3
+class: cond-page
 ---
 <div class="page-grow flex flex-col">
 
@@ -521,7 +523,7 @@ clicks: 3
 <EnergyFlowSvg />
 </div>
 
-<div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;" v-click="1">
+<div class="grid" style="grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 0.8rem; text-wrap: balance;" v-click="1">
 <div><b>一个条件</b>：只有重力（或系统内弹力）做功。</div>
 <div><b>一个等式</b>：<Latex tex="E_{k2} + E_{p2} = E_{k1} + E_{p1}" /></div>
 <div><b>一种视角</b>：只看初状态和末状态。</div>

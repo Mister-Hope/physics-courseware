@@ -213,3 +213,11 @@
 .slidev-layout.exercise-split.gap-tight .ex-analysis p {
   margin: 0;
 }
+
+/* 第 11／12 页（守恒条件的判断）：两页都放了整幅双情境卡。
+   markdown 把 .ask、正文块和 tip-hint 的文案各自包了一层 <p>，默认 1em 上下外边距
+   （22px×2）在每块上多占 44px，四块就是 176px——原先第 12 页的图被迫在 flex 里缩成
+   300px 宽的小图。这里只去掉这几块的 <p> 外边距，图与文字恢复应有比例。 */
+.cond-page .page-grow > div > p {
+  margin: 0;
+}
