@@ -26,6 +26,17 @@ const zeroPx = computed(() => toPx(xZero.value));
 <template>
   <div class="zpl-lab">
     <svg viewBox="0 0 420 200" width="420" height="200">
+      <defs>
+        <linearGradient id="zpl-wash" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="var(--c-field)" stop-opacity="0.1" />
+          <stop offset="1" stop-color="var(--c-field)" stop-opacity="0.02" />
+        </linearGradient>
+        <radialGradient id="zpl-node" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0.4" stop-color="var(--c-accent)" stop-opacity="0.35" />
+          <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect x="24" y="58" width="376" height="74" rx="12" fill="url(#zpl-wash)" />
       <line
         x1="30"
         y1="100"
@@ -51,6 +62,7 @@ const zeroPx = computed(() => toPx(xZero.value));
       />
       <text x="36" y="82" fill="var(--c-text-dim)" font-size="12">电势高</text>
       <text x="396" y="82" text-anchor="end" fill="var(--c-text-dim)" font-size="12">电势低</text>
+      <circle :cx="aPx" cy="100" r="14" fill="url(#zpl-node)" />
       <circle :cx="aPx" cy="100" r="5.5" fill="var(--c-neutral-200)" />
       <text
         :x="aPx"
@@ -63,6 +75,7 @@ const zeroPx = computed(() => toPx(xZero.value));
       >
         A
       </text>
+      <circle :cx="bPx" cy="100" r="14" fill="url(#zpl-node)" />
       <circle :cx="bPx" cy="100" r="5.5" fill="var(--c-neutral-200)" />
       <text
         :x="bPx"
@@ -84,6 +97,7 @@ const zeroPx = computed(() => toPx(xZero.value));
         stroke-width="1.4"
         stroke-dasharray="5 4"
       />
+      <circle :cx="zeroPx" cy="100" r="17" fill="url(#zpl-node)" />
       <circle :cx="zeroPx" cy="100" r="7" fill="none" stroke="var(--c-accent)" stroke-width="2" />
       <text
         :x="zeroPx"

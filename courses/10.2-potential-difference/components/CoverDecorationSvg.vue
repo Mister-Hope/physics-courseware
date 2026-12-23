@@ -9,6 +9,8 @@
     <CourseArrow :from="{ x: 26, y: 44 }" :to="{ x: 174, y: 44 }" stroke="currentColor" stroke-width="1.6" opacity="0.5" />
     <CourseArrow :from="{ x: 26, y: 70 }" :to="{ x: 174, y: 70 }" stroke="currentColor" stroke-width="1.6" opacity="0.5" />
     <CourseArrow :from="{ x: 26, y: 96 }" :to="{ x: 174, y: 96 }" stroke="currentColor" stroke-width="1.6" opacity="0.5" />
+    <circle cx="56" cy="70" r="13" fill="var(--c-physics)" opacity="0.16" />
+    <circle cx="144" cy="70" r="13" fill="var(--c-accent)" opacity="0.16" />
     <circle cx="56" cy="70" r="4.2" fill="var(--c-physics)" />
     <circle cx="144" cy="70" r="4.2" fill="var(--c-accent)" />
   </svg>
