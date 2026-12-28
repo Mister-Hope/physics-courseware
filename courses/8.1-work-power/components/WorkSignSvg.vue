@@ -50,7 +50,9 @@
         <tspan font-family="KaTeX_Math" font-style="italic">F</tspan>
         <tspan font-family="KaTeX_Main" font-size="13" dy="5">N</tspan>
       </text>
-      <text x="201" y="150" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="20" font-weight="600" fill="#bfdbfe" class="ws-lbl">x</text>
+      <text x="201" y="150" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="20" font-weight="600" fill="#bfdbfe" class="ws-lbl">
+        x
+      </text>
     </g>
 
     <!-- ==================== 乙：锐角 ==================== -->
@@ -69,7 +71,9 @@
       <CourseArrow :from="{ x: 340, y: 153 }" :to="{ x: 412, y: 153 }" stroke="var(--c-velocity)" :stroke-width="2.8" stroke-dasharray="7 5" />
       <path d="M 374 153 A 34 34 0 0 0 368.5 134.5" fill="none" stroke="#dbeafe" stroke-width="1.8" />
       <text x="386" y="141" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="#e0edff" class="ws-lbl">α</text>
-      <text x="426" y="150" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="20" font-weight="600" fill="#bfdbfe" class="ws-lbl">x</text>
+      <text x="426" y="150" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="20" font-weight="600" fill="#bfdbfe" class="ws-lbl">
+        x
+      </text>
     </g>
 
     <!-- ==================== 丙：钝角 ==================== -->
@@ -88,7 +92,9 @@
       <CourseArrow :from="{ x: 567, y: 153 }" :to="{ x: 639, y: 153 }" stroke="var(--c-velocity)" :stroke-width="2.8" stroke-dasharray="7 5" />
       <path d="M 601 153 A 34 34 0 0 0 539.8 132.5" fill="none" stroke="#dbeafe" stroke-width="1.8" />
       <text x="580" y="107" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="#e0edff" class="ws-lbl">α</text>
-      <text x="651" y="150" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="20" font-weight="600" fill="#bfdbfe" class="ws-lbl">x</text>
+      <text x="651" y="150" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="20" font-weight="600" fill="#bfdbfe" class="ws-lbl">
+        x
+      </text>
     </g>
   </svg>
 </template>
@@ -97,7 +103,7 @@
 .ws-lbl {
   paint-order: stroke;
   stroke: #0d1b36;
-  stroke-width: 3.6px;
   stroke-linejoin: round;
+  stroke-width: 3.6px;
 }
 </style>

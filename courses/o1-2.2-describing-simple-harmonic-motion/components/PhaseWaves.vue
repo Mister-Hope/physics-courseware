@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 const { step = 0 } = defineProps<{ step?: number }>();
 
 const curves = [
@@ -25,7 +27,7 @@ const curves = [
   },
 ];
 
-const labels = [
+const labels: PointLabel[] = [
   {
     x: 0,
     y: 0,

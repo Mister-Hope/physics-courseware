@@ -2,6 +2,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 const { step = 0 } = defineProps<{ step?: number }>();
 
 // 同第 5 页：p = k(t + 273.15)，k = 1.00×10^5 / 273.15 Pa/K；令 p = 0 得 t = -273.15 ℃
@@ -19,7 +21,7 @@ const curves = computed(() => [
   { points: extrapolation, color: "var(--c-accent)", width: 2.3, dashed: true, showAt: 1 },
 ]);
 
-const labels = computed(() => [
+const labels = computed<PointLabel[]>(() => [
   ...measured.map(({ x, y }) => ({ x, y, dot: 5.5, dotColor: "var(--c-velocity)" })),
   // 横轴交点与标注：第 1 击一起出现，初态不露绝对零度
   {

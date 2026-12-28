@@ -1,4 +1,6 @@
 {
   "cSpell.words": ["courseware", "Iconify", "katex", "slidev"],
+  "js/ts.contentMappers.enabled": true,
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
   "markdownlint.appliesTo": "noFiles"
 }

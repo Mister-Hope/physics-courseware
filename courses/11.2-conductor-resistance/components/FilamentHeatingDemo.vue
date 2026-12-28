@@ -47,7 +47,13 @@ const flameH = computed(() => 14 + 20 * ((temperature.value - TEMP_COLD) / 800))
           fill="url(#fh-glow)"
           :style="{ opacity: glowOpacity }"
         />
-        <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+        <g
+          fill="none"
+          stroke="var(--c-text)"
+          stroke-width="5"
+          stroke-linecap="round"
+          opacity="0.07"
+        >
           <path d="M 70 40 H 120" />
           <path d="M 160 40 H 550" />
           <path d="M 70 40 V 92" />

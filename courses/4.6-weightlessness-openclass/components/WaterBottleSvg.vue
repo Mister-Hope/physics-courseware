@@ -52,7 +52,14 @@ const { falling = false, label = "" } = defineProps<{
     </defs>
 
     <!-- ==================== 1. 自由下落状态时的竖直下坠运动流线（falling === true） ==================== -->
-    <g v-if="falling" class="wb-falllines" stroke="color-mix(in srgb, var(--c-physics) 38%, transparent)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4">
+    <g
+      v-if="falling"
+      class="wb-falllines"
+      stroke="color-mix(in srgb, var(--c-physics) 38%, transparent)"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-dasharray="4 4"
+    >
       <line x1="50" y1="36" x2="50" y2="96" />
       <line x1="58" y1="64" x2="58" y2="118" />
       <line x1="166" y1="36" x2="166" y2="86" />
@@ -155,20 +162,20 @@ const { falling = false, label = "" } = defineProps<{
 
 <style scoped>
 .wb-jetflow {
-  animation: wbJet 0.85s linear infinite;
+  animation: wb-jet 0.85s linear infinite;
 }
 
 .wb-falllines {
-  animation: wbFall 1s linear infinite;
+  animation: wb-fall 1s linear infinite;
 }
 
-@keyframes wbJet {
+@keyframes wb-jet {
   to {
     stroke-dashoffset: -28;
   }
 }
 
-@keyframes wbFall {
+@keyframes wb-fall {
   to {
     stroke-dashoffset: -16;
   }

@@ -65,16 +65,16 @@ const minorTicks = Array.from({ length: 16 }, (_, i) => i * 10 - 50)
           stroke="var(--c-text-dim)"
           stroke-width="1.6"
         />
-        <rect
-          x="140"
-          y="56"
-          width="20"
-          height="240"
-          rx="10"
-          fill="var(--c-bg)"
-          opacity="0.55"
+        <rect x="140" y="56" width="20" height="240" rx="10" fill="var(--c-bg)" opacity="0.55" />
+        <line
+          x1="140"
+          y1="62"
+          x2="140"
+          y2="286"
+          stroke="rgb(255 255 255 / 24%)"
+          stroke-width="2"
+          stroke-linecap="round"
         />
-        <line x1="140" y1="62" x2="140" y2="286" stroke="rgb(255 255 255 / 24%)" stroke-width="2" stroke-linecap="round" />
         <rect
           x="141"
           :y="mercTop"
@@ -83,12 +83,42 @@ const minorTicks = Array.from({ length: 16 }, (_, i) => i * 10 - 50)
           rx="9"
           fill="url(#tc-mercury)"
         />
-        <circle cx="150" cy="311" r="25" fill="url(#tc-bulb)" stroke="var(--c-text-dim)" stroke-width="1.6" />
+        <circle
+          cx="150"
+          cy="311"
+          r="25"
+          fill="url(#tc-bulb)"
+          stroke="var(--c-text-dim)"
+          stroke-width="1.6"
+        />
         <circle cx="150" cy="311" r="18" fill="var(--c-danger)" />
-        <ellipse cx="143" cy="303" rx="5.5" ry="9" fill="rgb(255 255 255 / 32%)" transform="rotate(18 143 303)" />
+        <ellipse
+          cx="143"
+          cy="303"
+          rx="5.5"
+          ry="9"
+          fill="rgb(255 255 255 / 32%)"
+          transform="rotate(18 143 303)"
+        />
         <g v-for="tick in minorTicks" :key="tick.v">
-          <line x1="132" :y1="tick.y" x2="124" :y2="tick.y" stroke="var(--c-text-dim)" stroke-width="0.9" opacity="0.5" />
-          <line x1="168" :y1="tick.y" x2="176" :y2="tick.y" stroke="var(--c-text-dim)" stroke-width="0.9" opacity="0.5" />
+          <line
+            x1="132"
+            :y1="tick.y"
+            x2="124"
+            :y2="tick.y"
+            stroke="var(--c-text-dim)"
+            stroke-width="0.9"
+            opacity="0.5"
+          />
+          <line
+            x1="168"
+            :y1="tick.y"
+            x2="176"
+            :y2="tick.y"
+            stroke="var(--c-text-dim)"
+            stroke-width="0.9"
+            opacity="0.5"
+          />
         </g>
         <g v-for="tick in ticks" :key="tick.v">
           <line

@@ -181,21 +181,8 @@ const kidsArrows = computed(() => {
       stroke="color-mix(in srgb, var(--c-accent-2) 42%, var(--c-text-dim))"
       stroke-width="2.4"
     />
-    <ellipse
-      :cx="BUCKET.cx"
-      :cy="BUCKET.rimY + 2"
-      :rx="BUCKET.rimRx - 6"
-      :ry="BUCKET.rimRy - 2.5"
-      fill="url(#bc-water)"
-    />
-    <ellipse
-      :cx="BUCKET.cx - 7"
-      :cy="BUCKET.rimY + 1.6"
-      :rx="BUCKET.rimRx - 15"
-      :ry="1.2"
-      fill="var(--c-text)"
-      opacity="0.4"
-    />
+    <ellipse :cx="BUCKET.cx" :cy="BUCKET.rimY + 2" :rx="BUCKET.rimRx - 6" :ry="BUCKET.rimRy - 2.5" fill="url(#bc-water)" />
+    <ellipse :cx="BUCKET.cx - 7" :cy="BUCKET.rimY + 1.6" :rx="BUCKET.rimRx - 15" :ry="1.2" fill="var(--c-text)" opacity="0.4" />
     <path :d="bucketHandle" fill="none" stroke="var(--c-text-dim)" stroke-width="3" stroke-linecap="round" />
 
     <!-- 手部抓握圆点 -->

@@ -14,16 +14,7 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
       </linearGradient>
     </defs>
     <SurfaceHatch :from="{ x: 12, y: 200 }" :to="{ x: 348, y: 200 }" side="below" color="#64748b" :line-width="2" :thickness="10" :gap="18" />
-    <rect
-      x="120"
-      y="152"
-      width="90"
-      height="48"
-      rx="4"
-      fill="url(#fric-block)"
-      stroke="var(--c-accent)"
-      stroke-width="2.2"
-    />
+    <rect x="120" y="152" width="90" height="48" rx="4" fill="url(#fric-block)" stroke="var(--c-accent)" stroke-width="2.2" />
     <line x1="130" y1="156" x2="202" y2="156" stroke="var(--c-neutral-50)" stroke-width="1.5" stroke-linecap="round" opacity="0.42" />
     <ellipse cx="165" cy="200" rx="48" ry="3.4" fill="#020617" opacity="0.32" />
     <text x="192" y="170" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-neutral-200)" text-anchor="middle">M</text>

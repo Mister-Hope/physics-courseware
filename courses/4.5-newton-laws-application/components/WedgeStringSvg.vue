@@ -29,16 +29,7 @@ const { showForces = false } = defineProps<{
     <line x1="203" y1="68" x2="203" y2="252" stroke="var(--c-velocity-light)" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round" />
     <line x1="102" y1="140" x2="210" y2="60" stroke="var(--c-neutral-200)" stroke-width="2.4" />
     <g transform="translate(120 180) rotate(-53.13)">
-      <rect
-        x="-28"
-        y="-44"
-        width="56"
-        height="44"
-        rx="4"
-        fill="url(#ws-block)"
-        stroke="var(--c-velocity-light)"
-        stroke-width="2.4"
-      />
+      <rect x="-28" y="-44" width="56" height="44" rx="4" fill="url(#ws-block)" stroke="var(--c-velocity-light)" stroke-width="2.4" />
       <line x1="-22" y1="-38" x2="22" y2="-38" stroke="#fff" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round" />
     </g>
     <text x="103" y="172" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-text)">m</text>

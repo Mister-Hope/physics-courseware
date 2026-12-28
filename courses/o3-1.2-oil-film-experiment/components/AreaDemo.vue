@@ -35,12 +35,49 @@ const dTex = computed(() => {
           </linearGradient>
           <clipPath id="ad-clip"><rect x="34" y="34" width="392" height="232" rx="12" /></clipPath>
         </defs>
-        <rect x="30" y="30" width="400" height="240" rx="14" fill="url(#ad-water)" stroke="url(#ad-rim)" stroke-width="2.4" />
+        <rect
+          x="30"
+          y="30"
+          width="400"
+          height="240"
+          rx="14"
+          fill="url(#ad-water)"
+          stroke="url(#ad-rim)"
+          stroke-width="2.4"
+        />
         <g clip-path="url(#ad-clip)">
-          <path d="M56 62 Q 140 52 232 62 M60 88 Q 118 79 168 88" stroke="#93c5fd" stroke-opacity="0.2" stroke-width="1.6" fill="none" />
-          <circle cx="230" cy="150" :r="radius + 10" stroke="var(--c-accent)" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="5 7" />
-          <circle cx="230" cy="150" :r="radius" fill="url(#ad-film)" stroke="var(--c-accent)" stroke-width="2.2" />
-          <circle cx="230" cy="150" :r="radius - 7" stroke="var(--c-accent-light)" stroke-opacity="0.28" stroke-width="1" />
+          <path
+            d="M56 62 Q 140 52 232 62 M60 88 Q 118 79 168 88"
+            stroke="#93c5fd"
+            stroke-opacity="0.2"
+            stroke-width="1.6"
+            fill="none"
+          />
+          <circle
+            cx="230"
+            cy="150"
+            :r="radius + 10"
+            stroke="var(--c-accent)"
+            stroke-opacity="0.28"
+            stroke-width="1.4"
+            stroke-dasharray="5 7"
+          />
+          <circle
+            cx="230"
+            cy="150"
+            :r="radius"
+            fill="url(#ad-film)"
+            stroke="var(--c-accent)"
+            stroke-width="2.2"
+          />
+          <circle
+            cx="230"
+            cy="150"
+            :r="radius - 7"
+            stroke="var(--c-accent-light)"
+            stroke-opacity="0.28"
+            stroke-width="1"
+          />
           <path
             :d="`M ${230 - radius * 0.75} ${150 - radius * 0.55} A ${radius} ${radius} 0 0 1 ${230 - radius * 0.1} ${150 - radius * 0.95}`"
             stroke="#ffffff"
@@ -49,7 +86,9 @@ const dTex = computed(() => {
             stroke-linecap="round"
             fill="none"
           />
-          <text x="230" y="157" fill="var(--c-accent-light)" font-size="20" text-anchor="middle">油膜</text>
+          <text x="230" y="157" fill="var(--c-accent-light)" font-size="20" text-anchor="middle">
+            油膜
+          </text>
         </g>
         <text x="46" y="290" fill="var(--c-text-dim)" font-size="16">浅盘</text>
       </svg>

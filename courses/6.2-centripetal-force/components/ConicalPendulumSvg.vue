@@ -52,7 +52,20 @@ const N = { x: 305.7, y: 205 };
     <!-- 摆角 θ 弧：柔光底 + 亮蓝弧 -->
     <path d="M 250 100 A 58 58 0 0 0 291.5 88.6" fill="none" stroke="var(--c-velocity)" stroke-width="9" opacity="0.16" stroke-linecap="round" />
     <path d="M 250 100 A 58 58 0 0 0 291.5 88.6" fill="none" stroke="var(--c-velocity-light)" stroke-width="2.2" stroke-linecap="round" />
-    <text x="271" y="108" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="var(--c-velocity-light)" text-anchor="middle" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">θ</text>
+    <text
+      x="271"
+      y="108"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="18"
+      fill="var(--c-velocity-light)"
+      text-anchor="middle"
+      stroke="var(--c-bg-soft)"
+      stroke-width="3"
+      paint-order="stroke"
+    >
+      θ
+    </text>
     <text
       x="315"
       y="100"
@@ -83,7 +96,20 @@ const N = { x: 305.7, y: 205 };
     </text>
     <circle :cx="O.x" :cy="O.y" r="13" fill="var(--c-velocity)" opacity="0.16" />
     <circle :cx="O.x" :cy="O.y" r="3.4" fill="var(--c-velocity-light)" />
-    <text :x="O.x" :y="O.y + 26" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-neutral-200)" text-anchor="middle" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">O</text>
+    <text
+      :x="O.x"
+      :y="O.y + 26"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="16"
+      fill="var(--c-neutral-200)"
+      text-anchor="middle"
+      stroke="var(--c-bg-soft)"
+      stroke-width="3"
+      paint-order="stroke"
+    >
+      O
+    </text>
     <!-- 摆球：径向立体金球 + 柔光晕 + 镜面高光 -->
     <circle :cx="C.x" :cy="C.y" r="29" fill="url(#cpBobHalo)" class="cp-bob-glow" />
     <circle :cx="C.x" :cy="C.y" r="15" fill="url(#cpBob)" stroke="var(--c-accent-light)" stroke-width="2" />
@@ -144,16 +170,19 @@ const N = { x: 305.7, y: 205 };
 
 <style scoped>
 .cp-bob-glow {
-  animation: cpGlow 2.6s ease-in-out infinite alternate;
+  animation: cp-glow 2.6s ease-in-out infinite alternate;
 }
-@keyframes cpGlow {
+
+@keyframes cp-glow {
   from {
     opacity: 0.55;
   }
+
   to {
     opacity: 1;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .cp-bob-glow {
     animation: none;

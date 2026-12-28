@@ -46,8 +46,22 @@
       <path d="M 170 150 C 220 150 340 74 590 74 L 790 74" fill="none" stroke="var(--c-accent)" stroke-width="9" stroke-linecap="round" opacity="0.14" />
       <path d="M 170 150 C 220 150 340 226 590 226 L 790 226" fill="none" stroke="var(--c-velocity)" stroke-width="9" stroke-linecap="round" opacity="0.14" />
       <path :d="gammaPath" fill="none" stroke="var(--c-text-dim)" stroke-width="7" stroke-linecap="round" opacity="0.12" />
-      <path d="M 170 150 C 220 150 340 74 590 74 L 790 74" fill="none" stroke="var(--c-accent)" stroke-width="3" stroke-linecap="round" :marker-end="paint('alpha-head')" />
-      <path d="M 170 150 C 220 150 340 226 590 226 L 790 226" fill="none" stroke="var(--c-velocity)" stroke-width="3" stroke-linecap="round" :marker-end="paint('beta-head')" />
+      <path
+        d="M 170 150 C 220 150 340 74 590 74 L 790 74"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="3"
+        stroke-linecap="round"
+        :marker-end="paint('alpha-head')"
+      />
+      <path
+        d="M 170 150 C 220 150 340 226 590 226 L 790 226"
+        fill="none"
+        stroke="var(--c-velocity)"
+        stroke-width="3"
+        stroke-linecap="round"
+        :marker-end="paint('beta-head')"
+      />
       <path :d="gammaPath" fill="none" stroke="var(--c-text-dim)" stroke-width="2.4" stroke-linecap="round" />
     </g>
     <rect x="792" y="36" width="10" height="198" rx="2" :fill="paint('film')" stroke="var(--c-text-dim)" stroke-width="1.2" />

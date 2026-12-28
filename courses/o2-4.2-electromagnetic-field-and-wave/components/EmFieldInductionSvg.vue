@@ -33,8 +33,8 @@
     <text :x="PANEL_B.cx" :y="PANEL_B.y - 14" text-anchor="middle" font-size="16" fill="var(--c-text-dim)">没有闭合电路</text>
 
     <!-- 变化磁场：两片区域里同样的 × 阵列 -->
-    <FieldDots :x="dotsA.x" :y="dotsA.y" :cols="4" :rows="3" :spacing="30" dir="in" :size="5" :line-width="1.6" opacity="0.75" />
-    <FieldDots :x="dotsB.x" :y="dotsB.y" :cols="4" :rows="3" :spacing="30" dir="in" :size="5" :line-width="1.6" opacity="0.75" />
+    <FieldDots :x="dotsA.x" :y="dotsA.y" :cols="4" :rows="3" :spacing="30" dir="in" :size="5" :line-width="1.6" :opacity="0.75" />
+    <FieldDots :x="dotsB.x" :y="dotsB.y" :cols="4" :rows="3" :spacing="30" dir="in" :size="5" :line-width="1.6" :opacity="0.75" />
     <text :x="dotsA.x + 45" :y="dotsA.y - 10" font-family="KaTeX_Math" font-style="italic" font-size="20" fill="var(--c-accent)">B</text>
     <text :x="dotsB.x + 45" :y="dotsB.y - 10" font-family="KaTeX_Math" font-style="italic" font-size="20" fill="var(--c-accent)">B</text>
 

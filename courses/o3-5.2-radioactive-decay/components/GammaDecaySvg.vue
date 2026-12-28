@@ -52,7 +52,14 @@ const paint = (name: string): string => `url(#${uid}-${name})`;
         <circle cx="232" cy="226" r="4.5" :fill="paint('level-dot')" />
         <CourseArrow :from="{ x: 232, y: 98 }" :to="{ x: 232, y: 212 }" stroke="var(--c-accent)" :stroke-width="2.2" :head-size="10" />
         <g :filter="paint('photon-glow')">
-          <path d="M 248 150 q 10 -13 20 0 t 20 0 t 20 0 t 20 0" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="23 8">
+          <path
+            d="M 248 150 q 10 -13 20 0 t 20 0 t 20 0 t 20 0"
+            fill="none"
+            stroke="var(--c-accent)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="23 8"
+          >
             <animate attributeName="stroke-dashoffset" from="0" to="-62" dur="1.8s" repeatCount="indefinite" />
           </path>
         </g>

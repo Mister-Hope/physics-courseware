@@ -19,29 +19,25 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
     </defs>
     <SurfaceHatch :from="{ x: 16, y: 190 }" :to="{ x: 384, y: 190 }" side="below" color="#64748b" :line-width="2" :thickness="10" :gap="18" />
     <ellipse cx="182" cy="189" rx="130" ry="3.5" fill="#000" fill-opacity="0.28" />
-    <rect
-      x="56"
-      y="158"
-      width="252"
-      height="26"
-      rx="4"
-      fill="url(#bb-board)"
-      stroke="var(--c-accent-light)"
-      stroke-width="2.4"
-    />
+    <rect x="56" y="158" width="252" height="26" rx="4" fill="url(#bb-board)" stroke="var(--c-accent-light)" stroke-width="2.4" />
     <line x1="68" y1="163.5" x2="296" y2="163.5" stroke="#fff" stroke-opacity="0.3" stroke-width="1.4" stroke-linecap="round" />
-    <path d="M 142 168 C 162 164 178 172 198 168 S 254 164 272 168" fill="none" stroke="var(--c-accent-glow)" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" />
-    <path d="M 88 177 C 112 173 132 181 158 177 S 208 173 232 177" fill="none" stroke="var(--c-accent-glow)" stroke-opacity="0.42" stroke-width="1.2" stroke-linecap="round" />
-    <rect
-      x="128"
-      y="114"
-      width="64"
-      height="44"
-      rx="4"
-      fill="url(#bb-block)"
-      stroke="var(--c-velocity-light)"
-      stroke-width="2.4"
+    <path
+      d="M 142 168 C 162 164 178 172 198 168 S 254 164 272 168"
+      fill="none"
+      stroke="var(--c-accent-glow)"
+      stroke-opacity="0.5"
+      stroke-width="1.2"
+      stroke-linecap="round"
     />
+    <path
+      d="M 88 177 C 112 173 132 181 158 177 S 208 173 232 177"
+      fill="none"
+      stroke="var(--c-accent-glow)"
+      stroke-opacity="0.42"
+      stroke-width="1.2"
+      stroke-linecap="round"
+    />
+    <rect x="128" y="114" width="64" height="44" rx="4" fill="url(#bb-block)" stroke="var(--c-velocity-light)" stroke-width="2.4" />
     <line x1="136" y1="120" x2="184" y2="120" stroke="#fff" stroke-opacity="0.34" stroke-width="1.6" stroke-linecap="round" />
     <text x="84" y="177" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-text)">M</text>
     <text x="160" y="141" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-text)">m</text>

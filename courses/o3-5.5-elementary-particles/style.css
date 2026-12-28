@@ -20,24 +20,32 @@
 }
 
 .ep-sm-label {
+  position: relative;
+
   display: flex;
   align-items: center;
-  position: relative;
-  color: var(--sm-tone, var(--c-accent));
-  font-weight: 700;
+
   padding-left: 0.5rem;
+
+  color: var(--sm-tone, var(--c-accent));
+
+  font-weight: 700;
 }
 
 .ep-sm-label::before {
+  content: "";
+
   position: absolute;
   top: 0.28em;
   bottom: 0.28em;
   left: 0;
+
   width: 3px;
   border-radius: 2px;
+
   background: var(--sm-tone, var(--c-accent));
+
   opacity: 0.72;
-  content: "";
 }
 
 .ep-sm-items {
@@ -47,31 +55,36 @@
 }
 
 .ep-sm-chip {
+  position: relative;
+
   display: flex;
   flex: 1 1 0;
   gap: 0.15rem;
   align-items: center;
   justify-content: center;
-  position: relative;
-  isolation: isolate;
+
+  overflow: hidden;
 
   min-width: 0;
-  overflow: hidden;
   padding: 0.16rem 0.35rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
 
   background: var(--c-surface);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+
+  isolation: isolate;
 }
 
 .ep-sm-chip::before,
 .ep-sm-chip::after {
+  content: "";
+
   position: absolute;
   inset: 0;
   z-index: -1;
+
   pointer-events: none;
-  content: "";
 }
 
 .ep-sm-chip::before {

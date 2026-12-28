@@ -41,20 +41,75 @@ const aria = "左图地心说：地球在中心，月球、太阳和其他星体
     <rect x="12" y="42" width="196" height="180" rx="20" fill="url(#gh-warm)" />
     <rect x="232" y="42" width="196" height="180" rx="20" fill="url(#gh-cool)" />
     <line x1="220" y1="36" x2="220" y2="252" stroke="url(#gh-divider)" stroke-width="1.2" />
-    <circle v-for="r in GEO_ORBITS" :key="`glow-g${r}`" :cx="GEO.cx" :cy="GEO.cy" :r="r" fill="none" stroke="var(--c-accent)" stroke-width="3" opacity="0.3" filter="url(#gh-orbit)" />
-    <circle v-for="r in GEO_ORBITS" :key="`g${r}`" :cx="GEO.cx" :cy="GEO.cy" :r="r" fill="none" stroke="var(--c-neutral-500)" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.56" />
+    <circle
+      v-for="r in GEO_ORBITS"
+      :key="`glow-g${r}`"
+      :cx="GEO.cx"
+      :cy="GEO.cy"
+      :r="r"
+      fill="none"
+      stroke="var(--c-accent)"
+      stroke-width="3"
+      opacity="0.3"
+      filter="url(#gh-orbit)"
+    />
+    <circle
+      v-for="r in GEO_ORBITS"
+      :key="`g${r}`"
+      :cx="GEO.cx"
+      :cy="GEO.cy"
+      :r="r"
+      fill="none"
+      stroke="var(--c-neutral-500)"
+      stroke-width="1.2"
+      stroke-dasharray="3 6"
+      opacity="0.56"
+    />
     <CelestialSun :x="GEO_SUN.x" :y="GEO_SUN.y" :r="13" />
     <CelestialMoon :x="GEO_MOON.x" :y="GEO_MOON.y" :r="8" />
     <CelestialPlanet :x="GEO_PLANET.x" :y="GEO_PLANET.y" :r="9" variant="red" />
     <CelestialEarth :x="GEO.cx" :y="GEO.cy" :r="28" label="地球" :label-size="16" />
     <rect x="78" y="243" width="64" height="24" rx="12" fill="var(--c-accent)" opacity="0.12" stroke="var(--c-accent)" stroke-opacity="0.4" stroke-width="1" />
     <text x="110" y="261" text-anchor="middle" font-size="18" font-family="KaTeX_Main" fill="var(--c-accent)">地心说</text>
-    <circle v-for="r in HELIO_ORBITS" :key="`glow-h${r}`" :cx="HELIO.cx" :cy="HELIO.cy" :r="r" fill="none" stroke="var(--c-accent-2)" stroke-width="3" opacity="0.3" filter="url(#gh-orbit)" />
-    <circle v-for="r in HELIO_ORBITS" :key="`h${r}`" :cx="HELIO.cx" :cy="HELIO.cy" :r="r" fill="none" stroke="var(--c-neutral-500)" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.56" />
+    <circle
+      v-for="r in HELIO_ORBITS"
+      :key="`glow-h${r}`"
+      :cx="HELIO.cx"
+      :cy="HELIO.cy"
+      :r="r"
+      fill="none"
+      stroke="var(--c-accent-2)"
+      stroke-width="3"
+      opacity="0.3"
+      filter="url(#gh-orbit)"
+    />
+    <circle
+      v-for="r in HELIO_ORBITS"
+      :key="`h${r}`"
+      :cx="HELIO.cx"
+      :cy="HELIO.cy"
+      :r="r"
+      fill="none"
+      stroke="var(--c-neutral-500)"
+      stroke-width="1.2"
+      stroke-dasharray="3 6"
+      opacity="0.56"
+    />
     <CelestialEarth :x="HELIO_EARTH.x" :y="HELIO_EARTH.y" :r="13" label="地球" :label-size="16" />
     <CelestialPlanet :x="HELIO_PLANET.x" :y="HELIO_PLANET.y" :r="9" variant="red" label="行星" :label-size="16" />
     <CelestialSun :x="HELIO.cx" :y="HELIO.cy" :r="17" label="太阳" :label-size="16" />
-    <rect x="298" y="243" width="64" height="24" rx="12" fill="var(--c-accent-2)" opacity="0.12" stroke="var(--c-accent-2)" stroke-opacity="0.4" stroke-width="1" />
+    <rect
+      x="298"
+      y="243"
+      width="64"
+      height="24"
+      rx="12"
+      fill="var(--c-accent-2)"
+      opacity="0.12"
+      stroke="var(--c-accent-2)"
+      stroke-opacity="0.4"
+      stroke-width="1"
+    />
     <text x="330" y="261" text-anchor="middle" font-size="18" font-family="KaTeX_Main" fill="var(--c-accent-2)">日心说</text>
   </svg>
 </template>

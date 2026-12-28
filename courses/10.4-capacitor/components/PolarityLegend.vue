@@ -44,14 +44,22 @@
 }
 
 .polarity-legend-swatch--pos {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--c-danger) 55%, white), var(--c-danger));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--c-danger) 55%, #fff),
+    var(--c-danger)
+  );
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 40%),
     0 0 0.4rem color-mix(in srgb, var(--c-danger) 45%, transparent);
 }
 
 .polarity-legend-swatch--neg {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--c-velocity) 55%, white), var(--c-velocity));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--c-velocity) 55%, #fff),
+    var(--c-velocity)
+  );
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 40%),
     0 0 0.4rem color-mix(in srgb, var(--c-velocity) 45%, transparent);

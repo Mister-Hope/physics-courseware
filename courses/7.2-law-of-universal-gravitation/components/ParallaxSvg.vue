@@ -158,7 +158,14 @@ const rLabel = ((): { x: number; y: number; mid: { x: number; y: number } } => {
     <circle :cx="B.x" :cy="B.y" r="8" fill="#e2a846" opacity="0.45" filter="url(#pa-soft)" />
 
     <!-- 视差角 p -->
-    <path :d="`M ${arcStart.x} ${arcStart.y} A ${ARC_R} ${ARC_R} 0 0 1 ${arcEnd.x} ${arcEnd.y}`" fill="none" stroke="#2dd4bf" stroke-width="2.8" stroke-linecap="round" filter="url(#pa-glow)" />
+    <path
+      :d="`M ${arcStart.x} ${arcStart.y} A ${ARC_R} ${ARC_R} 0 0 1 ${arcEnd.x} ${arcEnd.y}`"
+      fill="none"
+      stroke="#2dd4bf"
+      stroke-width="2.8"
+      stroke-linecap="round"
+      filter="url(#pa-glow)"
+    />
     <text
       :x="pLabel.x"
       :y="pLabel.y"
@@ -198,27 +205,27 @@ const rLabel = ((): { x: number; y: number; mid: { x: number; y: number } } => {
 .pa-halo {
   paint-order: stroke;
   stroke: #0b1328;
-  stroke-width: 3.4px;
   stroke-linejoin: round;
+  stroke-width: 3.4px;
 }
 
 .pa-flow-a {
-  animation: paFlow 4.2s linear infinite;
+  animation: pa-flow 4.2s linear infinite;
 }
 
 .pa-flow-b {
-  animation: paFlow 4.9s linear infinite;
+  animation: pa-flow 4.9s linear infinite;
 }
 
 .pa-base {
-  animation: paBase 3.2s linear infinite;
+  animation: pa-base 3.2s linear infinite;
 }
 
 .pa-moon-glow {
-  animation: paBreathe 3.8s ease-in-out infinite;
+  animation: pa-breathe 3.8s ease-in-out infinite;
 }
 
-@keyframes paFlow {
+@keyframes pa-flow {
   from {
     stroke-dashoffset: 0;
   }
@@ -228,13 +235,13 @@ const rLabel = ((): { x: number; y: number; mid: { x: number; y: number } } => {
   }
 }
 
-@keyframes paBase {
+@keyframes pa-base {
   to {
     stroke-dashoffset: -18;
   }
 }
 
-@keyframes paBreathe {
+@keyframes pa-breathe {
   0%,
   100% {
     opacity: 0.72;

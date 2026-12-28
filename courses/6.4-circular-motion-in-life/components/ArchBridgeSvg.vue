@@ -155,15 +155,40 @@ const radiusEnd = at(-RADIUS_ANGLE, R);
       <path :d="leftPillar" fill="url(#arch-pillar)" stroke="var(--c-neutral-500)" stroke-width="2" stroke-linejoin="round" />
       <path :d="rightPillar" fill="url(#arch-pillar)" stroke="var(--c-neutral-500)" stroke-width="2" stroke-linejoin="round" />
       <line :x1="first.x + 5" y1="258" :x2="first.x + 5" :y2="DECK_BOTTOM_Y" stroke="#ffffff" stroke-width="1.2" opacity="0.28" />
-      <line :x1="2 * O.x - first.x - PILLAR_W + 5" y1="258" :x2="2 * O.x - first.x - PILLAR_W + 5" :y2="DECK_BOTTOM_Y" stroke="#ffffff" stroke-width="1.2" opacity="0.28" />
-      <line :x1="2 * O.x - first.x - PILLAR_W + 18" y1="258" :x2="2 * O.x - first.x - PILLAR_W + 18" :y2="DECK_BOTTOM_Y" stroke="#0b1220" stroke-width="1.2" opacity="0.4" />
+      <line
+        :x1="2 * O.x - first.x - PILLAR_W + 5"
+        y1="258"
+        :x2="2 * O.x - first.x - PILLAR_W + 5"
+        :y2="DECK_BOTTOM_Y"
+        stroke="#ffffff"
+        stroke-width="1.2"
+        opacity="0.28"
+      />
+      <line
+        :x1="2 * O.x - first.x - PILLAR_W + 18"
+        y1="258"
+        :x2="2 * O.x - first.x - PILLAR_W + 18"
+        :y2="DECK_BOTTOM_Y"
+        stroke="#0b1220"
+        stroke-width="1.2"
+        opacity="0.4"
+      />
       <path :d="leftPillar" fill="none" stroke="var(--c-neutral-500)" stroke-width="6" opacity="0.4" transform="translate(0 -1)" />
       <path :d="deckPath" fill="url(#arch-deck)" stroke="var(--c-neutral-500)" stroke-width="2.2" stroke-linejoin="round" />
       <path :d="surfacePath" transform="translate(0 14.2)" fill="none" stroke="var(--c-neutral-600)" stroke-width="1.6" opacity="0.9" />
       <!-- 桥面顶缘：金属亮边 + 暖金车道虚线 -->
       <path :d="surfacePath" fill="none" stroke="url(#arch-surface)" stroke-width="9" opacity="0.14" stroke-linecap="round" />
       <path :d="surfacePath" fill="none" stroke="url(#arch-surface)" stroke-width="2.6" stroke-linecap="round" />
-      <path :d="surfacePath" transform="translate(0 5)" fill="none" stroke="var(--c-accent-light)" stroke-width="1.6" stroke-dasharray="9 9" opacity="0.55" stroke-linecap="round" />
+      <path
+        :d="surfacePath"
+        transform="translate(0 5)"
+        fill="none"
+        stroke="var(--c-accent-light)"
+        stroke-width="1.6"
+        stroke-dasharray="9 9"
+        opacity="0.55"
+        stroke-linecap="round"
+      />
 
       <g :class="{ 'bridge-hidden': !showForces }">
         <line :x1="O.x" :y1="O.y" :x2="radiusEnd.x" :y2="radiusEnd.y" stroke="var(--c-text-dim)" stroke-width="1.6" stroke-dasharray="9 8" opacity="0.85" />
@@ -177,29 +202,14 @@ const radiusEnd = at(-RADIUS_ANGLE, R);
         <!-- 桥顶落地阴影 -->
         <ellipse cx="0" cy="-0.5" rx="49" ry="3.2" fill="#020617" opacity="0.45" />
         <!-- 车身金属蓝渐变 + 上缘高光/下缘压边 -->
-        <rect
-          x="-48"
-          y="-34"
-          width="96"
-          height="26"
-          rx="9"
-          fill="url(#arch-body)"
-          stroke="#bfdbfe"
-          stroke-width="2.4"
-        />
+        <rect x="-48" y="-34" width="96" height="26" rx="9" fill="url(#arch-body)" stroke="#bfdbfe" stroke-width="2.4" />
         <line x1="-37" y1="-30.6" x2="37" y2="-30.6" stroke="#ffffff" stroke-width="1.4" opacity="0.6" stroke-linecap="round" />
         <line x1="-39" y1="-11" x2="-15" y2="-11" stroke="#0b1220" stroke-width="1.2" opacity="0.3" stroke-linecap="round" />
         <line x1="15" y1="-11" x2="39" y2="-11" stroke="#e2e8f0" stroke-width="2.2" opacity="0.8" stroke-linecap="round" />
         <circle cx="-43" cy="-22" r="2.6" fill="#fde68a" stroke="#f59e0b" stroke-width="0.7" />
         <circle cx="43" cy="-22" r="2.6" fill="#f87171" stroke="#ef4444" stroke-width="0.7" />
         <!-- 车顶：蓝白金属渐变 + 高光 -->
-        <path
-          d="M -30 -34 L -19 -54 L 19 -54 L 30 -34 Z"
-          fill="url(#arch-roof)"
-          stroke="#bfdbfe"
-          stroke-width="2.2"
-          stroke-linejoin="round"
-        />
+        <path d="M -30 -34 L -19 -54 L 19 -54 L 30 -34 Z" fill="url(#arch-roof)" stroke="#bfdbfe" stroke-width="2.2" stroke-linejoin="round" />
         <line x1="-16.4" y1="-51.2" x2="16.4" y2="-51.2" stroke="#ffffff" stroke-width="1.2" opacity="0.5" stroke-linecap="round" />
         <!-- 前后挡风/侧窗：天蓝玻璃渐变 + 斜向反光 -->
         <path d="M -23.4 -36 L -14.5 -50 L -1 -50 L -1 -36 Z" fill="url(#arch-glass)" stroke="#e0f2fe" stroke-width="0.8" />

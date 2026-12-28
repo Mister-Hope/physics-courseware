@@ -140,7 +140,13 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 
 <template>
   <div class="fig-release">
-    <svg :viewBox="`0 0 ${W} ${H}`" class="fig-svg" @click="start" role="img" aria-label="带正电小球在匀强磁场中由静止释放后的摆线轨迹">
+    <svg
+      :viewBox="`0 0 ${W} ${H}`"
+      class="fig-svg"
+      @click="start"
+      role="img"
+      aria-label="带正电小球在匀强磁场中由静止释放后的摆线轨迹"
+    >
       <defs>
         <linearGradient :id="`rl-${uid}-bg`" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#16233f" />
@@ -165,14 +171,49 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           <stop offset="0%" stop-color="var(--c-force)" stop-opacity="0.5" />
           <stop offset="100%" stop-color="var(--c-force)" stop-opacity="0" />
         </radialGradient>
-        <filter :id="`rl-${uid}-gold`" filterUnits="userSpaceOnUse" x="0" y="0" width="780" height="235">
-          <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="var(--c-accent)" flood-opacity="0.6" />
+        <filter
+          :id="`rl-${uid}-gold`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="780"
+          height="235"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="3.2"
+            flood-color="var(--c-accent)"
+            flood-opacity="0.6"
+          />
         </filter>
-        <filter :id="`rl-${uid}-red`" filterUnits="userSpaceOnUse" x="0" y="0" width="780" height="235">
-          <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="var(--c-force)" flood-opacity="0.55" />
+        <filter
+          :id="`rl-${uid}-red`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="780"
+          height="235"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2.6"
+            flood-color="var(--c-force)"
+            flood-opacity="0.55"
+          />
         </filter>
       </defs>
-      <rect x="1" y="1" width="778" height="233" rx="22" :fill="`url(#rl-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1.2" />
+      <rect
+        x="1"
+        y="1"
+        width="778"
+        height="233"
+        rx="22"
+        :fill="`url(#rl-${uid}-bg)`"
+        stroke="var(--c-border)"
+        stroke-width="1.2"
+      />
       <rect x="1" y="1" width="778" height="233" rx="22" :fill="`url(#rl-${uid}-warm)`" />
       <!-- 匀强磁场：裸 × 平铺（不带圈、不加图例），只当背景点缀 —— 让学生看出"整个空间都有向里的磁场"即可，
            × 要小、要淡，绝不能盖过摆线轨迹；size 6.5 ≈ 原尺寸 9 的 72%，线宽同比收细 -->
@@ -212,15 +253,53 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         </text>
       </g>
       <template v-if="showPath">
-        <path :d="pathD" fill="none" stroke="var(--c-accent)" stroke-opacity="0.15" :stroke-width="14" stroke-linecap="round" />
-        <path :d="pathD" fill="none" stroke="#fbbf24" stroke-opacity="0.3" :stroke-width="7" stroke-linecap="round" />
-        <path :d="pathD" fill="none" :stroke="`url(#rl-${uid}-trail)`" :stroke-width="3.8" stroke-linecap="round" :filter="`url(#rl-${uid}-gold)`" />
-        <circle v-for="t in trail" :key="t.d" :cx="t.x" :cy="t.y" :r="5.4 - t.d * 8" fill="#fde68a" :opacity="ballOpacity * (0.55 - t.d)" />
+        <path
+          :d="pathD"
+          fill="none"
+          stroke="var(--c-accent)"
+          stroke-opacity="0.15"
+          :stroke-width="14"
+          stroke-linecap="round"
+        />
+        <path
+          :d="pathD"
+          fill="none"
+          stroke="#fbbf24"
+          stroke-opacity="0.3"
+          :stroke-width="7"
+          stroke-linecap="round"
+        />
+        <path
+          :d="pathD"
+          fill="none"
+          :stroke="`url(#rl-${uid}-trail)`"
+          :stroke-width="3.8"
+          stroke-linecap="round"
+          :filter="`url(#rl-${uid}-gold)`"
+        />
+        <circle
+          v-for="t in trail"
+          :key="t.d"
+          :cx="t.x"
+          :cy="t.y"
+          :r="5.4 - t.d * 8"
+          fill="#fde68a"
+          :opacity="ballOpacity * (0.55 - t.d)"
+        />
       </template>
       <!-- 小球（带 +q, m 标签）：走到轨迹末端时整组淡出，实现"在边缘消失不见" -->
       <g :style="{ opacity: ballOpacity }">
         <circle :cx="ball.x" :cy="ball.y" r="30" :fill="`url(#rl-${uid}-ballHalo)`" />
-        <circle class="rl-halo" :cx="ball.x" :cy="ball.y" r="15" fill="none" stroke="var(--c-force)" stroke-opacity="0.6" :stroke-width="1.8" />
+        <circle
+          class="rl-halo"
+          :cx="ball.x"
+          :cy="ball.y"
+          r="15"
+          fill="none"
+          stroke="var(--c-force)"
+          stroke-opacity="0.6"
+          :stroke-width="1.8"
+        />
         <circle
           :cx="ball.x"
           :cy="ball.y"
@@ -266,8 +345,8 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 }
 
 .rl-halo {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: rl-halo 1.6s ease-out infinite;
 }
 

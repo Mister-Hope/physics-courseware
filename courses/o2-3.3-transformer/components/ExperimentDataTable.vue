@@ -5,8 +5,8 @@ interface ExperimentRow {
   id: number;
   n1: number;
   n2: number;
-  u1: number | null;
-  u2: number | null;
+  u1: number | "" | null;
+  u2: number | "" | null;
 }
 
 const rows = ref<ExperimentRow[]>([

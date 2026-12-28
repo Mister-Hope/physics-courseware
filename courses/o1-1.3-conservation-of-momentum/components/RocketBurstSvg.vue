@@ -53,12 +53,24 @@
       <circle cx="181" cy="251" r="2" />
       <circle cx="212" cy="229" r="2.4" />
     </g>
-    <path d="M 34 222 Q 34 206 52 206 H 144 L 162 220 L 146 234 L 164 248 L 148 256 L 160 266 H 52 Q 34 266 34 250 Z" fill="url(#rb-body-2)" stroke="#7cc9f0" stroke-width="1.4" stroke-linejoin="round" />
+    <path
+      d="M 34 222 Q 34 206 52 206 H 144 L 162 220 L 146 234 L 164 248 L 148 256 L 160 266 H 52 Q 34 266 34 250 Z"
+      fill="url(#rb-body-2)"
+      stroke="#7cc9f0"
+      stroke-width="1.4"
+      stroke-linejoin="round"
+    />
     <rect x="44" y="211" width="94" height="3.5" rx="1.75" fill="#fff" opacity="0.22" />
     <text x="92" y="247" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="32" text-anchor="middle">
       m<tspan dy="6" font-size="22">1</tspan>
     </text>
-    <path d="M 250 220 L 232 234 L 250 247 L 234 256 L 250 266 H 470 Q 482 266 482 254 V 216 Q 482 206 470 206 H 262 Z" fill="url(#rb-body)" stroke="#f2c15c" stroke-width="1.4" stroke-linejoin="round" />
+    <path
+      d="M 250 220 L 232 234 L 250 247 L 234 256 L 250 266 H 470 Q 482 266 482 254 V 216 Q 482 206 470 206 H 262 Z"
+      fill="url(#rb-body)"
+      stroke="#f2c15c"
+      stroke-width="1.4"
+      stroke-linejoin="round"
+    />
     <path d="M 482 206 L 512 236 L 482 266 Z" fill="url(#rb-nose)" stroke="#f2c15c" stroke-width="1.4" stroke-linejoin="round" />
     <rect x="262" y="211" width="208" height="3.5" rx="1.75" fill="#fff" opacity="0.22" />
     <text x="360" y="247" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic" font-size="32" text-anchor="middle">

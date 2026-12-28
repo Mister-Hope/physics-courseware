@@ -47,7 +47,13 @@
     <g>
       <circle cx="275" cy="83" r="40" fill="url(#cg-sphere)" stroke="var(--c-neutral-300)" stroke-width="2.2" />
       <ellipse cx="261" cy="64" rx="13" ry="7.5" transform="rotate(-28 261 64)" fill="color-mix(in srgb, var(--c-neutral-50) 64%, transparent)" />
-      <path d="M 244 104 A 36 36 0 0 0 304 102" fill="none" stroke="color-mix(in srgb, var(--c-neutral-50) 22%, transparent)" stroke-width="3" stroke-linecap="round" />
+      <path
+        d="M 244 104 A 36 36 0 0 0 304 102"
+        fill="none"
+        stroke="color-mix(in srgb, var(--c-neutral-50) 22%, transparent)"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
       <line x1="275" y1="30" x2="275" y2="136" stroke="var(--c-text-dim)" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.85" />
       <circle class="cg-pulse" cx="275" cy="83" r="16" fill="url(#cg-halo)" />
       <circle cx="275" cy="83" r="8.5" fill="color-mix(in srgb, var(--c-bg-soft) 82%, transparent)" stroke="var(--c-force)" stroke-width="1.8" />
@@ -58,13 +64,37 @@
     <!-- ==================== 3. 圆柱 · 轴线中点 ==================== -->
     <g>
       <!-- 柱体侧面（底缘圆弧） -->
-      <path d="M 424 56 L 424 112 A 30 10 0 0 0 484 112 L 484 56 Z" fill="url(#cg-cyl-side)" stroke="var(--c-neutral-300)" stroke-width="2.2" stroke-linejoin="round" />
+      <path
+        d="M 424 56 L 424 112 A 30 10 0 0 0 484 112 L 484 56 Z"
+        fill="url(#cg-cyl-side)"
+        stroke="var(--c-neutral-300)"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
       <!-- 顶部椭圆面 -->
       <ellipse cx="454" cy="56" rx="30" ry="10" fill="url(#cg-cyl-top)" stroke="var(--c-neutral-300)" stroke-width="2.2" />
       <ellipse cx="454" cy="56" rx="21" ry="6" fill="none" stroke="color-mix(in srgb, var(--c-neutral-50) 42%, transparent)" stroke-width="1.4" />
       <!-- 侧壁高光条 -->
-      <line x1="436" y1="66" x2="436" y2="112" stroke="color-mix(in srgb, var(--c-neutral-50) 46%, transparent)" stroke-width="3" stroke-linecap="round" opacity="0.75" />
-      <line x1="472" y1="68" x2="472" y2="108" stroke="color-mix(in srgb, var(--c-neutral-700) 46%, transparent)" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+      <line
+        x1="436"
+        y1="66"
+        x2="436"
+        y2="112"
+        stroke="color-mix(in srgb, var(--c-neutral-50) 46%, transparent)"
+        stroke-width="3"
+        stroke-linecap="round"
+        opacity="0.75"
+      />
+      <line
+        x1="472"
+        y1="68"
+        x2="472"
+        y2="108"
+        stroke="color-mix(in srgb, var(--c-neutral-700) 46%, transparent)"
+        stroke-width="3"
+        stroke-linecap="round"
+        opacity="0.7"
+      />
       <line x1="454" y1="30" x2="454" y2="140" stroke="var(--c-text-dim)" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.85" />
       <circle class="cg-pulse" cx="454" cy="84" r="16" fill="url(#cg-halo)" />
       <circle cx="454" cy="84" r="8.5" fill="color-mix(in srgb, var(--c-bg-soft) 82%, transparent)" stroke="var(--c-force)" stroke-width="1.8" />
@@ -77,8 +107,8 @@
 <style scoped>
 /* 重心靶环的柔和呼吸光晕（尊重减少动态偏好） */
 .cg-pulse {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: cg-pulse 2.6s ease-in-out infinite;
 }
 

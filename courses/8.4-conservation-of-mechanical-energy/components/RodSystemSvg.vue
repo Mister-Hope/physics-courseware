@@ -74,14 +74,30 @@ const bPosition = computed(() => (showEnd ? { x: PIVOT.x, y: PIVOT.y + ARM } : {
     <!-- A 球（金） -->
     <g filter="url(#rod-shadow)">
       <circle :cx="aPosition.x" :cy="aPosition.y" :r="BALL_RADIUS" fill="url(#rod-ball-a)" stroke="#fde68a" stroke-width="2.4" />
-      <ellipse :cx="aPosition.x - 7" :cy="aPosition.y - 8" rx="5.6" ry="3.4" fill="#ffffff" opacity="0.8" transform="rotate(-28, aPosition.x - 7, aPosition.y - 8)" />
+      <ellipse
+        :cx="aPosition.x - 7"
+        :cy="aPosition.y - 8"
+        rx="5.6"
+        ry="3.4"
+        fill="#ffffff"
+        opacity="0.8"
+        transform="rotate(-28, aPosition.x - 7, aPosition.y - 8)"
+      />
     </g>
     <text :x="aPosition.x" :y="aPosition.y + 7" text-anchor="middle" font-size="21" font-family="KaTeX_Main" font-weight="700" fill="#1e293b">A</text>
 
     <!-- B 球（蓝） -->
     <g filter="url(#rod-shadow)">
       <circle :cx="bPosition.x" :cy="bPosition.y" :r="BALL_RADIUS" fill="url(#rod-ball-b)" stroke="#bfdbfe" stroke-width="2.4" />
-      <ellipse :cx="bPosition.x - 7" :cy="bPosition.y - 8" rx="5.6" ry="3.4" fill="#ffffff" opacity="0.8" transform="rotate(-28, bPosition.x - 7, bPosition.y - 8)" />
+      <ellipse
+        :cx="bPosition.x - 7"
+        :cy="bPosition.y - 8"
+        rx="5.6"
+        ry="3.4"
+        fill="#ffffff"
+        opacity="0.8"
+        transform="rotate(-28, bPosition.x - 7, bPosition.y - 8)"
+      />
     </g>
     <text :x="bPosition.x" :y="bPosition.y + 7" text-anchor="middle" font-size="21" font-family="KaTeX_Main" font-weight="700" fill="#f8fafc">B</text>
 
@@ -97,12 +113,8 @@ const bPosition = computed(() => (showEnd ? { x: PIVOT.x, y: PIVOT.y + ARM } : {
         <CourseArrow :from="{ x: 242, y: 28 }" :to="{ x: 300, y: 28 }" stroke="#7dd3fc" :stroke-width="3" />
         <CourseArrow :from="{ x: 184, y: 286 }" :to="{ x: 126, y: 286 }" stroke="#7dd3fc" :stroke-width="3" />
       </g>
-      <text x="270" y="18" font-size="18" font-family="KaTeX_Math" font-style="italic" fill="#bae6fd">
-        v<tspan dy="4" font-size="12">A</tspan>
-      </text>
-      <text x="104" y="302" font-size="18" font-family="KaTeX_Math" font-style="italic" fill="#bae6fd">
-        v<tspan dy="4" font-size="12">B</tspan>
-      </text>
+      <text x="270" y="18" font-size="18" font-family="KaTeX_Math" font-style="italic" fill="#bae6fd">v<tspan dy="4" font-size="12">A</tspan></text>
+      <text x="104" y="302" font-size="18" font-family="KaTeX_Math" font-style="italic" fill="#bae6fd">v<tspan dy="4" font-size="12">B</tspan></text>
     </g>
   </svg>
 </template>
@@ -110,6 +122,7 @@ const bPosition = computed(() => (showEnd ? { x: PIVOT.x, y: PIVOT.y + ARM } : {
 <style scoped>
 .rod-system {
   display: block;
+
   width: 100%;
   max-width: 100%;
   height: auto;
@@ -117,15 +130,15 @@ const bPosition = computed(() => (showEnd ? { x: PIVOT.x, y: PIVOT.y + ARM } : {
 }
 
 .rod-breathe {
-  animation: rodBreathe 3.4s ease-in-out infinite;
+  animation: rod-breathe 3.4s ease-in-out infinite;
 }
 
 .rod-arc-a,
 .rod-arc-b {
-  animation: rodArc 2.6s linear infinite;
+  animation: rod-arc 2.6s linear infinite;
 }
 
-@keyframes rodBreathe {
+@keyframes rod-breathe {
   0%,
   100% {
     opacity: 0.5;
@@ -136,7 +149,7 @@ const bPosition = computed(() => (showEnd ? { x: PIVOT.x, y: PIVOT.y + ARM } : {
   }
 }
 
-@keyframes rodArc {
+@keyframes rod-arc {
   to {
     stroke-dashoffset: -42;
   }

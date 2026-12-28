@@ -272,8 +272,10 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 .tkl-fill {
   height: 100%;
   border-radius: 999px;
+
   background: linear-gradient(90deg, var(--c-velocity), var(--c-accent));
   box-shadow: 0 0 10px rgb(226 168 70 / 35%);
+
   transition: width 0.15s linear;
 }
 

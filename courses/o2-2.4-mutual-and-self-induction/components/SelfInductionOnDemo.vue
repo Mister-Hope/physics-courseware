@@ -99,35 +99,63 @@ const stateText = computed(() => {
 <template>
   <div class="demo-panel">
     <svg viewBox="140 60 470 285" xmlns="http://www.w3.org/2000/svg" class="demo-svg">
-    <defs>
-      <linearGradient id="sion-bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#16233f" />
-        <stop offset="55%" stop-color="var(--c-bg-soft)" />
-        <stop offset="100%" stop-color="#0a1122" />
-      </linearGradient>
-      <radialGradient id="sion-warm" cx="44%" cy="42%" r="54%">
-        <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.13" />
-        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
-      </radialGradient>
-      <linearGradient id="sion-core" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#475569" />
-        <stop offset="45%" stop-color="#cbd5e1" />
-        <stop offset="100%" stop-color="#64748b" />
-      </linearGradient>
-      <linearGradient id="sion-wire" gradientUnits="userSpaceOnUse" x1="140" y1="60" x2="610" y2="345">
-        <stop offset="0%" stop-color="#cbd5e1" />
-        <stop offset="50%" stop-color="#e2e8f0" />
-        <stop offset="100%" stop-color="#94a3b8" />
-      </linearGradient>
-      <filter id="sion-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
-        <feDropShadow dx="0" dy="1.2" stdDeviation="1.6" flood-color="#020617" flood-opacity="0.6" />
-      </filter>
-      <filter id="sion-gold" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
-        <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="var(--c-accent)" flood-opacity="0.65" />
-      </filter>
-    </defs>
-    <rect x="143" y="63" width="464" height="278" rx="18" fill="url(#sion-bg)" stroke="var(--c-border)" stroke-width="1.2" />
-    <rect x="143" y="63" width="464" height="278" rx="18" fill="url(#sion-warm)" />
+      <defs>
+        <linearGradient id="sion-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#16233f" />
+          <stop offset="55%" stop-color="var(--c-bg-soft)" />
+          <stop offset="100%" stop-color="#0a1122" />
+        </linearGradient>
+        <radialGradient id="sion-warm" cx="44%" cy="42%" r="54%">
+          <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.13" />
+          <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sion-core" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#475569" />
+          <stop offset="45%" stop-color="#cbd5e1" />
+          <stop offset="100%" stop-color="#64748b" />
+        </linearGradient>
+        <linearGradient
+          id="sion-wire"
+          gradientUnits="userSpaceOnUse"
+          x1="140"
+          y1="60"
+          x2="610"
+          y2="345"
+        >
+          <stop offset="0%" stop-color="#cbd5e1" />
+          <stop offset="50%" stop-color="#e2e8f0" />
+          <stop offset="100%" stop-color="#94a3b8" />
+        </linearGradient>
+        <filter id="sion-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
+          <feDropShadow
+            dx="0"
+            dy="1.2"
+            stdDeviation="1.6"
+            flood-color="#020617"
+            flood-opacity="0.6"
+          />
+        </filter>
+        <filter id="sion-gold" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2"
+            flood-color="var(--c-accent)"
+            flood-opacity="0.65"
+          />
+        </filter>
+      </defs>
+      <rect
+        x="143"
+        y="63"
+        width="464"
+        height="278"
+        rx="18"
+        fill="url(#sion-bg)"
+        stroke="var(--c-border)"
+        stroke-width="1.2"
+      />
+      <rect x="143" y="63" width="464" height="278" rx="18" fill="url(#sion-warm)" />
       <!-- 铁芯（离散切换） -->
       <rect
         v-if="core"
@@ -142,7 +170,13 @@ const stateText = computed(() => {
         filter="url(#sion-gold)"
       />
       <!-- 导线：左右两条支路并联，中间一条接电源与开关 -->
-      <g fill="none" stroke="url(#sion-wire)" stroke-width="2" stroke-linecap="round" filter="url(#sion-soft)">
+      <g
+        fill="none"
+        stroke="url(#sion-wire)"
+        stroke-width="2"
+        stroke-linecap="round"
+        filter="url(#sion-soft)"
+      >
         <path d="M 170 80 H 560" />
         <path d="M 170 80 V 99.2" />
         <path d="M 170 152.8 V 226" />

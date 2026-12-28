@@ -79,7 +79,16 @@
 
     <!-- 绳子（绕过滑轮上半圈） -->
     <path d="M 168 112 L 168 76 A 42 42 0 0 1 252 76 L 252 112" fill="none" stroke="url(#pe-rope)" stroke-width="3.4" stroke-linecap="round" />
-    <path class="pe-flow" d="M 168 112 L 168 76 A 42 42 0 0 1 252 76 L 252 112" fill="none" stroke="#fffbeb" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 24" opacity="0.85" />
+    <path
+      class="pe-flow"
+      d="M 168 112 L 168 76 A 42 42 0 0 1 252 76 L 252 112"
+      fill="none"
+      stroke="#fffbeb"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-dasharray="3 24"
+      opacity="0.85"
+    />
 
     <!-- 物块 A（金） -->
     <g filter="url(#pe-shadow)">
@@ -110,6 +119,7 @@
 <style scoped>
 .pulley-system {
   display: block;
+
   width: 100%;
   max-width: 100%;
   height: auto;
@@ -117,14 +127,14 @@
 }
 
 .pe-breathe {
-  animation: peBreathe 3.4s ease-in-out infinite;
+  animation: pe-breathe 3.4s ease-in-out infinite;
 }
 
 .pe-flow {
-  animation: peFlow 2.6s linear infinite;
+  animation: pe-flow 2.6s linear infinite;
 }
 
-@keyframes peBreathe {
+@keyframes pe-breathe {
   0%,
   100% {
     opacity: 0.5;
@@ -135,10 +145,10 @@
   }
 }
 
-@keyframes peFlow {
+@keyframes pe-flow {
   0% {
-    stroke-dashoffset: 54;
     opacity: 0;
+    stroke-dashoffset: 54;
   }
 
   20% {
@@ -150,8 +160,8 @@
   }
 
   100% {
-    stroke-dashoffset: 0;
     opacity: 0;
+    stroke-dashoffset: 0;
   }
 }
 

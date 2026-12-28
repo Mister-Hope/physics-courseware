@@ -23,11 +23,7 @@ const filmDots = Array.from({ length: 28 }, (_, i) => 84 + i * 14);
     </defs>
     <!-- 水体 -->
     <rect x="50" y="150" width="420" height="100" rx="3" fill="url(#ofm-water)" />
-    <path
-      d="M50 150 Q 85 144 120 150 T 190 150 T 260 150 T 330 150 T 400 150 T 470 150 V 158 H50 Z"
-      fill="#3b82f6"
-      opacity="0.35"
-    />
+    <path d="M50 150 Q 85 144 120 150 T 190 150 T 260 150 T 330 150 T 400 150 T 470 150 V 158 H50 Z" fill="#3b82f6" opacity="0.35" />
     <path d="M62 168 Q 96 164 130 168 M60 190 Q 90 186 120 190" stroke="#60a5fa" stroke-opacity="0.28" stroke-width="1.4" fill="none" />
     <!-- 单分子层 -->
     <g fill="url(#ofm-film)" stroke="#fde68a" stroke-opacity="0.4" stroke-width="0.8">
@@ -49,12 +45,7 @@ const filmDots = Array.from({ length: 28 }, (_, i) => 84 + i * 14);
     <CourseArrow :from="{ x: 466, y: 274 }" :to="{ x: 54, y: 274 }" stroke="var(--c-text-mute)" :stroke-width="1.4" :head-size="7" />
     <text x="260" y="298" fill="var(--c-accent-light)" font-family="KaTeX_Math" font-style="italic" font-size="22" text-anchor="middle">S</text>
     <!-- V 标注 -->
-    <path
-      d="M112 44 C 104 56 97 64 97 72 A 15 15 0 0 0 127 72 C 127 64 120 56 112 44 Z"
-      fill="url(#ofm-drop)"
-      stroke="#fde68a"
-      stroke-width="1.4"
-    />
+    <path d="M112 44 C 104 56 97 64 97 72 A 15 15 0 0 0 127 72 C 127 64 120 56 112 44 Z" fill="url(#ofm-drop)" stroke="#fde68a" stroke-width="1.4" />
     <text x="140" y="68" fill="var(--c-accent-light)" font-family="KaTeX_Math" font-style="italic" font-size="23">V</text>
     <line x1="112" y1="91" x2="112" y2="126" stroke="var(--c-accent)" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="4 4" />
     <path d="M112 130 L107 120 L117 120 Z" fill="var(--c-accent)" />

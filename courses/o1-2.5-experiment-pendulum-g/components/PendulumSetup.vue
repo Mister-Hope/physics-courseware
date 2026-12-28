@@ -44,8 +44,22 @@ const uid = useId();
       stroke-width="1.4"
     />
     <line x1="78" y1="254.5" x2="462" y2="254.5" stroke="#fff" stroke-width="1.2" opacity="0.18" />
-    <line x1="104" y1="266" x2="104" y2="352" :stroke="`url(#ps25-${uid}-metal)`" stroke-width="5" />
-    <line x1="436" y1="266" x2="436" y2="352" :stroke="`url(#ps25-${uid}-metal)`" stroke-width="5" />
+    <line
+      x1="104"
+      y1="266"
+      x2="104"
+      y2="352"
+      :stroke="`url(#ps25-${uid}-metal)`"
+      stroke-width="5"
+    />
+    <line
+      x1="436"
+      y1="266"
+      x2="436"
+      y2="352"
+      :stroke="`url(#ps25-${uid}-metal)`"
+      stroke-width="5"
+    />
     <text x="462" y="338" text-anchor="end" font-size="19" fill="var(--c-text-dim)">实验桌</text>
     <!-- 铁架台：底座、立杆、铁夹横臂、夹头 -->
     <ellipse cx="180" cy="247" rx="60" ry="5" fill="#000" opacity="0.32" />
@@ -116,7 +130,15 @@ const uid = useId();
       stroke="#fde68a"
       stroke-width="1.6"
     />
-    <ellipse cx="295" cy="198" rx="5" ry="3" transform="rotate(-28 295 198)" fill="#fff" opacity="0.5" />
+    <ellipse
+      cx="295"
+      cy="198"
+      rx="5"
+      ry="3"
+      transform="rotate(-28 295 198)"
+      fill="#fff"
+      opacity="0.5"
+    />
     <!-- 结构标注 -->
     <text x="96" y="216" font-size="19" fill="var(--c-text-dim)">铁架台</text>
     <text x="330" y="112" font-size="19" fill="var(--c-text-dim)">铁夹</text>

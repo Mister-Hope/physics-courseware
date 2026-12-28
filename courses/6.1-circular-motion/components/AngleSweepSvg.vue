@@ -50,7 +50,18 @@ const thetaLabel = toXY(101, 64);
       <circle :cx="O.x" :cy="O.y" :r="46" fill="var(--c-velocity)" opacity="0.07" />
       <path :d="angleArc" fill="none" stroke="var(--c-velocity)" stroke-width="10" opacity="0.16" stroke-linecap="round" />
       <path :d="angleArc" fill="none" stroke="var(--c-velocity-light)" stroke-width="3.2" stroke-linecap="round" />
-      <text :x="thetaLabel.x" :y="thetaLabel.y" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-velocity-light)" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">
+      <text
+        :x="thetaLabel.x"
+        :y="thetaLabel.y"
+        text-anchor="middle"
+        font-size="17"
+        font-family="KaTeX_Math"
+        font-style="italic"
+        fill="var(--c-velocity-light)"
+        stroke="var(--c-bg-soft)"
+        stroke-width="3"
+        paint-order="stroke"
+      >
         Δθ
       </text>
     </g>

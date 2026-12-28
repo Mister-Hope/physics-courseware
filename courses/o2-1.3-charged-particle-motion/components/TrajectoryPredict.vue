@@ -56,7 +56,13 @@ const fieldDots = [
             : { borderColor: 'color-mix(in srgb, var(--c-danger) 60%, transparent)' }
       "
     >
-      <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" class="w-full tp-svg" role="img" :aria-label="`候选轨迹：${opt.label}`">
+      <svg
+        viewBox="0 0 300 170"
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-full tp-svg"
+        role="img"
+        :aria-label="`候选轨迹：${opt.label}`"
+      >
         <defs>
           <radialGradient :id="`tp-${uid}-${opt.key}-field`" cx="50%" cy="46%" r="72%">
             <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.13" />
@@ -72,7 +78,12 @@ const fieldDots = [
             <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.35" />
             <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0.1" />
           </linearGradient>
-          <pattern :id="`tp-${uid}-${opt.key}-grid`" width="18" height="18" patternUnits="userSpaceOnUse">
+          <pattern
+            :id="`tp-${uid}-${opt.key}-grid`"
+            width="18"
+            height="18"
+            patternUnits="userSpaceOnUse"
+          >
             <path d="M 18 0 L 0 0 0 18" fill="none" stroke="var(--c-border)" stroke-width="0.6" />
           </pattern>
           <filter :id="`tp-${uid}-${opt.key}-glow`" x="-20%" y="-20%" width="140%" height="140%">
@@ -83,40 +94,145 @@ const fieldDots = [
             </feMerge>
           </filter>
           <filter :id="`tp-${uid}-${opt.key}-dot`" x="-80%" y="-80%" width="260%" height="260%">
-            <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="var(--c-accent)" flood-opacity="0.55" />
+            <feDropShadow
+              dx="0"
+              dy="0"
+              stdDeviation="2.2"
+              flood-color="var(--c-accent)"
+              flood-opacity="0.55"
+            />
           </filter>
         </defs>
         <rect x="0" y="0" width="300" height="170" :fill="`url(#tp-${uid}-${opt.key}-field)`" />
-        <rect x="0" y="0" width="300" height="170" :fill="`url(#tp-${uid}-${opt.key}-grid)`" opacity="0.5" />
+        <rect
+          x="0"
+          y="0"
+          width="300"
+          height="170"
+          :fill="`url(#tp-${uid}-${opt.key}-grid)`"
+          opacity="0.5"
+        />
         <g stroke="var(--c-accent)" fill="none" stroke-width="1.8" style="opacity: 0.58">
           <circle v-for="d in fieldDots" :key="`r${d.x}-${d.y}`" :cx="d.x" :cy="d.y" r="7.5" />
         </g>
         <g fill="var(--c-accent)" style="opacity: 0.8">
-          <circle v-for="d in fieldDots" :key="`d${d.x}-${d.y}`" :cx="d.x" :cy="d.y" r="2.2" :filter="`url(#tp-${uid}-${opt.key}-dot)`" />
+          <circle
+            v-for="d in fieldDots"
+            :key="`d${d.x}-${d.y}`"
+            :cx="d.x"
+            :cy="d.y"
+            r="2.2"
+            :filter="`url(#tp-${uid}-${opt.key}-dot)`"
+          />
         </g>
         <template v-if="opt.key === 'line'">
-          <line x1="14" y1="87" x2="286" y2="87" stroke="var(--c-velocity)" stroke-opacity="0.18" stroke-width="13" stroke-linecap="round" />
-          <line x1="18" y1="87" x2="282" y2="87" stroke="var(--c-velocity)" stroke-width="5" stroke-linecap="round" opacity="0.35" />
-          <line x1="18" y1="87" x2="282" y2="87" stroke="var(--c-velocity)" stroke-width="2.6" stroke-linecap="round" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
+          <line
+            x1="14"
+            y1="87"
+            x2="286"
+            y2="87"
+            stroke="var(--c-velocity)"
+            stroke-opacity="0.18"
+            stroke-width="13"
+            stroke-linecap="round"
+          />
+          <line
+            x1="18"
+            y1="87"
+            x2="282"
+            y2="87"
+            stroke="var(--c-velocity)"
+            stroke-width="5"
+            stroke-linecap="round"
+            opacity="0.35"
+          />
+          <line
+            x1="18"
+            y1="87"
+            x2="282"
+            y2="87"
+            stroke="var(--c-velocity)"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            :filter="`url(#tp-${uid}-${opt.key}-glow)`"
+          />
           <g :filter="`url(#tp-${uid}-${opt.key}-glow)`">
             <circle cx="52" cy="87" r="8" fill="var(--c-velocity)" fill-opacity="0.28" />
             <circle cx="52" cy="87" r="5.2" fill="#dbeafe" />
           </g>
         </template>
         <template v-else-if="opt.key === 'parabola'">
-          <path d="M 14 60 Q 150 60 286 148" fill="none" stroke="var(--c-velocity)" stroke-opacity="0.16" stroke-width="14" stroke-linecap="round" />
-          <path d="M 14 60 Q 150 60 286 148" fill="none" stroke="var(--c-velocity)" stroke-width="4" stroke-linecap="round" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
-          <path d="M 14 60 Q 150 60 286 148" fill="none" :stroke="`url(#tp-${uid}-${opt.key}-trail)`" stroke-width="2.2" stroke-linecap="round" />
+          <path
+            d="M 14 60 Q 150 60 286 148"
+            fill="none"
+            stroke="var(--c-velocity)"
+            stroke-opacity="0.16"
+            stroke-width="14"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 14 60 Q 150 60 286 148"
+            fill="none"
+            stroke="var(--c-velocity)"
+            stroke-width="4"
+            stroke-linecap="round"
+            :filter="`url(#tp-${uid}-${opt.key}-glow)`"
+          />
+          <path
+            d="M 14 60 Q 150 60 286 148"
+            fill="none"
+            :stroke="`url(#tp-${uid}-${opt.key}-trail)`"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
           <circle cx="52" cy="62" r="8" fill="var(--c-velocity)" fill-opacity="0.28" />
-          <circle cx="52" cy="62" r="5.2" fill="#dbeafe" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
+          <circle
+            cx="52"
+            cy="62"
+            r="5.2"
+            fill="#dbeafe"
+            :filter="`url(#tp-${uid}-${opt.key}-glow)`"
+          />
         </template>
         <template v-else>
-          <circle cx="150" cy="87" r="46" fill="none" stroke="var(--c-velocity)" stroke-opacity="0.18" stroke-width="14" />
+          <circle
+            cx="150"
+            cy="87"
+            r="46"
+            fill="none"
+            stroke="var(--c-velocity)"
+            stroke-opacity="0.18"
+            stroke-width="14"
+          />
           <circle cx="150" cy="87" r="46" fill="none" :stroke="`url(#tp-${uid}-${opt.key}-gold)`" />
-          <circle class="tp-orbit" cx="150" cy="87" r="46" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="206 83" />
-          <circle cx="150" cy="87" r="46" fill="none" stroke="var(--c-velocity)" stroke-width="4" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
+          <circle
+            class="tp-orbit"
+            cx="150"
+            cy="87"
+            r="46"
+            fill="none"
+            stroke="#93c5fd"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-dasharray="206 83"
+          />
+          <circle
+            cx="150"
+            cy="87"
+            r="46"
+            fill="none"
+            stroke="var(--c-velocity)"
+            stroke-width="4"
+            :filter="`url(#tp-${uid}-${opt.key}-glow)`"
+          />
           <circle cx="104" cy="87" r="10" fill="var(--c-velocity)" fill-opacity="0.22" />
-          <circle cx="104" cy="87" r="5.6" fill="#dbeafe" :filter="`url(#tp-${uid}-${opt.key}-glow)`" />
+          <circle
+            cx="104"
+            cy="87"
+            r="5.6"
+            fill="#dbeafe"
+            :filter="`url(#tp-${uid}-${opt.key}-glow)`"
+          />
         </template>
       </svg>
 
@@ -161,8 +277,8 @@ const fieldDots = [
 }
 
 .tp-orbit {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: tp-orbit 4s linear infinite;
 }
 

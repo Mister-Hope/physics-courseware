@@ -44,15 +44,39 @@
         <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#020617" flood-opacity="0.5" />
       </filter>
       <filter id="im-gold" filterUnits="userSpaceOnUse" x="0" y="0" width="620" height="400">
-        <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="var(--c-accent)" flood-opacity="0.75" />
+        <feDropShadow
+          dx="0"
+          dy="0"
+          stdDeviation="2.6"
+          flood-color="var(--c-accent)"
+          flood-opacity="0.75"
+        />
       </filter>
       <filter id="im-cyan" filterUnits="userSpaceOnUse" x="0" y="0" width="620" height="400">
         <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#93c5fd" flood-opacity="0.55" />
       </filter>
     </defs>
-    <rect x="1" y="1" width="618" height="398" rx="20" fill="url(#im-bg)" stroke="var(--c-border)" stroke-width="1.2" />
+    <rect
+      x="1"
+      y="1"
+      width="618"
+      height="398"
+      rx="20"
+      fill="url(#im-bg)"
+      stroke="var(--c-border)"
+      stroke-width="1.2"
+    />
     <rect x="1" y="1" width="618" height="398" rx="20" fill="url(#im-warm)" />
-    <circle cx="310" cy="200" r="164" fill="none" stroke="var(--c-accent)" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 7" />
+    <circle
+      cx="310"
+      cy="200"
+      r="164"
+      fill="none"
+      stroke="var(--c-accent)"
+      stroke-opacity="0.12"
+      stroke-width="1"
+      stroke-dasharray="3 7"
+    />
     <g v-for="a in [0, 120, 240]" :key="a" :transform="`rotate(${a} 310 200)`">
       <rect
         x="278"
@@ -80,8 +104,22 @@
     </g>
     <g fill="none" stroke="var(--c-accent)">
       <circle cx="310" cy="200" r="106" stroke-opacity="0.16" stroke-width="9" />
-      <circle cx="310" cy="200" r="94" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 7" />
-      <circle cx="310" cy="200" r="106" stroke-width="2.2" stroke-dasharray="10 8" filter="url(#im-gold)" />
+      <circle
+        cx="310"
+        cy="200"
+        r="94"
+        stroke-opacity="0.28"
+        stroke-width="1"
+        stroke-dasharray="4 7"
+      />
+      <circle
+        cx="310"
+        cy="200"
+        r="106"
+        stroke-width="2.2"
+        stroke-dasharray="10 8"
+        filter="url(#im-gold)"
+      />
     </g>
     <!-- 旋转磁场的方向：圆上右侧顺时针（向下）走的箭头 -->
     <g filter="url(#im-gold)">
@@ -103,14 +141,38 @@
       stroke-width="3"
       filter="url(#im-soft)"
     />
-    <circle cx="310" cy="200" r="52" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.2" />
+    <circle
+      cx="310"
+      cy="200"
+      r="52"
+      fill="none"
+      stroke="#ffffff"
+      stroke-opacity="0.2"
+      stroke-width="1.2"
+    />
     <g stroke="#94a3b8" stroke-width="7" stroke-linecap="round" opacity="0.9">
       <line x1="310" y1="148" x2="310" y2="252" />
       <line x1="258" y1="200" x2="362" y2="200" />
-      <line x1="310" y1="148" x2="310" y2="252" stroke="#e2e8f0" stroke-opacity="0.35" stroke-width="1.6" />
+      <line
+        x1="310"
+        y1="148"
+        x2="310"
+        y2="252"
+        stroke="#e2e8f0"
+        stroke-opacity="0.35"
+        stroke-width="1.6"
+      />
     </g>
     <circle cx="310" cy="200" r="14" fill="var(--c-accent)" opacity="0.28" />
-    <circle cx="310" cy="200" r="12" fill="url(#im-hub)" stroke="#fde68a" stroke-width="1.2" filter="url(#im-gold)" />
+    <circle
+      cx="310"
+      cy="200"
+      r="12"
+      fill="url(#im-hub)"
+      stroke="#fde68a"
+      stroke-width="1.2"
+      filter="url(#im-gold)"
+    />
     <text x="310" y="288" text-anchor="middle" font-size="19" fill="var(--c-text-dim)">转子</text>
   </svg>
 </template>

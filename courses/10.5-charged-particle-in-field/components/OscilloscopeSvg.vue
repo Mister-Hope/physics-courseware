@@ -1,9 +1,5 @@
 <script setup lang="ts">
-/**
- * 第 13 页：示波管结构示意（电子枪 → 偏转电极 → 荧光屏）。 step 控制标注出现：1 电子枪、2 偏转电极、3 荧光屏、4 不加电压时的中心亮斑。
- * 视觉：玻璃管壁渐变与反光、金属电子枪（灯丝发光 + 带孔加速阳极）、青色偏转箭头、
- * 荧光屏内侧的荧光粉涂层与亮斑光晕。所有电极、射线与标注位置与原图一致。
- */
+/** 第 13 页：示波管结构示意（电子枪 → 偏转电极 → 荧光屏）。 step 控制标注出现：1 电子枪、2 偏转电极、3 荧光屏、4 不加电压时的中心亮斑。 视觉：玻璃管壁渐变与反光、金属电子枪（灯丝发光 + 带孔加速阳极）、青色偏转箭头、 荧光屏内侧的荧光粉涂层与亮斑光晕。所有电极、射线与标注位置与原图一致。 */
 defineProps<{ step?: number }>();
 </script>
 
@@ -93,7 +89,18 @@ defineProps<{ step?: number }>();
     <circle cx="86" cy="150" r="1" fill="var(--c-neutral-50)" opacity="0.6" />
 
     <!-- 偏转电极区域：内部弱边界，点击后才点亮 -->
-    <rect x="190" y="126" width="180" height="78" rx="12" fill="none" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="6 5" stroke-opacity="0.42" />
+    <rect
+      x="190"
+      y="126"
+      width="180"
+      height="78"
+      rx="12"
+      fill="none"
+      stroke="var(--c-text-dim)"
+      stroke-width="1.4"
+      stroke-dasharray="6 5"
+      stroke-opacity="0.42"
+    />
 
     <!-- 荧光屏：金属压圈 + 荧光粉面 -->
     <rect x="466" y="80" width="16" height="170" rx="4" fill="url(#osc-steel)" stroke="var(--c-neutral-300)" stroke-width="1" />

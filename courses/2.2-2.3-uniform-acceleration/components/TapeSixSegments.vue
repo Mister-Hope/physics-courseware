@@ -10,20 +10,60 @@ const points = Array.from({ length: 7 }, (_, i) => X0 + i * SEG_W);
 </script>
 
 <template>
-  <svg viewBox="0 0 900 100" width="100%" role="img" aria-label="纸带上连续的六段位移" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    viewBox="0 0 900 100"
+    width="100%"
+    role="img"
+    aria-label="纸带上连续的六段位移"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     <defs>
       <clipPath id="tape6-clip">
         <rect :x="X0" :y="Y0" :width="TOTAL_W" :height="H" rx="10" />
       </clipPath>
     </defs>
     <!-- 纸带本体：深色底、柔边描线、顶部一条高光 -->
-    <rect :x="X0" :y="Y0" :width="TOTAL_W" :height="H" rx="10" fill="rgba(148,163,184,.12)" stroke="var(--c-line)" stroke-width="1.6" />
+    <rect
+      :x="X0"
+      :y="Y0"
+      :width="TOTAL_W"
+      :height="H"
+      rx="10"
+      fill="rgba(148,163,184,.12)"
+      stroke="var(--c-line)"
+      stroke-width="1.6"
+    />
     <g clip-path="url(#tape6-clip)">
       <!-- 交替的淡色分段，让六段一眼可数 -->
-      <rect v-for="i in 6" :key="`tint-${i}`" :x="X0 + (i - 1) * SEG_W" :y="Y0" :width="SEG_W" :height="H" :fill="i % 2 === 1 ? 'rgba(148,163,184,.07)' : 'transparent'" />
-      <rect :x="X0 + 4" :y="Y0 + 3" :width="TOTAL_W - 8" height="9" rx="4.5" fill="#fff" opacity="0.055" />
+      <rect
+        v-for="i in 6"
+        :key="`tint-${i}`"
+        :x="X0 + (i - 1) * SEG_W"
+        :y="Y0"
+        :width="SEG_W"
+        :height="H"
+        :fill="i % 2 === 1 ? 'rgba(148,163,184,.07)' : 'transparent'"
+      />
+      <rect
+        :x="X0 + 4"
+        :y="Y0 + 3"
+        :width="TOTAL_W - 8"
+        height="9"
+        rx="4.5"
+        fill="#fff"
+        opacity="0.055"
+      />
       <!-- 分段边界 -->
-      <line v-for="(px, i) in points" :key="`div-${i}`" :x1="px" :x2="px" :y1="Y0" :y2="Y0 + H" :stroke="i === 0 || i === 6 ? 'var(--c-line)' : 'rgba(148,163,184,.34)'" stroke-width="1.5" />
+      <line
+        v-for="(px, i) in points"
+        :key="`div-${i}`"
+        :x1="px"
+        :x2="px"
+        :y1="Y0"
+        :y2="Y0 + H"
+        :stroke="i === 0 || i === 6 ? 'var(--c-line)' : 'rgba(148,163,184,.34)'"
+        stroke-width="1.5"
+      />
     </g>
     <!-- 七个计时点：金色小圆点 + 淡光晕 -->
     <g v-for="(px, i) in points" :key="`dot-${i}`">

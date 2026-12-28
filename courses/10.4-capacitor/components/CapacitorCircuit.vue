@@ -260,7 +260,15 @@ onUnmounted(() => {
             stroke="var(--c-neutral-600)"
             stroke-width="2"
           />
-          <line x1="216" y1="111" x2="216" y2="133" stroke="var(--c-neutral-50)" stroke-width="1.2" opacity="0.2" />
+          <line
+            x1="216"
+            y1="111"
+            x2="216"
+            y2="133"
+            stroke="var(--c-neutral-50)"
+            stroke-width="1.2"
+            opacity="0.2"
+          />
 
           <!-- Label R -->
           <text
@@ -487,8 +495,26 @@ onUnmounted(() => {
               stroke-width="4.5"
               stroke-linecap="round"
             />
-            <line x1="347" y1="73.2" x2="413" y2="73.2" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.25" stroke-linecap="round" />
-            <line x1="347" y1="103.2" x2="413" y2="103.2" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.25" stroke-linecap="round" />
+            <line
+              x1="347"
+              y1="73.2"
+              x2="413"
+              y2="73.2"
+              stroke="var(--c-neutral-50)"
+              stroke-width="1.4"
+              opacity="0.25"
+              stroke-linecap="round"
+            />
+            <line
+              x1="347"
+              y1="103.2"
+              x2="413"
+              y2="103.2"
+              stroke="var(--c-neutral-50)"
+              stroke-width="1.4"
+              opacity="0.25"
+              stroke-linecap="round"
+            />
 
             <!-- Label C -->
             <text
@@ -902,7 +928,11 @@ onUnmounted(() => {
 /* 原 `bg-slate-950/40`：比外壳更深一层的图板底 */
 .circ-svg-bg {
   background:
-    radial-gradient(90% 100% at 22% 8%, color-mix(in srgb, var(--c-accent) 7%, transparent), transparent 60%),
+    radial-gradient(
+      90% 100% at 22% 8%,
+      color-mix(in srgb, var(--c-accent) 7%, transparent),
+      transparent 60%
+    ),
     color-mix(in srgb, var(--c-bg) 55%, transparent);
 }
 

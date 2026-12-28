@@ -35,7 +35,13 @@ const { mode = "drops", step = 0 } = defineProps<{ mode?: "drops" | "meniscus"; 
     <line x1="245" y1="152" x2="405" y2="152" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1.4" stroke-linecap="round" />
 
     <path d="M 52 150 C 54 122 80 110 112 110 C 144 110 172 124 172 150 Z" fill="url(#wet-drop)" stroke="var(--c-velocity)" stroke-width="2.2" />
-    <path d="M 80 124 C 94 115 115 112 132 116 C 148 119 160 128 164 140" fill="none" stroke="rgba(224, 242, 254, 0.8)" stroke-width="2.4" stroke-linecap="round" />
+    <path
+      d="M 80 124 C 94 115 115 112 132 116 C 148 119 160 128 164 140"
+      fill="none"
+      stroke="rgba(224, 242, 254, 0.8)"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
     <ellipse cx="146" cy="139" rx="10" ry="8" fill="rgba(224, 242, 254, 0.18)" />
     <path d="M 328 150 C 298 150 288 98 328 70 C 368 98 358 150 328 150 Z" fill="url(#wet-drop)" stroke="var(--c-velocity)" stroke-width="2.2" />
     <path d="M 304 112 Q 311 94 324 84" fill="none" stroke="rgba(224, 242, 254, 0.85)" stroke-width="3" stroke-linecap="round" />

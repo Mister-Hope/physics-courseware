@@ -32,16 +32,7 @@
     <line x1="118" y1="30" x2="170" y2="120" stroke="var(--c-text)" stroke-width="1" stroke-dasharray="2 5" opacity="0.45" />
     <line x1="170" y1="120" x2="300" y2="120" stroke="var(--c-text)" stroke-width="1" stroke-dasharray="2 5" opacity="0.45" />
     <line x1="170" y1="120" x2="170" y2="200" stroke="var(--c-text)" stroke-width="1" stroke-dasharray="2 5" opacity="0.45" />
-    <rect
-      x="145"
-      y="200"
-      width="50"
-      height="32"
-      rx="6"
-      fill="url(#hr-block)"
-      stroke="var(--c-velocity)"
-      stroke-width="2"
-    />
+    <rect x="145" y="200" width="50" height="32" rx="6" fill="url(#hr-block)" stroke="var(--c-velocity)" stroke-width="2" />
     <line x1="154" y1="204.5" x2="186" y2="204.5" stroke="var(--c-velocity)" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
     <ellipse cx="170" cy="200" rx="3.6" ry="2.6" fill="var(--c-surface-solid)" stroke="var(--c-velocity)" stroke-width="1.8" />
     <line x1="170" y1="120" x2="170" y2="44" stroke="var(--c-neutral-500)" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.85" />

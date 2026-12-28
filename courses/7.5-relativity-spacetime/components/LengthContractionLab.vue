@@ -72,7 +72,6 @@ const ratio = computed(() => 1 / gamma.value);
   display: flex;
   flex-direction: column;
   gap: 0.16rem;
-
   min-width: 0;
 }
 
@@ -98,6 +97,7 @@ const ratio = computed(() => 1 / gamma.value);
 
   background: #cbd5e1;
   box-shadow: 0 0 6px rgb(203 213 225 / 55%);
+
   transform: translateY(-0.04rem);
 }
 
@@ -134,11 +134,8 @@ const ratio = computed(() => 1 / gamma.value);
 
   height: 0.28rem;
 
-  background: repeating-linear-gradient(
-    90deg,
-    rgb(148 163 184 / 42%) 0 1px,
-    transparent 1px 5%
-  );
+  background: repeating-linear-gradient(90deg, rgb(148 163 184 / 42%) 0 1px, transparent 1px 5%);
+
   opacity: 0.8;
   pointer-events: none;
 }
@@ -146,7 +143,6 @@ const ratio = computed(() => 1 / gamma.value);
 .lc-bar {
   position: relative;
   box-sizing: border-box;
-
   height: 0.92rem;
   border-radius: 999px;
 }
@@ -162,32 +158,41 @@ const ratio = computed(() => 1 / gamma.value);
   height: 0.2rem;
   border-radius: 999px;
 
-  background: linear-gradient(90deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 55%), rgb(255 255 255 / 10%));
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 10%),
+    rgb(255 255 255 / 55%),
+    rgb(255 255 255 / 10%)
+  );
+
   pointer-events: none;
 }
 
 .lc-bar-fixed {
-  color: #e2e8f0;
   border: 1px solid rgb(226 232 240 / 68%);
   background:
     linear-gradient(180deg, rgb(255 255 255 / 14%), transparent 46%),
     linear-gradient(90deg, #475569 0%, #cbd5e1 24%, #94a3b8 50%, #e2e8f0 78%, #64748b 100%);
+  color: #e2e8f0;
   box-shadow:
     0 2px 10px rgb(148 163 184 / 22%),
     inset 0 1px rgb(255 255 255 / 30%);
 }
 
 .lc-bar-moving {
-  color: #fde68a;
   border: 1px solid rgb(253 230 138 / 82%);
+
   background:
     linear-gradient(180deg, rgb(255 255 255 / 18%), transparent 48%),
     linear-gradient(90deg, #92400e 0%, #f59e0b 27%, #fde68a 52%, #e2a846 76%, #b45309 100%);
+  color: #fde68a;
   box-shadow:
     0 0 16px rgb(251 191 36 / 42%),
     0 2px 8px rgb(180 83 9 / 35%),
     inset 0 1px rgb(255 255 255 / 32%);
+
   transition: width 0.12s linear;
+
   animation: lc-glow 2.6s ease-in-out infinite;
 }
 
@@ -237,7 +242,6 @@ const ratio = computed(() => 1 / gamma.value);
   border-radius: 0.62rem;
 
   background: linear-gradient(180deg, rgb(226 168 70 / 10%), rgb(226 168 70 / 4%));
-
   color: #fcd34d;
 
   font-size: 0.9rem;
@@ -256,6 +260,7 @@ const ratio = computed(() => 1 / gamma.value);
       0 2px 8px rgb(180 83 9 / 32%),
       inset 0 1px rgb(255 255 255 / 32%);
   }
+
   50% {
     box-shadow:
       0 0 20px rgb(251 191 36 / 50%),

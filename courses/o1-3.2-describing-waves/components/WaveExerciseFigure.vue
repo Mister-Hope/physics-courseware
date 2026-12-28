@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
 /** 3.2 波的描述 · 方向练习：波沿 +x 传播，判断 A、B、C、D 的振动方向（点击后才画箭头） */
 const { showAnswers = false } = defineProps<{ showAnswers?: boolean }>();
 
@@ -8,7 +9,7 @@ const curves = [
   { formula: wavePath, samples: 300, color: "var(--c-accent)", width: 5, opacity: 0.14 },
   { formula: wavePath, samples: 300, color: "url(#w32-exercise-wave)", width: 3.2 },
 ];
-const labels = [
+const labels: PointLabel[] = [
   { x: 0.2, y: 0.588, text: "A", anchor: "top-left", dot: 5, color: "var(--c-accent-2)" },
   { x: 0.7, y: 0.809, text: "B", anchor: "top-right", dot: 5, color: "var(--c-accent-2)" },
   { x: 1.2, y: -0.588, text: "C", anchor: "bottom-right", dot: 5, color: "var(--c-accent-2)" },

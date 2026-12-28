@@ -66,7 +66,9 @@
       <g>
         <circle cx="246" cy="129" r="14.5" fill="url(#at-proton)" stroke="#fecaca" stroke-opacity="0.8" />
         <ellipse cx="240.5" cy="123" rx="4.6" ry="2.3" fill="#fff" opacity="0.45" transform="rotate(-28 240.5 123)" />
-        <text x="246" y="129.5" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-weight="700" font-size="19" fill="#fff7f2">+</text>
+        <text x="246" y="129.5" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-weight="700" font-size="19" fill="#fff7f2">
+          +
+        </text>
 
         <circle cx="265" cy="157.5" r="14.5" fill="url(#at-proton)" stroke="#fecaca" stroke-opacity="0.8" />
         <ellipse cx="259.5" cy="151.5" rx="4.6" ry="2.3" fill="#fff" opacity="0.45" transform="rotate(-28 259.5 151.5)" />

@@ -29,7 +29,10 @@
       </linearGradient>
       <filter id="li-ds-fringe-glow" x="-80%" y="-80%" width="260%" height="260%">
         <feGaussianBlur stdDeviation="4" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
     </defs>
     <rect x="18" y="133" width="96" height="52" rx="13" fill="url(#li-ds-laser)" stroke="#e2a846" stroke-width="2.4" />

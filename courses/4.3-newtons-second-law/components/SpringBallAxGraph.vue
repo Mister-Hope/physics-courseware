@@ -7,6 +7,8 @@
 // 最低点 x = 0.5236 m 处 a = -22.36 m/s^2；正负两块面积都是 2.5 m^2/s^2，严格相等），数值一律不上屏。
 import { computed } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 const { showAreas = false } = defineProps<{ showAreas?: boolean }>();
 
 /** 球落到托盘上（图线由水平折成倾斜）的位移：自由下落高度 h */
@@ -26,7 +28,7 @@ const CURVE = computed(() => [
   { x: X_MAX, y: A_MIN },
 ]);
 
-const baseLabels = [
+const baseLabels: PointLabel[] = [
   // 纵轴上的 g：自由落体阶段的加速度就是它——只写符号，坚决不标数值
   { x: 0, y: A_FALL, tex: "g", anchor: "left", dot: 5 },
   // 拐点：球落到托盘上，图线在这里由水平折成倾斜
@@ -40,9 +42,9 @@ const baseLabels = [
     dot: 5,
     color: "var(--c-accent-2)",
   },
-] as const;
+];
 
-const labels = computed(() =>
+const labels = computed<PointLabel[]>(() =>
   showAreas
     ? [
         ...baseLabels,

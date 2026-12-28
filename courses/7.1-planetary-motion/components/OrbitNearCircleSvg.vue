@@ -118,14 +118,14 @@ const aria = "左图是离心率 0.6 的夸张椭圆，能看出太阳在一个�
 
 <style scoped>
 .onc-orbit {
-  animation: oncGlow 4.2s ease-in-out infinite;
+  animation: onc-glow 4.2s ease-in-out infinite;
 }
 
 .onc-dotted {
-  animation: oncDash 6s linear infinite;
+  animation: onc-dash 6s linear infinite;
 }
 
-@keyframes oncGlow {
+@keyframes onc-glow {
   0%,
   100% {
     stroke-opacity: 0.88;
@@ -136,7 +136,7 @@ const aria = "左图是离心率 0.6 的夸张椭圆，能看出太阳在一个�
   }
 }
 
-@keyframes oncDash {
+@keyframes onc-dash {
   to {
     stroke-dashoffset: -36;
   }

@@ -18,9 +18,65 @@
     <circle cx="144" cy="30" r="6.4" fill="var(--c-physics)" opacity="0.2" />
     <circle cx="144" cy="30" r="3.2" fill="var(--c-physics)" />
     <!-- 标注 -->
-    <text x="22" y="83" font-size="15" font-family="KaTeX_Math" font-style="italic" text-anchor="end" fill="var(--c-accent)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">a</text>
-    <text x="63" y="40" font-size="15" font-family="KaTeX_Math" font-style="italic" text-anchor="middle" fill="var(--c-velocity)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">b</text>
-    <text x="114" y="27" font-size="15" font-family="KaTeX_Math" font-style="italic" text-anchor="middle" fill="var(--c-danger)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">c</text>
-    <text x="104" y="102" font-size="15" font-family="KaTeX_Math" font-style="italic" text-anchor="middle" fill="var(--c-physics)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">a + b + c</text>
+    <text
+      x="22"
+      y="83"
+      font-size="15"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      text-anchor="end"
+      fill="var(--c-accent)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      a
+    </text>
+    <text
+      x="63"
+      y="40"
+      font-size="15"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      text-anchor="middle"
+      fill="var(--c-velocity)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      b
+    </text>
+    <text
+      x="114"
+      y="27"
+      font-size="15"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      text-anchor="middle"
+      fill="var(--c-danger)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      c
+    </text>
+    <text
+      x="104"
+      y="102"
+      font-size="15"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      text-anchor="middle"
+      fill="var(--c-physics)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      a + b + c
+    </text>
   </svg>
 </template>

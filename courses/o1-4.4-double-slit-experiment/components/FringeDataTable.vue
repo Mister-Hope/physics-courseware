@@ -81,33 +81,34 @@ const average = (rows.reduce((sum, row) => sum + Number(row.lambda), 0) / rows.l
   text-shadow: 0 0 18px rgb(253 230 138 / 35%);
 }
 
-.ds-table tbody tr:nth-child(even) td {
-  background-color: rgb(148 163 184 / 3.5%);
-}
-
 .ds-table tbody td:first-child {
   width: 4.2rem;
+}
+
+.ds-table tbody tr:nth-child(even) td {
+  background-color: rgb(148 163 184 / 3.5%);
 }
 
 .ds-row-no {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   width: 1.3rem;
   height: 1.3rem;
-
   border: 1px solid rgb(148 163 184 / 28%);
   border-radius: 999px;
 
   background: rgb(148 163 184 / 10%);
   color: #cbd5e1;
-  font-size: 0.74rem;
+
   font-weight: 600;
+  font-size: 0.74rem;
 }
 
 .ds-table .hl {
-  text-shadow: 0 0 16px rgb(250 204 21 / 30%);
   background-image: linear-gradient(90deg, transparent, rgb(250 204 21 / 5.5%));
+  text-shadow: 0 0 16px rgb(250 204 21 / 30%);
 }
 
 .ds-table tbody tr:last-child td {

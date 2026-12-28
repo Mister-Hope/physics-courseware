@@ -89,35 +89,63 @@ const stateText = computed(() => {
 <template>
   <div class="demo-panel">
     <svg viewBox="125 50 415 295" xmlns="http://www.w3.org/2000/svg" class="demo-svg">
-    <defs>
-      <linearGradient id="sioff-bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#16233f" />
-        <stop offset="55%" stop-color="var(--c-bg-soft)" />
-        <stop offset="100%" stop-color="#0a1122" />
-      </linearGradient>
-      <radialGradient id="sioff-warm" cx="44%" cy="42%" r="54%">
-        <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.13" />
-        <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
-      </radialGradient>
-      <linearGradient id="sioff-core" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#475569" />
-        <stop offset="45%" stop-color="#cbd5e1" />
-        <stop offset="100%" stop-color="#64748b" />
-      </linearGradient>
-      <linearGradient id="sioff-wire" gradientUnits="userSpaceOnUse" x1="125" y1="50" x2="540" y2="345">
-        <stop offset="0%" stop-color="#cbd5e1" />
-        <stop offset="50%" stop-color="#e2e8f0" />
-        <stop offset="100%" stop-color="#94a3b8" />
-      </linearGradient>
-      <filter id="sioff-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
-        <feDropShadow dx="0" dy="1.2" stdDeviation="1.6" flood-color="#020617" flood-opacity="0.6" />
-      </filter>
-      <filter id="sioff-gold" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
-        <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="var(--c-accent)" flood-opacity="0.65" />
-      </filter>
-    </defs>
-    <rect x="128" y="53" width="409" height="289" rx="18" fill="url(#sioff-bg)" stroke="var(--c-border)" stroke-width="1.2" />
-    <rect x="128" y="53" width="409" height="289" rx="18" fill="url(#sioff-warm)" />
+      <defs>
+        <linearGradient id="sioff-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#16233f" />
+          <stop offset="55%" stop-color="var(--c-bg-soft)" />
+          <stop offset="100%" stop-color="#0a1122" />
+        </linearGradient>
+        <radialGradient id="sioff-warm" cx="44%" cy="42%" r="54%">
+          <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.13" />
+          <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sioff-core" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#475569" />
+          <stop offset="45%" stop-color="#cbd5e1" />
+          <stop offset="100%" stop-color="#64748b" />
+        </linearGradient>
+        <linearGradient
+          id="sioff-wire"
+          gradientUnits="userSpaceOnUse"
+          x1="125"
+          y1="50"
+          x2="540"
+          y2="345"
+        >
+          <stop offset="0%" stop-color="#cbd5e1" />
+          <stop offset="50%" stop-color="#e2e8f0" />
+          <stop offset="100%" stop-color="#94a3b8" />
+        </linearGradient>
+        <filter id="sioff-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
+          <feDropShadow
+            dx="0"
+            dy="1.2"
+            stdDeviation="1.6"
+            flood-color="#020617"
+            flood-opacity="0.6"
+          />
+        </filter>
+        <filter id="sioff-gold" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2"
+            flood-color="var(--c-accent)"
+            flood-opacity="0.65"
+          />
+        </filter>
+      </defs>
+      <rect
+        x="128"
+        y="53"
+        width="409"
+        height="289"
+        rx="18"
+        fill="url(#sioff-bg)"
+        stroke="var(--c-border)"
+        stroke-width="1.2"
+      />
+      <rect x="128" y="53" width="409" height="289" rx="18" fill="url(#sioff-warm)" />
       <!-- 铁芯 -->
       <rect
         x="156"
@@ -131,7 +159,13 @@ const stateText = computed(() => {
         filter="url(#sioff-gold)"
       />
       <!-- 导线 -->
-      <g fill="none" stroke="url(#sioff-wire)" stroke-width="2" stroke-linecap="round" filter="url(#sioff-soft)">
+      <g
+        fill="none"
+        stroke="url(#sioff-wire)"
+        stroke-width="2"
+        stroke-linecap="round"
+        filter="url(#sioff-soft)"
+      >
         <path d="M 170 70 H 470" />
         <path d="M 170 70 V 99.2" />
         <path d="M 170 152.8 V 300" />

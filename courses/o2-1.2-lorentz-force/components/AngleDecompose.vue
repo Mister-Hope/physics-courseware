@@ -37,7 +37,13 @@ const labelTheta = pct(206, 280);
 
 <template>
   <div class="relative w-full">
-    <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" class="w-full ad-vec" role="img" aria-label="磁场与速度成夹角时的正交分解">
+    <svg
+      viewBox="0 0 520 400"
+      xmlns="http://www.w3.org/2000/svg"
+      class="w-full ad-vec"
+      role="img"
+      aria-label="磁场与速度成夹角时的正交分解"
+    >
       <defs>
         <radialGradient :id="`ad-${uid}-bg`" cx="30%" cy="78%" r="85%">
           <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.11" />
@@ -60,21 +66,108 @@ const labelTheta = pct(206, 280);
         <pattern :id="`ad-${uid}-grid`" width="26" height="26" patternUnits="userSpaceOnUse">
           <path d="M 26 0 L 0 0 0 26" fill="none" stroke="var(--c-border)" stroke-width="0.8" />
         </pattern>
-        <filter :id="`ad-${uid}-blue`" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="400">
-          <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="var(--c-velocity)" flood-opacity="0.55" />
+        <filter
+          :id="`ad-${uid}-blue`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="520"
+          height="400"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="3.4"
+            flood-color="var(--c-velocity)"
+            flood-opacity="0.55"
+          />
         </filter>
-        <filter :id="`ad-${uid}-gold`" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="400">
-          <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="var(--c-accent)" flood-opacity="0.55" />
+        <filter
+          :id="`ad-${uid}-gold`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="520"
+          height="400"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="3.4"
+            flood-color="var(--c-accent)"
+            flood-opacity="0.55"
+          />
         </filter>
       </defs>
-      <rect x="8" y="8" width="504" height="384" rx="22" fill="var(--c-bg-soft)" fill-opacity="0.5" />
-      <rect x="12" y="12" width="496" height="376" rx="19" :fill="`url(#ad-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1.2" />
-      <rect x="16" y="16" width="488" height="368" rx="16" :fill="`url(#ad-${uid}-grid)`" opacity="0.4" />
-      <circle cx="120" cy="320" r="190" fill="none" stroke="var(--c-border)" stroke-width="1" stroke-dasharray="3 9" opacity="0.55" />
-      <circle cx="120" cy="320" r="130" fill="none" stroke="var(--c-border)" stroke-width="1" stroke-dasharray="3 9" opacity="0.5" />
+      <rect
+        x="8"
+        y="8"
+        width="504"
+        height="384"
+        rx="22"
+        fill="var(--c-bg-soft)"
+        fill-opacity="0.5"
+      />
+      <rect
+        x="12"
+        y="12"
+        width="496"
+        height="376"
+        rx="19"
+        :fill="`url(#ad-${uid}-bg)`"
+        stroke="var(--c-border)"
+        stroke-width="1.2"
+      />
+      <rect
+        x="16"
+        y="16"
+        width="488"
+        height="368"
+        rx="16"
+        :fill="`url(#ad-${uid}-grid)`"
+        opacity="0.4"
+      />
+      <circle
+        cx="120"
+        cy="320"
+        r="190"
+        fill="none"
+        stroke="var(--c-border)"
+        stroke-width="1"
+        stroke-dasharray="3 9"
+        opacity="0.55"
+      />
+      <circle
+        cx="120"
+        cy="320"
+        r="130"
+        fill="none"
+        stroke="var(--c-border)"
+        stroke-width="1"
+        stroke-dasharray="3 9"
+        opacity="0.5"
+      />
       <path :d="sector" :fill="`url(#ad-${uid}-sector)`" />
-      <line x1="128" y1="320" x2="448" y2="320" stroke="var(--c-velocity)" stroke-opacity="0.16" stroke-width="16" stroke-linecap="round" />
-      <line x1="124" y1="314" x2="246" y2="170" stroke="var(--c-accent)" stroke-opacity="0.14" stroke-width="16" stroke-linecap="round" />
+      <line
+        x1="128"
+        y1="320"
+        x2="448"
+        y2="320"
+        stroke="var(--c-velocity)"
+        stroke-opacity="0.16"
+        stroke-width="16"
+        stroke-linecap="round"
+      />
+      <line
+        x1="124"
+        y1="314"
+        x2="246"
+        y2="170"
+        stroke="var(--c-accent)"
+        stroke-opacity="0.14"
+        stroke-width="16"
+        stroke-linecap="round"
+      />
       <g :filter="`url(#ad-${uid}-blue)`">
         <CourseArrow
           :from="{ x: 120, y: 320 }"
@@ -113,9 +206,24 @@ const labelTheta = pct(206, 280);
         stroke="color-mix(in srgb, var(--c-accent) 75%, transparent)"
         stroke-width="1.6"
       />
-      <path :d="arc" fill="none" stroke="var(--c-neutral-50)" stroke-width="2.2" stroke-linecap="round" />
+      <path
+        :d="arc"
+        fill="none"
+        stroke="var(--c-neutral-50)"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      />
       <circle cx="120" cy="320" r="30" :fill="`url(#ad-${uid}-node)`" opacity="0.55" />
-      <circle class="ad-vec-pulse" cx="120" cy="320" r="13" fill="none" stroke="var(--c-neutral-50)" stroke-opacity="0.45" stroke-width="1.4" />
+      <circle
+        class="ad-vec-pulse"
+        cx="120"
+        cy="320"
+        r="13"
+        fill="none"
+        stroke="var(--c-neutral-50)"
+        stroke-opacity="0.45"
+        stroke-width="1.4"
+      />
       <circle cx="120" cy="320" r="4.8" fill="var(--c-neutral-200)" />
       <text
         x="242"
@@ -180,8 +288,8 @@ const labelTheta = pct(206, 280);
 
 <style scoped>
 .ad-vec-pulse {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: ad-vec-pulse 2.2s ease-out infinite;
 }
 

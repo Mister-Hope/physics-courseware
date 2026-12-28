@@ -66,29 +66,9 @@
     </g>
     <g v-else>
       <g filter="url(#dps-bloom)" opacity="0.38">
-        <rect
-          v-for="(b, i) in bars"
-          :key="`glow-${i}`"
-          :x="b.x"
-          :y="b.y"
-          :width="b.w"
-          :height="b.h"
-          :rx="b.rx"
-          fill="var(--c-accent)"
-          :opacity="b.o"
-        />
+        <rect v-for="(b, i) in bars" :key="`glow-${i}`" :x="b.x" :y="b.y" :width="b.w" :height="b.h" :rx="b.rx" fill="var(--c-accent)" :opacity="b.o" />
       </g>
-      <rect
-        v-for="(b, i) in bars"
-        :key="i"
-        :x="b.x"
-        :y="b.y"
-        :width="b.w"
-        :height="b.h"
-        :rx="b.rx"
-        fill="url(#dps-bar)"
-        :opacity="b.o"
-      />
+      <rect v-for="(b, i) in bars" :key="i" :x="b.x" :y="b.y" :width="b.w" :height="b.h" :rx="b.rx" fill="url(#dps-bar)" :opacity="b.o" />
     </g>
     <rect x="1" y="1" width="838" height="222" rx="12" fill="url(#dps-sheen)" pointer-events="none" />
   </svg>

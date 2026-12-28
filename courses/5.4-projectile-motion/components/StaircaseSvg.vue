@@ -94,7 +94,17 @@ const stairPath = stairPoints.map((point, i) => `${i === 0 ? "M" : "L"} ${point.
           />
           <circle :cx="item.point.x" :cy="item.point.y" r="11" :fill="item.color" opacity="0.24" />
           <circle :cx="item.point.x" :cy="item.point.y" r="6" :fill="item.color" stroke="#ffffff" stroke-width="1" stroke-opacity="0.7" />
-          <text :x="item.point.x + 12" :y="item.point.y + 20" font-family="KaTeX_Math" font-style="italic" font-size="22" :fill="item.color" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">
+          <text
+            :x="item.point.x + 12"
+            :y="item.point.y + 20"
+            font-family="KaTeX_Math"
+            font-style="italic"
+            font-size="22"
+            :fill="item.color"
+            stroke="var(--c-bg-soft)"
+            stroke-width="3"
+            paint-order="stroke"
+          >
             {{ item.label }}
           </text>
         </g>
@@ -129,16 +139,19 @@ const stairPath = stairPoints.map((point, i) => `${i === 0 ? "M" : "L"} ${point.
 }
 
 .st-halo {
-  animation: stPulse 2.4s ease-in-out infinite alternate;
+  animation: st-pulse 2.4s ease-in-out infinite alternate;
 }
-@keyframes stPulse {
+
+@keyframes st-pulse {
   from {
     opacity: 0.55;
   }
+
   to {
     opacity: 1;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .st-halo {
     animation: none;

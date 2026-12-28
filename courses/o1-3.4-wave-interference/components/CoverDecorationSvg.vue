@@ -120,8 +120,8 @@ const rings: Ring[] = [...makeRings(112, 95, "var(--c-accent)", "a"), ...makeRin
 
 @media (prefers-reduced-motion: reduce) {
   .wi-cc-halo {
-    animation: none;
     opacity: 0.8;
+    animation: none;
   }
 }
 </style>

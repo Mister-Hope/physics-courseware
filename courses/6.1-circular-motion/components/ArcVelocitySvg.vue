@@ -72,7 +72,20 @@ const dsLabel = toXY(121, 70);
       <circle :cx="B.x" :cy="B.y" r="10" fill="var(--c-accent)" opacity="0.24" />
       <circle :cx="B.x" :cy="B.y" r="4" fill="var(--c-accent-light)" stroke="#ffffff" stroke-width="0.8" />
       <CourseArrow :from="vFrom" :to="tangentTip" stroke="var(--c-accent)" :stroke-width="3" stroke-linecap="round" label="v" :label-dx="-13" :label-dy="-7" />
-      <text :x="dsLabel.x" :y="dsLabel.y" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">Δs</text>
+      <text
+        :x="dsLabel.x"
+        :y="dsLabel.y"
+        text-anchor="middle"
+        font-size="17"
+        font-family="KaTeX_Math"
+        font-style="italic"
+        fill="var(--c-accent)"
+        stroke="var(--c-bg-soft)"
+        stroke-width="3"
+        paint-order="stroke"
+      >
+        Δs
+      </text>
     </g>
     <circle :cx="A.x" :cy="A.y" r="11" fill="var(--c-accent)" opacity="0.24" />
     <circle :cx="A.x" :cy="A.y" r="5" fill="url(#avBall)" stroke="#ffffff" stroke-width="0.9" />

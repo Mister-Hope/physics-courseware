@@ -30,35 +30,20 @@ const AREA = `${CURVE} V 148 H 26 Z`;
       </filter>
     </defs>
     <path :d="AREA" :fill="'url(#' + uid + '-cgArea)'" />
-    <line
-      x1="22"
-      y1="108"
-      x2="262"
-      y2="108"
-      stroke="color-mix(in srgb, var(--c-force) 55%, transparent)"
-      stroke-width="1.2"
-      stroke-dasharray="6 6"
-    />
+    <line x1="22" y1="108" x2="262" y2="108" stroke="color-mix(in srgb, var(--c-force) 55%, transparent)" stroke-width="1.2" stroke-dasharray="6 6" />
     <text x="26" y="100" font-family="KaTeX_Math" font-style="italic" font-size="14" fill="color-mix(in srgb, var(--c-force) 85%, transparent)">mg</text>
-    <path
-      :d="CURVE"
-      fill="none"
-      :stroke="'url(#' + uid + '-cgStroke)'"
-      :filter="'url(#' + uid + '-cgGlow)'"
-      stroke-width="3"
-      stroke-linecap="round"
-    />
+    <path :d="CURVE" fill="none" :stroke="'url(#' + uid + '-cgStroke)'" :filter="'url(#' + uid + '-cgGlow)'" stroke-width="3" stroke-linecap="round" />
     <circle cx="166" cy="62" r="3.4" fill="var(--c-accent)" class="cg-peak" />
   </svg>
 </template>
 
 <style scoped>
 .cg-peak {
-  animation: cgPulse 3.6s ease-in-out infinite;
   filter: drop-shadow(0 0 4px var(--c-accent));
+  animation: cg-pulse 3.6s ease-in-out infinite;
 }
 
-@keyframes cgPulse {
+@keyframes cg-pulse {
   0%,
   100% {
     opacity: 0.55;

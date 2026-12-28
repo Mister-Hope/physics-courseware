@@ -4,7 +4,7 @@
     <CoordAxes
       :x-range="[0, 6.4]"
       :y-range="[-1.2, 3.6]"
-      :x-axis="{ quantity: 'r', side: 'bottom' }"
+      :x-axis="{ quantity: 'r', side: 'below' }"
       :y-axis="{ quantity: 'F', side: 'left' }"
       :view="{ width: 620, height: 360 }"
       :ticks="{ x: [], y: [], origin: false }"

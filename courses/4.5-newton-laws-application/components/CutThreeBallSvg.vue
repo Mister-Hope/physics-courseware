@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useId } from 'vue';
+import { useId } from "vue";
 
-const uid = `ctb-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, '')}`;
+const uid = `ctb-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
 
 const { step = 0 } = defineProps<{ step?: number }>();
 </script>

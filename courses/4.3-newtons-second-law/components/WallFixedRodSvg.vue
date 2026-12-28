@@ -13,15 +13,7 @@
         <stop offset="1" stop-color="color-mix(in srgb, var(--c-accent) 50%, #7c3f00)" />
       </linearGradient>
     </defs>
-    <rect
-      x="10"
-      y="26"
-      width="34"
-      height="140"
-      fill="url(#wfr-wall)"
-      stroke="var(--c-neutral-300)"
-      stroke-width="2.2"
-    />
+    <rect x="10" y="26" width="34" height="140" fill="url(#wfr-wall)" stroke="var(--c-neutral-300)" stroke-width="2.2" />
     <g stroke="var(--c-neutral-500)" stroke-width="1.6">
       <line x1="10" y1="44" x2="0" y2="56" />
       <line x1="10" y1="80" x2="0" y2="92" />

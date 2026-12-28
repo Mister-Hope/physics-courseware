@@ -94,13 +94,7 @@ const width = parts.length * slotWidth;
         <path d="M 0 -48 L 0 0" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.4" />
       </template>
       <template v-else-if="p === 'quartz'">
-        <path
-          d="M 0 -60 L 30 -44 L 30 28 L 0 44 L -30 28 L -30 -44 Z"
-          fill="url(#cs-quartz)"
-          stroke="var(--c-sky)"
-          stroke-width="2"
-          stroke-linejoin="round"
-        />
+        <path d="M 0 -60 L 30 -44 L 30 28 L 0 44 L -30 28 L -30 -44 Z" fill="url(#cs-quartz)" stroke="var(--c-sky)" stroke-width="2" stroke-linejoin="round" />
         <polygon points="-30,-44 0,-60 30,-44 0,-28" fill="rgba(219, 234, 254, 0.22)" stroke="var(--c-sky)" stroke-width="1.2" />
         <path d="M -30 -30 L 0 -14 L 30 -30 M -30 18 L 0 34 L 30 18 M 0 -14 L 0 34" fill="none" stroke="var(--c-sky)" stroke-width="1.2" opacity="0.7" />
         <path d="M -30 -44 L -30 -30 M 30 -44 L 30 -30 M -30 28 L -30 18 M 30 28 L 30 18" fill="none" stroke="var(--c-sky)" stroke-width="1.2" opacity="0.7" />

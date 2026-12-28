@@ -24,8 +24,24 @@ const { step = 0 } = defineProps<{ step?: number }>();
         <path d="M 80 60 V 132" />
         <path d="M 80 148 V 220" />
       </g>
-      <circle cx="130" cy="60" r="30" fill="var(--c-accent)" opacity="0.14" filter="url(#arc-soft)" />
-      <rect x="380" y="116" width="40" height="48" rx="12" fill="var(--c-accent)" opacity="0.16" filter="url(#arc-soft)" />
+      <circle
+        cx="130"
+        cy="60"
+        r="30"
+        fill="var(--c-accent)"
+        opacity="0.14"
+        filter="url(#arc-soft)"
+      />
+      <rect
+        x="380"
+        y="116"
+        width="40"
+        height="48"
+        rx="12"
+        fill="var(--c-accent)"
+        opacity="0.16"
+        filter="url(#arc-soft)"
+      />
       <path
         class="arc-flow"
         d="M 84 60 H 400 V 220 H 80 V 60"

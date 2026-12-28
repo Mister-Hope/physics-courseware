@@ -72,7 +72,13 @@
       <ellipse cx="360" cy="86" rx="210" ry="66" fill="url(#pf-aura)" opacity="0.55" filter="url(#pf-soft)" />
       <path d="M 26 26 H 734" stroke="url(#pf-streak)" stroke-width="1.6" />
       <path d="M 60 118 H 710" stroke="url(#pf-streak)" stroke-width="1" opacity="0.7" />
-      <g fill="#dbeafe"><circle cx="64" cy="48" r="1.1" opacity="0.46" /><circle cx="204" cy="32" r="0.9" opacity="0.32" /><circle cx="584" cy="28" r="1.2" opacity="0.4" /><circle cx="692" cy="64" r="1" opacity="0.34" /><circle cx="545" cy="142" r="0.8" opacity="0.26" /></g>
+      <g fill="#dbeafe">
+        <circle cx="64" cy="48" r="1.1" opacity="0.46" />
+        <circle cx="204" cy="32" r="0.9" opacity="0.32" />
+        <circle cx="584" cy="28" r="1.2" opacity="0.4" />
+        <circle cx="692" cy="64" r="1" opacity="0.34" />
+        <circle cx="545" cy="142" r="0.8" opacity="0.26" />
+      </g>
 
       <!-- 车厢地板 -->
       <rect x="30" y="98" width="700" height="16" fill="#60a5fa" opacity="0.12" filter="url(#pf-soft)" />
@@ -95,7 +101,21 @@
 
       <!-- 人对球的力 F -->
       <CourseArrow :from="{ x: 412, y: 56 }" :to="{ x: 472, y: 56 }" stroke="var(--c-force)" :stroke-width="3.4" />
-      <text x="432" y="41" font-family="KaTeX_Math" font-style="italic" font-weight="600" font-size="21" fill="#fca5a5" text-anchor="middle" stroke="#0b1730" stroke-width="3.4" paint-order="stroke">F</text>
+      <text
+        x="432"
+        y="41"
+        font-family="KaTeX_Math"
+        font-style="italic"
+        font-weight="600"
+        font-size="21"
+        fill="#fca5a5"
+        text-anchor="middle"
+        stroke="#0b1730"
+        stroke-width="3.4"
+        paint-order="stroke"
+      >
+        F
+      </text>
 
       <!-- 球对人的反作用力 F′ -->
       <CourseArrow :from="{ x: 298, y: 56 }" :to="{ x: 238, y: 56 }" stroke="var(--c-force)" :stroke-width="3.4" />
@@ -115,7 +135,17 @@
       <!-- 脚随车厢前进：虚线在阴影带下方，标签在虚线中段下方 -->
       <line x1="332" y1="110" x2="332" y2="131" stroke="#93c5fd" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="2 4" />
       <CourseArrow :from="{ x: 332, y: 128 }" :to="{ x: 456, y: 128 }" stroke="#93c5fd" :stroke-width="2.3" stroke-dasharray="7 5" />
-      <text x="394" y="145" font-size="14.5" fill="#dbeafe" text-anchor="middle" font-family="KaTeX_Main" stroke="#0b1730" stroke-width="3.4" paint-order="stroke">
+      <text
+        x="394"
+        y="145"
+        font-size="14.5"
+        fill="#dbeafe"
+        text-anchor="middle"
+        font-family="KaTeX_Main"
+        stroke="#0b1730"
+        stroke-width="3.4"
+        paint-order="stroke"
+      >
         脚随车厢前进
       </text>
     </g>
@@ -125,17 +155,27 @@
 
 <style scoped>
 .pf-halo {
-  animation: pf-pulse 2.6s ease-in-out infinite;
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
+  animation: pf-pulse 2.6s ease-in-out infinite;
 }
 
 @keyframes pf-pulse {
-  0%, 100% { opacity: 0.68; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.1); }
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pf-halo { animation: none; }
+  .pf-halo {
+    animation: none;
+  }
 }
 </style>

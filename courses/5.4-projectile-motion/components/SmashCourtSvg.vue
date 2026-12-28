@@ -89,8 +89,27 @@ const flightPath = Array.from({ length: SAMPLES + 1 }, (_, i) => {
 
       <!-- 球网立柱：金属渐变 + 网面编织纹 + 白色网带 -->
       <line :x1="NET_X" :y1="GROUND_Y" :x2="NET_X" :y2="NET_TOP - 4" stroke="url(#scPost)" stroke-width="3.4" />
-      <rect :x="NET_X - 14" :y="NET_TOP" width="28" :height="GROUND_Y - NET_TOP" rx="1.5" fill="url(#scNet)" stroke="color-mix(in srgb, var(--c-text-dim) 75%, transparent)" stroke-width="1.5" />
-      <rect class="sc-net-shine" :x="NET_X - 9" :y="NET_TOP - 6" width="18" height="10" rx="2" fill="url(#scTape)" stroke="var(--c-neutral-500)" stroke-width="0.8" />
+      <rect
+        :x="NET_X - 14"
+        :y="NET_TOP"
+        width="28"
+        :height="GROUND_Y - NET_TOP"
+        rx="1.5"
+        fill="url(#scNet)"
+        stroke="color-mix(in srgb, var(--c-text-dim) 75%, transparent)"
+        stroke-width="1.5"
+      />
+      <rect
+        class="sc-net-shine"
+        :x="NET_X - 9"
+        :y="NET_TOP - 6"
+        width="18"
+        height="10"
+        rx="2"
+        fill="url(#scTape)"
+        stroke="var(--c-neutral-500)"
+        stroke-width="0.8"
+      />
 
       <!-- 击球点与初速度 -->
       <CourseArrow :from="origin" :to="{ x: 270, y: 120 }" stroke="var(--c-accent)" :stroke-width="3" />
@@ -144,19 +163,23 @@ const flightPath = Array.from({ length: SAMPLES + 1 }, (_, i) => {
 }
 
 .sc-net-shine {
-  animation: scShine 2.8s ease-in-out infinite alternate;
+  animation: sc-shine 2.8s ease-in-out infinite alternate;
 }
+
 .sc-hit {
-  animation: scShine 2.2s ease-in-out infinite alternate;
+  animation: sc-shine 2.2s ease-in-out infinite alternate;
 }
-@keyframes scShine {
+
+@keyframes sc-shine {
   from {
     opacity: 0.62;
   }
+
   to {
     opacity: 1;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .sc-net-shine,
   .sc-hit {

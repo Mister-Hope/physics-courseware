@@ -178,15 +178,18 @@ const { step = 0 } = defineProps<{
 .ipw-glow {
   animation: ipw-breathe 4.8s ease-in-out infinite;
 }
+
 @keyframes ipw-breathe {
   0%,
   100% {
     opacity: 0.68;
   }
+
   50% {
     opacity: 1;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .ipw-glow {
     animation: none;

@@ -91,14 +91,7 @@ const WAVE_RADII = [34, 60, 86, 112, 138, 164, 190];
       <line x1="166" y1="198" x2="166" y2="266" />
     </g>
     <text x="166" y="290" text-anchor="middle" font-size="17" font-family="system-ui, sans-serif" fill="var(--c-text-dim)">双缝</text>
-    <g
-      v-if="revealed"
-      :clip-path="paint('waves-clip')"
-      :filter="paint('wave-glow')"
-      fill="none"
-      stroke="var(--c-physics)"
-      stroke-width="1.9"
-    >
+    <g v-if="revealed" :clip-path="paint('waves-clip')" :filter="paint('wave-glow')" fill="none" stroke="var(--c-physics)" stroke-width="1.9">
       <animate attributeName="opacity" values="0.82;1;0.82" dur="3.2s" repeatCount="indefinite" />
       <g v-for="r in WAVE_RADII" :key="`top-${r}`" :opacity="r <= 112 ? 0.5 : 0.32">
         <circle :cx="166" :cy="SLIT_TOP" :r="r" />

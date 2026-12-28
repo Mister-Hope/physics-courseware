@@ -52,7 +52,13 @@ const plasticPath = (tube: { cx: number; r: number; level: number }): string => 
       <line :x1="tube.cx - tube.r" y1="34" :x2="tube.cx - tube.r" y2="250" stroke="url(#cap-glass)" stroke-width="2.8" />
       <line :x1="tube.cx + tube.r" y1="34" :x2="tube.cx + tube.r" y2="250" stroke="url(#cap-glass)" stroke-width="2.8" />
       <path :d="glassPath(tube)" fill="url(#cap-water)" stroke="var(--c-velocity)" stroke-width="1.4" />
-      <path :d="`M ${tube.cx - tube.r + 1.5} ${tube.level} Q ${tube.cx} ${tube.level + 12} ${tube.cx + tube.r - 1.5} ${tube.level}`" fill="none" stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" />
+      <path
+        :d="`M ${tube.cx - tube.r + 1.5} ${tube.level} Q ${tube.cx} ${tube.level + 12} ${tube.cx + tube.r - 1.5} ${tube.level}`"
+        fill="none"
+        stroke="#dbeafe"
+        stroke-width="2.4"
+        stroke-linecap="round"
+      />
     </g>
     <g v-for="tube in plasticTubes" :key="`p${tube.cx}`">
       <rect :x="tube.cx - tube.r" y="34" :width="tube.r * 2" height="216" :rx="tube.r" fill="rgba(148, 163, 184, 0.05)" />
@@ -60,7 +66,13 @@ const plasticPath = (tube: { cx: number; r: number; level: number }): string => 
       <line :x1="tube.cx - tube.r" y1="34" :x2="tube.cx - tube.r" y2="250" stroke="var(--c-neutral-500)" stroke-width="2.8" />
       <line :x1="tube.cx + tube.r" y1="34" :x2="tube.cx + tube.r" y2="250" stroke="var(--c-neutral-500)" stroke-width="2.8" />
       <path :d="plasticPath(tube)" fill="url(#cap-water)" stroke="var(--c-velocity)" stroke-width="1.4" />
-      <path :d="`M ${tube.cx - tube.r + 1.5} ${tube.level + 8} Q ${tube.cx} ${tube.level - 10} ${tube.cx + tube.r - 1.5} ${tube.level + 8}`" fill="none" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" />
+      <path
+        :d="`M ${tube.cx - tube.r + 1.5} ${tube.level + 8} Q ${tube.cx} ${tube.level - 10} ${tube.cx + tube.r - 1.5} ${tube.level + 8}`"
+        fill="none"
+        stroke="#dbeafe"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      />
     </g>
     <g v-if="step >= 1">
       <text x="110" y="274" font-size="14" fill="var(--c-accent)" text-anchor="middle">甲 玻璃管 · 液面升高</text>

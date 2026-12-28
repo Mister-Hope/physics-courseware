@@ -29,16 +29,7 @@ defineProps<{ showForce?: boolean }>();
       </radialGradient>
     </defs>
     <rect x="18" y="92" width="62" height="66" rx="13" fill="none" stroke="var(--c-velocity)" stroke-width="10" opacity="0.08" />
-    <rect
-      x="22"
-      y="96"
-      width="54"
-      height="58"
-      rx="9"
-      fill="url(#ld-steel)"
-      stroke="var(--c-text-dim)"
-      stroke-width="1.6"
-    />
+    <rect x="22" y="96" width="54" height="58" rx="9" fill="url(#ld-steel)" stroke="var(--c-text-dim)" stroke-width="1.6" />
     <line x1="30" y1="100" x2="72" y2="100" stroke="var(--c-neutral-50)" stroke-width="1.5" opacity="0.22" stroke-linecap="round" />
     <line x1="35" y1="112" x2="35" y2="138" stroke="var(--c-accent)" stroke-width="3.4" stroke-linecap="round" />
     <line x1="52" y1="110" x2="52" y2="140" stroke="var(--c-text-dim)" stroke-width="2.4" />

@@ -5,7 +5,7 @@
     <SurfaceHatch x1="40" y1="290" x2="280" y2="290" />
     <line x1="160" y1="270" x2="160" y2="50" stroke="var(--c-line-strong)" stroke-width="2" stroke-dasharray="6 7" opacity="0.55" />
     <circle cx="160" cy="270" r="13" fill="var(--c-warn)" fill-opacity="0.35" stroke="var(--c-warn)" stroke-width="3.5" />
-    <CourseArrow :x1="182" y1="270" x2="182" y2="204" color="var(--c-info)" :width="3" />
+    <CourseArrow :from="{ x: 182, y: 270 }" :to="{ x: 182, y: 204 }" stroke="var(--c-info)" :stroke-width="3" />
     <text x="192" y="242" font-size="14" fill="var(--c-info)" font-family="KaTeX_Math" font-style="italic">v</text>
     <text x="202" y="246" font-size="10" fill="var(--c-info)" font-family="KaTeX_Math" font-style="italic">0</text>
     <text x="212" y="242" font-size="13" fill="var(--c-info)" font-family="KaTeX_Main">= 20 m/s</text>

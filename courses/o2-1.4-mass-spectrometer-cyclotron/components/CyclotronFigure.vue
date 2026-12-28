@@ -104,7 +104,13 @@ const rArrow = computed(() => dblArrow({ x: CX, y: CY }, { x: CX + RP, y: CY }))
 
 <template>
   <div class="cf-wrap">
-    <svg class="cf-svg" viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="回旋加速器俯视图：D 形盒与由内向外逐圈扩大的螺旋轨迹">
+    <svg
+      class="cf-svg"
+      viewBox="0 0 440 380"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="回旋加速器俯视图：D 形盒与由内向外逐圈扩大的螺旋轨迹"
+    >
       <defs>
         <linearGradient :id="`cf-${uid}-bg`" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#16233f" />
@@ -126,18 +132,73 @@ const rArrow = computed(() => dblArrow({ x: CX, y: CY }, { x: CX + RP, y: CY }))
           <stop offset="48%" stop-color="#60a5fa" />
           <stop offset="100%" stop-color="#dbeafe" />
         </linearGradient>
-        <filter :id="`cf-${uid}-glow`" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="380">
-          <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#60a5fa" flood-opacity="0.7" />
+        <filter
+          :id="`cf-${uid}-glow`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="440"
+          height="380"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2.6"
+            flood-color="#60a5fa"
+            flood-opacity="0.7"
+          />
         </filter>
-        <filter :id="`cf-${uid}-gold`" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="380">
-          <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="var(--c-accent)" flood-opacity="0.6" />
+        <filter
+          :id="`cf-${uid}-gold`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="440"
+          height="380"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2"
+            flood-color="var(--c-accent)"
+            flood-opacity="0.6"
+          />
         </filter>
       </defs>
-      <rect x="6" y="6" width="428" height="368" rx="24" fill="var(--c-bg-soft)" fill-opacity="0.55" />
-      <rect x="10" y="10" width="420" height="360" rx="21" :fill="`url(#cf-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1.2" />
+      <rect
+        x="6"
+        y="6"
+        width="428"
+        height="368"
+        rx="24"
+        fill="var(--c-bg-soft)"
+        fill-opacity="0.55"
+      />
+      <rect
+        x="10"
+        y="10"
+        width="420"
+        height="360"
+        rx="21"
+        :fill="`url(#cf-${uid}-bg)`"
+        stroke="var(--c-border)"
+        stroke-width="1.2"
+      />
       <circle :cx="CX" :cy="CY" :r="RP + 4" :fill="`url(#cf-${uid}-field)`" />
-      <path :d="DEE_LEFT" :fill="`url(#cf-${uid}-dee)`" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="9" />
-      <path :d="DEE_RIGHT" :fill="`url(#cf-${uid}-dee)`" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="9" />
+      <path
+        :d="DEE_LEFT"
+        :fill="`url(#cf-${uid}-dee)`"
+        stroke="#7dd3fc"
+        stroke-opacity="0.28"
+        stroke-width="9"
+      />
+      <path
+        :d="DEE_RIGHT"
+        :fill="`url(#cf-${uid}-dee)`"
+        stroke="#7dd3fc"
+        stroke-opacity="0.28"
+        stroke-width="9"
+      />
       <path :d="DEE_LEFT" fill="none" stroke="#9bd7f8" stroke-opacity="0.7" stroke-width="2.2" />
       <path :d="DEE_RIGHT" fill="none" stroke="#9bd7f8" stroke-opacity="0.7" stroke-width="2.2" />
       <path class="cf-trail-wide" :d="spiralPath" />
@@ -200,8 +261,8 @@ const rArrow = computed(() => dblArrow({ x: CX, y: CY }, { x: CX + RP, y: CY }))
 .cf-trail-wide {
   fill: none;
   stroke: #60a5fa;
-  stroke-opacity: 0.2;
   stroke-linecap: round;
+  stroke-opacity: 0.2;
   stroke-width: 9;
 }
 
@@ -212,13 +273,14 @@ const rArrow = computed(() => dblArrow({ x: CX, y: CY }, { x: CX + RP, y: CY }))
 }
 
 .cf-trail-flow {
+  animation: cf-flow 2.6s linear infinite;
+
   fill: none;
-  stroke: #ffffff;
+  stroke: #fff;
+  stroke-dasharray: 5 31;
+  stroke-linecap: round;
   stroke-opacity: 0.85;
   stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 5 31;
-  animation: cf-flow 2.6s linear infinite;
 }
 
 @keyframes cf-flow {
@@ -228,11 +290,14 @@ const rArrow = computed(() => dblArrow({ x: CX, y: CY }, { x: CX + RP, y: CY }))
 }
 
 .cf-source-halo {
-  fill: #60a5fa;
   opacity: 0.35;
-  transform-box: fill-box;
+
   transform-origin: center;
+  transform-box: fill-box;
+
   animation: cf-pulse 2.2s ease-out infinite;
+
+  fill: #60a5fa;
 }
 
 @keyframes cf-pulse {

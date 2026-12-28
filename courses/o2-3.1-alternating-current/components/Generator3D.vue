@@ -37,7 +37,14 @@
         <stop offset="75%" stop-color="#e2a846" />
         <stop offset="100%" stop-color="#92400e" />
       </linearGradient>
-      <linearGradient :id="`gen-${uid}-wire`" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="880" y2="410">
+      <linearGradient
+        :id="`gen-${uid}-wire`"
+        gradientUnits="userSpaceOnUse"
+        x1="20"
+        y1="10"
+        x2="880"
+        y2="410"
+      >
         <stop offset="0%" stop-color="#f1f5f9" />
         <stop offset="55%" stop-color="#cbd5e1" />
         <stop offset="100%" stop-color="#94a3b8" />
@@ -52,17 +59,59 @@
         <stop offset="50%" stop-color="#64748b" />
         <stop offset="100%" stop-color="#1e293b" />
       </linearGradient>
-      <filter :id="`gen-${uid}-gold-glow`" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="430">
-        <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="var(--c-accent)" flood-opacity="0.75" />
+      <filter
+        :id="`gen-${uid}-gold-glow`"
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="900"
+        height="430"
+      >
+        <feDropShadow
+          dx="0"
+          dy="0"
+          stdDeviation="2.6"
+          flood-color="var(--c-accent)"
+          flood-opacity="0.75"
+        />
       </filter>
-      <filter :id="`gen-${uid}-blue-glow`" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="430">
+      <filter
+        :id="`gen-${uid}-blue-glow`"
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="900"
+        height="430"
+      >
         <feDropShadow dx="0" dy="0" stdDeviation="1.8" flood-color="#60a5fa" flood-opacity="0.55" />
       </filter>
-      <filter :id="`gen-${uid}-shadow`" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="430">
-        <feDropShadow dx="0" dy="1.6" stdDeviation="1.5" flood-color="#020617" flood-opacity="0.7" />
+      <filter
+        :id="`gen-${uid}-shadow`"
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="900"
+        height="430"
+      >
+        <feDropShadow
+          dx="0"
+          dy="1.6"
+          stdDeviation="1.5"
+          flood-color="#020617"
+          flood-opacity="0.7"
+        />
       </filter>
     </defs>
-    <rect x="16" y="10" width="868" height="410" rx="22" :fill="`url(#gen-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1.2" />
+    <rect
+      x="16"
+      y="10"
+      width="868"
+      height="410"
+      rx="22"
+      :fill="`url(#gen-${uid}-bg)`"
+      stroke="var(--c-border)"
+      stroke-width="1.2"
+    />
     <rect x="16" y="10" width="868" height="410" rx="22" :fill="`url(#gen-${uid}-warm)`" />
     <polygon
       points="140,38 700,38 680,82 160,82"
@@ -150,16 +199,58 @@
     <text x="272" y="203" fill="var(--c-text-dim)" font-family="KaTeX_Main" font-size="16">O</text>
 
     <g :filter="`url(#gen-${uid}-gold-glow)`" opacity="0.42">
-      <polyline :points="coilPath1" fill="none" stroke="var(--c-accent)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
-      <polyline :points="coilPath2" fill="none" stroke="var(--c-accent)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline
+        :points="coilPath1"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="16"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <polyline
+        :points="coilPath2"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="16"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </g>
     <g :filter="`url(#gen-${uid}-shadow)`">
-      <polyline :points="coilPath1" fill="none" stroke="#1f2937" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round" />
-      <polyline :points="coilPath2" fill="none" stroke="#1f2937" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline
+        :points="coilPath1"
+        fill="none"
+        stroke="#1f2937"
+        stroke-width="8.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <polyline
+        :points="coilPath2"
+        fill="none"
+        stroke="#1f2937"
+        stroke-width="8.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </g>
     <g :filter="`url(#gen-${uid}-gold-glow)`">
-      <polyline :points="coilPath1" fill="none" :stroke="`url(#gen-${uid}-copper)`" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
-      <polyline :points="coilPath2" fill="none" :stroke="`url(#gen-${uid}-copper)`" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline
+        :points="coilPath1"
+        fill="none"
+        :stroke="`url(#gen-${uid}-copper)`"
+        stroke-width="4.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <polyline
+        :points="coilPath2"
+        fill="none"
+        :stroke="`url(#gen-${uid}-copper)`"
+        stroke-width="4.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </g>
 
     <line
@@ -182,14 +273,67 @@
     />
 
     <g :filter="`url(#gen-${uid}-gold-glow)`">
-      <ellipse cx="700" cy="215" rx="7" ry="34" fill="none" stroke="var(--c-accent)" stroke-width="11" opacity="0.3" />
-      <ellipse cx="735" cy="215" rx="7" ry="34" fill="none" stroke="var(--c-accent)" stroke-width="11" opacity="0.22" />
+      <ellipse
+        cx="700"
+        cy="215"
+        rx="7"
+        ry="34"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="11"
+        opacity="0.3"
+      />
+      <ellipse
+        cx="735"
+        cy="215"
+        rx="7"
+        ry="34"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="11"
+        opacity="0.22"
+      />
     </g>
     <g :filter="`url(#gen-${uid}-gold-glow)`">
-      <ellipse cx="700" cy="215" rx="7" ry="34" fill="none" :stroke="`url(#gen-${uid}-slip)`" stroke-width="4.2" />
-      <ellipse cx="701.5" cy="215" rx="7" ry="34" fill="none" stroke="#fff7d6" stroke-width="1" opacity="0.6" />
-      <ellipse cx="735" cy="215" rx="7" ry="34" fill="none" :stroke="`url(#gen-${uid}-slip)`" stroke-width="4.2" opacity="0.85" />
-      <ellipse cx="736.5" cy="215" rx="7" ry="34" fill="none" stroke="#fff7d6" stroke-width="1" opacity="0.45" />
+      <ellipse
+        cx="700"
+        cy="215"
+        rx="7"
+        ry="34"
+        fill="none"
+        :stroke="`url(#gen-${uid}-slip)`"
+        stroke-width="4.2"
+      />
+      <ellipse
+        cx="701.5"
+        cy="215"
+        rx="7"
+        ry="34"
+        fill="none"
+        stroke="#fff7d6"
+        stroke-width="1"
+        opacity="0.6"
+      />
+      <ellipse
+        cx="735"
+        cy="215"
+        rx="7"
+        ry="34"
+        fill="none"
+        :stroke="`url(#gen-${uid}-slip)`"
+        stroke-width="4.2"
+        opacity="0.85"
+      />
+      <ellipse
+        cx="736.5"
+        cy="215"
+        rx="7"
+        ry="34"
+        fill="none"
+        stroke="#fff7d6"
+        stroke-width="1"
+        opacity="0.45"
+      />
     </g>
     <text
       x="692"

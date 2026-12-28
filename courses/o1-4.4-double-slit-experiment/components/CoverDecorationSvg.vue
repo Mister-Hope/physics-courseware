@@ -22,7 +22,10 @@
       </linearGradient>
       <filter id="ds-cover-fringe" x="-60%" y="-60%" width="220%" height="220%">
         <feGaussianBlur stdDeviation="2.4" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
     </defs>
     <path d="M 104 79 L 250 44 L 250 156 L 104 111 Z" fill="url(#ds-cover-fan)" />

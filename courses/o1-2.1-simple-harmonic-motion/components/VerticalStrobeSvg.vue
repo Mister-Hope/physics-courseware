@@ -109,16 +109,7 @@ const hatch = Array.from({ length: 10 }, (_, i) => 34 + i * 18);
     <path v-if="step >= 3" :d="connectPath" fill="none" stroke="var(--c-accent)" stroke-width="8" opacity="0.12" />
     <path v-if="step >= 3" :d="connectPath" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.8" />
     <circle v-for="f in frames" :key="`halo-${f.i}`" :cx="f.cx" :cy="f.cy" r="15" fill="url(#vs21-glow)" />
-    <circle
-      v-for="f in frames"
-      :key="`ball-${f.i}`"
-      :cx="f.cx"
-      :cy="f.cy"
-      r="10.5"
-      fill="url(#vs21-ghost)"
-      stroke="var(--c-accent)"
-      stroke-width="1.8"
-    />
+    <circle v-for="f in frames" :key="`ball-${f.i}`" :cx="f.cx" :cy="f.cy" r="10.5" fill="url(#vs21-ghost)" stroke="var(--c-accent)" stroke-width="1.8" />
     <circle v-for="f in frames" :key="`shine-${f.i}`" :cx="f.cx - 3.2" :cy="f.cy - 3.6" r="2.1" fill="#fff" opacity="0.42" />
   </svg>
 </template>

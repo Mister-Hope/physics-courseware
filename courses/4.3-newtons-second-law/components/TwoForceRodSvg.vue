@@ -13,26 +13,8 @@
         <stop offset="1" stop-color="color-mix(in srgb, var(--c-accent) 55%, #7c3f00)" />
       </linearGradient>
     </defs>
-    <rect
-      x="6"
-      y="118"
-      width="32"
-      height="32"
-      rx="4"
-      fill="url(#tfr-pin)"
-      stroke="var(--c-velocity-light)"
-      stroke-width="2"
-    />
-    <rect
-      x="262"
-      y="28"
-      width="32"
-      height="32"
-      rx="4"
-      fill="url(#tfr-pin)"
-      stroke="var(--c-velocity-light)"
-      stroke-width="2"
-    />
+    <rect x="6" y="118" width="32" height="32" rx="4" fill="url(#tfr-pin)" stroke="var(--c-velocity-light)" stroke-width="2" />
+    <rect x="262" y="28" width="32" height="32" rx="4" fill="url(#tfr-pin)" stroke="var(--c-velocity-light)" stroke-width="2" />
     <line x1="38" y1="134" x2="262" y2="44" stroke="url(#tfr-rod)" stroke-width="7" stroke-linecap="round" />
     <line x1="46" y1="128.6" x2="254" y2="46.8" stroke="var(--c-neutral-50)" stroke-width="1.3" stroke-linecap="round" opacity="0.36" />
     <circle cx="38" cy="134" r="9" fill="url(#tfr-pin)" stroke="var(--c-velocity-light)" stroke-width="2.6" />

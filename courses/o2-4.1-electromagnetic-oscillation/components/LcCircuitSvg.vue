@@ -102,12 +102,34 @@ const barMax = 148;
         <feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#020617" flood-opacity="0.7" />
       </filter>
     </defs>
-    <rect :x="showEnergy ? 2 : 76" :y="showEnergy ? 2 : 12" :width="showEnergy ? 596 : 328" :height="showEnergy ? 296 : 280" rx="18" :fill="`url(#lc-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1" />
-    <rect :x="showEnergy ? 2 : 76" :y="showEnergy ? 2 : 12" :width="showEnergy ? 596 : 328" :height="showEnergy ? 296 : 280" rx="18" :fill="`url(#lc-${uid}-warm)`" />
+    <rect
+      :x="showEnergy ? 2 : 76"
+      :y="showEnergy ? 2 : 12"
+      :width="showEnergy ? 596 : 328"
+      :height="showEnergy ? 296 : 280"
+      rx="18"
+      :fill="`url(#lc-${uid}-bg)`"
+      stroke="var(--c-border)"
+      stroke-width="1"
+    />
+    <rect
+      :x="showEnergy ? 2 : 76"
+      :y="showEnergy ? 2 : 12"
+      :width="showEnergy ? 596 : 328"
+      :height="showEnergy ? 296 : 280"
+      rx="18"
+      :fill="`url(#lc-${uid}-warm)`"
+    />
     <ellipse cx="240" cy="72" rx="46" ry="48" fill="#60a5fa" opacity="0.1" :filter="`url(#lc-${uid}-cool)`" />
     <!-- 回路导线：止于电容器极板与开关触点 -->
     <g fill="none" stroke="#60a5fa" stroke-width="7" stroke-linecap="round" opacity="0.16" :filter="`url(#lc-${uid}-cool)`">
-      <path d="M 88 72 H 222" /><path d="M 258 72 H 310" /><path d="M 350 72 H 392" /><path d="M 88 72 V 248" /><path d="M 392 72 V 248" /><path d="M 88 248 H 170" /><path d="M 290 248 H 392" />
+      <path d="M 88 72 H 222" />
+      <path d="M 258 72 H 310" />
+      <path d="M 350 72 H 392" />
+      <path d="M 88 72 V 248" />
+      <path d="M 392 72 V 248" />
+      <path d="M 88 248 H 170" />
+      <path d="M 290 248 H 392" />
     </g>
     <g fill="none" :stroke="`url(#lc-${uid}-wire)`" stroke-width="1.9" stroke-linecap="round" :filter="`url(#lc-${uid}-shadow)`">
       <path d="M 88 72 H 222" />
@@ -120,8 +142,21 @@ const barMax = 148;
     </g>
     <!-- 电感线圈：四段半圆 -->
     <g :filter="`url(#lc-${uid}-gold)`">
-      <path d="M 170 248 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0" fill="none" stroke="var(--c-accent)" stroke-width="10" stroke-linecap="round" opacity="0.24" />
-      <path d="M 170 248 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0" fill="none" :stroke="`url(#lc-${uid}-coil)`" stroke-width="2.9" stroke-linecap="round" />
+      <path
+        d="M 170 248 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="10"
+        stroke-linecap="round"
+        opacity="0.24"
+      />
+      <path
+        d="M 170 248 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0 a 15 15 0 0 1 30 0"
+        fill="none"
+        :stroke="`url(#lc-${uid}-coil)`"
+        stroke-width="2.9"
+        stroke-linecap="round"
+      />
     </g>
     <!-- 电容器极板 -->
     <g fill="none" :stroke="`url(#lc-${uid}-plate)`" stroke-width="3" stroke-linecap="round" :filter="`url(#lc-${uid}-shadow)`">

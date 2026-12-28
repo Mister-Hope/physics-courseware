@@ -34,7 +34,7 @@
     <path d="M148 10 H212 L198 32 H162 Z" fill="url(#gb-funnel)" stroke="var(--c-text-dim)" stroke-width="2" stroke-linejoin="round" />
     <line x1="132" y1="162" x2="228" y2="162" stroke="var(--c-text-dim)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 4" />
     <g fill="var(--c-neutral-50)" fill-opacity="0.03">
-      <rect v-for="(count, bin) in counts" :key="`tint-${bin}`" :x="80 + bin * 40" y="168" width="40" height="56" />
+      <rect v-for="(_, bin) in counts" :key="`tint-${bin}`" :x="80 + bin * 40" y="168" width="40" height="56" />
     </g>
     <circle v-for="(peg, index) in pegs" :key="`peg-${index}`" :cx="peg.x" :cy="peg.y" r="3.2" fill="url(#gb-peg)" />
     <circle v-for="(peg, index) in pegs" :key="`peg-hi-${index}`" :cx="peg.x - 1" :cy="peg.y - 1" r="1" fill="#fff7d6" opacity="0.5" />

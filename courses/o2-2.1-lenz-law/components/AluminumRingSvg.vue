@@ -54,7 +54,17 @@ const magnetX = computed<number>(() => (mode === "approach" ? 150 : 200));
     <circle cx="108" cy="11" r="3.2" fill="var(--c-neutral-400)" />
     <!-- 铝环 -->
     <ellipse cx="108" cy="104" rx="26" ry="50" fill="none" stroke="#bae6fd" stroke-opacity="0.18" stroke-width="10" :filter="`url(#ring-${uid}-silver)`" />
-    <ellipse cx="108" cy="104" rx="26" ry="50" fill="var(--c-neutral-300)" fill-opacity="0.07" :stroke="`url(#ring-${uid}-metal)`" stroke-width="4.2" :filter="`url(#ring-${uid}-silver)`" />
+    <ellipse
+      cx="108"
+      cy="104"
+      rx="26"
+      ry="50"
+      fill="var(--c-neutral-300)"
+      fill-opacity="0.07"
+      :stroke="`url(#ring-${uid}-metal)`"
+      stroke-width="4.2"
+      :filter="`url(#ring-${uid}-silver)`"
+    />
     <ellipse cx="103" cy="104" rx="26" ry="50" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.1" />
     <!-- 条形磁体：左端 N 面向铝环 -->
     <g :filter="`url(#ring-${uid}-magnet)`">

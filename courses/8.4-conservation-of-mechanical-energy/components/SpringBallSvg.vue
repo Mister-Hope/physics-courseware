@@ -5,7 +5,7 @@
     <SurfaceHatch x1="20" y1="200" x2="240" y2="200" />
     <path d="M110 196 l6 -12 l12 12 l6 -12 l12 12 l6 -12 l12 12 l6 -12 l12 12" stroke="var(--c-ink-faint)" stroke-width="2.5" fill="none" />
     <circle cx="152" cy="160" r="14" fill="var(--c-warn)" fill-opacity="0.3" stroke="var(--c-warn)" stroke-width="3.5" />
-    <CourseArrow :x1="152" y1="140" x2="152" y2="76" color="var(--c-info)" :width="3" />
+    <CourseArrow :from="{ x: 152, y: 140 }" :to="{ x: 152, y: 76 }" stroke="var(--c-info)" :stroke-width="3" />
     <text x="164" y="112" font-size="13" fill="var(--c-info)" font-family="KaTeX_Math" font-style="italic">v</text>
   </svg>
 </template>

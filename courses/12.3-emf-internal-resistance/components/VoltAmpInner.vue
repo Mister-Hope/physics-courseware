@@ -29,9 +29,32 @@ const { step = 0 } = defineProps<{ step?: number }>();
         <path d="M 250 156 V 220" />
         <path d="M 424 128 V 108 H 400" />
       </g>
-      <circle cx="130" cy="60" r="30" fill="var(--c-accent)" opacity="0.14" filter="url(#vai-soft)" />
-      <circle cx="250" cy="140" r="32" fill="var(--c-accent-2)" opacity="0.14" filter="url(#vai-soft)" />
-      <rect x="380" y="116" width="40" height="48" rx="12" fill="var(--c-accent)" opacity="0.16" filter="url(#vai-soft)" />
+      <circle
+        cx="130"
+        cy="60"
+        r="30"
+        fill="var(--c-accent)"
+        opacity="0.14"
+        filter="url(#vai-soft)"
+      />
+      <circle
+        cx="250"
+        cy="140"
+        r="32"
+        fill="var(--c-accent-2)"
+        opacity="0.14"
+        filter="url(#vai-soft)"
+      />
+      <rect
+        x="380"
+        y="116"
+        width="40"
+        height="48"
+        rx="12"
+        fill="var(--c-accent)"
+        opacity="0.16"
+        filter="url(#vai-soft)"
+      />
       <path
         class="vai-flow"
         d="M 84 60 H 400 V 220 H 80 V 60 M 250 60 V 124 M 250 156 V 220 M 424 128 V 108 H 400"

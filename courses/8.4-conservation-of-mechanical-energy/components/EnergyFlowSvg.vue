@@ -45,7 +45,18 @@
     </defs>
 
     <!-- 动能卡 -->
-    <rect x="54" y="44" width="240" height="114" rx="22" fill="url(#ef-card-k)" stroke="#60a5fa" stroke-opacity="0.65" stroke-width="1.8" filter="url(#ef-shadow)" />
+    <rect
+      x="54"
+      y="44"
+      width="240"
+      height="114"
+      rx="22"
+      fill="url(#ef-card-k)"
+      stroke="#60a5fa"
+      stroke-opacity="0.65"
+      stroke-width="1.8"
+      filter="url(#ef-shadow)"
+    />
     <rect x="62" y="52" width="224" height="14" rx="7" fill="#ffffff" opacity="0.06" />
     <circle cx="110" cy="102" r="36" fill="url(#ef-halo-b)" class="ef-breathe" />
     <line x1="66" y1="86" x2="92" y2="86" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round" opacity="0.55" />
@@ -60,7 +71,18 @@
     </text>
 
     <!-- 势能卡 -->
-    <rect x="546" y="44" width="240" height="114" rx="22" fill="url(#ef-card-p)" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.8" filter="url(#ef-shadow)" />
+    <rect
+      x="546"
+      y="44"
+      width="240"
+      height="114"
+      rx="22"
+      fill="url(#ef-card-p)"
+      stroke="#34d399"
+      stroke-opacity="0.65"
+      stroke-width="1.8"
+      filter="url(#ef-shadow)"
+    />
     <rect x="554" y="52" width="224" height="14" rx="7" fill="#ffffff" opacity="0.06" />
     <circle cx="606" cy="98" r="38" fill="url(#ef-halo-g)" class="ef-breathe" />
     <!-- 高处小球与高度基准线 -->
@@ -104,18 +126,18 @@
 }
 
 .ef-breathe {
-  animation: efBreathe 3.2s ease-in-out infinite;
+  animation: ef-breathe 3.2s ease-in-out infinite;
 }
 
 .ef-dot-a {
-  animation: efDotA 2.4s linear infinite;
+  animation: ef-dot-a 2.4s linear infinite;
 }
 
 .ef-dot-b {
-  animation: efDotB 2.4s linear infinite;
+  animation: ef-dot-b 2.4s linear infinite;
 }
 
-@keyframes efBreathe {
+@keyframes ef-breathe {
   0%,
   100% {
     opacity: 0.55;
@@ -126,10 +148,10 @@
   }
 }
 
-@keyframes efDotA {
+@keyframes ef-dot-a {
   0% {
-    transform: translateX(0);
     opacity: 0;
+    transform: translateX(0);
   }
 
   15%,
@@ -138,15 +160,15 @@
   }
 
   100% {
-    transform: translateX(170px);
     opacity: 0;
+    transform: translateX(170px);
   }
 }
 
-@keyframes efDotB {
+@keyframes ef-dot-b {
   0% {
-    transform: translateX(0);
     opacity: 0;
+    transform: translateX(0);
   }
 
   15%,
@@ -155,8 +177,8 @@
   }
 
   100% {
-    transform: translateX(-170px);
     opacity: 0;
+    transform: translateX(-170px);
   }
 }
 

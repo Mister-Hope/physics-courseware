@@ -136,11 +136,26 @@ const vb = VIEW_BOX[mode];
 <template>
   <svg :viewBox="vb" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <template v-if="mode === 'coaxial'">
-      <circle :cx="CO.x" :cy="CO.y" :r="CO_R1" fill="color-mix(in srgb, var(--c-accent) 5%, transparent)" stroke="var(--c-accent)" stroke-width="6" opacity="0.16" />
+      <circle
+        :cx="CO.x"
+        :cy="CO.y"
+        :r="CO_R1"
+        fill="color-mix(in srgb, var(--c-accent) 5%, transparent)"
+        stroke="var(--c-accent)"
+        stroke-width="6"
+        opacity="0.16"
+      />
       <circle :cx="CO.x" :cy="CO.y" :r="CO_R1" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.7" />
       <circle :cx="CO.x" :cy="CO.y" :r="CO_R1 - 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.35" />
       <circle :cx="CO.x" :cy="CO.y" :r="CO_R2 + 5" fill="var(--c-velocity)" opacity="0.14" />
-      <circle :cx="CO.x" :cy="CO.y" :r="CO_R2" fill="color-mix(in srgb, var(--c-velocity) 14%, transparent)" stroke="var(--c-velocity-light)" stroke-width="2.4" />
+      <circle
+        :cx="CO.x"
+        :cy="CO.y"
+        :r="CO_R2"
+        fill="color-mix(in srgb, var(--c-velocity) 14%, transparent)"
+        stroke="var(--c-velocity-light)"
+        stroke-width="2.4"
+      />
       <line :x1="CO.x" :y1="CO.y" :x2="coA.x" :y2="coA.y" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.6" />
       <g v-if="showRotation">
         <path :d="coRot.d" fill="none" stroke="var(--c-accent)" stroke-width="2.8" opacity="0.9" stroke-linecap="round" />
@@ -157,8 +172,24 @@ const vb = VIEW_BOX[mode];
     </template>
 
     <template v-else-if="mode === 'belt'">
-      <circle :cx="B1.x" :cy="B1.y" :r="B_R1" fill="color-mix(in srgb, var(--c-velocity) 9%, transparent)" stroke="var(--c-velocity)" stroke-width="7" opacity="0.14" />
-      <circle :cx="B2.x" :cy="B2.y" :r="B_R2" fill="color-mix(in srgb, var(--c-velocity) 9%, transparent)" stroke="var(--c-velocity)" stroke-width="7" opacity="0.14" />
+      <circle
+        :cx="B1.x"
+        :cy="B1.y"
+        :r="B_R1"
+        fill="color-mix(in srgb, var(--c-velocity) 9%, transparent)"
+        stroke="var(--c-velocity)"
+        stroke-width="7"
+        opacity="0.14"
+      />
+      <circle
+        :cx="B2.x"
+        :cy="B2.y"
+        :r="B_R2"
+        fill="color-mix(in srgb, var(--c-velocity) 9%, transparent)"
+        stroke="var(--c-velocity)"
+        stroke-width="7"
+        opacity="0.14"
+      />
       <circle :cx="B1.x" :cy="B1.y" :r="B_R1" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.7" />
       <circle :cx="B1.x" :cy="B1.y" :r="B_R1 - 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.32" />
       <circle :cx="B2.x" :cy="B2.y" :r="B_R2" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.7" />
@@ -192,13 +223,51 @@ const vb = VIEW_BOX[mode];
 
     <template v-else>
       <!-- 大齿轮：盘面暖金淡染 + 轮缘柔光 + 实心齿 -->
-      <circle :cx="G1.x" :cy="G1.y" :r="G_R1" fill="color-mix(in srgb, var(--c-accent) 8%, transparent)" stroke="var(--c-accent)" stroke-width="8" opacity="0.16" />
-      <line v-for="(t, i) in gearTeeth1" :key="`g1-${i}`" :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" stroke="var(--c-accent)" stroke-width="3.2" opacity="0.9" stroke-linecap="round" />
+      <circle
+        :cx="G1.x"
+        :cy="G1.y"
+        :r="G_R1"
+        fill="color-mix(in srgb, var(--c-accent) 8%, transparent)"
+        stroke="var(--c-accent)"
+        stroke-width="8"
+        opacity="0.16"
+      />
+      <line
+        v-for="(t, i) in gearTeeth1"
+        :key="`g1-${i}`"
+        :x1="t.x1"
+        :y1="t.y1"
+        :x2="t.x2"
+        :y2="t.y2"
+        stroke="var(--c-accent)"
+        stroke-width="3.2"
+        opacity="0.9"
+        stroke-linecap="round"
+      />
       <circle :cx="G1.x" :cy="G1.y" :r="G_R1" fill="none" stroke="var(--c-accent-light)" stroke-width="2.6" opacity="0.85" />
       <circle :cx="G1.x" :cy="G1.y" :r="G_R1 - 12" fill="none" stroke="var(--c-accent)" stroke-width="1.3" stroke-dasharray="4 7" opacity="0.4" />
       <!-- 小齿轮：冷蓝盘面 + 轮缘柔光 -->
-      <circle :cx="G2.x" :cy="G2.y" :r="G_R2" fill="color-mix(in srgb, var(--c-velocity) 9%, transparent)" stroke="var(--c-velocity)" stroke-width="8" opacity="0.16" />
-      <line v-for="(t, i) in gearTeeth2" :key="`g2-${i}`" :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" stroke="var(--c-velocity-light)" stroke-width="3" opacity="0.88" stroke-linecap="round" />
+      <circle
+        :cx="G2.x"
+        :cy="G2.y"
+        :r="G_R2"
+        fill="color-mix(in srgb, var(--c-velocity) 9%, transparent)"
+        stroke="var(--c-velocity)"
+        stroke-width="8"
+        opacity="0.16"
+      />
+      <line
+        v-for="(t, i) in gearTeeth2"
+        :key="`g2-${i}`"
+        :x1="t.x1"
+        :y1="t.y1"
+        :x2="t.x2"
+        :y2="t.y2"
+        stroke="var(--c-velocity-light)"
+        stroke-width="3"
+        opacity="0.88"
+        stroke-linecap="round"
+      />
       <circle :cx="G2.x" :cy="G2.y" :r="G_R2" fill="none" stroke="var(--c-velocity-light)" stroke-width="2.6" opacity="0.85" />
       <circle :cx="G2.x" :cy="G2.y" :r="G_R2 - 10" fill="none" stroke="var(--c-velocity)" stroke-width="1.3" stroke-dasharray="4 6" opacity="0.4" />
       <g v-if="showRotation">

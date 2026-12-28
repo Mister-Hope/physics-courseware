@@ -26,16 +26,19 @@
     <g v-for="panel in panels" :key="panel.key">
       <g :style="{ visibility: panel.apparatusVisible ? 'visible' : 'hidden' }">
         <text :x="panel.cx" y="38" font-size="28" font-weight="700" fill="var(--c-text)" text-anchor="middle">{{ panel.title }}</text>
-        <polygon
-          :points="panel.topPlate"
-          fill="url(#li-wg-glass)"
-          stroke="var(--c-physics-light)"
-          stroke-width="2.2"
-          stroke-linejoin="round"
-        />
+        <polygon :points="panel.topPlate" fill="url(#li-wg-glass)" stroke="var(--c-physics-light)" stroke-width="2.2" stroke-linejoin="round" />
         <polyline :points="topEdge(panel.topPlate)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.52" />
         <rect :x="panel.offset + 24" y="170" width="262" height="14" rx="3" fill="url(#li-wg-base)" />
-        <line :x1="panel.offset + 30" y1="171.6" :x2="panel.offset + 280" y2="171.6" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.28" />
+        <line
+          :x1="panel.offset + 30"
+          y1="171.6"
+          :x2="panel.offset + 280"
+          y2="171.6"
+          stroke="#ffffff"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          opacity="0.28"
+        />
         <rect
           v-for="(paper, index) in panel.papers"
           :key="index"

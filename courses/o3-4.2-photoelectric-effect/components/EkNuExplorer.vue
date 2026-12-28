@@ -2,6 +2,9 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+import type { Curve } from "../../../workspace/shared/components/coord-types";
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 const { step = 0 } = defineProps<{ step?: number }>();
 
 /**
@@ -40,7 +43,7 @@ const linePoints = (m: Material): { x: number; y: number }[] => [
 ];
 
 const curves = computed(() => {
-  const out: Record<string, unknown>[] = [];
+  const out: Curve[] = [];
   if (step >= 3) {
     out.push({
       points: linePoints(contrast.value),
@@ -84,8 +87,8 @@ const curves = computed(() => {
   return out;
 });
 
-const labels = computed(() => {
-  const out: Record<string, unknown>[] = [];
+const labels = computed<PointLabel[]>(() => {
+  const out: PointLabel[] = [];
   if (step >= 1) {
     out.push({
       x: current.value.nuC,

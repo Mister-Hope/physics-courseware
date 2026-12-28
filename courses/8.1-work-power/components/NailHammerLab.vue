@@ -2,10 +2,8 @@
 import { computed, onUnmounted, ref, watch } from "vue";
 
 /**
- * 第二课时「钉钉子」问题页：锤子砸一下、钉子进一截——连砸几次，每次进得越来越少。
- * 页面每点一次（`step` 加 1）砸一锤：锤头由抬起的 15° 摆到 0° 击中钉帽，再弹回抬起位；
- * 钉子带着缓冲滑入一截；右侧同时补上一段"这一次前进的距离"的括号，长度一锤比一锤短。
- * 深度按 √n 的真实比例画（每次做功相同、阻力 F = kx ⇒ x_n = √n·x₁）。
+ * 第二课时「钉钉子」问题页：锤子砸一下、钉子进一截——连砸几次，每次进得越来越少。 页面每点一次（`step` 加 1）砸一锤：锤头由抬起的 15° 摆到 0° 击中钉帽，再弹回抬起位；
+ * 钉子带着缓冲滑入一截；右侧同时补上一段"这一次前进的距离"的括号，长度一锤比一锤短。 深度按 √n 的真实比例画（每次做功相同、阻力 F = kx ⇒ x_n = √n·x₁）。
  */
 const { step = 0 } = defineProps<{
   /** 当前点击步数（页面传 $clicks），最多 4 次 */
@@ -53,7 +51,6 @@ const hammerStyle = computed(() => ({
 const WOOD = { x: 46, y: 148, w: 448, h: 82 };
 const NAIL_X = 268;
 const HEAD_0 = 44; // 钉帽初始高度
-const NAIL_LEN = 104; // 钉身长度：初始钉尖正好抵住板面（木板顶 y = 148）
 
 /** 距离括号的横坐标：放在钉子左侧（锤头扫过的左缘约在 x=234 以外） */
 const GX = 222;
@@ -126,7 +123,16 @@ const LABEL_Y = [65, 86, 107, 128];
       <rect x="1" y="1" width="698" height="248" rx="24" fill="url(#nh-stage)" />
       <rect x="1" y="1" width="698" height="248" rx="24" fill="url(#nh-grid)" opacity="0.7" />
       <ellipse cx="318" cy="94" rx="216" ry="96" fill="url(#nh-glow)" />
-      <rect x="1" y="1" width="698" height="248" rx="24" fill="none" stroke="url(#nh-rim)" stroke-width="1.6" />
+      <rect
+        x="1"
+        y="1"
+        width="698"
+        height="248"
+        rx="24"
+        fill="none"
+        stroke="url(#nh-rim)"
+        stroke-width="1.6"
+      />
       <!-- 观测窗角落的柔光星点 -->
       <circle cx="62" cy="34" r="1.6" fill="#cfe0ff" opacity="0.55" />
       <circle cx="96" cy="74" r="1.1" fill="#cfe0ff" opacity="0.35" />
@@ -154,19 +160,57 @@ const LABEL_Y = [65, 86, 107, 128];
           stroke-opacity="0.55"
           stroke-width="0.8"
         />
-        <rect :x="NAIL_X - 20" :y="HEAD_0 - 3.6" width="28" height="2.2" rx="1.1" fill="#ffffff" opacity="0.82" />
+        <rect
+          :x="NAIL_X - 20"
+          :y="HEAD_0 - 3.6"
+          width="28"
+          height="2.2"
+          rx="1.1"
+          fill="#ffffff"
+          opacity="0.82"
+        />
       </g>
 
       <!-- 木板：深胡桃木渐变 + 木纹，画在钉子之后，钉进板内的部分被板面挡住 -->
       <g>
-        <rect :x="WOOD.x" :y="WOOD.y + 4" :width="WOOD.w" :height="WOOD.h" rx="12" fill="#060b17" opacity="0.5" />
-        <rect :x="WOOD.x" :y="WOOD.y" :width="WOOD.w" :height="WOOD.h" rx="12" fill="url(#nh-wood)" stroke="#c7905a" stroke-opacity="0.85" stroke-width="1.6" />
+        <rect
+          :x="WOOD.x"
+          :y="WOOD.y + 4"
+          :width="WOOD.w"
+          :height="WOOD.h"
+          rx="12"
+          fill="#060b17"
+          opacity="0.5"
+        />
+        <rect
+          :x="WOOD.x"
+          :y="WOOD.y"
+          :width="WOOD.w"
+          :height="WOOD.h"
+          rx="12"
+          fill="url(#nh-wood)"
+          stroke="#c7905a"
+          stroke-opacity="0.85"
+          stroke-width="1.6"
+        />
         <!-- 木纹 -->
         <g fill="none" stroke="#2d190e" stroke-opacity="0.5" stroke-linecap="round">
-          <path :d="`M 62 ${WOOD.y + 18} C 168 ${WOOD.y + 10} 280 ${WOOD.y + 27} 480 ${WOOD.y + 16}`" stroke-width="1.6" />
-          <path :d="`M 58 ${WOOD.y + 38} C 176 ${WOOD.y + 31} 300 ${WOOD.y + 47} 482 ${WOOD.y + 36}`" stroke-width="1.3" />
-          <path :d="`M 72 ${WOOD.y + 60} C 190 ${WOOD.y + 51} 328 ${WOOD.y + 69} 478 ${WOOD.y + 57}`" stroke-width="1.4" />
-          <path :d="`M 80 ${WOOD.y + 72} C 210 ${WOOD.y + 67} 330 ${WOOD.y + 79} 430 ${WOOD.y + 72}`" stroke-width="1" />
+          <path
+            :d="`M 62 ${WOOD.y + 18} C 168 ${WOOD.y + 10} 280 ${WOOD.y + 27} 480 ${WOOD.y + 16}`"
+            stroke-width="1.6"
+          />
+          <path
+            :d="`M 58 ${WOOD.y + 38} C 176 ${WOOD.y + 31} 300 ${WOOD.y + 47} 482 ${WOOD.y + 36}`"
+            stroke-width="1.3"
+          />
+          <path
+            :d="`M 72 ${WOOD.y + 60} C 190 ${WOOD.y + 51} 328 ${WOOD.y + 69} 478 ${WOOD.y + 57}`"
+            stroke-width="1.4"
+          />
+          <path
+            :d="`M 80 ${WOOD.y + 72} C 210 ${WOOD.y + 67} 330 ${WOOD.y + 79} 430 ${WOOD.y + 72}`"
+            stroke-width="1"
+          />
         </g>
         <!-- 木节 -->
         <g fill="none" stroke="#2d190e" stroke-opacity="0.5">
@@ -176,25 +220,91 @@ const LABEL_Y = [65, 86, 107, 128];
           <ellipse cx="430" cy="208" rx="5" ry="2" stroke-width="1" />
         </g>
         <!-- 板面高光与钉孔 -->
-        <path :d="`M 60 ${WOOD.y + 5} L 480 ${WOOD.y + 5}`" stroke="#ffe0b5" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round" />
-        <ellipse v-if="hits > 0" :cx="NAIL_X" :cy="WOOD.y + 2" rx="10" ry="2.8" fill="#1a0d07" opacity="0.85" />
+        <path
+          :d="`M 60 ${WOOD.y + 5} L 480 ${WOOD.y + 5}`"
+          stroke="#ffe0b5"
+          stroke-opacity="0.32"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+        <ellipse
+          v-if="hits > 0"
+          :cx="NAIL_X"
+          :cy="WOOD.y + 2"
+          rx="10"
+          ry="2.8"
+          fill="#1a0d07"
+          opacity="0.85"
+        />
       </g>
 
       <!-- 每次击中的暖金冲击晕（重放动画） -->
       <template v-if="hits > 0">
-        <circle :key="`glow-${hits}`" :cx="NAIL_X" :cy="HEAD_0 + sink + 2" r="26" fill="url(#nh-spark)" class="nh-burst" />
-        <circle :key="`ring-${hits}`" :cx="NAIL_X" :cy="HEAD_0 + sink + 2" r="15" fill="none" stroke="#ffe08a" stroke-width="2" class="nh-ring" />
+        <circle
+          :key="`glow-${hits}`"
+          :cx="NAIL_X"
+          :cy="HEAD_0 + sink + 2"
+          r="26"
+          fill="url(#nh-spark)"
+          class="nh-burst"
+        />
+        <circle
+          :key="`ring-${hits}`"
+          :cx="NAIL_X"
+          :cy="HEAD_0 + sink + 2"
+          r="15"
+          fill="none"
+          stroke="#ffe08a"
+          stroke-width="2"
+          class="nh-ring"
+        />
       </template>
 
       <!-- 锤子：以 PIVOT 为轴摆动（CSS transform 才能吃到 transition） -->
       <g :style="hammerStyle" class="hammer">
         <!-- 木柄：从握持转轴伸向锤头 -->
-        <line x1="4" y1="-1" x2="-114" y2="22" stroke="url(#nh-handle)" stroke-width="11" stroke-linecap="round" />
-        <line x1="-6" y1="2" x2="-106" y2="22" stroke="#ffe8bc" stroke-width="1.8" stroke-linecap="round" opacity="0.42" />
-        <line x1="8" y1="-2.8" x2="-2" y2="-0.6" stroke="#5f3818" stroke-width="11" stroke-linecap="round" opacity="0.42" />
+        <line
+          x1="4"
+          y1="-1"
+          x2="-114"
+          y2="22"
+          stroke="url(#nh-handle)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <line
+          x1="-6"
+          y1="2"
+          x2="-106"
+          y2="22"
+          stroke="#ffe8bc"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          opacity="0.42"
+        />
+        <line
+          x1="8"
+          y1="-2.8"
+          x2="-2"
+          y2="-0.6"
+          stroke="#5f3818"
+          stroke-width="11"
+          stroke-linecap="round"
+          opacity="0.42"
+        />
         <!-- 锤头：横置金属圆柱，击中位正好压在钉帽上 -->
         <g transform="translate(-114 22)">
-          <rect x="-32" y="-10" width="64" height="20" rx="6.5" fill="url(#nh-mallet)" stroke="#f8fafc" stroke-opacity="0.55" stroke-width="0.9" />
+          <rect
+            x="-32"
+            y="-10"
+            width="64"
+            height="20"
+            rx="6.5"
+            fill="url(#nh-mallet)"
+            stroke="#f8fafc"
+            stroke-opacity="0.55"
+            stroke-width="0.9"
+          />
           <rect x="-31" y="-8.2" width="53" height="2.4" rx="1.2" fill="#ffffff" opacity="0.52" />
           <rect x="-32" y="-8" width="7" height="16" rx="3" fill="#f6c667" opacity="0.92" />
           <rect x="24" y="-8" width="8" height="16" rx="3.4" fill="#334155" opacity="0.85" />
@@ -265,12 +375,34 @@ const LABEL_Y = [65, 86, 107, 128];
         <text x="531" y="77" fill="#ffe2a0">每次锤击做的功相同</text>
         <circle cx="520" cy="101" r="4" fill="#8fb4ff" />
         <text x="531" y="106" fill="#c9dcff">阻力随钉入深度增大</text>
-        <line x1="531" y1="122" x2="682" y2="122" stroke="#7aa7ff" stroke-opacity="0.32" stroke-width="1.2" stroke-linecap="round" />
+        <line
+          x1="531"
+          y1="122"
+          x2="682"
+          y2="122"
+          stroke="#7aa7ff"
+          stroke-opacity="0.32"
+          stroke-width="1.2"
+          stroke-linecap="round"
+        />
       </g>
       <g>
-        <rect x="510" y="138" width="176" height="66" rx="15" fill="#0c2b30" fill-opacity="0.85" stroke="#5eead4" stroke-opacity="0.45" stroke-width="1.4" />
+        <rect
+          x="510"
+          y="138"
+          width="176"
+          height="66"
+          rx="15"
+          fill="#0c2b30"
+          fill-opacity="0.85"
+          stroke="#5eead4"
+          stroke-opacity="0.45"
+          stroke-width="1.4"
+        />
         <text x="523" y="164" font-size="15.5" fill="#a7f3d0">⇒ 每次前进的距离</text>
-        <text x="523" y="189" font-size="17" font-weight="700" fill="#5eead4" letter-spacing="1">越来越小</text>
+        <text x="523" y="189" font-size="17" font-weight="700" fill="#5eead4" letter-spacing="1">
+          越来越小
+        </text>
       </g>
     </svg>
   </div>
@@ -289,14 +421,14 @@ const LABEL_Y = [65, 86, 107, 128];
 }
 
 .nh-burst {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: nh-burst 0.42s ease-out forwards;
 }
 
 .nh-ring {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: nh-ring 0.46s ease-out forwards;
 }
 
@@ -313,6 +445,7 @@ const LABEL_Y = [65, 86, 107, 128];
     opacity: 0.9;
     transform: scale(0.45);
   }
+
   100% {
     opacity: 0;
     transform: scale(1.8);
@@ -324,6 +457,7 @@ const LABEL_Y = [65, 86, 107, 128];
     opacity: 0.85;
     transform: scale(0.55);
   }
+
   100% {
     opacity: 0;
     transform: scale(2);
@@ -334,6 +468,7 @@ const LABEL_Y = [65, 86, 107, 128];
   0% {
     opacity: 0;
   }
+
   100% {
     opacity: 1;
   }
@@ -347,8 +482,8 @@ const LABEL_Y = [65, 86, 107, 128];
 
   .nh-burst,
   .nh-ring {
-    animation: none;
     display: none;
+    animation: none;
   }
 }
 </style>

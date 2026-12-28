@@ -101,14 +101,7 @@ const particles: Particle[] = [
       />
     </template>
     <template v-for="p in particles" :key="`arrow-${p.x}-${p.y}`">
-      <CourseArrow
-        v-if="p.arrow"
-        :from="p.arrow.from"
-        :to="p.arrow.to"
-        :stroke="p.color"
-        :stroke-width="2.2"
-        :head-size="8"
-      />
+      <CourseArrow v-if="p.arrow" :from="p.arrow.from" :to="p.arrow.to" :stroke="p.color" :stroke-width="2.2" :head-size="8" />
     </template>
     <text x="210" y="206" fill="var(--c-text-mute)" font-size="11" font-family="sans-serif" text-anchor="middle">分子在不停地做无规则运动</text>
   </svg>

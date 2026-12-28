@@ -2,6 +2,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+import type { AxisOption } from "../../../workspace/shared/components/coord-types";
+
 const {
   mode = "pv",
   showPoints = true,
@@ -88,7 +90,7 @@ const labels = computed<IsoLabel[]>(() => {
 
 const xRange = computed<[number, number]>(() => (isPv.value ? [0, 24] : [0, 0.13]));
 const yRange: [number, number] = [0, 292];
-const xAxis = computed(() =>
+const xAxis = computed<AxisOption>(() =>
   isPv.value
     ? { quantity: "V", unit: "mL", side: "below" }
     : { quantity: "1/V", unit: "mL", sup: "-1", side: "below" },

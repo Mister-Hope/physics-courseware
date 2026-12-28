@@ -7,25 +7,12 @@
       <filter id="cc-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="320" height="200">
         <feGaussianBlur stdDeviation="3.6" />
       </filter>
-      <linearGradient
-        id="cc-deep"
-        gradientUnits="userSpaceOnUse"
-        x1="0"
-        y1="44"
-        x2="0"
-        y2="156"
-      >
+      <linearGradient id="cc-deep" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="0" y2="156">
         <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95" />
         <stop offset="52%" stop-color="#60a5fa" stop-opacity="0.82" />
         <stop offset="100%" stop-color="#2563eb" stop-opacity="0.35" />
       </linearGradient>
-      <radialGradient
-        id="cc-gold"
-        gradientUnits="userSpaceOnUse"
-        cx="190"
-        cy="100"
-        r="116"
-      >
+      <radialGradient id="cc-gold" gradientUnits="userSpaceOnUse" cx="190" cy="100" r="116">
         <stop offset="0%" stop-color="#fff0b8" stop-opacity="1" />
         <stop offset="52%" stop-color="#e2a846" stop-opacity="0.9" />
         <stop offset="100%" stop-color="#a66a1f" stop-opacity="0.4" />
@@ -44,13 +31,7 @@
         <stop offset="100%" stop-color="#475569" />
       </linearGradient>
     </defs>
-    <g
-      stroke="#60a5fa"
-      stroke-width="7"
-      stroke-linecap="round"
-      opacity="0.16"
-      filter="url(#cc-glow)"
-    >
+    <g stroke="#60a5fa" stroke-width="7" stroke-linecap="round" opacity="0.16" filter="url(#cc-glow)">
       <line x1="42" y1="44" x2="42" y2="156" />
       <line x1="72" y1="44" x2="72" y2="156" />
       <line x1="102" y1="44" x2="102" y2="156" />
@@ -69,13 +50,7 @@
     <rect x="186" y="18" width="8" height="62" rx="2" fill="url(#cc-slit)" />
     <rect x="186" y="120" width="8" height="62" rx="2" fill="url(#cc-slit)" />
     <g clip-path="url(#cover-wave-right)">
-      <g
-        fill="none"
-        stroke="#e2a846"
-        stroke-width="7"
-        opacity="0.24"
-        filter="url(#cc-glow)"
-      >
+      <g fill="none" stroke="#e2a846" stroke-width="7" opacity="0.24" filter="url(#cc-glow)">
         <path d="M 190 52 A 48 48 0 0 1 238 100" />
         <path d="M 190 52 A 48 48 0 0 0 190 148" />
         <path d="M 190 28 A 72 72 0 0 1 262 100" />
@@ -83,13 +58,7 @@
         <path d="M 190 4 A 96 96 0 0 1 286 100" />
         <path d="M 190 4 A 96 96 0 0 0 190 196" />
       </g>
-      <g
-        fill="none"
-        stroke="url(#cc-gold)"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        opacity="0.9"
-      >
+      <g fill="none" stroke="url(#cc-gold)" stroke-width="1.8" stroke-linecap="round" opacity="0.9">
         <path d="M 190 52 A 48 48 0 0 1 238 100" />
         <path d="M 190 52 A 48 48 0 0 0 190 148" />
         <path d="M 190 28 A 72 72 0 0 1 262 100" />

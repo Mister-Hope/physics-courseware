@@ -57,12 +57,46 @@ const Q = { x: O.x + R2, y: O.y };
     </g>
     <circle class="ot-aura" :cx="O.x" :cy="O.y" :r="R2 + 18" fill="url(#ot-aura)" />
     <circle :cx="O.x" :cy="O.y" :r="R2" fill="none" stroke="#60a5fa" stroke-width="7" opacity="0.26" filter="url(#ot-glow)" />
-    <circle class="ot-outer" :cx="O.x" :cy="O.y" :r="R2" fill="none" stroke="url(#ot-gold)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round" opacity="0.82" />
+    <circle
+      class="ot-outer"
+      :cx="O.x"
+      :cy="O.y"
+      :r="R2"
+      fill="none"
+      stroke="url(#ot-gold)"
+      stroke-width="2"
+      stroke-dasharray="3 8"
+      stroke-linecap="round"
+      opacity="0.82"
+    />
     <circle :cx="O.x" :cy="O.y" :r="R1" fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.28" filter="url(#ot-glow)" />
     <circle :cx="O.x" :cy="O.y" :r="R1" fill="none" stroke="url(#ot-blue)" stroke-width="2.6" />
-    <circle class="ot-inner-spark" :cx="O.x" :cy="O.y" :r="R1" fill="none" stroke="#e0f2fe" stroke-width="1.5" stroke-dasharray="14 110" stroke-linecap="round" opacity="0.85" />
+    <circle
+      class="ot-inner-spark"
+      :cx="O.x"
+      :cy="O.y"
+      :r="R1"
+      fill="none"
+      stroke="#e0f2fe"
+      stroke-width="1.5"
+      stroke-dasharray="14 110"
+      stroke-linecap="round"
+      opacity="0.85"
+    />
     <ellipse v-if="focus >= 1" :cx="CX" :cy="O.y" :rx="A" :ry="B" fill="none" stroke="#e2a846" stroke-width="8" opacity="0.28" filter="url(#ot-glow)" />
-    <ellipse v-if="focus >= 1" class="ot-ellipse" :cx="CX" :cy="O.y" :rx="A" :ry="B" fill="none" stroke="url(#ot-gold)" stroke-width="2.7" stroke-dasharray="10 5" stroke-linecap="round" />
+    <ellipse
+      v-if="focus >= 1"
+      class="ot-ellipse"
+      :cx="CX"
+      :cy="O.y"
+      :rx="A"
+      :ry="B"
+      fill="none"
+      stroke="url(#ot-gold)"
+      stroke-width="2.7"
+      stroke-dasharray="10 5"
+      stroke-linecap="round"
+    />
     <circle :cx="O.x" :cy="O.y" :r="39" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.28" />
     <CelestialEarth :x="O.x" :y="O.y" :r="30" :show-label="false" />
     <g v-if="focus >= 1">
@@ -70,23 +104,107 @@ const Q = { x: O.x + R2, y: O.y };
       <circle :cx="P.x" :cy="O.y" r="12" fill="#e2a846" opacity="0.36" filter="url(#ot-glow)" />
       <circle :cx="P.x" :cy="O.y" r="6" fill="none" stroke="#fde68a" stroke-width="1.2" opacity="0.8" />
       <CourseArrow :from="{ x: P.x, y: P.y + 12 }" :to="{ x: P.x, y: P.y + 52 }" stroke="#fbbf24" :stroke-width="3" />
-      <text :x="P.x - 12" :y="P.y + 46" font-family="KaTeX_Main" font-weight="700" font-size="15" fill="#fde68a" text-anchor="end" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">① 加速</text>
+      <text
+        :x="P.x - 12"
+        :y="P.y + 46"
+        font-family="KaTeX_Main"
+        font-weight="700"
+        font-size="15"
+        fill="#fde68a"
+        text-anchor="end"
+        stroke="#0a1530"
+        stroke-width="3.6"
+        paint-order="stroke"
+        stroke-linejoin="round"
+      >
+        ① 加速
+      </text>
     </g>
     <g v-if="focus >= 2">
       <circle class="ot-ping ot-delay" :cx="Q.x" :cy="O.y" r="13" fill="none" stroke="#fbbf24" stroke-width="1.3" opacity="0.7" />
       <circle :cx="Q.x" :cy="O.y" r="12" fill="#e2a846" opacity="0.36" filter="url(#ot-glow)" />
       <circle :cx="Q.x" :cy="O.y" r="6" fill="none" stroke="#fde68a" stroke-width="1.2" opacity="0.8" />
       <CourseArrow :from="{ x: Q.x, y: Q.y - 12 }" :to="{ x: Q.x, y: Q.y - 52 }" stroke="#fbbf24" :stroke-width="3" />
-      <text :x="Q.x + 12" :y="Q.y - 26" font-family="KaTeX_Main" font-weight="700" font-size="15" fill="#fde68a" text-anchor="start" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">② 加速</text>
+      <text
+        :x="Q.x + 12"
+        :y="Q.y - 26"
+        font-family="KaTeX_Main"
+        font-weight="700"
+        font-size="15"
+        fill="#fde68a"
+        text-anchor="start"
+        stroke="#0a1530"
+        stroke-width="3.6"
+        paint-order="stroke"
+        stroke-linejoin="round"
+      >
+        ② 加速
+      </text>
     </g>
     <circle :cx="P.x" :cy="P.y" r="4.6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
     <circle :cx="Q.x" :cy="Q.y" r="4.6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
-    <text :x="P.x - 13" :y="P.y + 5" font-family="KaTeX_Math" font-style="italic" font-size="18" font-weight="700" fill="#f8fafc" text-anchor="end" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">P</text>
-    <text :x="Q.x + 13" :y="Q.y + 5" font-family="KaTeX_Math" font-style="italic" font-size="18" font-weight="700" fill="#f8fafc" text-anchor="start" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Q</text>
-    <text :x="O.x - R1 / 2 + 2" :y="O.y - 11" font-family="KaTeX_Math" font-style="italic" font-size="15.5" font-weight="600" fill="#93c5fd" text-anchor="middle" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">
+    <text
+      :x="P.x - 13"
+      :y="P.y + 5"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="18"
+      font-weight="700"
+      fill="#f8fafc"
+      text-anchor="end"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      P
+    </text>
+    <text
+      :x="Q.x + 13"
+      :y="Q.y + 5"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="18"
+      font-weight="700"
+      fill="#f8fafc"
+      text-anchor="start"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      Q
+    </text>
+    <text
+      :x="O.x - R1 / 2 + 2"
+      :y="O.y - 11"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="15.5"
+      font-weight="600"
+      fill="#93c5fd"
+      text-anchor="middle"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
       r<tspan dy="4" font-size="11">1</tspan>
     </text>
-    <text :x="O.x + R2 / 2 + 2" :y="O.y - 11" font-family="KaTeX_Math" font-style="italic" font-size="15.5" font-weight="600" fill="#fcd34d" text-anchor="middle" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">
+    <text
+      :x="O.x + R2 / 2 + 2"
+      :y="O.y - 11"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="15.5"
+      font-weight="600"
+      fill="#fcd34d"
+      text-anchor="middle"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
       r<tspan dy="4" font-size="11">2</tspan>
     </text>
   </svg>
@@ -122,8 +240,8 @@ const Q = { x: O.x + R2, y: O.y };
 }
 
 .ot-ping {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: ot-ping 1.9s ease-out infinite;
 }
 
@@ -136,6 +254,7 @@ const Q = { x: O.x + R2, y: O.y };
   100% {
     opacity: 0.2;
   }
+
   50% {
     opacity: 0.7;
   }
@@ -146,6 +265,7 @@ const Q = { x: O.x + R2, y: O.y };
   100% {
     opacity: 0.72;
   }
+
   50% {
     opacity: 1;
   }
@@ -174,6 +294,7 @@ const Q = { x: O.x + R2, y: O.y };
     opacity: 0.8;
     transform: scale(0.72);
   }
+
   100% {
     opacity: 0;
     transform: scale(1.45);

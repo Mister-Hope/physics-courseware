@@ -39,61 +39,11 @@ defineProps<{ showAnalysis?: boolean }>();
       <rect x="188" y="82" width="52" height="60" rx="2" />
       <rect x="249" y="82" width="58" height="60" rx="2" />
     </g>
-    <rect
-      x="53"
-      y="82"
-      width="26"
-      height="60"
-      rx="2"
-      fill="url(#lc-steel)"
-      stroke="var(--c-text)"
-      stroke-width="1.5"
-      stroke-opacity="0.85"
-    />
-    <rect
-      x="88"
-      y="82"
-      width="37"
-      height="60"
-      rx="2"
-      fill="url(#lc-steel)"
-      stroke="var(--c-text)"
-      stroke-width="1.5"
-      stroke-opacity="0.85"
-    />
-    <rect
-      x="134"
-      y="82"
-      width="45"
-      height="60"
-      rx="2"
-      fill="url(#lc-steel)"
-      stroke="var(--c-text)"
-      stroke-width="1.5"
-      stroke-opacity="0.85"
-    />
-    <rect
-      x="188"
-      y="82"
-      width="52"
-      height="60"
-      rx="2"
-      fill="url(#lc-steel)"
-      stroke="var(--c-text)"
-      stroke-width="1.5"
-      stroke-opacity="0.85"
-    />
-    <rect
-      x="249"
-      y="82"
-      width="58"
-      height="60"
-      rx="2"
-      fill="url(#lc-steel)"
-      stroke="var(--c-text)"
-      stroke-width="1.5"
-      stroke-opacity="0.85"
-    />
+    <rect x="53" y="82" width="26" height="60" rx="2" fill="url(#lc-steel)" stroke="var(--c-text)" stroke-width="1.5" stroke-opacity="0.85" />
+    <rect x="88" y="82" width="37" height="60" rx="2" fill="url(#lc-steel)" stroke="var(--c-text)" stroke-width="1.5" stroke-opacity="0.85" />
+    <rect x="134" y="82" width="45" height="60" rx="2" fill="url(#lc-steel)" stroke="var(--c-text)" stroke-width="1.5" stroke-opacity="0.85" />
+    <rect x="188" y="82" width="52" height="60" rx="2" fill="url(#lc-steel)" stroke="var(--c-text)" stroke-width="1.5" stroke-opacity="0.85" />
+    <rect x="249" y="82" width="58" height="60" rx="2" fill="url(#lc-steel)" stroke="var(--c-text)" stroke-width="1.5" stroke-opacity="0.85" />
     <text x="39" y="74" text-anchor="middle" fill="var(--c-text-dim)" font-size="13">0</text>
     <g stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.22" stroke-linecap="round">
       <line x1="57" y1="84.5" x2="75" y2="84.5" />

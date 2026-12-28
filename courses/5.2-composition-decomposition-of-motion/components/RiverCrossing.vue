@@ -145,13 +145,27 @@ const resultTip = computed(() => tip(boat.value, result.value));
           <stop offset="70%" stop-color="var(--c-neutral-600)" stop-opacity="0.5" />
           <stop offset="100%" stop-color="var(--c-neutral-500)" stop-opacity="0.62" />
         </linearGradient>
-        <linearGradient id="rcBankBottom" x1="0" y1="290" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="rcBankBottom"
+          x1="0"
+          y1="290"
+          x2="0"
+          y2="340"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stop-color="var(--c-neutral-500)" stop-opacity="0.6" />
           <stop offset="30%" stop-color="var(--c-neutral-600)" stop-opacity="0.5" />
           <stop offset="100%" stop-color="var(--c-neutral-700)" stop-opacity="0.55" />
         </linearGradient>
         <!-- 船体：蓝钢渐变 + 上沿高光 -->
-        <linearGradient id="rcHull" x1="-30" y1="-11" x2="34" y2="11" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="rcHull"
+          x1="-30"
+          y1="-11"
+          x2="34"
+          y2="11"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stop-color="var(--c-velocity)" />
           <stop offset="52%" stop-color="var(--c-velocity-light)" />
           <stop offset="100%" stop-color="#1d4ed8" />
@@ -171,18 +185,80 @@ const resultTip = computed(() => tip(boat.value, result.value));
       <rect x="0" y="0" width="760" height="96" fill="url(#rcBankTop)" />
       <rect x="0" y="290" width="760" height="50" fill="url(#rcBankBottom)" />
       <!-- 岸线柔光与高光 -->
-      <line x1="0" y1="96" x2="760" y2="96" stroke="var(--c-neutral-200)" stroke-width="5" opacity="0.2" />
-      <line x1="0" y1="96" x2="760" y2="96" stroke="var(--c-neutral-200)" stroke-width="2.2" opacity="0.9" />
-      <line x1="0" y1="290" x2="760" y2="290" stroke="var(--c-neutral-200)" stroke-width="5" opacity="0.16" />
-      <line x1="0" y1="290" x2="760" y2="290" stroke="var(--c-neutral-200)" stroke-width="2.2" opacity="0.8" />
-      <line x1="0" y1="336" x2="760" y2="336" stroke="var(--c-neutral-300)" stroke-width="2" opacity="0.5" />
+      <line
+        x1="0"
+        y1="96"
+        x2="760"
+        y2="96"
+        stroke="var(--c-neutral-200)"
+        stroke-width="5"
+        opacity="0.2"
+      />
+      <line
+        x1="0"
+        y1="96"
+        x2="760"
+        y2="96"
+        stroke="var(--c-neutral-200)"
+        stroke-width="2.2"
+        opacity="0.9"
+      />
+      <line
+        x1="0"
+        y1="290"
+        x2="760"
+        y2="290"
+        stroke="var(--c-neutral-200)"
+        stroke-width="5"
+        opacity="0.16"
+      />
+      <line
+        x1="0"
+        y1="290"
+        x2="760"
+        y2="290"
+        stroke="var(--c-neutral-200)"
+        stroke-width="2.2"
+        opacity="0.8"
+      />
+      <line
+        x1="0"
+        y1="336"
+        x2="760"
+        y2="336"
+        stroke="var(--c-neutral-300)"
+        stroke-width="2"
+        opacity="0.5"
+      />
       <!-- 岸上短草/砂砾纹理 -->
       <g stroke="var(--c-neutral-300)" stroke-width="1.6" stroke-linecap="round" opacity="0.35">
-        <path d="M 300 92 l 4 -7 M 310 92 l 1 -9 M 320 92 l -3 -7 M 470 92 l 4 -7 M 480 92 l 1 -9 M 490 92 l -3 -7 M 640 92 l 4 -7 M 650 92 l 1 -9" />
-        <path d="M 250 300 l 4 -6 M 260 300 l 1 -8 M 270 300 l -3 -6 M 420 300 l 4 -6 M 430 300 l 1 -8 M 440 300 l -3 -6 M 600 300 l 4 -6 M 610 300 l 1 -8" />
+        <path
+          d="M 300 92 l 4 -7 M 310 92 l 1 -9 M 320 92 l -3 -7 M 470 92 l 4 -7 M 480 92 l 1 -9 M 490 92 l -3 -7 M 640 92 l 4 -7 M 650 92 l 1 -9"
+        />
+        <path
+          d="M 250 300 l 4 -6 M 260 300 l 1 -8 M 270 300 l -3 -6 M 420 300 l 4 -6 M 430 300 l 1 -8 M 440 300 l -3 -6 M 600 300 l 4 -6 M 610 300 l 1 -8"
+        />
       </g>
-      <text x="24" y="48" font-family="KaTeX_Main" font-size="19" font-weight="600" fill="var(--c-neutral-200)">对岸</text>
-      <text x="24" y="322" font-family="KaTeX_Main" font-size="19" font-weight="600" fill="var(--c-neutral-200)">出发岸</text>
+      <text
+        x="24"
+        y="48"
+        font-family="KaTeX_Main"
+        font-size="19"
+        font-weight="600"
+        fill="var(--c-neutral-200)"
+      >
+        对岸
+      </text>
+      <text
+        x="24"
+        y="322"
+        font-family="KaTeX_Main"
+        font-size="19"
+        font-weight="600"
+        fill="var(--c-neutral-200)"
+      >
+        出发岸
+      </text>
 
       <!-- 水流：顺流漂移的流速线（相位由 rAF 驱动） -->
       <g opacity="0.62">
@@ -201,11 +277,28 @@ const resultTip = computed(() => tip(boat.value, result.value));
 
       <!-- 河宽 d 的尺寸线 -->
       <g opacity="0.95">
-        <line x1="62" y1="108" x2="62" y2="326" stroke="var(--c-accent)" stroke-width="2" stroke-dasharray="2 5" />
+        <line
+          x1="62"
+          y1="108"
+          x2="62"
+          y2="326"
+          stroke="var(--c-accent)"
+          stroke-width="2"
+          stroke-dasharray="2 5"
+        />
         <polygon points="62,96 55,112 69,112" fill="var(--c-accent)" />
         <polygon points="62,336 55,320 69,320" fill="var(--c-accent)" />
         <rect x="70" y="206" width="22" height="28" rx="7" fill="var(--c-bg-soft)" opacity="0.7" />
-        <text x="74" y="228" font-family="KaTeX_Math" font-style="italic" font-size="24" fill="var(--c-accent-light)">d</text>
+        <text
+          x="74"
+          y="228"
+          font-family="KaTeX_Math"
+          font-style="italic"
+          font-size="24"
+          fill="var(--c-accent-light)"
+        >
+          d
+        </text>
       </g>
 
       <!-- 预计轨迹（到岸点）与实际航迹 -->
@@ -220,13 +313,48 @@ const resultTip = computed(() => tip(boat.value, result.value));
         opacity="0.7"
       />
       <circle :cx="landing.x" :cy="landing.y" r="24" fill="url(#rcLanding)" />
-      <circle :cx="landing.x" :cy="landing.y" r="9" fill="none" stroke="var(--c-accent)" stroke-width="2.6" />
+      <circle
+        :cx="landing.x"
+        :cy="landing.y"
+        r="9"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="2.6"
+      />
       <circle :cx="landing.x" :cy="landing.y" r="3.4" fill="var(--c-accent-light)" />
 
       <!-- 实际航迹：外发光 + 暖金主线 + 流动亮段 -->
-      <line :x1="START_X" :y1="BANK_BOTTOM" :x2="boat.x" :y2="boat.y" stroke="var(--c-accent)" stroke-width="12" opacity="0.16" stroke-linecap="round" />
-      <line :x1="START_X" :y1="BANK_BOTTOM" :x2="boat.x" :y2="boat.y" stroke="var(--c-accent)" stroke-width="3.4" stroke-linecap="round" />
-      <line class="rc-trail" :x1="START_X" :y1="BANK_BOTTOM" :x2="boat.x" :y2="boat.y" stroke="#fff7d6" stroke-width="3.4" stroke-dasharray="2 16" stroke-linecap="round" opacity="0.85" />
+      <line
+        :x1="START_X"
+        :y1="BANK_BOTTOM"
+        :x2="boat.x"
+        :y2="boat.y"
+        stroke="var(--c-accent)"
+        stroke-width="12"
+        opacity="0.16"
+        stroke-linecap="round"
+      />
+      <line
+        :x1="START_X"
+        :y1="BANK_BOTTOM"
+        :x2="boat.x"
+        :y2="boat.y"
+        stroke="var(--c-accent)"
+        stroke-width="3.4"
+        stroke-linecap="round"
+      />
+      <line
+        class="rc-trail"
+        :x1="START_X"
+        :y1="BANK_BOTTOM"
+        :x2="boat.x"
+        :y2="boat.y"
+        stroke="#fff7d6"
+        stroke-width="3.4"
+        stroke-dasharray="2 16"
+        stroke-linecap="round"
+        opacity="0.85"
+      />
 
       <!-- 漂移量标注 -->
       <line
@@ -247,8 +375,22 @@ const resultTip = computed(() => tip(boat.value, result.value));
       <!-- 木质/钢质小船的俯视：尖艏、收艉、内甲板高光、舱盖 -->
       <g :transform="`translate(${boat.x} ${boat.y}) rotate(${boatAngle})`">
         <!-- 艉部 V 形尾迹 -->
-        <path d="M -30 -6 L -56 -17 M -30 6 L -56 17" fill="none" stroke="var(--c-velocity-light)" stroke-width="2" stroke-linecap="round" opacity="0.4" />
-        <path d="M -30 -1 L -44 -3 M -30 1 L -44 3" fill="none" stroke="var(--c-velocity-light)" stroke-width="1.4" stroke-linecap="round" opacity="0.3" />
+        <path
+          d="M -30 -6 L -56 -17 M -30 6 L -56 17"
+          fill="none"
+          stroke="var(--c-velocity-light)"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity="0.4"
+        />
+        <path
+          d="M -30 -1 L -44 -3 M -30 1 L -44 3"
+          fill="none"
+          stroke="var(--c-velocity-light)"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          opacity="0.3"
+        />
         <!-- 船体 -->
         <path
           d="M 35 0 C 25 -8.4, 12 -11.5, -3 -11 L -24 -9.6 Q -31 -9.4, -31 -3.4 L -31 3.4 Q -31 9.4, -24 9.6 L -3 11 C 12 11.5, 25 8.4, 35 0 Z"
@@ -266,11 +408,44 @@ const resultTip = computed(() => tip(boat.value, result.value));
           stroke-opacity="0.5"
         />
         <!-- 船头高光 -->
-        <path d="M 31 -1.6 C 24 -6.4, 13 -9, 2 -9.2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
+        <path
+          d="M 31 -1.6 C 24 -6.4, 13 -9, 2 -9.2"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          opacity="0.75"
+        />
         <!-- 舱盖 -->
-        <rect x="-8" y="-5.4" width="17" height="10.8" rx="3.4" fill="var(--c-bg-soft)" opacity="0.88" stroke="var(--c-velocity-light)" stroke-width="1.1" />
-        <line x1="-3" y1="-5" x2="-3" y2="5" stroke="var(--c-velocity-light)" stroke-width="0.9" opacity="0.6" />
-        <line x1="3" y1="-5" x2="3" y2="5" stroke="var(--c-velocity-light)" stroke-width="0.9" opacity="0.6" />
+        <rect
+          x="-8"
+          y="-5.4"
+          width="17"
+          height="10.8"
+          rx="3.4"
+          fill="var(--c-bg-soft)"
+          opacity="0.88"
+          stroke="var(--c-velocity-light)"
+          stroke-width="1.1"
+        />
+        <line
+          x1="-3"
+          y1="-5"
+          x2="-3"
+          y2="5"
+          stroke="var(--c-velocity-light)"
+          stroke-width="0.9"
+          opacity="0.6"
+        />
+        <line
+          x1="3"
+          y1="-5"
+          x2="3"
+          y2="5"
+          stroke="var(--c-velocity-light)"
+          stroke-width="0.9"
+          opacity="0.6"
+        />
         <!-- 船艏号灯 -->
         <circle cx="26" cy="0" r="2.2" fill="#fff7d6" />
       </g>
@@ -293,7 +468,14 @@ const resultTip = computed(() => tip(boat.value, result.value));
           :stroke-width="3"
           stroke-dasharray="10 5"
         />
-        <g font-family="KaTeX_Math" font-style="italic" font-size="20" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke">
+        <g
+          font-family="KaTeX_Math"
+          font-style="italic"
+          font-size="20"
+          stroke="var(--c-bg-soft)"
+          stroke-width="4"
+          paint-order="stroke"
+        >
           <text :x="waterTip.x + 8" :y="waterTip.y + 6" fill="var(--c-velocity-light)">
             v
             <tspan font-family="KaTeX_Main" font-style="normal" font-size="13" dy="4">水</tspan>
@@ -401,16 +583,19 @@ const resultTip = computed(() => tip(boat.value, result.value));
 }
 
 .rc-trail {
-  animation: rcFlow 1.2s linear infinite;
+  animation: rc-flow 1.2s linear infinite;
 }
-@keyframes rcFlow {
+
+@keyframes rc-flow {
   from {
     stroke-dashoffset: 18;
   }
+
   to {
     stroke-dashoffset: -18;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .rc-trail {
     animation: none;

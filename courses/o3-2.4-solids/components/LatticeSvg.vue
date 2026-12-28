@@ -262,7 +262,15 @@ const grains: Grain[] = grainDefs.map((grain) => {
     </g>
 
     <g v-else-if="mode === 'graphene'">
-      <polygon v-for="hex in hexagons" :key="hex.key" :points="hex.points" fill="rgba(226, 168, 70, 0.055)" stroke="var(--c-accent-2)" stroke-width="2.2" stroke-linejoin="round" />
+      <polygon
+        v-for="hex in hexagons"
+        :key="hex.key"
+        :points="hex.points"
+        fill="rgba(226, 168, 70, 0.055)"
+        stroke="var(--c-accent-2)"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
       <g fill="var(--c-accent-2)">
         <circle v-for="node in grapheneNodes" :key="node.key" :cx="node.x" :cy="node.y" r="4.8" />
       </g>

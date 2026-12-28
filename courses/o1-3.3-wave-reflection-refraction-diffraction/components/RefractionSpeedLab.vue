@@ -140,17 +140,26 @@ const ratioText = computed(() => ratio.value.toFixed(2));
         </text>
 
         <g stroke="#7dd3fc" stroke-width="12" stroke-linecap="round" opacity="0.08">
-          <line v-for="(x, i) in deepCrests" :key="`deep-halo-${i}`" :x1="x" y1="52" :x2="x" y2="176" />
+          <line
+            v-for="(x, i) in deepCrests"
+            :key="`deep-halo-${i}`"
+            :x1="x"
+            y1="52"
+            :x2="x"
+            y2="176"
+          />
         </g>
         <g stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" opacity="0.18">
-          <line v-for="(x, i) in deepCrests" :key="`deep-glow-${i}`" :x1="x" y1="52" :x2="x" y2="176" />
+          <line
+            v-for="(x, i) in deepCrests"
+            :key="`deep-glow-${i}`"
+            :x1="x"
+            y1="52"
+            :x2="x"
+            y2="176"
+          />
         </g>
-        <g
-          stroke="url(#speed-deep-crest)"
-          stroke-width="3.4"
-          stroke-linecap="round"
-          opacity="0.95"
-        >
+        <g stroke="url(#speed-deep-crest)" stroke-width="3.4" stroke-linecap="round" opacity="0.95">
           <line v-for="(x, i) in deepCrests" :key="`deep-${i}`" :x1="x" y1="52" :x2="x" y2="176" />
         </g>
         <g stroke="#fbbf24" stroke-width="12" stroke-linecap="round" opacity="0.08">

@@ -126,18 +126,50 @@ const ticks = computed(() =>
       </clipPath>
     </defs>
 
-    <rect x="18" y="20" width="322" height="76" rx="14" fill="rgb(148 163 184 / 5%)" stroke="var(--c-text-dim)" stroke-width="2.2" />
-    <path d="M32 26 Q175 22 326 26" fill="none" stroke="rgb(255 255 255 / 14%)" stroke-width="1.6" stroke-linecap="round" />
+    <rect
+      x="18"
+      y="20"
+      width="322"
+      height="76"
+      rx="14"
+      fill="rgb(148 163 184 / 5%)"
+      stroke="var(--c-text-dim)"
+      stroke-width="2.2"
+    />
+    <path
+      d="M32 26 Q175 22 326 26"
+      fill="none"
+      stroke="rgb(255 255 255 / 14%)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
 
     <rect :width="gasWidth" x="25" y="29" height="58" rx="3" fill="url(#iso-gold-fill)" />
     <g clip-path="url(#iso-gasclip)">
-      <circle v-for="(m, i) in isoParticles" :key="i" :cx="m.x" :cy="m.y" :r="m.r" fill="url(#iso-mol-gold)" opacity="0.9" />
+      <circle
+        v-for="(m, i) in isoParticles"
+        :key="i"
+        :cx="m.x"
+        :cy="m.y"
+        :r="m.r"
+        fill="url(#iso-mol-gold)"
+        opacity="0.9"
+      />
     </g>
-    <text :x="GAS_X + gasWidth / 2" y="66" font-size="12" text-anchor="middle" fill="var(--c-text)">气体</text>
+    <text :x="GAS_X + gasWidth / 2" y="66" font-size="12" text-anchor="middle" fill="var(--c-text)">
+      气体
+    </text>
 
     <rect :x="pistonX" y="20" width="10" height="76" rx="3" fill="url(#iso-piston)" />
     <rect :x="pistonX + 2" y="26" width="2" height="63" rx="1" fill="rgb(255 255 255 / 24%)" />
-    <rect :x="pistonX + 10" y="55" width="Math.max(0, 392 - pistonX - 10)" height="6" rx="3" fill="url(#iso-rod)" />
+    <rect
+      :x="pistonX + 10"
+      y="55"
+      width="Math.max(0, 392 - pistonX - 10)"
+      height="6"
+      rx="3"
+      fill="url(#iso-rod)"
+    />
     <rect x="385" y="43" width="8" height="30" rx="3" fill="var(--c-neutral-500)" />
     <rect x="387" y="46" width="2" height="24" rx="1" fill="rgb(255 255 255 / 22%)" />
 
@@ -171,19 +203,61 @@ const ticks = computed(() =>
       </clipPath>
     </defs>
 
-    <rect x="20" y="26" width="196" height="64" rx="14" fill="url(#iso-blue-fill)" stroke="var(--c-text-dim)" stroke-width="2.4" />
+    <rect
+      x="20"
+      y="26"
+      width="196"
+      height="64"
+      rx="14"
+      fill="url(#iso-blue-fill)"
+      stroke="var(--c-text-dim)"
+      stroke-width="2.4"
+    />
     <g clip-path="url(#iso-boxclip)">
-      <circle v-for="(m, i) in isoVolParticles" :key="i" :cx="m.x" :cy="m.y" :r="m.r" fill="url(#iso-mol-blue)" opacity="0.9" />
+      <circle
+        v-for="(m, i) in isoVolParticles"
+        :key="i"
+        :cx="m.x"
+        :cy="m.y"
+        :r="m.r"
+        fill="url(#iso-mol-blue)"
+        opacity="0.9"
+      />
     </g>
-    <path d="M34 32 Q118 28 202 32" fill="none" stroke="rgb(255 255 255 / 14%)" stroke-width="1.5" stroke-linecap="round" />
+    <path
+      d="M34 32 Q118 28 202 32"
+      fill="none"
+      stroke="rgb(255 255 255 / 14%)"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    />
     <text x="118" y="66" font-size="12" text-anchor="middle" fill="var(--c-text)">气体</text>
 
-    <path d="M216 55 L282 55" stroke="rgb(148 163 184 / 25%)" stroke-width="7" stroke-linecap="round" />
+    <path
+      d="M216 55 L282 55"
+      stroke="rgb(148 163 184 / 25%)"
+      stroke-width="7"
+      stroke-linecap="round"
+    />
     <line x1="216" y1="58" x2="282" y2="58" stroke="var(--c-text-dim)" stroke-width="2.6" />
     <line x1="218" y1="56" x2="281" y2="56" stroke="rgb(255 255 255 / 16%)" stroke-width="1" />
 
-    <circle :cx="CX" :cy="CY" :r="R" fill="url(#iso-dial)" stroke="var(--c-text-dim)" stroke-width="2.2" />
-    <path :d="gaugeArc" fill="none" stroke="var(--c-velocity)" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+    <circle
+      :cx="CX"
+      :cy="CY"
+      :r="R"
+      fill="url(#iso-dial)"
+      stroke="var(--c-text-dim)"
+      stroke-width="2.2"
+    />
+    <path
+      :d="gaugeArc"
+      fill="none"
+      stroke="var(--c-velocity)"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity="0.45"
+    />
     <line
       v-for="(tick, i) in ticks"
       :key="i"

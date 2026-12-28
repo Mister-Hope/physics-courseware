@@ -55,14 +55,7 @@
     </text>
     <!-- 第 1 步：离核很远，几乎沿原方向前进 -->
     <g v-if="step >= 1">
-      <path
-        d="M 24 246 L 290 246 C 372 247 438 262 512 292"
-        fill="none"
-        stroke="var(--c-velocity)"
-        stroke-width="7"
-        stroke-linecap="round"
-        opacity="0.12"
-      />
+      <path d="M 24 246 L 290 246 C 372 247 438 262 512 292" fill="none" stroke="var(--c-velocity)" stroke-width="7" stroke-linecap="round" opacity="0.12" />
       <path
         d="M 24 246 L 290 246 C 372 247 438 262 512 292"
         fill="none"

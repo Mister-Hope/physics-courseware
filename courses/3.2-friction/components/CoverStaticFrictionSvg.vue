@@ -29,7 +29,15 @@
 
     <!-- 物块（静止：无速度线）：钢蓝渐变 + 顶缘高光 + 纹理 -->
     <rect x="76" y="74" width="88" height="58" rx="7" fill="url(#covs-block)" stroke="var(--c-velocity)" stroke-width="2.4" />
-    <line x1="84" y1="79.5" x2="150" y2="79.5" stroke="color-mix(in srgb, var(--c-velocity-light) 66%, transparent)" stroke-width="1.6" stroke-linecap="round" />
+    <line
+      x1="84"
+      y1="79.5"
+      x2="150"
+      y2="79.5"
+      stroke="color-mix(in srgb, var(--c-velocity-light) 66%, transparent)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
     <g stroke="color-mix(in srgb, var(--c-velocity) 42%, transparent)" stroke-width="1.4" stroke-linecap="round" fill="none">
       <path d="M 88 98 q 10 -4 20 0 t 20 0" />
       <path d="M 104 116 q 8 -3 16 0 t 16 0" />

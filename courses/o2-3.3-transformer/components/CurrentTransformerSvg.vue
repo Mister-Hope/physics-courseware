@@ -72,11 +72,26 @@ const meterR = 14;
     <rect x="3" y="3" width="234" height="194" rx="16" :fill="`url(#ct-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1" />
     <rect x="3" y="3" width="234" height="194" rx="16" :fill="`url(#ct-${uid}-warm)`" />
     <!-- 零线：整根从左到右直通，不接任何东西（本图要突出的重点） -->
-    <path :d="`M 12 ${neutralY} H 228`" fill="none" :stroke="`url(#ct-${uid}-wire)`" stroke-width="2.1" stroke-linecap="round" :filter="`url(#ct-${uid}-shadow)`" />
+    <path
+      :d="`M 12 ${neutralY} H 228`"
+      fill="none"
+      :stroke="`url(#ct-${uid}-wire)`"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      :filter="`url(#ct-${uid}-shadow)`"
+    />
     <text x="12" y="15" font-size="12" fill="var(--c-text-dim)">零线</text>
 
     <!-- 铁芯 -->
-    <path :d="corePath" fill-rule="evenodd" :fill="`url(#ct-${uid}-core)`" stroke="#cbd5e1" stroke-width="1.4" stroke-linejoin="round" :filter="`url(#ct-${uid}-shadow)`" />
+    <path
+      :d="corePath"
+      fill-rule="evenodd"
+      :fill="`url(#ct-${uid}-core)`"
+      stroke="#cbd5e1"
+      stroke-width="1.4"
+      stroke-linejoin="round"
+      :filter="`url(#ct-${uid}-shadow)`"
+    />
 
     <!-- 火线：从左边来，绕上横轭 3 圈，再从右边出去（两个出头都在环顶） -->
     <path

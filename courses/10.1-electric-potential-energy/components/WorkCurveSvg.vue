@@ -72,7 +72,16 @@ const curvePath = computed(() => `M ${P0.x} ${P0.y} C ${P1.x} ${P1.y} ${P2.x} ${
     <text x="274" y="56" fill="var(--c-accent)" font-size="20" font-family="KaTeX_Math" font-style="italic">B</text>
     <g v-if="step >= 1">
       <circle v-for="(point, index) in points" :key="'pt-' + index" :cx="point.x" :cy="point.y" r="7" fill="var(--c-accent)" opacity="0.18" />
-      <circle v-for="(point, index) in points" :key="'ptc-' + index" :cx="point.x" :cy="point.y" r="3.2" fill="var(--c-neutral-200)" stroke="var(--c-accent)" stroke-width="1.1" />
+      <circle
+        v-for="(point, index) in points"
+        :key="'ptc-' + index"
+        :cx="point.x"
+        :cy="point.y"
+        r="3.2"
+        fill="var(--c-neutral-200)"
+        stroke="var(--c-accent)"
+        stroke-width="1.1"
+      />
     </g>
     <g v-if="step >= 2">
       <g v-for="(segment, index) in segments" :key="'seg-' + index">

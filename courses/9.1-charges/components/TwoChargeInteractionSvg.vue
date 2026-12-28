@@ -71,8 +71,19 @@ const step = computed(() => Math.max(0, Math.min($clicks.value, 3)));
     </g>
     <!-- 丝绸：带褶皱的蓝紫色绢面 -->
     <g transform="translate(190 54) rotate(-3)">
-      <path d="M 8 6 Q 52 -2 96 6 Q 102 12 95 20 L 99 30 Q 86 38 72 31 Q 58 38 44 31 Q 28 37 14 31 Q 4 38 -2 31 L 4 20 Q -3 12 8 6 Z" fill="var(--c-bg)" opacity="0.35" transform="translate(1 6)" filter="url(#tc-soft)" />
-      <path d="M 8 6 Q 52 -2 96 6 Q 102 12 95 20 L 99 30 Q 86 38 72 31 Q 58 38 44 31 Q 28 37 14 31 Q 4 38 -2 31 L 4 20 Q -3 12 8 6 Z" fill="url(#tc-silk)" stroke="var(--c-accent-2)" stroke-width="1.2" />
+      <path
+        d="M 8 6 Q 52 -2 96 6 Q 102 12 95 20 L 99 30 Q 86 38 72 31 Q 58 38 44 31 Q 28 37 14 31 Q 4 38 -2 31 L 4 20 Q -3 12 8 6 Z"
+        fill="var(--c-bg)"
+        opacity="0.35"
+        transform="translate(1 6)"
+        filter="url(#tc-soft)"
+      />
+      <path
+        d="M 8 6 Q 52 -2 96 6 Q 102 12 95 20 L 99 30 Q 86 38 72 31 Q 58 38 44 31 Q 28 37 14 31 Q 4 38 -2 31 L 4 20 Q -3 12 8 6 Z"
+        fill="url(#tc-silk)"
+        stroke="var(--c-accent-2)"
+        stroke-width="1.2"
+      />
       <path d="M 10 10 Q 50 4 92 10" fill="none" stroke="#dbeafe" stroke-width="2" stroke-linecap="round" opacity="0.55" />
       <path d="M 8 18 Q 34 25 58 17 Q 78 11 93 18" fill="none" stroke="#bfdbfe" stroke-width="1.4" stroke-linecap="round" opacity="0.45" />
       <path d="M 12 26 Q 34 32 52 25 M 62 24 Q 78 30 94 25" fill="none" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round" opacity="0.5" />
@@ -91,22 +102,56 @@ const step = computed(() => Math.max(0, Math.min($clicks.value, 3)));
       <rect x="355" y="64" width="104" height="3.6" rx="1.8" fill="var(--c-neutral-200)" opacity="0.38" />
       <rect x="360" y="75.5" width="82" height="2" rx="1" fill="#000" opacity="0.35" />
       <g fill="var(--c-neutral-200)" opacity="0.22">
-        <circle cx="362" cy="70" r="0.8" /><circle cx="384" cy="72" r="0.7" /><circle cx="402" cy="69" r="0.8" /><circle cx="424" cy="73" r="0.7" /><circle cx="448" cy="70" r="0.8" /><circle cx="462" cy="72" r="0.6" /><circle cx="370" cy="77" r="0.6" /><circle cx="436" cy="77" r="0.6" />
+        <circle cx="362" cy="70" r="0.8" />
+        <circle cx="384" cy="72" r="0.7" />
+        <circle cx="402" cy="69" r="0.8" />
+        <circle cx="424" cy="73" r="0.7" />
+        <circle cx="448" cy="70" r="0.8" />
+        <circle cx="462" cy="72" r="0.6" />
+        <circle cx="370" cy="77" r="0.6" />
+        <circle cx="436" cy="77" r="0.6" />
       </g>
     </g>
     <!-- 毛皮：暖棕绒毛 -->
     <g transform="translate(522 54) rotate(4)">
-      <path d="M 4 12 Q 22 2 46 6 Q 68 0 92 10 Q 100 22 96 34 Q 84 46 62 40 Q 40 47 20 40 Q 4 46 -2 32 Q 0 20 4 12 Z" fill="#2a1608" opacity="0.5" transform="translate(1 6)" filter="url(#tc-soft)" />
-      <path d="M 4 12 Q 22 2 46 6 Q 68 0 92 10 Q 100 22 96 34 Q 84 46 62 40 Q 40 47 20 40 Q 4 46 -2 32 Q 0 20 4 12 Z" fill="url(#tc-fur)" stroke="#d99a4e" stroke-width="1.2" />
+      <path
+        d="M 4 12 Q 22 2 46 6 Q 68 0 92 10 Q 100 22 96 34 Q 84 46 62 40 Q 40 47 20 40 Q 4 46 -2 32 Q 0 20 4 12 Z"
+        fill="#2a1608"
+        opacity="0.5"
+        transform="translate(1 6)"
+        filter="url(#tc-soft)"
+      />
+      <path
+        d="M 4 12 Q 22 2 46 6 Q 68 0 92 10 Q 100 22 96 34 Q 84 46 62 40 Q 40 47 20 40 Q 4 46 -2 32 Q 0 20 4 12 Z"
+        fill="url(#tc-fur)"
+        stroke="#d99a4e"
+        stroke-width="1.2"
+      />
       <g fill="none" stroke="#ffd9a3" stroke-width="1.2" stroke-linecap="round" opacity="0.55">
-        <path d="M 8 14 Q 15 17 14 24" /><path d="M 22 10 Q 28 15 26 22" /><path d="M 38 8 Q 42 14 40 20" /><path d="M 54 8 Q 60 13 56 20" /><path d="M 70 8 Q 74 14 71 20" /><path d="M 84 12 Q 90 17 87 24" />
+        <path d="M 8 14 Q 15 17 14 24" />
+        <path d="M 22 10 Q 28 15 26 22" />
+        <path d="M 38 8 Q 42 14 40 20" />
+        <path d="M 54 8 Q 60 13 56 20" />
+        <path d="M 70 8 Q 74 14 71 20" />
+        <path d="M 84 12 Q 90 17 87 24" />
       </g>
       <g fill="none" stroke="#5c3417" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
-        <path d="M 12 30 Q 18 35 16 40" /><path d="M 30 29 Q 34 35 30 42" /><path d="M 48 30 Q 54 35 50 42" /><path d="M 66 29 Q 72 34 68 41" /><path d="M 82 30 Q 88 35 86 40" />
+        <path d="M 12 30 Q 18 35 16 40" />
+        <path d="M 30 29 Q 34 35 30 42" />
+        <path d="M 48 30 Q 54 35 50 42" />
+        <path d="M 66 29 Q 72 34 68 41" />
+        <path d="M 82 30 Q 88 35 86 40" />
       </g>
       <path d="M 10 16 Q 50 8 90 16" fill="none" stroke="#ffe7c2" stroke-width="1.6" stroke-linecap="round" opacity="0.4" />
       <!-- 绒毛边缘 -->
-      <path d="M 2 22 l -4 -2 M 4 28 l -5 2 M 96 20 l 5 -2 M 96 28 l 5 2 M 28 5 l -1 -4 M 56 4 l 2 -4 M 76 6 l 2 -4" fill="none" stroke="#d99a4e" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+      <path
+        d="M 2 22 l -4 -2 M 4 28 l -5 2 M 96 20 l 5 -2 M 96 28 l 5 2 M 28 5 l -1 -4 M 56 4 l 2 -4 M 76 6 l 2 -4"
+        fill="none"
+        stroke="#d99a4e"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        opacity="0.7"
+      />
     </g>
     <text x="414" y="134" text-anchor="middle" font-size="18" font-weight="600" fill="var(--c-neutral-200)" font-family="system-ui, sans-serif">橡胶棒</text>
     <text x="568" y="134" text-anchor="middle" font-size="18" font-weight="600" fill="#f3c98b" font-family="system-ui, sans-serif">毛皮</text>
@@ -151,7 +196,9 @@ const step = computed(() => Math.max(0, Math.min($clicks.value, 3)));
       <CourseArrow :from="{ x: 232, y: 226 }" :to="{ x: 272, y: 226 }" :head-size="12" stroke="var(--c-accent-light)" stroke-width="3.4" />
       <circle cx="82" cy="226" r="2.2" fill="var(--c-accent-light)" opacity="0.8" />
       <circle cx="230" cy="226" r="2.2" fill="var(--c-accent-light)" opacity="0.8" />
-      <text x="156" y="282" text-anchor="middle" font-size="17" font-weight="600" fill="var(--c-accent-light)" font-family="system-ui, sans-serif">同种电荷相互排斥</text>
+      <text x="156" y="282" text-anchor="middle" font-size="17" font-weight="600" fill="var(--c-accent-light)" font-family="system-ui, sans-serif">
+        同种电荷相互排斥
+      </text>
     </g>
 
     <!-- ===== 右下：异种电荷相互吸引（第 3 击出现） ===== -->
@@ -169,7 +216,9 @@ const step = computed(() => Math.max(0, Math.min($clicks.value, 3)));
       <!-- 彼此靠近的两支相向箭头 -->
       <CourseArrow :from="{ x: 451, y: 216 }" :to="{ x: 483, y: 216 }" :head-size="11" stroke="var(--c-accent-light)" stroke-width="3.4" />
       <CourseArrow :from="{ x: 483, y: 236 }" :to="{ x: 451, y: 236 }" :head-size="11" stroke="var(--c-accent-light)" stroke-width="3.4" />
-      <text x="466" y="282" text-anchor="middle" font-size="17" font-weight="600" fill="var(--c-accent-light)" font-family="system-ui, sans-serif">异种电荷相互吸引</text>
+      <text x="466" y="282" text-anchor="middle" font-size="17" font-weight="600" fill="var(--c-accent-light)" font-family="system-ui, sans-serif">
+        异种电荷相互吸引
+      </text>
     </g>
   </svg>
 </template>

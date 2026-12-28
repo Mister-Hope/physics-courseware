@@ -42,22 +42,8 @@
     <g v-for="p in points" :key="p.id">
       <g v-show="step >= p.reveal">
         <g :filter="'url(#li-pd-glow)'" opacity="0.3">
-          <line
-            :x1="slitX"
-            :y1="S1.y"
-            :x2="screenX"
-            :y2="p.y"
-            :stroke="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'"
-            stroke-width="7"
-          />
-          <line
-            :x1="slitX"
-            :y1="S2.y"
-            :x2="screenX"
-            :y2="p.y"
-            :stroke="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'"
-            stroke-width="7"
-          />
+          <line :x1="slitX" :y1="S1.y" :x2="screenX" :y2="p.y" :stroke="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'" stroke-width="7" />
+          <line :x1="slitX" :y1="S2.y" :x2="screenX" :y2="p.y" :stroke="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'" stroke-width="7" />
         </g>
         <line
           :x1="slitX"
@@ -77,13 +63,7 @@
           stroke-width="3.1"
           opacity="0.68"
         />
-        <circle
-          :cx="screenX"
-          :cy="p.y"
-          r="14"
-          :fill="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'"
-          opacity="0.22"
-        />
+        <circle :cx="screenX" :cy="p.y" r="14" :fill="p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)'" opacity="0.22" />
       </g>
       <circle :cx="screenX" :cy="p.y" r="6" :fill="step >= p.reveal ? (p.bright ? 'var(--c-accent-light)' : 'var(--c-velocity)') : 'var(--c-text-dim)'" />
       <text x="542" :y="p.y - 4" font-size="31" fill="var(--c-text)" font-family="KaTeX_Math" font-style="italic">

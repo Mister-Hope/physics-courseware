@@ -61,26 +61,8 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
     <path d="M 166 72 A 34 34 0 0 1 234 72" fill="none" stroke="var(--c-neutral-200)" stroke-width="2.6" />
     <line x1="166" y1="72" x2="166" y2="200" stroke="url(#pc-rope-left)" stroke-width="2.6" />
     <line x1="234" y1="72" x2="234" y2="180" stroke="url(#pc-rope-right)" stroke-width="2.6" />
-    <rect
-      x="145"
-      y="200"
-      width="42"
-      height="36"
-      rx="4"
-      fill="url(#pc-block-gold)"
-      stroke="var(--c-accent-light)"
-      stroke-width="2.2"
-    />
-    <rect
-      x="213"
-      y="180"
-      width="42"
-      height="36"
-      rx="4"
-      fill="url(#pc-block-blue)"
-      stroke="var(--c-velocity-light)"
-      stroke-width="2.2"
-    />
+    <rect x="145" y="200" width="42" height="36" rx="4" fill="url(#pc-block-gold)" stroke="var(--c-accent-light)" stroke-width="2.2" />
+    <rect x="213" y="180" width="42" height="36" rx="4" fill="url(#pc-block-blue)" stroke="var(--c-velocity-light)" stroke-width="2.2" />
     <line x1="151" y1="204" x2="181" y2="204" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5" stroke-linecap="round" />
     <line x1="219" y1="184" x2="249" y2="184" stroke="#fff" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round" />
     <text x="166" y="224" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-text)">m</text>

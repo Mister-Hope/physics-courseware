@@ -225,14 +225,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           stroke-width="2"
           opacity="0.9"
         />
-        <line
-          :x1="0"
-          :y1="YB"
-          :x2="W"
-          :y2="YB"
-          stroke="url(#rfr-interface)"
-          stroke-width="2.2"
-        />
+        <line :x1="0" :y1="YB" :x2="W" :y2="YB" stroke="url(#rfr-interface)" stroke-width="2.2" />
         <line
           :x1="X0"
           :y1="10"

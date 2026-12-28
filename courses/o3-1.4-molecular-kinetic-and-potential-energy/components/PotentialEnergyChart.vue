@@ -56,7 +56,7 @@ const labels = computed(() => [
     <CoordAxes
       :x-range="[0, 4.6]"
       :y-range="[-1.35, 1.95]"
-      :x-axis="{ quantity: 'r', side: 'bottom' }"
+      :x-axis="{ quantity: 'r', side: 'below' }"
       :y-axis="{ quantity: 'E', sub: 'p', side: 'left' }"
       :view="{ width: 620, height: 390 }"
       :ticks="{ x: [], y: [], origin: false }"

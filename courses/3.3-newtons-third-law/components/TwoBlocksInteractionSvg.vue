@@ -36,7 +36,16 @@
     <line x1="468" y1="82" x2="580" y2="82" stroke="color-mix(in srgb, var(--c-velocity-light) 70%, transparent)" stroke-width="2" stroke-linecap="round" />
 
     <!-- 挤压接触缝的微光 -->
-    <line x1="450" y1="84" x2="450" y2="158" stroke="color-mix(in srgb, var(--c-neutral-100) 55%, transparent)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 7" />
+    <line
+      x1="450"
+      y1="84"
+      x2="450"
+      y2="158"
+      stroke="color-mix(in srgb, var(--c-neutral-100) 55%, transparent)"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-dasharray="2 7"
+    />
 
     <!-- 物块名称 -->
     <text x="370" y="56" fill="var(--c-accent-light)" font-size="24" font-weight="600" text-anchor="middle">A</text>

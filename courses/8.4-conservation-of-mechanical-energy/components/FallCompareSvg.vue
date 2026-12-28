@@ -121,10 +121,10 @@
 }
 
 .fc-breathe {
-  animation: fcBreathe 3.2s ease-in-out infinite;
+  animation: fc-breathe 3.2s ease-in-out infinite;
 }
 
-@keyframes fcBreathe {
+@keyframes fc-breathe {
   0%,
   100% {
     opacity: 0.5;
@@ -137,8 +137,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fc-breathe {
-    animation: none;
     opacity: 0.75;
+    animation: none;
   }
 }
 </style>

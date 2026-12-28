@@ -1,6 +1,14 @@
 <template>
   <!-- 第 14 页：倾斜气垫导轨，滑块上的遮光条通过光电门，用 d/Δt 求速度 -->
-  <svg width="900" height="180" viewBox="0 0 900 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="倾斜气垫导轨：滑块上的红色遮光条宽 d，通过光电门时被计时；右侧标出导轨两端高度差 Δh，速度 v 沿导轨向右。">
+  <svg
+    width="900"
+    height="180"
+    viewBox="0 0 900 180"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="倾斜气垫导轨：滑块上的红色遮光条宽 d，通过光电门时被计时；右侧标出导轨两端高度差 Δh，速度 v 沿导轨向右。"
+  >
     <defs>
       <linearGradient id="at-rail" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="var(--c-neutral-500)" />
@@ -78,15 +86,15 @@
       <circle cx="830" cy="73.4" r="2.2" />
     </g>
     <g class="at-float">
-    <polygon points="354,121 444,113 444,122 354,130" fill="var(--c-bg-soft)" opacity="0.5" />
-    <polygon points="350,95 440,87 440,109 350,117" fill="var(--c-accent)" opacity="0.28" filter="url(#at-glow)" />
-    <polygon points="350,95 440,87 440,109 350,117" fill="url(#at-slider)" stroke="var(--c-accent)" stroke-width="3" stroke-linejoin="round" />
-    <path d="M354 99 L437 91.8" stroke="var(--c-accent-light)" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-    <circle cx="362" cy="110" r="2.6" fill="var(--c-accent)" opacity="0.9" />
-    <circle cx="426" cy="104" r="2.6" fill="var(--c-accent)" opacity="0.9" />
-    <rect x="432" y="78" width="9" height="34" rx="2" fill="var(--c-danger)" opacity="0.45" filter="url(#at-glow)" />
-    <rect x="428" y="76" width="9" height="34" rx="2" fill="url(#at-flag)" stroke="var(--c-danger)" stroke-width="2" />
-    <rect x="430" y="79" width="2" height="28" rx="1" fill="var(--c-text)" opacity="0.45" />
+      <polygon points="354,121 444,113 444,122 354,130" fill="var(--c-bg-soft)" opacity="0.5" />
+      <polygon points="350,95 440,87 440,109 350,117" fill="var(--c-accent)" opacity="0.28" filter="url(#at-glow)" />
+      <polygon points="350,95 440,87 440,109 350,117" fill="url(#at-slider)" stroke="var(--c-accent)" stroke-width="3" stroke-linejoin="round" />
+      <path d="M354 99 L437 91.8" stroke="var(--c-accent-light)" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+      <circle cx="362" cy="110" r="2.6" fill="var(--c-accent)" opacity="0.9" />
+      <circle cx="426" cy="104" r="2.6" fill="var(--c-accent)" opacity="0.9" />
+      <rect x="432" y="78" width="9" height="34" rx="2" fill="var(--c-danger)" opacity="0.45" filter="url(#at-glow)" />
+      <rect x="428" y="76" width="9" height="34" rx="2" fill="url(#at-flag)" stroke="var(--c-danger)" stroke-width="2" />
+      <rect x="430" y="79" width="2" height="28" rx="1" fill="var(--c-text)" opacity="0.45" />
     </g>
     <text x="442" y="67" font-size="20" fill="var(--c-danger)" font-family="KaTeX_Main" font-style="italic">d</text>
     <line class="at-beam" x1="524" y1="102" x2="524" y2="66" stroke="var(--c-danger)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.68" />
@@ -113,52 +121,64 @@
 .at-float {
   animation: at-hover 3.2s ease-in-out infinite;
 }
+
 .at-gate-pulse {
   animation: at-pulse 2.4s ease-in-out infinite;
 }
+
 .at-beam {
   animation: at-beam 1.8s ease-in-out infinite;
 }
+
 .at-sheen {
   animation: at-sheen 5.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
+
 @keyframes at-hover {
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-1.5px);
   }
 }
+
 @keyframes at-pulse {
   0%,
   100% {
     opacity: 0.34;
   }
+
   50% {
     opacity: 0.72;
   }
 }
+
 @keyframes at-beam {
   0%,
   100% {
     opacity: 0.38;
   }
+
   50% {
     opacity: 0.95;
   }
 }
+
 @keyframes at-sheen {
   0%,
   18% {
     transform: translateX(0) skewX(-37deg);
   }
+
   72%,
   100% {
     transform: translateX(1060px) skewX(-37deg);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .at-float,
   .at-gate-pulse,

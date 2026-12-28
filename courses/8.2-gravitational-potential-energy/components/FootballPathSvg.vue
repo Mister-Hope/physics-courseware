@@ -33,7 +33,10 @@ const P3 = { x: 510, y: 205 };
         <stop offset="1" stop-color="#e2a846" stop-opacity="0.55" />
       </linearGradient>
       <radialGradient id="fps-ball" cx="0.34" cy="0.28" r="0.82">
-        <stop offset="0" stop-color="#ffffff" /><stop offset="0.42" stop-color="#e2e8f0" /><stop offset="0.8" stop-color="#94a3b8" /><stop offset="1" stop-color="#475569" />
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.42" stop-color="#e2e8f0" />
+        <stop offset="0.8" stop-color="#94a3b8" />
+        <stop offset="1" stop-color="#475569" />
       </radialGradient>
       <radialGradient id="fps-halo" cx="0.5" cy="0.5" r="0.5">
         <stop offset="0" stop-color="#fde68a" stop-opacity="0.55" />
@@ -87,8 +90,8 @@ const P3 = { x: 510, y: 205 };
 .fps-lbl {
   paint-order: stroke;
   stroke: #0a1630;
-  stroke-width: 3.4px;
   stroke-linejoin: round;
+  stroke-width: 3.4px;
 }
 
 .fps-arc {
@@ -96,21 +99,32 @@ const P3 = { x: 510, y: 205 };
 }
 
 .fps-ball {
-  animation: fps-pulse 3.6s ease-in-out infinite;
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
+  animation: fps-pulse 3.6s ease-in-out infinite;
 }
 
 @keyframes fps-march {
-  to { stroke-dashoffset: -34; }
+  to {
+    stroke-dashoffset: -34;
+  }
 }
 
 @keyframes fps-pulse {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fps-arc, .fps-ball { animation: none; }
+  .fps-arc,
+  .fps-ball {
+    animation: none;
+  }
 }
 </style>

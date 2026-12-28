@@ -8,7 +8,7 @@
 
 <template>
   <svg viewBox="0 0 380 170" width="320" height="143" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="夜空中两颗恒星，一颗偏红、一颗偏蓝">
-    <CelestialPlanet :x="100" :y="76" :r="44" variant="red" label="红星" label-size="17" />
-    <CelestialPlanet :x="280" :y="76" :r="44" variant="blue" label="蓝星" label-size="17" />
+    <CelestialPlanet :x="100" :y="76" :r="44" variant="red" label="红星" :label-size="17" />
+    <CelestialPlanet :x="280" :y="76" :r="44" variant="blue" label="蓝星" :label-size="17" />
   </svg>
 </template>

@@ -120,7 +120,14 @@ const trail = computed(() =>
             <stop offset="0.56" stop-color="#0b1630" />
             <stop offset="1" stop-color="#060b18" />
           </radialGradient>
-          <linearGradient id="so-rim" gradientUnits="userSpaceOnUse" x1="1" y1="1" x2="999" y2="399">
+          <linearGradient
+            id="so-rim"
+            gradientUnits="userSpaceOnUse"
+            x1="1"
+            y1="1"
+            x2="999"
+            y2="399"
+          >
             <stop stop-color="#60a5fa" stop-opacity="0.46" />
             <stop offset="1" stop-color="#60a5fa" stop-opacity="0.3" />
           </linearGradient>
@@ -156,7 +163,16 @@ const trail = computed(() =>
           </filter>
         </defs>
         <rect x="1" y="1" width="998" height="398" rx="26" fill="url(#so-bg)" />
-        <rect x="1" y="1" width="998" height="398" rx="26" fill="none" stroke="url(#so-rim)" stroke-width="1.5" />
+        <rect
+          x="1"
+          y="1"
+          width="998"
+          height="398"
+          rx="26"
+          fill="none"
+          stroke="url(#so-rim)"
+          stroke-width="1.5"
+        />
         <g fill="#cbd5e1">
           <circle class="so-star" cx="62" cy="58" r="1.5" opacity="0.52" />
           <circle class="so-star so-tw2" cx="132" cy="302" r="1.2" opacity="0.44" />
@@ -195,8 +211,28 @@ const trail = computed(() =>
           :opacity="isSync ? 0.95 : 0.52"
         />
         <g>
-          <rect :x="C.x - syncR * 0.74 - 84" :y="C.y - syncR * 0.74 - 27" width="90" height="26" rx="13" fill="#0a1530" fill-opacity="0.9" :stroke="isSync ? '#fde68a' : '#e2a846'" stroke-opacity="0.5" />
-          <text :x="C.x - syncR * 0.74 - 39" :y="C.y - syncR * 0.74 - 9" text-anchor="middle" font-size="16" font-weight="600" fill="#fde68a" opacity="0.94">同步轨道</text>
+          <rect
+            :x="C.x - syncR * 0.74 - 84"
+            :y="C.y - syncR * 0.74 - 27"
+            width="90"
+            height="26"
+            rx="13"
+            fill="#0a1530"
+            fill-opacity="0.9"
+            :stroke="isSync ? '#fde68a' : '#e2a846'"
+            stroke-opacity="0.5"
+          />
+          <text
+            :x="C.x - syncR * 0.74 - 39"
+            :y="C.y - syncR * 0.74 - 9"
+            text-anchor="middle"
+            font-size="16"
+            font-weight="600"
+            fill="#fde68a"
+            opacity="0.94"
+          >
+            同步轨道
+          </text>
         </g>
         <CelestialEarth :x="C.x" :y="C.y" :r="earthR" label="地球" :label-size="18" />
         <circle
@@ -267,13 +303,45 @@ const trail = computed(() =>
         />
         <circle class="so-sat-halo" :cx="sat.x" :cy="sat.y" r="34" fill="url(#so-halo)" />
         <g :transform="`translate(${sat.x} ${sat.y}) rotate(${satDeg})`">
-          <rect x="-36" y="-6.5" width="21" height="13" rx="2" fill="url(#so-panel)" stroke="#bfdbfe" stroke-width="0.9" />
-          <rect x="15" y="-6.5" width="21" height="13" rx="2" fill="url(#so-panel)" stroke="#bfdbfe" stroke-width="0.9" />
-          <path d="M -29 -6.5 V 6.5 M -22 -6.5 V 6.5 M 22 -6.5 V 6.5 M 29 -6.5 V 6.5" stroke="#e0f2fe" stroke-width="0.6" opacity="0.5" />
+          <rect
+            x="-36"
+            y="-6.5"
+            width="21"
+            height="13"
+            rx="2"
+            fill="url(#so-panel)"
+            stroke="#bfdbfe"
+            stroke-width="0.9"
+          />
+          <rect
+            x="15"
+            y="-6.5"
+            width="21"
+            height="13"
+            rx="2"
+            fill="url(#so-panel)"
+            stroke="#bfdbfe"
+            stroke-width="0.9"
+          />
+          <path
+            d="M -29 -6.5 V 6.5 M -22 -6.5 V 6.5 M 22 -6.5 V 6.5 M 29 -6.5 V 6.5"
+            stroke="#e0f2fe"
+            stroke-width="0.6"
+            opacity="0.5"
+          />
           <line x1="-15" y1="-1.8" x2="-10" y2="-1.8" stroke="#cbd5e1" stroke-width="1.6" />
           <line x1="-15" y1="1.8" x2="-10" y2="1.8" stroke="#94a3b8" stroke-width="1.2" />
           <line x1="10" y1="0" x2="15" y2="0" stroke="#cbd5e1" stroke-width="1.6" />
-          <rect x="-10.5" y="-7" width="21" height="14" rx="3.2" fill="url(#so-body)" stroke="#f8fafc" stroke-width="1" />
+          <rect
+            x="-10.5"
+            y="-7"
+            width="21"
+            height="14"
+            rx="3.2"
+            fill="url(#so-body)"
+            stroke="#f8fafc"
+            stroke-width="1"
+          />
           <rect x="-6.5" y="-3.6" width="13" height="7.2" rx="1.6" fill="#334155" opacity="0.72" />
           <circle cx="0" cy="0" r="2.1" fill="#7dd3fc" />
           <circle cx="-2.2" cy="-2.2" r="0.9" fill="#ffffff" opacity="0.8" />
@@ -296,6 +364,7 @@ const trail = computed(() =>
   flex: 0 0 25%;
   flex-direction: column;
   gap: 0.45rem;
+
   min-width: 0;
 }
 
@@ -324,10 +393,14 @@ const trail = computed(() =>
   padding: 0.15rem 0.6rem;
   border: 1px solid rgb(96 165 250 / 45%);
   border-radius: 2rem;
+
   background: rgb(96 165 250 / 12%);
   color: #60a5fa;
+
   font-size: 0.78rem;
+
   cursor: pointer;
+
   transition: all 0.25s ease;
 }
 
@@ -384,8 +457,8 @@ const trail = computed(() =>
 }
 
 .so-sat-halo {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: so-pulse 2.8s ease-in-out infinite;
 }
 
@@ -394,6 +467,7 @@ const trail = computed(() =>
   100% {
     opacity: 0.2;
   }
+
   50% {
     opacity: 0.72;
   }
@@ -410,6 +484,7 @@ const trail = computed(() =>
   100% {
     opacity: 0.16;
   }
+
   50% {
     opacity: 0.3;
   }
@@ -418,12 +493,13 @@ const trail = computed(() =>
 @keyframes so-pulse {
   0%,
   100% {
-    transform: scale(0.88);
     opacity: 0.72;
+    transform: scale(0.88);
   }
+
   50% {
-    transform: scale(1.12);
     opacity: 1;
+    transform: scale(1.12);
   }
 }
 

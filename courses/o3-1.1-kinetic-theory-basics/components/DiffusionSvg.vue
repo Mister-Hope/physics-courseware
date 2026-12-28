@@ -29,7 +29,17 @@
     <!-- 左侧：刚滴入，酱油集中在一处 -->
     <g>
       <rect x="42" y="96" width="172" height="92" rx="22" fill="url(#df-clear)" stroke="var(--c-neutral-300)" stroke-opacity="0.42" stroke-width="1.6" />
-      <ellipse cx="128" cy="96" rx="86" ry="16" fill="var(--c-neutral-50)" fill-opacity="0.05" stroke="var(--c-neutral-200)" stroke-opacity="0.4" stroke-width="1.3" />
+      <ellipse
+        cx="128"
+        cy="96"
+        rx="86"
+        ry="16"
+        fill="var(--c-neutral-50)"
+        fill-opacity="0.05"
+        stroke="var(--c-neutral-200)"
+        stroke-opacity="0.4"
+        stroke-width="1.3"
+      />
       <ellipse cx="128" cy="110" rx="70" ry="11" fill="url(#df-rim)" />
       <ellipse cx="128" cy="140" rx="56" ry="38" fill="url(#df-cloud)" />
       <g fill="url(#df-drop)">
@@ -49,7 +59,17 @@
     <!-- 右侧：一段时间后，整体均匀 -->
     <g>
       <rect x="306" y="96" width="172" height="92" rx="22" fill="url(#df-even)" stroke="var(--c-neutral-300)" stroke-opacity="0.42" stroke-width="1.6" />
-      <ellipse cx="392" cy="96" rx="86" ry="16" fill="var(--c-accent)" fill-opacity="0.16" stroke="var(--c-neutral-200)" stroke-opacity="0.4" stroke-width="1.3" />
+      <ellipse
+        cx="392"
+        cy="96"
+        rx="86"
+        ry="16"
+        fill="var(--c-accent)"
+        fill-opacity="0.16"
+        stroke="var(--c-neutral-200)"
+        stroke-opacity="0.4"
+        stroke-width="1.3"
+      />
       <ellipse cx="392" cy="110" rx="70" ry="11" fill="url(#df-rim)" />
       <g fill="var(--c-accent-light)" opacity="0.75">
         <circle cx="330" cy="122" r="3.2" />

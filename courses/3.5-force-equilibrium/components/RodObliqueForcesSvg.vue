@@ -1,6 +1,11 @@
 <template>
   <!-- 第 2 页：图甲：水平木棒两端各受斜向上的力 F1、F2，连同重力 G 平衡；三力作用线交于 O（点击 1 出虚线） -->
-  <svg viewBox="0 0 150 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="图甲：木棒两端受斜向上的力 F1、F2，中点受向下的重力 G，三个力的作用线交于 O 点">
+  <svg
+    viewBox="0 0 150 140"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="图甲：木棒两端受斜向上的力 F1、F2，中点受向下的重力 G，三个力的作用线交于 O 点"
+  >
     <defs>
       <linearGradient id="wood-rod-a-35" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#efd3a8" />
@@ -21,7 +26,14 @@
     <ellipse cx="75" cy="106.5" rx="52" ry="3.2" fill="#000" opacity="0.32" />
     <rect x="18" y="96" width="114" height="9" rx="4.5" fill="url(#wood-rod-a-35)" stroke="#f5deb8" stroke-width="0.8" stroke-opacity="0.65" />
     <line x1="24" y1="98" x2="126" y2="98" stroke="#fff7e6" stroke-width="0.9" stroke-linecap="round" opacity="0.35" />
-    <path d="M 30 100.6 Q 52 99.6 74 100.4 M 80 102 Q 100 101.2 120 102" fill="none" stroke="#6b3f1d" stroke-width="0.6" stroke-linecap="round" opacity="0.35" />
+    <path
+      d="M 30 100.6 Q 52 99.6 74 100.4 M 80 102 Q 100 101.2 120 102"
+      fill="none"
+      stroke="#6b3f1d"
+      stroke-width="0.6"
+      stroke-linecap="round"
+      opacity="0.35"
+    />
     <!-- 三个力的箭头（起点在作用点，带柔光晕） -->
     <line x1="75" y1="100" x2="75" y2="123" stroke="var(--c-force)" stroke-width="11" stroke-linecap="round" opacity="0.12" />
     <line x1="22" y1="100" x2="48.6" y2="67.5" stroke="var(--c-accent)" stroke-width="11" stroke-linecap="round" opacity="0.12" />

@@ -127,10 +127,10 @@
 }
 
 .ee-breathe {
-  animation: eeBreathe 3.2s ease-in-out infinite;
+  animation: ee-breathe 3.2s ease-in-out infinite;
 }
 
-@keyframes eeBreathe {
+@keyframes ee-breathe {
   0%,
   100% {
     opacity: 0.5;
@@ -143,8 +143,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ee-breathe {
-    animation: none;
     opacity: 0.75;
+    animation: none;
   }
 }
 </style>

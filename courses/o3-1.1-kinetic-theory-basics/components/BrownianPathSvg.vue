@@ -67,7 +67,14 @@
     </g>
     <!-- 沿轨迹运动的微粒 -->
     <circle r="4" fill="var(--c-neutral-50)">
-      <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="M135.5 177.6 L156.6 151.2 L143.4 126.1 L175.1 106.3 L200.2 126.1 L187 151.2 L216 164.4 L239.8 138 L226.6 115.6 L262.2 102.4 L286 126.1 L272.8 151.2 L301.8 167.1 L292.6 186.9 L260.9 177.6 L246.4 160.5" />
+      <animateMotion
+        dur="7s"
+        repeatCount="indefinite"
+        rotate="auto"
+        v-bind="{
+          path: 'M135.5 177.6 L156.6 151.2 L143.4 126.1 L175.1 106.3 L200.2 126.1 L187 151.2 L216 164.4 L239.8 138 L226.6 115.6 L262.2 102.4 L286 126.1 L272.8 151.2 L301.8 167.1 L292.6 186.9 L260.9 177.6 L246.4 160.5',
+        }"
+      />
     </circle>
     <!-- 起点与终点 -->
     <circle class="bp-ping" cx="135.5" cy="177.6" r="11" fill="none" stroke="var(--c-physics)" stroke-width="1.8" />
@@ -102,8 +109,8 @@ const dots = [
 
 <style scoped>
 .bp-ping {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: bp-ping 2.2s ease-out infinite;
 }
 
@@ -113,13 +120,13 @@ const dots = [
 
 @keyframes bp-ping {
   0% {
-    transform: scale(0.8);
     opacity: 0.85;
+    transform: scale(0.8);
   }
 
   100% {
-    transform: scale(1.7);
     opacity: 0;
+    transform: scale(1.7);
   }
 }
 

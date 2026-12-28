@@ -438,6 +438,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
     opacity: 0;
     transform: translateY(5px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

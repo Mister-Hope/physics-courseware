@@ -19,9 +19,13 @@
     <circle cx="308" cy="35" r="1.8" fill="#fff" opacity="0.4" />
     <circle cx="470" cy="37" r="5" fill="var(--c-accent)" opacity="0.6" />
     <!-- 点标注：斜体数学字 + 下标 -->
-    <text x="150" y="14" text-anchor="middle" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text-dim)">N<tspan dy="4" font-size="10.5">−1</tspan></text>
+    <text x="150" y="14" text-anchor="middle" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text-dim)">
+      N<tspan dy="4" font-size="10.5">−1</tspan>
+    </text>
     <text x="310" y="14" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">N</text>
-    <text x="470" y="14" text-anchor="middle" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text-dim)">N<tspan dy="4" font-size="10.5">+1</tspan></text>
+    <text x="470" y="14" text-anchor="middle" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text-dim)">
+      N<tspan dy="4" font-size="10.5">+1</tspan>
+    </text>
     <!-- 方案 ①：该点 → 下一点（浅蓝） -->
     <line x1="310" y1="80" x2="470" y2="80" stroke="var(--c-velocity)" stroke-width="11" stroke-linecap="round" opacity="0.15" />
     <g stroke="var(--c-velocity)" stroke-width="2.4" stroke-linecap="round">
@@ -46,6 +50,8 @@
       <line x1="310" y1="142" x2="310" y2="154" />
       <line x1="470" y1="142" x2="470" y2="154" />
     </g>
-    <text x="310" y="137" text-anchor="middle" font-size="13.5" fill="var(--c-accent)">③ 上一点 → 下一点（关于 <tspan font-family="KaTeX_Math" font-style="italic" font-size="15">N</tspan> 点对称）</text>
+    <text x="310" y="137" text-anchor="middle" font-size="13.5" fill="var(--c-accent)">
+      ③ 上一点 → 下一点（关于 <tspan font-family="KaTeX_Math" font-style="italic" font-size="15">N</tspan> 点对称）
+    </text>
   </svg>
 </template>

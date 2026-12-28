@@ -17,7 +17,7 @@ defineProps<{ showForces?: boolean }>();
         <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--c-gold)" />
       </marker>
     </defs>
-    <SurfaceHatch :x="130" :y="48" :width="220" side="top" />
+    <SurfaceHatch :x="130" :y="48" :width="220" side="above" />
     <line x1="240" y1="48" x2="270" y2="142" stroke="var(--c-text-mute)" stroke-width="2.4" />
     <line x1="240" y1="48" x2="240" y2="175" stroke="var(--c-text-mute)" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="5 6" />
     <path d="M 240 96 A 52 52 0 0 1 255 100" fill="none" stroke="var(--c-gold)" stroke-width="2" />
@@ -31,9 +31,9 @@ defineProps<{ showForces?: boolean }>();
       <line x1="270" y1="175" x2="196" y2="186" stroke="var(--c-velocity)" stroke-width="3.2" marker-end="url(#pcs-f)" />
       <text x="176" y="180" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-velocity)">F</text>
       <line x1="270" y1="175" x2="232" y2="52" stroke="var(--c-gold)" stroke-width="3" marker-end="url(#pcs-t)" />
-      <ChartLabel :x="222" :y="88" :font-size="15" color="var(--c-gold)">
-        <Latex tex="F_T" />
-      </ChartLabel>
+      <text x="212" y="94" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-gold)">
+        F<tspan baseline-shift="sub" font-size="10">T</tspan>
+      </text>
     </g>
   </svg>
 </template>

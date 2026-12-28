@@ -53,8 +53,23 @@
         stroke="var(--c-accent)"
         stroke-width="1.4"
       />
-      <rect x="46.5" y="34" width="4" height="152" rx="2" fill="url(#eq-plate-pos)" opacity="0.85" />
-      <text x="38" y="115" text-anchor="end" fill="var(--c-accent)" font-size="12" font-weight="700">
+      <rect
+        x="46.5"
+        y="34"
+        width="4"
+        height="152"
+        rx="2"
+        fill="url(#eq-plate-pos)"
+        opacity="0.85"
+      />
+      <text
+        x="38"
+        y="115"
+        text-anchor="end"
+        fill="var(--c-accent)"
+        font-size="12"
+        font-weight="700"
+      >
         +
       </text>
       <rect
@@ -68,7 +83,15 @@
         stroke="var(--c-accent-2)"
         stroke-width="1.4"
       />
-      <rect x="506.5" y="34" width="4" height="152" rx="2" fill="url(#eq-plate-neg)" opacity="0.85" />
+      <rect
+        x="506.5"
+        y="34"
+        width="4"
+        height="152"
+        rx="2"
+        fill="url(#eq-plate-neg)"
+        opacity="0.85"
+      />
       <text x="524" y="115" fill="var(--c-accent-2)" font-size="12.5" font-weight="700">−</text>
       <g stroke="var(--c-field)" stroke-width="2" stroke-opacity="0.75">
         <line x1="66" y1="66" x2="492" y2="66" />
@@ -84,7 +107,15 @@
         <path d="M 336 149 L 348 154 L 336 159 Z" />
       </g>
       <g v-for="(x, i) in eqXs" :key="i">
-        <line :x1="x" y1="32" :x2="x" y2="188" stroke="var(--c-physics)" stroke-width="7" stroke-opacity="0.1" />
+        <line
+          :x1="x"
+          y1="32"
+          :x2="x"
+          y2="188"
+          stroke="var(--c-physics)"
+          stroke-width="7"
+          stroke-opacity="0.1"
+        />
         <line
           :x1="x"
           y1="30"
@@ -116,7 +147,13 @@
         marker-start="url(#eq-d1)"
         marker-end="url(#eq-d1)"
       />
-      <text :x="(eqXs[0] + eqXs[1]) / 2" y="226" text-anchor="middle" fill="var(--c-neutral-300)" font-size="11">
+      <text
+        :x="(eqXs[0] + eqXs[1]) / 2"
+        y="226"
+        text-anchor="middle"
+        fill="var(--c-neutral-300)"
+        font-size="11"
+      >
         <tspan font-family="Inter, system-ui, sans-serif">间距</tspan>
         <tspan font-family="KaTeX_Main">{{ spacingM }} m</tspan>
       </text>

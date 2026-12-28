@@ -124,8 +124,24 @@ const ARROWS = [
           </defs>
           <rect x="1" y="1" width="128" height="128" rx="20" :fill="`url(#sl-bg-${index})`" />
           <rect x="1" y="1" width="128" height="128" rx="20" :fill="`url(#sl-sheen-${index})`" />
-          <rect x="1" y="1" width="128" height="128" rx="20" fill="none" stroke="#60a5fa" stroke-opacity="0.3" stroke-width="1.25" />
-          <g stroke="#93c5fd" stroke-opacity="0.13" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round">
+          <rect
+            x="1"
+            y="1"
+            width="128"
+            height="128"
+            rx="20"
+            fill="none"
+            stroke="#60a5fa"
+            stroke-opacity="0.3"
+            stroke-width="1.25"
+          />
+          <g
+            stroke="#93c5fd"
+            stroke-opacity="0.13"
+            stroke-width="1"
+            stroke-dasharray="2 5"
+            stroke-linecap="round"
+          >
             <line x1="24" y1="65" x2="106" y2="65" />
             <line x1="65" y1="24" x2="65" y2="106" />
           </g>
@@ -201,8 +217,24 @@ const ARROWS = [
           </defs>
           <rect x="1" y="1" width="128" height="128" rx="20" fill="url(#sl-bg-w)" />
           <rect x="1" y="1" width="128" height="128" rx="20" fill="url(#sl-sheen-w)" />
-          <rect x="1" y="1" width="128" height="128" rx="20" fill="none" stroke="#60a5fa" stroke-opacity="0.3" stroke-width="1.25" />
-          <g stroke="#93c5fd" stroke-opacity="0.13" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round">
+          <rect
+            x="1"
+            y="1"
+            width="128"
+            height="128"
+            rx="20"
+            fill="none"
+            stroke="#60a5fa"
+            stroke-opacity="0.3"
+            stroke-width="1.25"
+          />
+          <g
+            stroke="#93c5fd"
+            stroke-opacity="0.13"
+            stroke-width="1"
+            stroke-dasharray="2 5"
+            stroke-linecap="round"
+          >
             <line x1="24" y1="65" x2="106" y2="65" />
             <line x1="65" y1="24" x2="65" y2="106" />
           </g>
@@ -225,7 +257,15 @@ const ARROWS = [
             stroke-linejoin="round"
           />
           <g v-if="showResult" class="sl-cross">
-            <circle cx="110" cy="27" r="14.5" fill="#450a0a" fill-opacity="0.82" stroke="#f87171" stroke-width="1.4" />
+            <circle
+              cx="110"
+              cy="27"
+              r="14.5"
+              fill="#450a0a"
+              fill-opacity="0.82"
+              stroke="#f87171"
+              stroke-width="1.4"
+            />
             <g stroke="#fca5a5" stroke-width="3.2" stroke-linecap="round">
               <line x1="105.3" y1="22.3" x2="114.7" y2="31.7" />
               <line x1="114.7" y1="22.3" x2="105.3" y2="31.7" />
@@ -268,13 +308,12 @@ const ARROWS = [
   display: block;
   width: 100%;
   height: auto;
-
   filter: drop-shadow(0 8px 14px rgb(2 6 23 / 42%));
 }
 
 .sl-result {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: sl-materialize 0.32s ease-out both;
 }
 
@@ -295,6 +334,7 @@ const ARROWS = [
     opacity: 0;
     transform: scale(0.92);
   }
+
   to {
     opacity: 1;
     transform: scale(1);

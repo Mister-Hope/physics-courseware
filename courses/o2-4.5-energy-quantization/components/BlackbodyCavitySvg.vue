@@ -40,7 +40,10 @@ const uid = useId();
       </radialGradient>
       <filter :id="`bb-${uid}-gold`" x="-30%" y="-30%" width="160%" height="160%">
         <feGaussianBlur stdDeviation="4.2" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
       <filter :id="`bb-${uid}-shadow`" x="-15%" y="-15%" width="130%" height="130%">
         <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#02040a" flood-opacity="0.55" />
@@ -50,7 +53,14 @@ const uid = useId();
     <rect x="1" y="1" width="618" height="328" rx="20" fill="url(#bb-warm)" />
     <g :filter="`url(#bb-${uid}-shadow)`">
       <rect x="42" y="46" width="360" height="240" rx="24" fill="url(#bb-cavity)" stroke="#31425f" stroke-width="2" />
-      <path d="M 402 46 H 66 Q 42 46 42 70 V 262 Q 42 286 66 286 H 402 M 402 46 V 126 M 402 194 V 286" fill="none" stroke="url(#bb-wall)" stroke-width="6" stroke-linecap="round" opacity="0.96" />
+      <path
+        d="M 402 46 H 66 Q 42 46 42 70 V 262 Q 42 286 66 286 H 402 M 402 46 V 126 M 402 194 V 286"
+        fill="none"
+        stroke="url(#bb-wall)"
+        stroke-width="6"
+        stroke-linecap="round"
+        opacity="0.96"
+      />
     </g>
     <path d="M 74 72 H 372" stroke="#99adcf" stroke-width="1.2" stroke-linecap="round" opacity="0.22" />
     <text x="70" y="82" font-size="22" fill="#aebbd3" font-family="KaTeX_Main">空腔</text>

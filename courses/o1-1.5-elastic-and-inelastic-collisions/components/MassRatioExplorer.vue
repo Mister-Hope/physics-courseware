@@ -73,7 +73,14 @@ const v2Tex = computed(() => `v_2'=${fmt(v2.value)}\\,v_1`);
         </text>
 
         <g stroke="var(--c-border)" stroke-width="1" opacity="0.7">
-          <line v-for="row in rows" :key="`base-${row.key}`" x1="28" :x2="748" :y1="row.y" :y2="row.y" />
+          <line
+            v-for="row in rows"
+            :key="`base-${row.key}`"
+            x1="28"
+            :x2="748"
+            :y1="row.y"
+            :y2="row.y"
+          />
         </g>
         <g stroke="var(--c-text-mute)" stroke-width="1.5" opacity="0.35">
           <template v-for="row in rows" :key="`tick-${row.key}`">

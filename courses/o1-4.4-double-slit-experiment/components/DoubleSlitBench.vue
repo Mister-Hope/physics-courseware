@@ -84,8 +84,26 @@
 
     <!-- 传播中的光束（流动虚线） -->
     <g :opacity="active === 0 || active === 2 ? 0.9 : 0.42">
-      <line x1="100" y1="135" x2="276" y2="135" stroke="#fbbf24" stroke-width="16" opacity="0.16" filter="url(#dsb-bloom)" />
-      <line x1="292" y1="135" x2="366" y2="135" stroke="#86efac" stroke-width="15" opacity="0.16" filter="url(#dsb-bloom)" />
+      <line
+        x1="100"
+        y1="135"
+        x2="276"
+        y2="135"
+        stroke="#fbbf24"
+        stroke-width="16"
+        opacity="0.16"
+        filter="url(#dsb-bloom)"
+      />
+      <line
+        x1="292"
+        y1="135"
+        x2="366"
+        y2="135"
+        stroke="#86efac"
+        stroke-width="15"
+        opacity="0.16"
+        filter="url(#dsb-bloom)"
+      />
       <line
         x1="102"
         y1="135"
@@ -122,8 +140,16 @@
 
     <!-- 双缝出射的两列波（等距圆形波前） -->
     <g clip-path="url(#dsb-tube-clip)" :opacity="active === 0 || active === 2 ? 1 : 0.22">
-      <ellipse cx="556" cy="137" rx="186" ry="58" fill="#86efac" opacity="0.07" filter="url(#dsb-bloom)" />
-      <g fill="none" stroke="#86efac" style="filter: drop-shadow(0 0 2px rgba(134, 239, 172, 0.4))">
+      <ellipse
+        cx="556"
+        cy="137"
+        rx="186"
+        ry="58"
+        fill="#86efac"
+        opacity="0.07"
+        filter="url(#dsb-bloom)"
+      />
+      <g fill="none" stroke="#86efac" style="filter: drop-shadow(0 0 2px rgb(134 239 172 / 40%))">
         <circle
           v-for="(r, i) in waveRadii"
           :key="`a-${r}`"
@@ -191,7 +217,13 @@
         stroke="#93c5fd"
         stroke-width="2.2"
       />
-      <path d="M 147 109 Q 143 135 147 161" fill="none" stroke="#eff6ff" stroke-width="1.4" opacity="0.6" />
+      <path
+        d="M 147 109 Q 143 135 147 161"
+        fill="none"
+        stroke="#eff6ff"
+        stroke-width="1.4"
+        opacity="0.6"
+      />
       <path
         d="M 146 112 Q 152 135 146 158"
         fill="none"
@@ -209,7 +241,15 @@
         stroke-linecap="round"
       />
       <rect x="138" y="206" width="28" height="8" rx="3" fill="#64748b" />
-      <circle v-if="active === 3" cx="152" cy="135" r="60" fill="#60a5fa" opacity="0.1" filter="url(#dsb-bloom)" />
+      <circle
+        v-if="active === 3"
+        cx="152"
+        cy="135"
+        r="60"
+        fill="#60a5fa"
+        opacity="0.1"
+        filter="url(#dsb-bloom)"
+      />
     </g>
 
     <!-- 1 滤光片（绿色） -->
@@ -224,7 +264,15 @@
         stroke="#86efac"
         stroke-width="2"
       />
-      <line x1="217.5" y1="96" x2="217.5" y2="174" stroke="#f0fdf4" stroke-width="1.4" opacity="0.55" />
+      <line
+        x1="217.5"
+        y1="96"
+        x2="217.5"
+        y2="174"
+        stroke="#f0fdf4"
+        stroke-width="1.4"
+        opacity="0.55"
+      />
       <line
         x1="221"
         y1="182"
@@ -389,7 +437,7 @@ const screenFringes = Array.from({ length: 13 }, (_, index) => {
 }
 
 .dsb-fringe {
-  filter: drop-shadow(0 0 2px rgba(134, 239, 172, 0.65));
+  filter: drop-shadow(0 0 2px rgb(134 239 172 / 65%));
 }
 
 .dsb-pulse {

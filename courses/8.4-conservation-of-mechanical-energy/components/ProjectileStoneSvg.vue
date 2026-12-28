@@ -9,7 +9,7 @@ defineProps<{ showAnalysis?: boolean }>();
     <SurfaceHatch x1="20" y1="320" x2="620" y2="320" />
     <path d="M80 300 L80 80 L150 80" stroke="var(--c-line-strong)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="150" cy="64" r="14" fill="var(--c-warn)" fill-opacity="0.35" stroke="var(--c-warn)" stroke-width="4" />
-    <CourseArrow :x1="168" y1="64" x2="238" y2="64" color="var(--c-info)" :width="3.5" />
+    <CourseArrow :from="{ x: 168, y: 64 }" :to="{ x: 238, y: 64 }" stroke="var(--c-info)" :stroke-width="3.5" />
     <text x="200" y="50" font-size="14" fill="var(--c-info)" font-family="KaTeX_Math" font-style="italic">v</text>
     <text x="212" y="54" font-size="10" fill="var(--c-info)" font-family="KaTeX_Math" font-style="italic">0</text>
     <text x="224" y="50" font-size="13" fill="var(--c-info)" font-family="KaTeX_Main">= 15 m/s</text>
@@ -19,10 +19,10 @@ defineProps<{ showAnalysis?: boolean }>();
     <text x="44" y="206" font-size="14" fill="var(--c-ok)" font-family="KaTeX_Math" font-style="italic">h</text>
     <text x="46" y="230" font-size="13" fill="var(--c-ok)" font-family="KaTeX_Main">= 5 m</text>
     <g v-if="showAnalysis">
-      <CourseArrow :x1="540" y1="306" x2="612" y2="306" color="var(--c-info)" :width="3" />
+      <CourseArrow :from="{ x: 540, y: 306 }" :to="{ x: 612, y: 306 }" stroke="var(--c-info)" :stroke-width="3" />
       <text x="570" y="296" font-size="13" fill="var(--c-info)" font-family="KaTeX_Math" font-style="italic">v</text>
       <text x="580" y="300" font-size="9.5" fill="var(--c-info)" font-family="KaTeX_Math" font-style="italic">0</text>
-      <CourseArrow :x1="540" y1="306" x2="540" y2="216" color="var(--c-danger)" :width="3" />
+      <CourseArrow :from="{ x: 540, y: 306 }" :to="{ x: 540, y: 216 }" stroke="var(--c-danger)" :stroke-width="3" />
       <text x="550" y="262" font-size="13" fill="var(--c-danger)" font-family="KaTeX_Math" font-style="italic">v</text>
       <text x="560" y="266" font-size="9.5" fill="var(--c-danger)" font-family="KaTeX_Math" font-style="italic">y</text>
       <line x1="540" y1="306" x2="606" y2="222" stroke="var(--c-warn)" stroke-width="3.5" stroke-linecap="round" />

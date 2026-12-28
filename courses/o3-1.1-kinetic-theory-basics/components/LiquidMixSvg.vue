@@ -36,7 +36,17 @@
         <rect x="31" y="155" width="76" height="5" fill="var(--c-neutral-50)" opacity="0.32" />
         <rect x="35" y="94" width="7" height="122" rx="3.5" fill="var(--c-neutral-50)" opacity="0.16" />
       </g>
-      <ellipse cx="69" cy="88" rx="41" ry="8" fill="var(--c-neutral-50)" fill-opacity="0.05" stroke="var(--c-neutral-200)" stroke-opacity="0.45" stroke-width="1.4" />
+      <ellipse
+        cx="69"
+        cy="88"
+        rx="41"
+        ry="8"
+        fill="var(--c-neutral-50)"
+        fill-opacity="0.05"
+        stroke="var(--c-neutral-200)"
+        stroke-opacity="0.45"
+        stroke-width="1.4"
+      />
       <g stroke="var(--c-neutral-300)" stroke-opacity="0.55" stroke-width="1.2">
         <line x1="94" y1="90" x2="102" y2="90" />
         <line x1="96" y1="112" x2="102" y2="112" />
@@ -53,7 +63,17 @@
         <rect x="127" y="155" width="76" height="5" fill="var(--c-neutral-50)" opacity="0.36" />
         <rect x="131" y="94" width="7" height="122" rx="3.5" fill="var(--c-neutral-50)" opacity="0.2" />
       </g>
-      <ellipse cx="165" cy="88" rx="41" ry="8" fill="var(--c-neutral-50)" fill-opacity="0.05" stroke="var(--c-neutral-200)" stroke-opacity="0.45" stroke-width="1.4" />
+      <ellipse
+        cx="165"
+        cy="88"
+        rx="41"
+        ry="8"
+        fill="var(--c-neutral-50)"
+        fill-opacity="0.05"
+        stroke="var(--c-neutral-200)"
+        stroke-opacity="0.45"
+        stroke-width="1.4"
+      />
       <g stroke="var(--c-neutral-300)" stroke-opacity="0.55" stroke-width="1.2">
         <line x1="190" y1="90" x2="198" y2="90" />
         <line x1="192" y1="112" x2="198" y2="112" />
@@ -88,14 +108,30 @@
         </g>
         <rect x="307" y="94" width="7" height="122" rx="3.5" fill="var(--c-neutral-50)" opacity="0.18" />
       </g>
-      <ellipse cx="341" cy="88" rx="41" ry="8" fill="var(--c-neutral-50)" fill-opacity="0.05" stroke="var(--c-neutral-200)" stroke-opacity="0.45" stroke-width="1.4" />
+      <ellipse
+        cx="341"
+        cy="88"
+        rx="41"
+        ry="8"
+        fill="var(--c-neutral-50)"
+        fill-opacity="0.05"
+        stroke="var(--c-neutral-200)"
+        stroke-opacity="0.45"
+        stroke-width="1.4"
+      />
     </g>
     <CourseArrow :from="{ x: 222, y: 148 }" :to="{ x: 282, y: 148 }" stroke="var(--c-accent-2)" :stroke-width="2.6" />
     <!-- 100 mL 刻度虚线 -->
     <line x1="384" y1="96" x2="428" y2="96" stroke="var(--c-text-mute)" stroke-width="1.2" stroke-dasharray="4 4" />
     <text x="432" y="101" fill="var(--c-text-dim)" font-size="15" font-family="sans-serif">100 <tspan font-family="KaTeX_Main">mL</tspan></text>
-    <text x="69" y="256" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif" text-anchor="middle">水 <tspan font-family="KaTeX_Main">50 mL</tspan></text>
-    <text x="165" y="256" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif" text-anchor="middle">酒精 <tspan font-family="KaTeX_Main">50 mL</tspan></text>
-    <text x="341" y="256" fill="var(--c-accent-light)" font-size="18" font-family="sans-serif" text-anchor="middle">混合后 &lt; 100 <tspan font-family="KaTeX_Main">mL</tspan></text>
+    <text x="69" y="256" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif" text-anchor="middle">
+      水 <tspan font-family="KaTeX_Main">50 mL</tspan>
+    </text>
+    <text x="165" y="256" fill="var(--c-text-dim)" font-size="18" font-family="sans-serif" text-anchor="middle">
+      酒精 <tspan font-family="KaTeX_Main">50 mL</tspan>
+    </text>
+    <text x="341" y="256" fill="var(--c-accent-light)" font-size="18" font-family="sans-serif" text-anchor="middle">
+      混合后 &lt; 100 <tspan font-family="KaTeX_Main">mL</tspan>
+    </text>
   </svg>
 </template>

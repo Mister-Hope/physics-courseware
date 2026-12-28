@@ -1,3 +1,64 @@
+<script lang="ts">
+export interface AxisOption {
+  /** 物理量符号（`KaTeX_Math` 斜体），如 `"t"` */
+  quantity?: string;
+  /** 量的下标（`KaTeX_Main` 下沉），如 `"1"`；不要写 Unicode 下标 */
+  sub?: string;
+  /** 单位（`KaTeX_Main`），如 `"min"`、`"m/s"`；不要写 Unicode 上标 */
+  unit?: string;
+  /** 单位的上标（`KaTeX_Main` 小字号上抬），如 `"2"`、`"-1"` */
+  sup?: string;
+  /** 量标签位置：`"right"` 贴在轴右端右侧（默认），`"above"` 贴在右端上方（省宽度） */
+  side?: "right" | "above";
+}
+
+export interface TickOption {
+  /** 刻度步长（数据单位）；不传自动取 */
+  step?: number;
+  /** 直接给刻度值，给了就忽略 step */
+  values?: number[];
+  /** 画刻度数字，默认开 */
+  labels?: boolean;
+  /** 每个刻度上画个圆点（纸带打点风格），默认关 */
+  dots?: boolean;
+  /** 轴末端箭头，默认开 */
+  arrows?: boolean;
+  /** 0 处画原点 `O`（同时把 0 从刻度数字里去掉），默认关 */
+  origin?: boolean;
+}
+
+export interface Callout {
+  /** 挂在轴上的位置（数据坐标） */
+  value: number;
+  /** 普通文字（系统字体）：中文、字母 */
+  text?: string;
+  /** 物理量符号（`KaTeX_Math` 斜体），如 `"x"` */
+  math?: string;
+  /** 下标（`KaTeX_Main` 下沉）；不要写 Unicode 下标 */
+  sub?: string;
+  /** 单位（`KaTeX_Main`），如 `"s"` */
+  unit?: string;
+  /** 单位上标（`KaTeX_Main` 上抬），如 `"2"` */
+  sup?: string;
+  /** 虚线往哪边连：`"above"`（默认，向上）/ `"below"`（向下） */
+  side?: "above" | "below";
+  /** 文字与圆点颜色，默认 `var(--c-text)` */
+  color?: string;
+  /** 在默认位置基础上再偏移（屏幕 px 口径） */
+  dx?: number;
+  dy?: number;
+  /** 虚线样式；`false` 用实线，`true`/不传用默认虚线 */
+  dashed?: boolean | string;
+}
+
+export interface ViewOption {
+  /** ViewBox 宽，默认 640（只决定比例与坐标系） */
+  width?: number;
+  /** ViewBox 高，默认 140；有 callout 时给足（渲染高 ≈ 容器宽 × 高 ÷ 宽） */
+  height?: number;
+}
+</script>
+
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
@@ -63,65 +124,6 @@ const buildTicks = (from: number, to: number, step: number, skipZero: boolean): 
 
   return values;
 };
-
-interface AxisOption {
-  /** 物理量符号（`KaTeX_Math` 斜体），如 `"t"` */
-  quantity?: string;
-  /** 量的下标（`KaTeX_Main` 下沉），如 `"1"`；不要写 Unicode 下标 */
-  sub?: string;
-  /** 单位（`KaTeX_Main`），如 `"min"`、`"m/s"`；不要写 Unicode 上标 */
-  unit?: string;
-  /** 单位的上标（`KaTeX_Main` 小字号上抬），如 `"2"`、`"-1"` */
-  sup?: string;
-  /** 量标签位置：`"right"` 贴在轴右端右侧（默认），`"above"` 贴在右端上方（省宽度） */
-  side?: "right" | "above";
-}
-
-interface TickOption {
-  /** 刻度步长（数据单位）；不传自动取 */
-  step?: number;
-  /** 直接给刻度值，给了就忽略 step */
-  values?: number[];
-  /** 画刻度数字，默认开 */
-  labels?: boolean;
-  /** 每个刻度上画个圆点（纸带打点风格），默认关 */
-  dots?: boolean;
-  /** 轴末端箭头，默认开 */
-  arrows?: boolean;
-  /** 0 处画原点 `O`（同时把 0 从刻度数字里去掉），默认关 */
-  origin?: boolean;
-}
-
-interface Callout {
-  /** 挂在轴上的位置（数据坐标） */
-  value: number;
-  /** 普通文字（系统字体）：中文、字母 */
-  text?: string;
-  /** 物理量符号（`KaTeX_Math` 斜体），如 `"x"` */
-  math?: string;
-  /** 下标（`KaTeX_Main` 下沉）；不要写 Unicode 下标 */
-  sub?: string;
-  /** 单位（`KaTeX_Main`），如 `"s"` */
-  unit?: string;
-  /** 单位上标（`KaTeX_Main` 上抬），如 `"2"` */
-  sup?: string;
-  /** 虚线往哪边连：`"above"`（默认，向上）/ `"below"`（向下） */
-  side?: "above" | "below";
-  /** 文字与圆点颜色，默认 `var(--c-text)` */
-  color?: string;
-  /** 在默认位置基础上再偏移（屏幕 px 口径） */
-  dx?: number;
-  dy?: number;
-  /** 虚线样式；`false` 用实线，`true`/不传用默认虚线 */
-  dashed?: boolean | string;
-}
-
-interface ViewOption {
-  /** ViewBox 宽，默认 640（只决定比例与坐标系） */
-  width?: number;
-  /** ViewBox 高，默认 140；有 callout 时给足（渲染高 ≈ 容器宽 × 高 ÷ 宽） */
-  height?: number;
-}
 
 const {
   axis = {},

@@ -39,7 +39,15 @@
         :fill="row.tone"
         fill-opacity="0.035"
       />
-      <rect x="22" :y="row.top + 22" width="3" height="60" rx="1.5" :fill="row.tone" opacity="0.6" />
+      <rect
+        x="22"
+        :y="row.top + 22"
+        width="3"
+        height="60"
+        rx="1.5"
+        :fill="row.tone"
+        opacity="0.6"
+      />
       <text x="34" :y="row.center + 8" font-size="22" font-weight="700" fill="var(--c-text)">
         {{ row.name }}
       </text>
@@ -62,7 +70,12 @@
           opacity="0.1"
           :filter="paint('glow')"
         >
-          <animate attributeName="opacity" values="0.07;0.16;0.07" dur="3.4s" repeatCount="indefinite" />
+          <animate
+            attributeName="opacity"
+            values="0.07;0.16;0.07"
+            dur="3.4s"
+            repeatCount="indefinite"
+          />
         </circle>
         <g>
           <animateTransform

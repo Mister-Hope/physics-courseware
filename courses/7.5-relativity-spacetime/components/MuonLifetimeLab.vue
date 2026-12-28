@@ -138,12 +138,13 @@ const dots = computed(() => ({
 
 .mu-row {
   position: relative;
-  overflow: hidden;
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.75rem;
   align-items: center;
+
+  overflow: hidden;
 
   padding: 0.22rem 0.55rem 0.22rem 0.8rem;
   border: 1px solid rgb(248 113 113 / 22%);
@@ -159,7 +160,6 @@ const dots = computed(() => ({
 
 .mu-row + .mu-row {
   border-color: rgb(226 168 70 / 26%);
-
   background:
     radial-gradient(ellipse at 88% 50%, rgb(251 191 36 / 10%), transparent 52%),
     linear-gradient(120deg, rgb(15 23 42 / 88%), rgb(10 17 32 / 58%));
@@ -207,15 +207,14 @@ const dots = computed(() => ({
   background: rgb(248 113 113 / 11%);
   color: #fca5a5;
 
-  font-size: 0.74rem;
   font-weight: 700;
+  font-size: 0.74rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .mu-tag-2 {
   border-color: rgb(251 191 36 / 52%);
-
   background: rgb(251 191 36 / 12%);
   color: #fcd34d;
 }
@@ -240,14 +239,10 @@ const dots = computed(() => ({
   border-radius: 50%;
 
   background: radial-gradient(circle at 38% 34%, rgb(51 65 85 / 90%), rgb(15 23 42 / 95%));
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-}
 
-.mu-row:first-child .mu-dot.is-alive {
-  border-color: #fca5a5;
-  background: radial-gradient(circle at 35% 32%, #fff1f2 0, #f87171 44%, #b91c1c 100%);
-  box-shadow: 0 0 7px rgb(248 113 113 / 72%);
-  animation: mu-pulse-red 2.3s ease-in-out infinite;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .mu-dot.is-alive {
@@ -255,6 +250,13 @@ const dots = computed(() => ({
   background: radial-gradient(circle at 35% 32%, #fffbeb 0, #fbbf24 44%, #d97706 100%);
   box-shadow: 0 0 8px rgb(251 191 36 / 78%);
   animation: mu-pulse-gold 2.3s ease-in-out infinite;
+}
+
+.mu-row:first-child .mu-dot.is-alive {
+  border-color: #fca5a5;
+  background: radial-gradient(circle at 35% 32%, #fff1f2 0, #f87171 44%, #b91c1c 100%);
+  box-shadow: 0 0 7px rgb(248 113 113 / 72%);
+  animation: mu-pulse-red 2.3s ease-in-out infinite;
 }
 
 .mu-stat {
@@ -282,8 +284,8 @@ const dots = computed(() => ({
   display: flex;
   gap: 0.8rem;
   align-items: center;
-  min-width: 0;
 
+  min-width: 0;
   padding-top: 0.03rem;
 }
 
@@ -316,6 +318,7 @@ const dots = computed(() => ({
   100% {
     box-shadow: 0 0 6px rgb(251 191 36 / 58%);
   }
+
   50% {
     box-shadow:
       0 0 12px rgb(251 191 36 / 92%),
@@ -328,6 +331,7 @@ const dots = computed(() => ({
   100% {
     box-shadow: 0 0 6px rgb(248 113 113 / 54%);
   }
+
   50% {
     box-shadow: 0 0 12px rgb(248 113 113 / 88%);
   }

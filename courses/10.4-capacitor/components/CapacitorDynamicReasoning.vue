@@ -58,7 +58,15 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
           stroke="var(--c-danger)"
           stroke-width="3.2"
         />
-        <rect x="86" y="85" width="248" height="4" rx="2" fill="var(--c-neutral-50)" opacity="0.12" />
+        <rect
+          x="86"
+          y="85"
+          width="248"
+          height="4"
+          rx="2"
+          fill="var(--c-neutral-50)"
+          opacity="0.12"
+        />
         <rect
           x="78"
           y="222"
@@ -69,7 +77,15 @@ const { step = 0 } = defineProps<{ mode: "U" | "q"; step?: number }>();
           stroke="var(--c-accent-2)"
           stroke-width="3.2"
         />
-        <rect x="86" y="225" width="248" height="4" rx="2" fill="var(--c-neutral-50)" opacity="0.12" />
+        <rect
+          x="86"
+          y="225"
+          width="248"
+          height="4"
+          rx="2"
+          fill="var(--c-neutral-50)"
+          opacity="0.12"
+        />
         <g fill="var(--c-danger)" font-family="KaTeX_Main" font-size="20" text-anchor="middle">
           <text x="120" y="99">+</text>
           <text x="180" y="99">+</text>

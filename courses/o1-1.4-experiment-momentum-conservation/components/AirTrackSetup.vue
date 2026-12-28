@@ -151,12 +151,8 @@ const { step = 0 } = defineProps<{ step?: number }>();
         stroke-width="3.4"
         stroke-linecap="round"
       />
-      <text x="323" y="84" text-anchor="middle" font-size="20" fill="#cbd5e1">
-        光电门 1
-      </text>
-      <text x="645" y="84" text-anchor="middle" font-size="20" fill="#cbd5e1">
-        光电门 2
-      </text>
+      <text x="323" y="84" text-anchor="middle" font-size="20" fill="#cbd5e1">光电门 1</text>
+      <text x="645" y="84" text-anchor="middle" font-size="20" fill="#cbd5e1">光电门 2</text>
       <path d="M 650 94 V 36 H 720" fill="none" stroke="#94a3b8" stroke-width="1.4" />
       <circle v-if="step >= 2" cx="352" cy="104" r="9" fill="var(--c-accent)" opacity="0.22" />
       <circle cx="352" cy="104" r="4" :fill="step >= 2 ? 'var(--c-accent)' : '#475569'" />
@@ -214,9 +210,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
       </text>
       <circle cx="734" cy="68" r="7" fill="#22d3ee" opacity="0.16" />
       <circle cx="734" cy="68" r="3.2" fill="url(#at-led)" />
-      <text x="797" y="70" text-anchor="middle" font-size="20" fill="#cbd5e1">
-        数字计时器
-      </text>
+      <text x="797" y="70" text-anchor="middle" font-size="20" fill="#cbd5e1">数字计时器</text>
     </g>
     <g v-if="step >= 2">
       <rect

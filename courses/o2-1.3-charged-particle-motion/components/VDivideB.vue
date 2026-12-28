@@ -78,7 +78,13 @@ const parZero = computed(() => thetaDeg.value === 90);
       class="relative flex min-h-0 w-full flex-1 items-center justify-center"
       style="aspect-ratio: 520 / 300"
     >
-      <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" class="h-full w-full vdb-svg" role="img" aria-label="速度与磁场成夹角时的正交分解">
+      <svg
+        viewBox="0 0 520 300"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-full w-full vdb-svg"
+        role="img"
+        aria-label="速度与磁场成夹角时的正交分解"
+      >
         <defs>
           <radialGradient :id="`vdb-${uid}-bg`" cx="28%" cy="82%" r="86%">
             <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.13" />
@@ -97,41 +103,141 @@ const parZero = computed(() => thetaDeg.value === 90);
           <pattern :id="`vdb-${uid}-grid`" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--c-border)" stroke-width="0.7" />
           </pattern>
-          <filter :id="`vdb-${uid}-blue`" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="300">
-            <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="var(--c-velocity)" flood-opacity="0.5" />
+          <filter
+            :id="`vdb-${uid}-blue`"
+            filterUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="520"
+            height="300"
+          >
+            <feDropShadow
+              dx="0"
+              dy="0"
+              stdDeviation="3.4"
+              flood-color="var(--c-velocity)"
+              flood-opacity="0.5"
+            />
           </filter>
-          <filter :id="`vdb-${uid}-gold`" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="300">
-            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="var(--c-accent)" flood-opacity="0.5" />
+          <filter
+            :id="`vdb-${uid}-gold`"
+            filterUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="520"
+            height="300"
+          >
+            <feDropShadow
+              dx="0"
+              dy="0"
+              stdDeviation="3"
+              flood-color="var(--c-accent)"
+              flood-opacity="0.5"
+            />
           </filter>
-          <filter :id="`vdb-${uid}-teal`" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="300">
-            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="var(--c-physics)" flood-opacity="0.5" />
+          <filter
+            :id="`vdb-${uid}-teal`"
+            filterUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="520"
+            height="300"
+          >
+            <feDropShadow
+              dx="0"
+              dy="0"
+              stdDeviation="3"
+              flood-color="var(--c-physics)"
+              flood-opacity="0.5"
+            />
           </filter>
         </defs>
-        <rect x="14" y="18" width="492" height="266" rx="22" fill="var(--c-bg-soft)" fill-opacity="0.5" />
-        <rect x="18" y="22" width="484" height="258" rx="19" :fill="`url(#vdb-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1.2" />
-        <rect x="22" y="26" width="476" height="250" rx="16" :fill="`url(#vdb-${uid}-grid)`" opacity="0.42" />
+        <rect
+          x="14"
+          y="18"
+          width="492"
+          height="266"
+          rx="22"
+          fill="var(--c-bg-soft)"
+          fill-opacity="0.5"
+        />
+        <rect
+          x="18"
+          y="22"
+          width="484"
+          height="258"
+          rx="19"
+          :fill="`url(#vdb-${uid}-bg)`"
+          stroke="var(--c-border)"
+          stroke-width="1.2"
+        />
+        <rect
+          x="22"
+          y="26"
+          width="476"
+          height="250"
+          rx="16"
+          :fill="`url(#vdb-${uid}-grid)`"
+          opacity="0.42"
+        />
         <template v-if="thetaDeg > 0 && !parZero">
           <path :d="sector" :fill="`url(#vdb-${uid}-sector)`" />
         </template>
-        <line x1="68" y1="250" x2="472" y2="250" stroke="var(--c-accent)" stroke-opacity="0.13" stroke-width="15" stroke-linecap="round" />
-        <g :filter="`url(#vdb-${uid}-gold)`">
-        <!-- B：水平方向（磁场方向） -->
-        <CourseArrow
-          :from="{ x: 60, y: OY }"
-          :to="{ x: 480, y: OY }"
+        <line
+          x1="68"
+          y1="250"
+          x2="472"
+          y2="250"
           stroke="var(--c-accent)"
-          stroke-width="4"
-          stroke-dasharray="10 7"
-          style="opacity: 0.9"
+          stroke-opacity="0.13"
+          stroke-width="15"
+          stroke-linecap="round"
         />
+        <g :filter="`url(#vdb-${uid}-gold)`">
+          <!-- B：水平方向（磁场方向） -->
+          <CourseArrow
+            :from="{ x: 60, y: OY }"
+            :to="{ x: 480, y: OY }"
+            stroke="var(--c-accent)"
+            stroke-width="4"
+            stroke-dasharray="10 7"
+            style="opacity: 0.9"
+          />
         </g>
         <template v-if="!parZero">
-          <line :x1="OX" :y1="OY" :x2="tip.x" :y2="OY" stroke="var(--c-accent)" stroke-opacity="0.17" stroke-width="14" stroke-linecap="round" />
+          <line
+            :x1="OX"
+            :y1="OY"
+            :x2="tip.x"
+            :y2="OY"
+            stroke="var(--c-accent)"
+            stroke-opacity="0.17"
+            stroke-width="14"
+            stroke-linecap="round"
+          />
         </template>
         <template v-if="!perpZero">
-          <line :x1="tip.x" :y1="OY" :x2="tip.x" :y2="tip.y" stroke="var(--c-physics)" stroke-opacity="0.17" stroke-width="14" stroke-linecap="round" />
+          <line
+            :x1="tip.x"
+            :y1="OY"
+            :x2="tip.x"
+            :y2="tip.y"
+            stroke="var(--c-physics)"
+            stroke-opacity="0.17"
+            stroke-width="14"
+            stroke-linecap="round"
+          />
         </template>
-        <line :x1="OX" :y1="OY" :x2="tip.x" :y2="tip.y" stroke="var(--c-velocity)" stroke-opacity="0.2" stroke-width="16" stroke-linecap="round" />
+        <line
+          :x1="OX"
+          :y1="OY"
+          :x2="tip.x"
+          :y2="tip.y"
+          stroke="var(--c-velocity)"
+          stroke-opacity="0.2"
+          stroke-width="16"
+          stroke-linecap="round"
+        />
         <text
           x="492"
           y="258"
@@ -146,33 +252,33 @@ const parZero = computed(() => thetaDeg.value === 90);
         <!-- v 的分解：v∥（沿 B，金）与 v⊥（垂直 B，青） -->
         <template v-if="!parZero">
           <g :filter="`url(#vdb-${uid}-gold)`">
-          <CourseArrow
-            :from="{ x: OX, y: OY }"
-            :to="{ x: tip.x, y: OY }"
-            stroke="var(--c-accent)"
-            stroke-width="3.4"
-          />
+            <CourseArrow
+              :from="{ x: OX, y: OY }"
+              :to="{ x: tip.x, y: OY }"
+              stroke="var(--c-accent)"
+              stroke-width="3.4"
+            />
           </g>
         </template>
         <template v-if="!perpZero">
           <g :filter="`url(#vdb-${uid}-teal)`">
-          <CourseArrow
-            :from="{ x: tip.x, y: OY }"
-            :to="{ x: tip.x, y: tip.y }"
-            stroke="var(--c-physics)"
-            stroke-width="3.4"
-          />
+            <CourseArrow
+              :from="{ x: tip.x, y: OY }"
+              :to="{ x: tip.x, y: tip.y }"
+              stroke="var(--c-physics)"
+              stroke-width="3.4"
+            />
           </g>
         </template>
 
         <!-- v：与 B 成 θ -->
         <g :filter="`url(#vdb-${uid}-blue)`">
-        <CourseArrow
-          :from="{ x: OX, y: OY }"
-          :to="tip"
-          stroke="var(--c-velocity)"
-          stroke-width="4.6"
-        />
+          <CourseArrow
+            :from="{ x: OX, y: OY }"
+            :to="tip"
+            stroke="var(--c-velocity)"
+            stroke-width="4.6"
+          />
         </g>
         <text
           :x="tip.x + 12"
@@ -197,12 +303,27 @@ const parZero = computed(() => thetaDeg.value === 90);
 
         <!-- θ 角弧：以 O 为圆心 -->
         <template v-if="thetaDeg > 0">
-          <path :d="arc" fill="none" stroke="var(--c-neutral-50)" stroke-width="2.2" stroke-linecap="round" />
+          <path
+            :d="arc"
+            fill="none"
+            stroke="var(--c-neutral-50)"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
         </template>
 
         <!-- 电荷（作用点） -->
         <circle :cx="OX" :cy="OY" r="34" :fill="`url(#vdb-${uid}-node)`" opacity="0.55" />
-        <circle class="vdb-pulse" :cx="OX" :cy="OY" r="16" fill="none" stroke="var(--c-velocity)" stroke-opacity="0.55" stroke-width="1.5" />
+        <circle
+          class="vdb-pulse"
+          :cx="OX"
+          :cy="OY"
+          r="16"
+          fill="none"
+          stroke="var(--c-velocity)"
+          stroke-opacity="0.55"
+          stroke-width="1.5"
+        />
         <circle :cx="OX" :cy="OY" r="11.5" fill="var(--c-velocity)" fill-opacity="0.22" />
         <circle :cx="OX" :cy="OY" r="9" fill="var(--c-velocity)" />
         <line
@@ -285,8 +406,8 @@ const parZero = computed(() => thetaDeg.value === 90);
 
 <style scoped>
 .vdb-pulse {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: vdb-pulse 2.2s ease-out infinite;
 }
 

@@ -123,14 +123,7 @@ const hitY = computed(() => (step === 1 || step === 3 ? 88 : 112));
       stroke="var(--c-text-dim)"
       stroke-width="1.3"
     />
-    <rect
-      x="115"
-      y="84"
-      width="70"
-      height="6"
-      rx="2"
-      fill="url(#ot-plate)"
-    />
+    <rect x="115" y="84" width="70" height="6" rx="2" fill="url(#ot-plate)" />
     <line
       x1="118"
       y1="85"
@@ -141,14 +134,7 @@ const hitY = computed(() => (step === 1 || step === 3 ? 88 : 112));
       opacity="0.24"
       stroke-linecap="round"
     />
-    <rect
-      x="115"
-      y="134"
-      width="70"
-      height="6"
-      rx="2"
-      fill="url(#ot-plate)"
-    />
+    <rect x="115" y="134" width="70" height="6" rx="2" fill="url(#ot-plate)" />
     <line
       x1="118"
       y1="135"

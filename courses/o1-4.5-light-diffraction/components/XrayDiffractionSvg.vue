@@ -21,7 +21,10 @@
       </linearGradient>
       <filter id="xd-spot-glow" x="-180%" y="-180%" width="460%" height="460%">
         <feGaussianBlur stdDeviation="4.2" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
     </defs>
     <g fill="none">

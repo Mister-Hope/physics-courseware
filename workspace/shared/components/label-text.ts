@@ -97,6 +97,28 @@ export const axisMathParts = (quantity: string): AxisMathPart[] =>
 export const normalizeTex = (tex: string): string =>
   TEX_FIXES.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), tex);
 
+/** 坐标图点标注（`CoordAxes` 的 `labels` 项） */
+export interface PointLabel extends LabelTextSource {
+  /** 标注点（数据坐标） */
+  x: number;
+  y: number;
+  /** 文字画在点的哪个方位，默认 `"center"`（压在点上） */
+  anchor?: ChartLabelAnchor;
+  /** 方位之外再偏移（屏幕 px 口径） */
+  dx?: number;
+  dy?: number;
+  /** 字号（屏幕 px 口径），默认 17 */
+  size?: number;
+  /** 文字色，默认 `var(--c-text)` */
+  color?: string;
+  /** 加深色描边光晕，默认关 */
+  halo?: boolean;
+  /** 在标注点画圆点：`true` 用默认半径，也可以给具体半径（屏幕 px 口径） */
+  dot?: boolean | number;
+  dotColor?: string;
+  showAt?: number;
+}
+
 /** 点标注里与文字有关的字段（新写法 `tex` / `parts`，老写法 `math` / `sub` / `unit` / `sup`） */
 export interface LabelTextSource {
   /** KaTeX 源码（推荐写法），如 `"v_0"`、`String.raw`\frac{1}{2}at^2`` */

@@ -14,6 +14,8 @@
   />
 </template>
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 const { step = 0 } = defineProps<{ step?: number }>();
 
 /** 碰撞过程里随时间变化的力（定性形状） */
@@ -99,7 +101,7 @@ const curves = [
 
 const areas = [...strips, ...totalArea];
 
-const labels = [
+const labels: PointLabel[] = [
   {
     x: 1.02,
     y: meanForce,

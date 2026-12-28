@@ -71,15 +71,39 @@ const liquidRods = [
     <rect x="6" y="16" width="140" height="146" rx="8" fill="url(#lc-panel)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
     <rect x="152" y="16" width="140" height="146" rx="8" fill="url(#lc-panel)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
     <rect x="298" y="16" width="136" height="146" rx="8" fill="url(#lc-panel)" stroke="rgba(226,168,70,0.35)" stroke-width="1.2" />
-    <path d="M 16 24 Q 76 19 136 24 M 162 24 Q 222 19 282 24 M 308 24 Q 366 19 424 24" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1.2" stroke-linecap="round" />
+    <path
+      d="M 16 24 Q 76 19 136 24 M 162 24 Q 222 19 282 24 M 308 24 Q 366 19 424 24"
+      fill="none"
+      stroke="rgba(255, 255, 255, 0.16)"
+      stroke-width="1.2"
+      stroke-linecap="round"
+    />
 
     <g fill="url(#lc-rod-crystal)">
       <rect v-for="(rod, index) in crystalRods" :key="`c${index}`" :x="rod.x" :y="rod.y" width="26" height="7" rx="3.5" />
-      <rect v-for="(rod, index) in crystalRods" :key="`ch${index}`" :x="rod.x + 4" :y="rod.y + 1.5" width="16" height="1.4" rx="0.7" fill="rgba(255, 255, 255, 0.36)" />
+      <rect
+        v-for="(rod, index) in crystalRods"
+        :key="`ch${index}`"
+        :x="rod.x + 4"
+        :y="rod.y + 1.5"
+        width="16"
+        height="1.4"
+        rx="0.7"
+        fill="rgba(255, 255, 255, 0.36)"
+      />
     </g>
     <g v-if="step >= 2" fill="url(#lc-rod-nematic)">
       <rect v-for="(rod, index) in nematicRods" :key="`n${index}`" :x="rod.x + 146" :y="rod.y" width="26" height="7" rx="3.5" />
-      <rect v-for="(rod, index) in nematicRods" :key="`nh${index}`" :x="rod.x + 150" :y="rod.y + 1.5" width="16" height="1.4" rx="0.7" fill="rgba(255, 255, 255, 0.34)" />
+      <rect
+        v-for="(rod, index) in nematicRods"
+        :key="`nh${index}`"
+        :x="rod.x + 150"
+        :y="rod.y + 1.5"
+        width="16"
+        height="1.4"
+        rx="0.7"
+        fill="rgba(255, 255, 255, 0.34)"
+      />
     </g>
     <g v-if="step >= 3" fill="url(#lc-rod-liquid)">
       <rect

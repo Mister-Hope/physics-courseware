@@ -57,13 +57,7 @@ const normalB = { x: B.x + 46 * KY, y: B.y - 46 * KX };
       </radialGradient>
     </defs>
     <!-- 倒锥筒：径向渐染玻璃壁 + 椭圆筒口金属亮边 + 受光左壁/暗部右壁 -->
-    <path
-      d="M 86 60 L 334 60 L 210 330 Z"
-      fill="url(#cone-shell)"
-      stroke="var(--c-neutral-500)"
-      stroke-width="2"
-      stroke-linejoin="round"
-    />
+    <path d="M 86 60 L 334 60 L 210 330 Z" fill="url(#cone-shell)" stroke="var(--c-neutral-500)" stroke-width="2" stroke-linejoin="round" />
     <path d="M 86 60 L 334 60 L 210 330 Z" fill="none" stroke="var(--c-velocity)" stroke-width="9" stroke-linejoin="round" opacity="0.09" />
     <line x1="86" y1="60" x2="334" y2="60" stroke="url(#cone-rim)" stroke-width="4.2" stroke-linecap="round" />
     <line x1="90" y1="61.4" x2="330" y2="61.4" stroke="#ffffff" stroke-width="1.1" opacity="0.52" stroke-linecap="round" />

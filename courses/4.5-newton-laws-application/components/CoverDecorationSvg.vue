@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useId } from 'vue';
+import { useId } from "vue";
 
 // 同一组件在两页封面各渲染一次；渐变 id 必须按实例区分，否则第二页会引用到隐藏页的 defs
-const uid = `cd-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, '')}`;
+const uid = `cd-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
 </script>
 
 <template>

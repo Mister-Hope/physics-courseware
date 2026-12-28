@@ -678,7 +678,7 @@ onBeforeUnmount(() => {
 
   transform: translateX(-50%);
 
-  animation: esLightPulse 3.8s ease-in-out infinite;
+  animation: es-light-pulse 3.8s ease-in-out infinite;
 }
 
 .es-floor-badge {
@@ -697,7 +697,6 @@ onBeforeUnmount(() => {
   font-size: 0.82rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   line-height: 1.25;
-
   text-shadow: 0 0 8px color-mix(in srgb, var(--c-accent) 40%, transparent);
 }
 
@@ -714,7 +713,7 @@ onBeforeUnmount(() => {
 
   transform: translateX(-115%);
 
-  animation: esSheen 8s ease-in-out infinite;
+  animation: es-sheen 8s ease-in-out infinite;
 }
 
 .es-back-glow {
@@ -729,7 +728,7 @@ onBeforeUnmount(() => {
 
   pointer-events: none;
 
-  animation: esBackPulse 6s ease-in-out infinite;
+  animation: es-back-pulse 6s ease-in-out infinite;
 }
 
 /* 秤：贴在轿厢底、几乎撑满轿厢宽度 */
@@ -966,7 +965,8 @@ onBeforeUnmount(() => {
 .es-slot:empty {
   display: none;
 }
-@keyframes esLightPulse {
+
+@keyframes es-light-pulse {
   0%,
   100% {
     box-shadow: 0 0 6px var(--c-accent);
@@ -979,13 +979,13 @@ onBeforeUnmount(() => {
   }
 }
 
-@keyframes esBackPulse {
+@keyframes es-back-pulse {
   50% {
     opacity: 0.62;
   }
 }
 
-@keyframes esSheen {
+@keyframes es-sheen {
   0%,
   55% {
     transform: translateX(-115%);

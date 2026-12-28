@@ -15,7 +15,18 @@
         <stop offset="1" stop-color="var(--c-neutral-200)" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <rect x="20" y="26" width="480" height="268" rx="10" fill="var(--c-neutral-500)" fill-opacity="0.06" stroke="var(--c-neutral-500)" stroke-opacity="0.2" stroke-width="1" />
+    <rect
+      x="20"
+      y="26"
+      width="480"
+      height="268"
+      rx="10"
+      fill="var(--c-neutral-500)"
+      fill-opacity="0.06"
+      stroke="var(--c-neutral-500)"
+      stroke-opacity="0.2"
+      stroke-width="1"
+    />
     <rect x="20" y="26" width="480" height="268" rx="10" fill="url(#ct-canvas)" />
     <ellipse cx="210" cy="160" rx="170" ry="110" fill="url(#ct-fill)" fill-opacity="0.06" stroke="var(--c-physics)" stroke-width="1.6" stroke-opacity="0.8" />
     <ellipse cx="228" cy="160" rx="128" ry="80" fill="url(#ct-fill)" fill-opacity="0.09" stroke="var(--c-physics)" stroke-width="1.6" stroke-opacity="0.85" />

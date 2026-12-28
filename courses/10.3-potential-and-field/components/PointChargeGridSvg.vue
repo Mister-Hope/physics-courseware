@@ -51,16 +51,7 @@ const fieldArrows = Array.from({ length: LINES }, (_, index) => {
     <circle :cx="CX" :cy="CY" r="146" fill="url(#pcg-wash)" />
     <g v-for="(r, index) in RADII" :key="'eq-' + index">
       <circle :cx="CX" :cy="CY" :r="r" fill="none" stroke="var(--c-physics)" stroke-width="7" opacity="0.09" />
-      <circle
-        :cx="CX"
-        :cy="CY"
-        :r="r"
-        fill="none"
-        stroke="var(--c-physics)"
-        stroke-width="2"
-        stroke-dasharray="7 6"
-        opacity="0.85"
-      />
+      <circle :cx="CX" :cy="CY" :r="r" fill="none" stroke="var(--c-physics)" stroke-width="2" stroke-dasharray="7 6" opacity="0.85" />
     </g>
     <CourseArrow
       v-for="(arrow, index) in fieldArrows"

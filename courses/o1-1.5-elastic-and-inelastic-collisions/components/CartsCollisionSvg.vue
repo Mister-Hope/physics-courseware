@@ -71,13 +71,30 @@ const railTicks = Array.from({ length: 26 }, (_, i) => 46 + i * 32);
 
     <g v-for="cart in carts" :key="cart.key">
       <ellipse :cx="cart.x + CART_W / 2" :cy="183" rx="56" ry="4.5" fill="#000" opacity="0.32" />
-      <rect :x="cart.x" :y="BODY_Y" :width="CART_W" :height="CART_H" rx="10" :fill="cart.key === 'A' ? 'url(#ec-gold)' : 'url(#ec-blue)'" :stroke="cart.color" stroke-width="2.2" />
+      <rect
+        :x="cart.x"
+        :y="BODY_Y"
+        :width="CART_W"
+        :height="CART_H"
+        rx="10"
+        :fill="cart.key === 'A' ? 'url(#ec-gold)' : 'url(#ec-blue)'"
+        :stroke="cart.color"
+        stroke-width="2.2"
+      />
       <rect :x="cart.x + 9" :y="BODY_Y + 7" :width="CART_W - 18" height="8" rx="4" fill="#fff" opacity="0.33" />
       <circle :cx="cart.x + 30" :cy="WHEEL_Y" r="12" fill="url(#ec-wheel)" :stroke="cart.color" stroke-width="1.8" />
       <circle :cx="cart.x + 94" :cy="WHEEL_Y" r="12" fill="url(#ec-wheel)" :stroke="cart.color" stroke-width="1.8" />
       <circle :cx="cart.x + 30" :cy="WHEEL_Y" r="3.2" fill="#e2e8f0" opacity="0.5" />
       <circle :cx="cart.x + 94" :cy="WHEEL_Y" r="3.2" fill="#e2e8f0" opacity="0.5" />
-      <text :x="cart.x + CART_W / 2" :y="BODY_Y + 36" font-family="KaTeX_Math" font-style="italic" font-size="28" :fill="cart.key === 'A' ? '#3b2208' : '#10204a'" text-anchor="middle">
+      <text
+        :x="cart.x + CART_W / 2"
+        :y="BODY_Y + 36"
+        font-family="KaTeX_Math"
+        font-style="italic"
+        font-size="28"
+        :fill="cart.key === 'A' ? '#3b2208' : '#10204a'"
+        text-anchor="middle"
+      >
         {{ cart.label }}
       </text>
     </g>

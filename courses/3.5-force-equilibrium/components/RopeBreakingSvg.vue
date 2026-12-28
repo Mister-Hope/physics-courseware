@@ -24,16 +24,7 @@
     <line x1="170" y1="40" x2="248" y2="144" stroke="var(--c-text)" stroke-width="1" stroke-dasharray="2 5" opacity="0.45" />
     <line x1="248" y1="144" x2="248" y2="200" stroke="var(--c-text)" stroke-width="1" stroke-dasharray="2 5" opacity="0.45" />
     <line x1="248" y1="144" x2="330" y2="144" stroke="var(--c-text)" stroke-width="1" stroke-dasharray="2 5" opacity="0.45" />
-    <rect
-      x="223"
-      y="200"
-      width="50"
-      height="32"
-      rx="6"
-      fill="url(#rb-block)"
-      stroke="var(--c-velocity)"
-      stroke-width="2"
-    />
+    <rect x="223" y="200" width="50" height="32" rx="6" fill="url(#rb-block)" stroke="var(--c-velocity)" stroke-width="2" />
     <line x1="232" y1="204.5" x2="264" y2="204.5" stroke="var(--c-velocity)" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
     <ellipse cx="248" cy="200" rx="3.6" ry="2.6" fill="var(--c-surface-solid)" stroke="var(--c-velocity)" stroke-width="1.8" />
     <path d="M 248 189 A 45 45 0 0 0 221 108" fill="none" stroke="var(--c-text-dim)" stroke-width="1.4" stroke-dasharray="5 4" />

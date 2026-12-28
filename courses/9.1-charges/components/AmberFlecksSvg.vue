@@ -43,7 +43,13 @@
     <ellipse cx="150" cy="146" rx="88" ry="58" fill="var(--c-accent)" opacity="0.1" filter="url(#af-blur)" />
 
     <!-- 琥珀晶石：外轮廓 + 多切面 -->
-    <path d="M 96 128 L 128 92 L 186 96 L 208 140 L 168 184 L 114 176 Z" fill="url(#af-amber)" stroke="var(--c-accent-light)" stroke-width="2.6" stroke-linejoin="round" />
+    <path
+      d="M 96 128 L 128 92 L 186 96 L 208 140 L 168 184 L 114 176 Z"
+      fill="url(#af-amber)"
+      stroke="var(--c-accent-light)"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+    />
     <!-- 切面明暗（中心放射） -->
     <g stroke="var(--c-accent-light)" stroke-width="0.9" stroke-linejoin="round" opacity="0.75">
       <path d="M 148 136 L 128 92 L 186 96 Z" fill="var(--c-neutral-50)" opacity="0.28" />
@@ -97,8 +103,20 @@
 
     <!-- 三片轻小羽毛（由远及近都被吸向琥珀） -->
     <g transform="translate(344 84) rotate(-24) scale(.98)">
-      <path d="M -28 2 C -14 -13 9 -16 29 -5 C 32 -2 34 2 35 4 C 20 14 0 17 -14 12 C -21 10 -26 6 -28 2 Z" fill="var(--c-bg-soft)" opacity="0.28" transform="translate(2 5)" filter="url(#af-soft)" />
-      <path d="M -29 2 C -15 -13 9 -16 30 -5 C 33 -2 35 2 36 4 C 21 14 0 17 -14 12 C -22 10 -27 6 -29 2 Z" fill="url(#af-feather)" stroke="var(--c-neutral-50)" stroke-width="0.9" stroke-linejoin="round" />
+      <path
+        d="M -28 2 C -14 -13 9 -16 29 -5 C 32 -2 34 2 35 4 C 20 14 0 17 -14 12 C -21 10 -26 6 -28 2 Z"
+        fill="var(--c-bg-soft)"
+        opacity="0.28"
+        transform="translate(2 5)"
+        filter="url(#af-soft)"
+      />
+      <path
+        d="M -29 2 C -15 -13 9 -16 30 -5 C 33 -2 35 2 36 4 C 21 14 0 17 -14 12 C -22 10 -27 6 -29 2 Z"
+        fill="url(#af-feather)"
+        stroke="var(--c-neutral-50)"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      />
       <path d="M -22 0 C -10 -9 8 -11 24 -4" fill="none" stroke="var(--c-neutral-50)" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
       <path d="M -24 3 C -8 10 8 10 26 2" fill="none" stroke="var(--c-neutral-600)" stroke-width="2.2" stroke-linecap="round" opacity="0.25" />
       <g stroke="var(--c-neutral-50)" stroke-width="0.65" stroke-linecap="round" opacity="0.42">
@@ -108,8 +126,20 @@
       <path d="M -34 4 C -16 4 6 1 30 -2" fill="none" stroke="var(--c-neutral-50)" stroke-width="1.5" stroke-linecap="round" />
     </g>
     <g transform="translate(322 142) rotate(-8)">
-      <path d="M -30 3 C -15 -13 10 -17 31 -5 C 34 -2 36 2 37 5 C 21 15 -1 18 -15 12 C -23 10 -28 6 -30 3 Z" fill="var(--c-bg-soft)" opacity="0.28" transform="translate(2 5)" filter="url(#af-soft)" />
-      <path d="M -31 3 C -16 -13 10 -17 32 -5 C 35 -2 37 2 38 5 C 22 15 -1 18 -15 12 C -23 10 -29 6 -31 3 Z" fill="url(#af-feather)" stroke="var(--c-neutral-50)" stroke-width="0.9" stroke-linejoin="round" />
+      <path
+        d="M -30 3 C -15 -13 10 -17 31 -5 C 34 -2 36 2 37 5 C 21 15 -1 18 -15 12 C -23 10 -28 6 -30 3 Z"
+        fill="var(--c-bg-soft)"
+        opacity="0.28"
+        transform="translate(2 5)"
+        filter="url(#af-soft)"
+      />
+      <path
+        d="M -31 3 C -16 -13 10 -17 32 -5 C 35 -2 37 2 38 5 C 22 15 -1 18 -15 12 C -23 10 -29 6 -31 3 Z"
+        fill="url(#af-feather)"
+        stroke="var(--c-neutral-50)"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      />
       <path d="M -24 0 C -10 -10 9 -12 26 -4" fill="none" stroke="var(--c-neutral-50)" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
       <path d="M -25 4 C -8 11 9 11 28 2" fill="none" stroke="var(--c-neutral-600)" stroke-width="2.2" stroke-linecap="round" opacity="0.25" />
       <g stroke="var(--c-neutral-50)" stroke-width="0.65" stroke-linecap="round" opacity="0.42">
@@ -119,8 +149,20 @@
       <path d="M -36 5 C -16 5 6 1 32 -2" fill="none" stroke="var(--c-neutral-50)" stroke-width="1.5" stroke-linecap="round" />
     </g>
     <g transform="translate(352 192) rotate(10) scale(.94)">
-      <path d="M -28 2 C -14 -13 9 -16 29 -5 C 32 -2 34 2 35 4 C 20 14 0 17 -14 12 C -21 10 -26 6 -28 2 Z" fill="var(--c-bg-soft)" opacity="0.28" transform="translate(2 5)" filter="url(#af-soft)" />
-      <path d="M -29 2 C -15 -13 9 -16 30 -5 C 33 -2 35 2 36 4 C 21 14 0 17 -14 12 C -22 10 -27 6 -29 2 Z" fill="url(#af-feather)" stroke="var(--c-neutral-50)" stroke-width="0.9" stroke-linejoin="round" />
+      <path
+        d="M -28 2 C -14 -13 9 -16 29 -5 C 32 -2 34 2 35 4 C 20 14 0 17 -14 12 C -21 10 -26 6 -28 2 Z"
+        fill="var(--c-bg-soft)"
+        opacity="0.28"
+        transform="translate(2 5)"
+        filter="url(#af-soft)"
+      />
+      <path
+        d="M -29 2 C -15 -13 9 -16 30 -5 C 33 -2 35 2 36 4 C 21 14 0 17 -14 12 C -22 10 -27 6 -29 2 Z"
+        fill="url(#af-feather)"
+        stroke="var(--c-neutral-50)"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      />
       <path d="M -22 0 C -10 -9 8 -11 24 -4" fill="none" stroke="var(--c-neutral-50)" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
       <path d="M -24 3 C -8 10 8 10 26 2" fill="none" stroke="var(--c-neutral-600)" stroke-width="2.2" stroke-linecap="round" opacity="0.25" />
       <g stroke="var(--c-neutral-50)" stroke-width="0.65" stroke-linecap="round" opacity="0.42">
@@ -131,6 +173,17 @@
     </g>
 
     <!-- 标注 -->
-    <text x="152" y="222" text-anchor="middle" font-size="17" font-weight="600" letter-spacing="2" fill="var(--c-accent-light)" font-family="system-ui, sans-serif">琥珀</text>
+    <text
+      x="152"
+      y="222"
+      text-anchor="middle"
+      font-size="17"
+      font-weight="600"
+      letter-spacing="2"
+      fill="var(--c-accent-light)"
+      font-family="system-ui, sans-serif"
+    >
+      琥珀
+    </text>
   </svg>
 </template>

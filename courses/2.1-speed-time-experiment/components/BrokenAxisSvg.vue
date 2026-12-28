@@ -1,8 +1,5 @@
 <script setup lang="ts">
-/**
- * 第 10 页：纵轴的折断——用锯齿折断线示意纵轴原点附近省略了一段，避免把数据点挤在上方窄带里。
- * 坐标轴交给共享 CoordAxes（与第 13、14 页同一套轴语言）；只定性示意，不标数字，折断线画在 #overlay。
- */
+/** 第 10 页：纵轴的折断——用锯齿折断线示意纵轴原点附近省略了一段，避免把数据点挤在上方窄带里。 坐标轴交给共享 CoordAxes（与第 13、14 页同一套轴语言）；只定性示意，不标数字，折断线画在 #overlay。 */
 const VIEW_WIDTH = 400;
 const VIEW_HEIGHT = 252;
 const X_RANGE: [number, number] = [0, 6.4];
@@ -25,7 +22,7 @@ const BREAK_LINES: readonly { readonly from: number; readonly to: number }[] = [
       :ticks="{ x: [1, 2, 3, 4, 5, 6], y: [1, 2, 3, 4], labels: false }"
       :view="{ width: VIEW_WIDTH, height: VIEW_HEIGHT }"
     >
-      <template #overlay="{ x, y, plot, px2user }">
+      <template #overlay="{ x, y, px2user }">
         <!-- 纵轴折断线：两条金色斜切线压在纵轴上，外带柔光 -->
         <g :stroke-width="9 * px2user" stroke="var(--c-accent)" stroke-linecap="round" opacity="0.16">
           <line

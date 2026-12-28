@@ -32,9 +32,21 @@
       <path d="M 78 36 L 75 44 M 103 36 L 106 44" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
       <path d="M 64 44 Q 66 46 70 46 L 114 46 Q 119 46 122 43" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round" />
       <!-- 机身 -->
-      <path d="M 58 28 C 58 20 68 16 83 16 L 102 16 C 114 16 124 21 126 28 C 127 34 122 38 113 38 L 74 38 C 63 38 58 34 58 28 Z" fill="url(#heli-body-24)" stroke="#94a3b8" stroke-width="1.1" />
+      <path
+        d="M 58 28 C 58 20 68 16 83 16 L 102 16 C 114 16 124 21 126 28 C 127 34 122 38 113 38 L 74 38 C 63 38 58 34 58 28 Z"
+        fill="url(#heli-body-24)"
+        stroke="#94a3b8"
+        stroke-width="1.1"
+      />
       <!-- 驾驶舱前窗与侧窗 -->
-      <path d="M 97 19 C 108 19 117 22 121.5 28 L 122 32 L 97 32 Z" fill="url(#heli-glass-24)" stroke="#bae6fd" stroke-width="0.8" stroke-opacity="0.7" stroke-linejoin="round" />
+      <path
+        d="M 97 19 C 108 19 117 22 121.5 28 L 122 32 L 97 32 Z"
+        fill="url(#heli-glass-24)"
+        stroke="#bae6fd"
+        stroke-width="0.8"
+        stroke-opacity="0.7"
+        stroke-linejoin="round"
+      />
       <rect x="72" y="20.5" width="19" height="12" rx="4" fill="#0f172a" opacity="0.72" stroke="#7dd3fc" stroke-width="0.8" stroke-opacity="0.7" />
       <path d="M 74 23 Q 80 21.5 88 23" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-linecap="round" opacity="0.45" />
       <!-- 机身暖金饰带、机头灯 -->

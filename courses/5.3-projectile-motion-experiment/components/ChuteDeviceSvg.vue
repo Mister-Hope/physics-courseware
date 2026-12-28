@@ -23,7 +23,14 @@ const IMPACT = { x: RELEASE.x + SPAN_X * IMPACT_T, y: PLATE_Y };
 </script>
 
 <template>
-  <svg viewBox="0 0 520 360" width="100%" style="max-width: 540px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="探究平抛运动水平分运动：斜槽、小球、竖直背板与水平挡板">
+  <svg
+    viewBox="0 0 520 360"
+    width="100%"
+    style="max-width: 540px"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="探究平抛运动水平分运动：斜槽、小球、竖直背板与水平挡板"
+  >
     <defs>
       <linearGradient id="cdsBoard" x1="196" y1="26" x2="486" y2="332" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--c-surface)" />
@@ -67,8 +74,26 @@ const IMPACT = { x: RELEASE.x + SPAN_X * IMPACT_T, y: PLATE_Y };
     </defs>
 
     <!-- 竖直背板：板面暗色渐变 + 四角螺钉 + 纸面轻微反光 -->
-    <rect x="196" y="26" width="290" height="306" rx="10" fill="url(#cdsBoard)" stroke="color-mix(in srgb, var(--c-text-dim) 55%, transparent)" stroke-width="2" />
-    <rect x="212" y="42" width="258" height="274" fill="url(#cdsPaper)" stroke="color-mix(in srgb, var(--c-text-dim) 50%, transparent)" stroke-width="1.6" stroke-dasharray="7 5" />
+    <rect
+      x="196"
+      y="26"
+      width="290"
+      height="306"
+      rx="10"
+      fill="url(#cdsBoard)"
+      stroke="color-mix(in srgb, var(--c-text-dim) 55%, transparent)"
+      stroke-width="2"
+    />
+    <rect
+      x="212"
+      y="42"
+      width="258"
+      height="274"
+      fill="url(#cdsPaper)"
+      stroke="color-mix(in srgb, var(--c-text-dim) 50%, transparent)"
+      stroke-width="1.6"
+      stroke-dasharray="7 5"
+    />
     <!-- 复写纸 / 白纸上缘：紫色薄层 + 高光 -->
     <rect x="212" y="42" width="258" height="20" fill="url(#cdsCopy)" />
     <line x1="214" y1="43" x2="468" y2="43" stroke="#ddd6fe" stroke-width="1.2" opacity="0.6" />
@@ -80,9 +105,24 @@ const IMPACT = { x: RELEASE.x + SPAN_X * IMPACT_T, y: PLATE_Y };
     </g>
 
     <!-- 斜槽 M：拖影柔光 + 金属槽身 + 亮边 -->
-    <path d="M 52 62 L 176 132 L 212 132" fill="none" stroke="var(--c-velocity)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" opacity="0.16" />
+    <path
+      d="M 52 62 L 176 132 L 212 132"
+      fill="none"
+      stroke="var(--c-velocity)"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.16"
+    />
     <path d="M 52 62 L 176 132 L 212 132" fill="none" stroke="url(#cdsChute)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M 52 62 L 176 132 L 212 132" fill="none" stroke="color-mix(in srgb, var(--c-bg-soft) 85%, transparent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+      d="M 52 62 L 176 132 L 212 132"
+      fill="none"
+      stroke="color-mix(in srgb, var(--c-bg-soft) 85%, transparent)"
+      stroke-width="5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
     <path d="M 52 56 L 176 126" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
     <path d="M 176 126 L 204 126" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
     <!-- 槽口小球：柔光 + 立体球 + 镜面高光 -->
@@ -92,13 +132,29 @@ const IMPACT = { x: RELEASE.x + SPAN_X * IMPACT_T, y: PLATE_Y };
 
     <!-- 平抛轨迹预告 -->
     <path :d="pathD" fill="none" stroke="var(--c-accent)" stroke-width="7" opacity="0.14" stroke-linecap="round" />
-    <path :d="pathD" fill="none" stroke="color-mix(in srgb, var(--c-accent) 80%, transparent)" stroke-width="2.2" stroke-dasharray="9 6" stroke-linecap="round" />
+    <path
+      :d="pathD"
+      fill="none"
+      stroke="color-mix(in srgb, var(--c-accent) 80%, transparent)"
+      stroke-width="2.2"
+      stroke-dasharray="9 6"
+      stroke-linecap="round"
+    />
 
     <!-- 水平挡板 N：投影 + 金属渐变 + 上沿反光 -->
     <line :x1="PLATE_FROM" :y1="PLATE_Y + 5" :x2="PLATE_TO" :y2="PLATE_Y + 5" stroke="#020617" stroke-width="8" stroke-linecap="round" opacity="0.5" />
     <line :x1="PLATE_FROM" :y1="PLATE_Y" :x2="PLATE_TO" :y2="PLATE_Y" stroke="var(--c-accent)" stroke-width="16" stroke-linecap="round" opacity="0.14" />
     <line :x1="PLATE_FROM" :y1="PLATE_Y" :x2="PLATE_TO" :y2="PLATE_Y" stroke="url(#cdsPlate)" stroke-width="8.5" stroke-linecap="round" />
-    <line :x1="PLATE_FROM + 5" :y1="PLATE_Y - 2.4" :x2="PLATE_TO - 5" :y2="PLATE_Y - 2.4" stroke="#fff7d6" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+    <line
+      :x1="PLATE_FROM + 5"
+      :y1="PLATE_Y - 2.4"
+      :x2="PLATE_TO - 5"
+      :y2="PLATE_Y - 2.4"
+      stroke="#fff7d6"
+      stroke-width="1.3"
+      stroke-linecap="round"
+      opacity="0.65"
+    />
     <!-- 复写印迹：径向光斑 + 实心红点 + 双层虚线圈 -->
     <circle :cx="IMPACT.x" :cy="IMPACT.y" r="24" fill="url(#cdsImpact)" class="cds-pulse" />
     <circle :cx="IMPACT.x" :cy="IMPACT.y" r="14" fill="none" stroke="color-mix(in srgb, var(--c-force) 40%, transparent)" stroke-width="1.2" />
@@ -138,16 +194,19 @@ const IMPACT = { x: RELEASE.x + SPAN_X * IMPACT_T, y: PLATE_Y };
 
 <style scoped>
 .cds-pulse {
-  animation: cdsPulse 2.4s ease-in-out infinite alternate;
+  animation: cds-pulse 2.4s ease-in-out infinite alternate;
 }
-@keyframes cdsPulse {
+
+@keyframes cds-pulse {
   from {
     opacity: 0.55;
   }
+
   to {
     opacity: 1;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .cds-pulse {
     animation: none;

@@ -12,7 +12,13 @@
 </template>
 
 <script setup lang="ts">
-const callouts = [
+const callouts: {
+  value: number;
+  text: string;
+  side: "above" | "below";
+  color: string;
+  dy: number;
+}[] = [
   {
     value: 1831,
     text: "1831　法拉第发现电磁感应",

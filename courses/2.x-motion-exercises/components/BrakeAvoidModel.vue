@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 /**
  * 三车避碰（第 ④ 题）——老师确认的车序：**丙在最前、乙在中间、甲在最后**，相邻车距均为 d = 5 m， 速度分别为 v丙 = 6、v乙 = 8、v甲 = 9 m/s；甲车以 a甲 = 1
  * m/s² 制动（给定），乙、丙同时开始制动。 求乙、丙制动加速度要满足的条件：滑块分别调 a乙、a丙，图上看相邻两车的 x–t 轨迹会不会相交。
@@ -113,8 +115,8 @@ const curves = computed(() => [
 ]);
 
 /** 三条曲线挨得很近，名字不写在图上（会互相压住）；只在追尾时刻标一个点 */
-const labels = computed(() => {
-  const out: Record<string, unknown>[] = [];
+const labels = computed<PointLabel[]>(() => {
+  const out: PointLabel[] = [];
   if (gapCB.value.hit > 0) {
     out.push({
       x: gapCB.value.hit,

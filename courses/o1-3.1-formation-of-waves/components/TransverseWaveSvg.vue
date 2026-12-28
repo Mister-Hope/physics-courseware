@@ -24,15 +24,7 @@
       :stroke="p.main ? '#0f1425' : 'none'"
       :stroke-width="p.main ? 1.6 : 0"
     />
-    <circle
-      v-for="(p, idx) in dots"
-      :key="`shine-${idx}`"
-      :cx="p.x - 1.2"
-      :cy="p.y - 1.3"
-      :r="p.main ? 2 : 1.2"
-      fill="#fff"
-      :opacity="p.main ? 0.6 : 0.32"
-    />
+    <circle v-for="(p, idx) in dots" :key="`shine-${idx}`" :cx="p.x - 1.2" :cy="p.y - 1.3" :r="p.main ? 2 : 1.2" fill="#fff" :opacity="p.main ? 0.6 : 0.32" />
 
     <!-- 点击 1：振动方向 与 传播方向 -->
     <g v-show="step >= 1">

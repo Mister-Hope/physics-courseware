@@ -24,19 +24,16 @@
     <!-- 目的地：电影院（东） -->
     <circle cx="252" cy="62" r="10" fill="var(--c-accent)" opacity="0.18" />
     <text x="272" y="55" font-size="18" font-weight="600" fill="var(--c-accent)" letter-spacing="0.5">电影院</text>
-    <text x="272" y="79" font-size="15" fill="var(--c-text-dim)">
-      <tspan font-family="KaTeX_Main" font-size="16">3 km</tspan><tspan>（东）</tspan>
-    </text>
+    <text x="272" y="79" font-size="15" fill="var(--c-text-dim)"><tspan font-family="KaTeX_Main" font-size="16">3 km</tspan><tspan>（东）</tspan></text>
     <!-- 目的地：体育馆（南） -->
     <circle cx="92" cy="222" r="10" fill="var(--c-velocity)" opacity="0.18" />
     <text x="118" y="203" font-size="18" font-weight="600" fill="var(--c-velocity)" letter-spacing="0.5">体育馆</text>
-    <text x="118" y="227" font-size="15" fill="var(--c-text-dim)">
-      <tspan font-family="KaTeX_Main" font-size="16">3 km</tspan><tspan>（南）</tspan>
-    </text>
+    <text x="118" y="227" font-size="15" fill="var(--c-text-dim)"><tspan font-family="KaTeX_Main" font-size="16">3 km</tspan><tspan>（南）</tspan></text>
     <!-- 路程与时间说明 -->
     <rect x="286" y="196" width="252" height="34" rx="17" fill="var(--c-bg-soft)" opacity="0.72" stroke="var(--c-border)" stroke-width="1" />
     <text x="412" y="218.5" text-anchor="middle" font-size="12.5" fill="var(--c-text-dim)">
-      <tspan>两段路程都是 </tspan><tspan font-family="KaTeX_Main" font-size="13.5">3 km</tspan><tspan>，用时都是 </tspan><tspan font-family="KaTeX_Main" font-size="13.5">15 min</tspan>
+      <tspan>两段路程都是 </tspan><tspan font-family="KaTeX_Main" font-size="13.5">3 km</tspan><tspan>，用时都是 </tspan
+      ><tspan font-family="KaTeX_Main" font-size="13.5">15 min</tspan>
     </text>
   </svg>
 </template>

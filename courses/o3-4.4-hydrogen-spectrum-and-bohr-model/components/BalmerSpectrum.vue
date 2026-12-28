@@ -121,7 +121,12 @@ const pick = (n: number): void => {
           opacity="0.3"
           :filter="paint('aura')"
         >
-          <animate attributeName="opacity" values="0.24;0.42;0.24" dur="2.8s" repeatCount="indefinite" />
+          <animate
+            attributeName="opacity"
+            values="0.24;0.42;0.24"
+            dur="2.8s"
+            repeatCount="indefinite"
+          />
         </rect>
         <rect
           :x="line.x - (line.n === selected ? 9 : 5.5)"

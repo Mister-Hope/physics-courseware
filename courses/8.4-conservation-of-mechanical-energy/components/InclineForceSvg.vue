@@ -50,7 +50,16 @@
     <line x1="120" y1="244" x2="700" y2="118" stroke="url(#if-rail)" stroke-width="6" stroke-linecap="round" />
     <line x1="126" y1="240" x2="700" y2="116" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.35" />
     <!-- 沿坡流动的微尘（示意物体下滑方向） -->
-    <path class="if-flow" d="M 552 152 L 668 127" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 11" opacity="0.55" />
+    <path
+      class="if-flow"
+      d="M 552 152 L 668 127"
+      fill="none"
+      stroke="#93c5fd"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-dasharray="3 11"
+      opacity="0.55"
+    />
 
     <!-- 倾角 -->
     <path d="M 232 244 A 112 112 0 0 0 229.4 220.2" fill="none" stroke="#fbbf24" stroke-width="2.2" />
@@ -94,14 +103,14 @@
 }
 
 .if-breathe {
-  animation: ifBreathe 3.2s ease-in-out infinite;
+  animation: if-breathe 3.2s ease-in-out infinite;
 }
 
 .if-flow {
-  animation: ifFlow 2.2s linear infinite;
+  animation: if-flow 2.2s linear infinite;
 }
 
-@keyframes ifBreathe {
+@keyframes if-breathe {
   0%,
   100% {
     opacity: 0.55;
@@ -112,7 +121,7 @@
   }
 }
 
-@keyframes ifFlow {
+@keyframes if-flow {
   to {
     stroke-dashoffset: -56;
   }

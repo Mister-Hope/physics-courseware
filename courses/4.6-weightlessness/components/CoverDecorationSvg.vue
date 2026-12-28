@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useId } from 'vue';
+import { useId } from "vue";
 
-const uid = `cd46-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, '')}`;
+const uid = `cd46-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
 </script>
 
 <template>
@@ -37,7 +37,16 @@ const uid = `cd46-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, '')}`;
       :fill="`url(#${uid}-underfill)`"
       opacity="0.9"
     />
-    <line x1="22" y1="108" x2="262" y2="108" stroke="color-mix(in srgb, var(--c-force) 55%, transparent)" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round" />
+    <line
+      x1="22"
+      y1="108"
+      x2="262"
+      y2="108"
+      stroke="color-mix(in srgb, var(--c-force) 55%, transparent)"
+      stroke-width="1.2"
+      stroke-dasharray="2 7"
+      stroke-linecap="round"
+    />
     <text x="26" y="98" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="color-mix(in srgb, var(--c-force) 88%, transparent)">mg</text>
 
     <!-- 传感曲线的柔光层 + 清晰主线 -->
