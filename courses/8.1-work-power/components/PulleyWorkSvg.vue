@@ -148,11 +148,30 @@ const gradUrl = (name: string): string => `url(#${gradId(name)})`;
     <SurfaceHatch :from="{ x: 800, y: 14 }" :to="{ x: 800, y: 280 }" side="right" :thickness="12" :gap="20" />
 
     <!-- 物体：渐变蓝块 + 顶部高光与底部反射 -->
-    <rect :x="OBJECT.x1" :y="OBJECT.y1" :width="OBJECT.x2 - OBJECT.x1" :height="OBJECT.y2 - OBJECT.y1" rx="14" :fill="gradUrl('block')" stroke="#93c5fd" stroke-width="1.6" />
+    <rect
+      :x="OBJECT.x1"
+      :y="OBJECT.y1"
+      :width="OBJECT.x2 - OBJECT.x1"
+      :height="OBJECT.y2 - OBJECT.y1"
+      rx="14"
+      :fill="gradUrl('block')"
+      stroke="#93c5fd"
+      stroke-width="1.6"
+    />
     <rect :x="OBJECT.x1 + 10" :y="OBJECT.y1 + 7" width="150" height="5" rx="2.5" fill="#ffffff" opacity="0.28" />
     <rect :x="OBJECT.x1 + 10" :y="OBJECT.y1 + 14" width="36" height="3" rx="1.5" fill="#ffffff" opacity="0.18" />
     <rect :x="OBJECT.x1 + 10" :y="OBJECT.y2 - 13" width="150" height="6" rx="3" fill="#1e3a8a" opacity="0.45" />
-    <rect :x="OBJECT.x1 + 1.5" :y="OBJECT.y1 + 1.5" :width="OBJECT.x2 - OBJECT.x1 - 3" :height="OBJECT.y2 - OBJECT.y1 - 3" rx="12.5" fill="none" stroke="#bfdbfe" stroke-opacity="0.25" stroke-width="1" />
+    <rect
+      :x="OBJECT.x1 + 1.5"
+      :y="OBJECT.y1 + 1.5"
+      :width="OBJECT.x2 - OBJECT.x1 - 3"
+      :height="OBJECT.y2 - OBJECT.y1 - 3"
+      rx="12.5"
+      fill="none"
+      stroke="#bfdbfe"
+      stroke-opacity="0.25"
+      stroke-width="1"
+    />
 
     <!-- 物体右侧伸出的短连杆，把滑轮吊在物体右侧外面 -->
     <line :x1="LINK.from" :y1="P.y" :x2="LINK.to" :y2="P.y" stroke="#0a1529" stroke-width="8" stroke-linecap="round" opacity="0.7" />
@@ -164,7 +183,17 @@ const gradUrl = (name: string): string => `url(#${gradId(name)})`;
     <circle :cx="P.x" :cy="P.y" :r="P.r" :fill="gradUrl('wheel')" stroke="#e2e8f0" stroke-width="2" />
     <circle :cx="P.x" :cy="P.y" :r="P.r - 4.5" fill="none" stroke="#64748b" stroke-opacity="0.55" stroke-width="1.2" />
     <g class="pw-rot">
-      <circle :cx="P.x" :cy="P.y" :r="P.r - 8.5" fill="none" stroke="#fbbf24" stroke-width="1.9" stroke-dasharray="3.2 6.4" stroke-linecap="round" opacity="0.9" />
+      <circle
+        :cx="P.x"
+        :cy="P.y"
+        :r="P.r - 8.5"
+        fill="none"
+        stroke="#fbbf24"
+        stroke-width="1.9"
+        stroke-dasharray="3.2 6.4"
+        stroke-linecap="round"
+        opacity="0.9"
+      />
     </g>
     <circle :cx="P.x" :cy="P.y" r="7" :fill="gradUrl('hub')" stroke="#fef3c7" stroke-width="1" />
     <circle :cx="P.x - 1.6" :cy="P.y - 1.8" r="2" fill="#ffffff" opacity="0.7" />
@@ -253,8 +282,8 @@ const gradUrl = (name: string): string => `url(#${gradId(name)})`;
 .pw-lbl {
   paint-order: stroke;
   stroke: #0b1830;
-  stroke-width: 3.6px;
   stroke-linejoin: round;
+  stroke-width: 3.6px;
 }
 
 .pw-rot {

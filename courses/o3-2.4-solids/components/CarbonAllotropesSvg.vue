@@ -88,7 +88,15 @@ for (let ri = 0; ri < ROWS.length - 1; ri += 1) {
       <rect x="48" y="55" width="252" height="42" rx="10" fill="url(#cat-layer)" stroke="rgba(96, 165, 250, 0.28)" stroke-width="1" />
       <rect x="42" y="119" width="264" height="42" rx="10" fill="url(#cat-layer)" stroke="rgba(96, 165, 250, 0.28)" stroke-width="1" />
       <rect x="48" y="183" width="252" height="42" rx="10" fill="url(#cat-layer)" stroke="rgba(96, 165, 250, 0.28)" stroke-width="1" />
-      <polygon v-for="hex in graphiteHexes" :key="hex.key" :points="hex.points" fill="rgba(96, 165, 250, 0.05)" stroke="var(--c-sky)" stroke-width="1.5" stroke-linejoin="round" />
+      <polygon
+        v-for="hex in graphiteHexes"
+        :key="hex.key"
+        :points="hex.points"
+        fill="rgba(96, 165, 250, 0.05)"
+        stroke="var(--c-sky)"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
       <g fill="var(--c-sky)">
         <circle v-for="node in graphiteNodes" :key="node.key" :cx="node.x" :cy="node.y" r="2.8" />
       </g>
@@ -107,8 +115,27 @@ for (let ri = 0; ri < ROWS.length - 1; ri += 1) {
       <g stroke="var(--c-accent)" opacity="0.28" filter="url(#cat-glow)" stroke-width="7">
         <line v-for="bond in diamondBonds" :key="`g-${bond.key}`" :x1="bond.x1" :y1="bond.y1" :x2="bond.x2" :y2="bond.y2" />
       </g>
-      <line v-for="bond in diamondBonds" :key="bond.key" :x1="bond.x1" :y1="bond.y1" :x2="bond.x2" :y2="bond.y2" stroke="var(--c-accent)" stroke-width="2.8" stroke-linecap="round" />
-      <circle v-for="atom in diamondAtoms" :key="atom.key" :cx="atom.x" :cy="atom.y" r="8.6" fill="url(#cat-carbon)" stroke="rgba(9, 13, 26, 0.75)" stroke-width="1.5" />
+      <line
+        v-for="bond in diamondBonds"
+        :key="bond.key"
+        :x1="bond.x1"
+        :y1="bond.y1"
+        :x2="bond.x2"
+        :y2="bond.y2"
+        stroke="var(--c-accent)"
+        stroke-width="2.8"
+        stroke-linecap="round"
+      />
+      <circle
+        v-for="atom in diamondAtoms"
+        :key="atom.key"
+        :cx="atom.x"
+        :cy="atom.y"
+        r="8.6"
+        fill="url(#cat-carbon)"
+        stroke="rgba(9, 13, 26, 0.75)"
+        stroke-width="1.5"
+      />
       <g v-click="1">
         <text x="478" y="257" font-size="17" fill="var(--c-accent)">空间网状结构，作用力强</text>
       </g>

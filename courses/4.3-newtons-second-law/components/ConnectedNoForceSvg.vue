@@ -17,37 +17,14 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
         <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.12" />
       </linearGradient>
     </defs>
-    <path
-      d="M 60 220 L 340 220 L 340 70 Z"
-      fill="url(#cn-wedge)"
-      stroke="color-mix(in srgb, var(--c-velocity) 55%, transparent)"
-      stroke-width="1.8"
-    />
+    <path d="M 60 220 L 340 220 L 340 70 Z" fill="url(#cn-wedge)" stroke="color-mix(in srgb, var(--c-velocity) 55%, transparent)" stroke-width="1.8" />
     <line x1="96" y1="215" x2="334" y2="87" stroke="var(--c-neutral-200)" stroke-width="1" stroke-linecap="round" opacity="0.16" />
     <SurfaceHatch :from="{ x: 52, y: 220 }" :to="{ x: 348, y: 220 }" side="below" color="#64748b" :line-width="2" :thickness="10" :gap="18" />
     <path d="M 105 220 A 45 45 0 0 0 99.7 198.7" fill="none" stroke="var(--c-text-dim)" stroke-width="1.6" />
     <text x="100" y="209" font-family="KaTeX_Math" font-style="italic" font-size="15" fill="var(--c-neutral-200)" text-anchor="middle">θ</text>
     <g transform="translate(60,220) rotate(-28.2)">
-      <rect
-        x="77"
-        y="-30"
-        width="46"
-        height="30"
-        rx="4"
-        fill="url(#cn-block)"
-        stroke="var(--c-accent)"
-        stroke-width="2.2"
-      />
-      <rect
-        x="177"
-        y="-30"
-        width="46"
-        height="30"
-        rx="4"
-        fill="url(#cn-block)"
-        stroke="var(--c-accent)"
-        stroke-width="2.2"
-      />
+      <rect x="77" y="-30" width="46" height="30" rx="4" fill="url(#cn-block)" stroke="var(--c-accent)" stroke-width="2.2" />
+      <rect x="177" y="-30" width="46" height="30" rx="4" fill="url(#cn-block)" stroke="var(--c-accent)" stroke-width="2.2" />
       <line x1="123" y1="-15" x2="177" y2="-15" stroke="var(--c-neutral-300)" stroke-width="1.6" />
     </g>
     <text x="126" y="136" font-family="KaTeX_Math" font-style="italic" font-size="16" fill="var(--c-text)" text-anchor="middle">

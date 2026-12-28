@@ -112,9 +112,7 @@ const aria = "椭圆：长轴 2a、短轴 2b、半长轴 a、半短轴 b、焦�
     <text :x="C.x - A / 2 + 18" :y="C.y - 13" text-anchor="middle" font-size="20" font-family="KaTeX_Math" font-style="italic" fill="#fde68a" class="eg-halo">
       a
     </text>
-    <text :x="C.x + 16" :y="C.y - B / 2 + 5" font-size="20" font-family="KaTeX_Math" font-style="italic" fill="#93c5fd" class="eg-halo">
-      b
-    </text>
+    <text :x="C.x + 16" :y="C.y - B / 2 + 5" font-size="20" font-family="KaTeX_Math" font-style="italic" fill="#93c5fd" class="eg-halo">b</text>
     <text :x="C.x + FC / 2 - 4" :y="C.y - 12" text-anchor="middle" font-size="20" font-family="KaTeX_Math" font-style="italic" fill="#fca5a5" class="eg-halo">
       c
     </text>
@@ -132,19 +130,19 @@ const aria = "椭圆：长轴 2a、短轴 2b、半长轴 a、半短轴 b、焦�
 .eg-halo {
   paint-order: stroke;
   stroke: #0f1425;
-  stroke-width: 3.4px;
   stroke-linejoin: round;
+  stroke-width: 3.4px;
 }
 
 .eg-orbit {
-  animation: egOrbitGlow 3.6s ease-in-out infinite;
+  animation: eg-orbit-glow 3.6s ease-in-out infinite;
 }
 
 .eg-c {
-  animation: egCPulse 2.8s ease-in-out infinite;
+  animation: eg-c-pulse 2.8s ease-in-out infinite;
 }
 
-@keyframes egOrbitGlow {
+@keyframes eg-orbit-glow {
   0%,
   100% {
     stroke-opacity: 0.86;
@@ -155,7 +153,7 @@ const aria = "椭圆：长轴 2a、短轴 2b、半长轴 a、半短轴 b、焦�
   }
 }
 
-@keyframes egCPulse {
+@keyframes eg-c-pulse {
   0%,
   100% {
     opacity: 0.86;

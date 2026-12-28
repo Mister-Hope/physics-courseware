@@ -1,5 +1,8 @@
 <script setup lang="ts">
-/** 第 11 / 12 页（守恒条件的判断）：教材练习 1 的四个情境，一次只画两个。 `pair="ab"` 画 A 跳伞匀速下落、B 抛出的标枪；`pair="cd"` 画 C 沿光滑斜面匀速上升、D 压缩弹簧后弹回的小球。 只画情境、不画受力分析——判断留给学生，做功分析由页面文字逐条给出。 视觉：双玻璃情境卡 + 渐变道具（伞衣、标枪、金属块、弹簧）+ 运动箭头。 */
+/**
+ * 第 11 / 12 页（守恒条件的判断）：教材练习 1 的四个情境，一次只画两个。 `pair="ab"` 画 A 跳伞匀速下落、B 抛出的标枪；`pair="cd"` 画 C 沿光滑斜面匀速上升、D 压缩弹簧后弹回的小球。 只画情境、不画受力分析——判断留给学生，做功分析由页面文字逐条给出。 视觉：双玻璃情境卡 +
+ * 渐变道具（伞衣、标枪、金属块、弹簧）+ 运动箭头。
+ */
 const { pair = "ab" } = defineProps<{ pair?: "ab" | "cd" }>();
 const uid = (id: string): string => `${id}-${pair}`;
 </script>
@@ -85,15 +88,34 @@ const uid = (id: string): string => `${id}-${pair}`;
       <text x="36" y="42" font-size="16" fill="#cbd5e1" font-family="system-ui" font-weight="600">A 跳伞运动员匀速下落</text>
       <circle cx="200" cy="138" r="72" :fill="`url(#${uid('cc-halo-teal')})`" class="cc-breathe" />
       <!-- 伞衣：拱形 + 扇形分幅 + 底缘波浪 -->
-      <path d="M 92 130 Q 200 38 308 130 Q 284 120 260 130 Q 236 120 212 130 Q 200 125 188 130 Q 164 120 140 130 Q 116 120 92 130 Z" :fill="`url(#${uid('cc-ok')})`" stroke="#a7f3d0" stroke-width="2" stroke-linejoin="round" />
-      <path d="M 200 84 Q 166 96 140 128 M 200 84 Q 180 98 164 128 M 200 84 Q 200 102 200 127 M 200 84 Q 220 98 236 128 M 200 84 Q 234 96 260 128" fill="none" stroke="#064e3b" stroke-width="1.3" opacity="0.45" />
+      <path
+        d="M 92 130 Q 200 38 308 130 Q 284 120 260 130 Q 236 120 212 130 Q 200 125 188 130 Q 164 120 140 130 Q 116 120 92 130 Z"
+        :fill="`url(#${uid('cc-ok')})`"
+        stroke="#a7f3d0"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 200 84 Q 166 96 140 128 M 200 84 Q 180 98 164 128 M 200 84 Q 200 102 200 127 M 200 84 Q 220 98 236 128 M 200 84 Q 234 96 260 128"
+        fill="none"
+        stroke="#064e3b"
+        stroke-width="1.3"
+        opacity="0.45"
+      />
       <path d="M 200 84 Q 148 84 108 122" fill="none" stroke="#ecfdf5" stroke-width="1.4" opacity="0.45" />
       <!-- 伞绳 -->
       <line x1="96" y1="128" x2="192" y2="176" stroke="#cbd5e1" stroke-width="1.6" opacity="0.85" />
       <line x1="304" y1="128" x2="208" y2="176" stroke="#cbd5e1" stroke-width="1.6" opacity="0.85" />
       <!-- 运动员 -->
       <circle cx="200" cy="180" r="9" :fill="`url(#${uid('cc-amber')})`" stroke="#fde68a" stroke-width="1.4" />
-      <path d="M 200 190 Q 200 200 200 206 M 200 193 Q 184 198 178 188 M 200 193 Q 216 198 222 188 M 200 206 Q 190 212 184 218 M 200 206 Q 210 212 216 218" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <path
+        d="M 200 190 Q 200 200 200 206 M 200 193 Q 184 198 178 188 M 200 193 Q 216 198 222 188 M 200 206 Q 190 212 184 218 M 200 206 Q 210 212 216 218"
+        fill="none"
+        stroke="#fbbf24"
+        stroke-width="5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
       <!-- 下落方向 -->
       <line x1="262" y1="142" x2="262" y2="198" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 6" opacity="0.4" />
       <CourseArrow :from="{ x: 262, y: 178 }" :to="{ x: 262, y: 222 }" stroke="#93c5fd" :stroke-width="2.6" />
@@ -139,7 +161,16 @@ const uid = (id: string): string => `${id}-${pair}`;
       <line x1="62" y1="208" x2="326" y2="110" :stroke="`url(#${uid('cc-rail')})`" stroke-width="5" stroke-linecap="round" />
       <line x1="68" y1="204" x2="326" y2="109" stroke="#ffffff" stroke-width="1.2" opacity="0.35" />
       <!-- 沿斜面上升的流线 -->
-      <path class="cc-flow" d="M 236 146 L 304 122" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 10" opacity="0.5" />
+      <path
+        class="cc-flow"
+        d="M 236 146 L 304 122"
+        fill="none"
+        stroke="#93c5fd"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-dasharray="3 10"
+        opacity="0.5"
+      />
       <!-- 金属块 -->
       <circle cx="186" cy="140" r="42" :fill="`url(#${uid('cc-halo')})`" class="cc-breathe" />
       <g transform="rotate(-20.4 186 144)" :filter="`url(#${uid('cc-shadow')})`">
@@ -167,7 +198,16 @@ const uid = (id: string): string => `${id}-${pair}`;
       <line x1="794" y1="110" x2="794" y2="206" stroke="#e2e8f0" stroke-width="1.2" opacity="0.35" />
       <!-- 弹簧（从墙向左伸到小球） -->
       <circle cx="640" cy="158" r="58" :fill="`url(#${uid('cc-halo')})`" class="cc-breathe" />
-      <path class="cc-spring" d="M 790 158 L 778 158 L 770 142 L 754 174 L 738 142 L 722 174 L 706 142 L 690 174 L 674 142 L 658 174 L 650 158 L 638 158" fill="none" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" :filter="`url(#${uid('cc-glow')})`" />
+      <path
+        class="cc-spring"
+        d="M 790 158 L 778 158 L 770 142 L 754 174 L 738 142 L 722 174 L 706 142 L 690 174 L 674 142 L 658 174 L 650 158 L 638 158"
+        fill="none"
+        stroke="#34d399"
+        stroke-width="3.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        :filter="`url(#${uid('cc-glow')})`"
+      />
       <!-- 压缩后的虚影 -->
       <circle cx="704" cy="158" r="15" fill="none" stroke="#6ee7b7" stroke-width="1.8" stroke-dasharray="4 5" opacity="0.4" />
       <!-- 小球 -->
@@ -190,19 +230,19 @@ const uid = (id: string): string => `${id}-${pair}`;
 }
 
 .cc-breathe {
-  animation: ccBreathe 3.4s ease-in-out infinite;
+  animation: cc-breathe 3.4s ease-in-out infinite;
 }
 
 .cc-flow {
-  animation: ccFlow 2s linear infinite;
+  animation: cc-flow 2s linear infinite;
 }
 
 .cc-spring {
-  animation: ccSpring 2.4s ease-in-out infinite;
   transform-origin: 790px 158px;
+  animation: cc-spring 2.4s ease-in-out infinite;
 }
 
-@keyframes ccBreathe {
+@keyframes cc-breathe {
   0%,
   100% {
     opacity: 0.55;
@@ -213,13 +253,13 @@ const uid = (id: string): string => `${id}-${pair}`;
   }
 }
 
-@keyframes ccFlow {
+@keyframes cc-flow {
   to {
     stroke-dashoffset: -52;
   }
 }
 
-@keyframes ccSpring {
+@keyframes cc-spring {
   0%,
   100% {
     transform: translateX(0);

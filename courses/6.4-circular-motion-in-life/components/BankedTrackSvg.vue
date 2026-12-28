@@ -167,7 +167,16 @@ const thetaArc = Array.from({ length: 17 }, (_, i) => {
           <circle :cx="wheel.x - 1.2" :cy="wheel.y - 1.4" r="1.2" fill="#ffffff" opacity="0.8" />
         </g>
         <rect :x="BOGIE.x" :y="BOGIE.y" :width="BOGIE.w" :height="BOGIE.h" rx="5" fill="url(#banked-bogie)" stroke="var(--c-neutral-500)" stroke-width="1.3" />
-        <line :x1="BOGIE.x + 8" :y1="BOGIE.y + 3" :x2="BOGIE.x + BOGIE.w - 8" :y2="BOGIE.y + 3" stroke="#ffffff" stroke-width="1.2" opacity="0.35" stroke-linecap="round" />
+        <line
+          :x1="BOGIE.x + 8"
+          :y1="BOGIE.y + 3"
+          :x2="BOGIE.x + BOGIE.w - 8"
+          :y2="BOGIE.y + 3"
+          stroke="#ffffff"
+          stroke-width="1.2"
+          opacity="0.35"
+          stroke-linecap="round"
+        />
         <g fill="var(--c-neutral-700)" stroke="var(--c-neutral-300)" stroke-width="0.9" opacity="0.8">
           <circle :cx="BOGIE.x + 18" :cy="BOGIE.y + 15" r="5.5" />
           <circle :cx="BOGIE.x + BOGIE.w - 18" :cy="BOGIE.y + 15" r="5.5" />
@@ -175,7 +184,16 @@ const thetaArc = Array.from({ length: 17 }, (_, i) => {
         <!-- 车厢体：金属蓝径向高光渐变 + 顶/底高光 + 车窗 + 金色腰带 + 车灯 -->
         <rect :x="CAR.x" :y="CAR.y" :width="CAR.w" :height="CAR.h" :rx="CAR.r" fill="url(#banked-car)" stroke="var(--c-velocity-light)" stroke-width="2.6" />
         <rect :x="CAR.x + 5" :y="CAR.y + 4" :width="CAR.w - 10" height="8" rx="4" fill="#ffffff" opacity="0.24" />
-        <line :x1="CAR.x + 14" :y1="CAR.y + 6.4" :x2="CAR.x + CAR.w - 30" :y2="CAR.y + 6.4" stroke="#ffffff" stroke-width="1.6" opacity="0.55" stroke-linecap="round" />
+        <line
+          :x1="CAR.x + 14"
+          :y1="CAR.y + 6.4"
+          :x2="CAR.x + CAR.w - 30"
+          :y2="CAR.y + 6.4"
+          stroke="#ffffff"
+          stroke-width="1.6"
+          opacity="0.55"
+          stroke-linecap="round"
+        />
         <g fill="url(#banked-window)" stroke="#e0f2fe" stroke-width="0.9" stroke-opacity="0.55">
           <rect v-for="wx in 4" :key="wx" :x="CAR.x + 14 + (wx - 1) * 36" :y="CAR.y + 16" width="27" :height="CAR.h * 0.39" rx="6" />
         </g>

@@ -135,13 +135,26 @@ const arcRadius = 70;
     >
       <defs>
         <!-- 斜劈：由亮蓝顶面过渡到深蓝底部的金属/木纹体积感 -->
-        <linearGradient id="wbWedge" :x1="corner.x" :y1="top.y" :x2="corner.x" :y2="GROUND_Y" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="wbWedge"
+          :x1="corner.x"
+          :y1="top.y"
+          :x2="corner.x"
+          :y2="GROUND_Y"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stop-color="var(--c-velocity-light)" stop-opacity="0.2" />
           <stop offset="45%" stop-color="var(--c-velocity)" stop-opacity="0.42" />
           <stop offset="100%" stop-color="var(--c-velocity)" stop-opacity="0.88" />
         </linearGradient>
         <!-- 球：左上高光的立体球 -->
-        <radialGradient id="wbBall" :cx="ballCenter.x - BALL_R * 0.36" :cy="ballCenter.y - BALL_R * 0.4" :r="BALL_R * 1.75" gradientUnits="userSpaceOnUse">
+        <radialGradient
+          id="wbBall"
+          :cx="ballCenter.x - BALL_R * 0.36"
+          :cy="ballCenter.y - BALL_R * 0.4"
+          :r="BALL_R * 1.75"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stop-color="#ffe6d5" stop-opacity="0.98" />
           <stop offset="30%" stop-color="var(--c-force)" stop-opacity="0.9" />
           <stop offset="80%" stop-color="var(--c-force)" stop-opacity="0.55" />
@@ -179,14 +192,59 @@ const arcRadius = 70;
         stroke-width="2.6"
         stroke-linejoin="round"
       />
-      <line :x1="top.x + 1" :y1="top.y + 6" :x2="corner.x - 1" :y2="corner.y - 6" stroke="#ffffff" stroke-width="1.5" opacity="0.45" stroke-linecap="round" />
-      <line :x1="top.x" :y1="GROUND_Y - 3" :x2="corner.x - 4" :y2="GROUND_Y - 3" stroke="#93c5fd" stroke-width="1.4" opacity="0.5" />
-      <line :x1="top.x + 3" :y1="top.y + 8" :x2="top.x + 3" :y2="GROUND_Y - 4" stroke="#ffffff" stroke-width="1.2" opacity="0.22" />
+      <line
+        :x1="top.x + 1"
+        :y1="top.y + 6"
+        :x2="corner.x - 1"
+        :y2="corner.y - 6"
+        stroke="#ffffff"
+        stroke-width="1.5"
+        opacity="0.45"
+        stroke-linecap="round"
+      />
+      <line
+        :x1="top.x"
+        :y1="GROUND_Y - 3"
+        :x2="corner.x - 4"
+        :y2="GROUND_Y - 3"
+        stroke="#93c5fd"
+        stroke-width="1.4"
+        opacity="0.5"
+      />
+      <line
+        :x1="top.x + 3"
+        :y1="top.y + 8"
+        :x2="top.x + 3"
+        :y2="GROUND_Y - 4"
+        stroke="#ffffff"
+        stroke-width="1.2"
+        opacity="0.22"
+      />
       <!-- 斜劈在光滑地面上的接触阴影 -->
-      <ellipse :cx="(top.x + corner.x) / 2 + 4" :cy="GROUND_Y + 2" :rx="Math.abs(corner.x - top.x) * 0.56" ry="4.2" fill="#020617" opacity="0.4" />
+      <ellipse
+        :cx="(top.x + corner.x) / 2 + 4"
+        :cy="GROUND_Y + 2"
+        :rx="Math.abs(corner.x - top.x) * 0.56"
+        ry="4.2"
+        fill="#020617"
+        opacity="0.4"
+      />
       <!-- 球：呼吸柔光 + 左上高光立体球 -->
-      <circle class="wb-ball-halo" :cx="ballCenter.x" :cy="ballCenter.y" :r="BALL_R * 1.85" fill="url(#wbBallHalo)" />
-      <ellipse :cx="ballCenter.x" :cy="Math.min(GROUND_Y, ballCenter.y + BALL_R * 0.92)" :rx="BALL_R * 0.62" ry="3" fill="#020617" opacity="0.35" />
+      <circle
+        class="wb-ball-halo"
+        :cx="ballCenter.x"
+        :cy="ballCenter.y"
+        :r="BALL_R * 1.85"
+        fill="url(#wbBallHalo)"
+      />
+      <ellipse
+        :cx="ballCenter.x"
+        :cy="Math.min(GROUND_Y, ballCenter.y + BALL_R * 0.92)"
+        :rx="BALL_R * 0.62"
+        ry="3"
+        fill="#020617"
+        opacity="0.35"
+      />
       <circle
         class="wb-ball"
         :cx="ballCenter.x"
@@ -196,7 +254,14 @@ const arcRadius = 70;
         stroke="var(--c-force)"
         stroke-width="2.2"
       />
-      <ellipse :cx="ballCenter.x - BALL_R * 0.34" :cy="ballCenter.y - BALL_R * 0.42" :rx="BALL_R * 0.32" :ry="BALL_R * 0.2" fill="#ffffff" opacity="0.7" />
+      <ellipse
+        :cx="ballCenter.x - BALL_R * 0.34"
+        :cy="ballCenter.y - BALL_R * 0.42"
+        :rx="BALL_R * 0.32"
+        :ry="BALL_R * 0.2"
+        fill="#ffffff"
+        opacity="0.7"
+      />
       <!-- θ 角：斜面与水平地面 -->
       <line
         :x1="corner.x"
@@ -330,17 +395,21 @@ const arcRadius = 70;
 .wb-ball {
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c-force) 45%, transparent));
 }
+
 .wb-ball-halo {
-  animation: wbHalo 2.8s ease-in-out infinite alternate;
+  animation: wb-halo 2.8s ease-in-out infinite alternate;
 }
-@keyframes wbHalo {
+
+@keyframes wb-halo {
   from {
     opacity: 0.5;
   }
+
   to {
     opacity: 1;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .wb-ball-halo {
     animation: none;

@@ -137,8 +137,23 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
             stroke="var(--c-text-dim)"
             stroke-width="2"
           />
-          <circle :cx="PIVOT_A" :cy="PIVOT_Y + L" :r="R" fill="url(#pc-bob-a)" stroke="var(--c-accent)" stroke-width="1.2" />
-          <ellipse :cx="PIVOT_A - 7" :cy="PIVOT_Y + L - 8" rx="6.5" ry="3.6" fill="#fff" opacity="0.32" :transform="`rotate(-28 ${PIVOT_A - 7} ${PIVOT_Y + L - 8})`" />
+          <circle
+            :cx="PIVOT_A"
+            :cy="PIVOT_Y + L"
+            :r="R"
+            fill="url(#pc-bob-a)"
+            stroke="var(--c-accent)"
+            stroke-width="1.2"
+          />
+          <ellipse
+            :cx="PIVOT_A - 7"
+            :cy="PIVOT_Y + L - 8"
+            rx="6.5"
+            ry="3.6"
+            fill="#fff"
+            opacity="0.32"
+            :transform="`rotate(-28 ${PIVOT_A - 7} ${PIVOT_Y + L - 8})`"
+          />
         </g>
         <g>
           <line
@@ -149,8 +164,23 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
             stroke="var(--c-text-dim)"
             stroke-width="2"
           />
-          <circle :cx="PIVOT_B" :cy="PIVOT_Y + L" :r="R" fill="url(#pc-bob-b)" stroke="var(--c-sky)" stroke-width="1.2" />
-          <ellipse :cx="PIVOT_B - 7" :cy="PIVOT_Y + L - 8" rx="6.5" ry="3.6" fill="#fff" opacity="0.32" :transform="`rotate(-28 ${PIVOT_B - 7} ${PIVOT_Y + L - 8})`" />
+          <circle
+            :cx="PIVOT_B"
+            :cy="PIVOT_Y + L"
+            :r="R"
+            fill="url(#pc-bob-b)"
+            stroke="var(--c-sky)"
+            stroke-width="1.2"
+          />
+          <ellipse
+            :cx="PIVOT_B - 7"
+            :cy="PIVOT_Y + L - 8"
+            rx="6.5"
+            ry="3.6"
+            fill="#fff"
+            opacity="0.32"
+            :transform="`rotate(-28 ${PIVOT_B - 7} ${PIVOT_Y + L - 8})`"
+          />
         </g>
         <text
           :x="aInit.x - 28"
@@ -186,8 +216,23 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
             stroke="var(--c-text-dim)"
             stroke-width="2"
           />
-          <circle :cx="PIVOT_A" :cy="PIVOT_Y + L" :r="R" fill="url(#pc-bob-a)" stroke="var(--c-accent)" stroke-width="1.2" />
-          <ellipse :cx="PIVOT_A - 7" :cy="PIVOT_Y + L - 8" rx="6.5" ry="3.6" fill="#fff" opacity="0.32" :transform="`rotate(-28 ${PIVOT_A - 7} ${PIVOT_Y + L - 8})`" />
+          <circle
+            :cx="PIVOT_A"
+            :cy="PIVOT_Y + L"
+            :r="R"
+            fill="url(#pc-bob-a)"
+            stroke="var(--c-accent)"
+            stroke-width="1.2"
+          />
+          <ellipse
+            :cx="PIVOT_A - 7"
+            :cy="PIVOT_Y + L - 8"
+            rx="6.5"
+            ry="3.6"
+            fill="#fff"
+            opacity="0.32"
+            :transform="`rotate(-28 ${PIVOT_A - 7} ${PIVOT_Y + L - 8})`"
+          />
         </g>
         <g class="pc-arm pc-arm-b" :style="{ transformOrigin: `${PIVOT_B}px ${PIVOT_Y}px` }">
           <line
@@ -198,8 +243,23 @@ const bEnd = computed(() => ballAt(PIVOT_B, angles.value.b));
             stroke="var(--c-text-dim)"
             stroke-width="2"
           />
-          <circle :cx="PIVOT_B" :cy="PIVOT_Y + L" :r="R" fill="url(#pc-bob-b)" stroke="var(--c-sky)" stroke-width="1.2" />
-          <ellipse :cx="PIVOT_B - 7" :cy="PIVOT_Y + L - 8" rx="6.5" ry="3.6" fill="#fff" opacity="0.32" :transform="`rotate(-28 ${PIVOT_B - 7} ${PIVOT_Y + L - 8})`" />
+          <circle
+            :cx="PIVOT_B"
+            :cy="PIVOT_Y + L"
+            :r="R"
+            fill="url(#pc-bob-b)"
+            stroke="var(--c-sky)"
+            stroke-width="1.2"
+          />
+          <ellipse
+            :cx="PIVOT_B - 7"
+            :cy="PIVOT_Y + L - 8"
+            rx="6.5"
+            ry="3.6"
+            fill="#fff"
+            opacity="0.32"
+            :transform="`rotate(-28 ${PIVOT_B - 7} ${PIVOT_Y + L - 8})`"
+          />
         </g>
         <text
           :x="aEnd.x + 27"

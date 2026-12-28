@@ -76,7 +76,15 @@
         stroke-opacity="0.24"
         stroke-width="1.4"
       />
-      <line x1="48" y1="12.5" x2="712" y2="12.5" stroke="#e2e8f0" stroke-opacity="0.2" stroke-width="1" />
+      <line
+        x1="48"
+        y1="12.5"
+        x2="712"
+        y2="12.5"
+        stroke="#e2e8f0"
+        stroke-opacity="0.2"
+        stroke-width="1"
+      />
       <g fill="#334155" stroke="#64748b" stroke-width="0.8">
         <circle cx="38" cy="34" r="3.2" />
         <circle cx="722" cy="34" r="3.2" />
@@ -86,7 +94,10 @@
 
       <!-- 目镜视野：按干涉强度 cos² 逐条绘制亮暗条纹 -->
       <circle cx="156" cy="122" r="86" fill="#060c18" />
-      <g clip-path="url(#mh-field-clip)" style="filter: drop-shadow(0 0 4px rgba(126, 231, 135, 0.35))">
+      <g
+        clip-path="url(#mh-field-clip)"
+        style="filter: drop-shadow(0 0 4px rgb(126 231 135 / 35%))"
+      >
         <rect
           v-for="(band, index) in fringeBands"
           :key="index"
@@ -114,7 +125,15 @@
           <path d="M -5.5 41 L 5.5 41 L 0 51 Z" fill="#93c5fd" />
         </g>
       </g>
-      <circle cx="156" cy="122" r="96" fill="none" stroke="#0f172a" stroke-width="8" opacity="0.7" />
+      <circle
+        cx="156"
+        cy="122"
+        r="96"
+        fill="none"
+        stroke="#0f172a"
+        stroke-width="8"
+        opacity="0.7"
+      />
       <circle cx="156" cy="122" r="95" fill="none" stroke="url(#mh-ring)" stroke-width="5" />
       <path
         d="M 68 78 A 95 95 0 0 1 139 27"
@@ -156,7 +175,16 @@
         stroke="#475569"
         stroke-width="1.4"
       />
-      <rect x="302" y="99" width="164" height="46" rx="8" fill="none" stroke="#94a3b8" stroke-opacity="0.12" />
+      <rect
+        x="302"
+        y="99"
+        width="164"
+        height="46"
+        rx="8"
+        fill="none"
+        stroke="#94a3b8"
+        stroke-opacity="0.12"
+      />
       <line
         x1="308"
         y1="122"
@@ -180,7 +208,15 @@
       <circle v-if="aligned" cx="384" cy="122" r="40" fill="url(#mh-aligned-glow)" />
 
       <!-- 手轮：转过的刻度随读数变化 -->
-      <circle cx="608" cy="122" r="79" fill="none" stroke="#1e293b" stroke-width="7" opacity="0.8" />
+      <circle
+        cx="608"
+        cy="122"
+        r="79"
+        fill="none"
+        stroke="#1e293b"
+        stroke-width="7"
+        opacity="0.8"
+      />
       <circle cx="608" cy="122" r="79" fill="none" stroke="url(#mh-ring)" stroke-width="4" />
       <circle v-if="aligned" cx="608" cy="122" r="95" fill="url(#mh-aligned-glow)" />
       <path

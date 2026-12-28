@@ -92,7 +92,15 @@ const { step = 0 } = defineProps<{
         <line x1="345" y1="245" x2="205" y2="245" />
       </g>
       <g :filter="`url(#oc-${uid}-teal)`">
-        <CourseArrow :from="{ x: 150, y: 232 }" :to="{ x: 150, y: 112 }" stroke="var(--c-accent-2)" :stroke-width="3.2" label="I" :label-dx="-14" :label-dy="0" />
+        <CourseArrow
+          :from="{ x: 150, y: 232 }"
+          :to="{ x: 150, y: 112 }"
+          stroke="var(--c-accent-2)"
+          :stroke-width="3.2"
+          label="I"
+          :label-dx="-14"
+          :label-dy="0"
+        />
         <CourseArrow :from="{ x: 205, y: 95 }" :to="{ x: 350, y: 95 }" stroke="var(--c-accent-2)" :stroke-width="2.6" />
         <CourseArrow :from="{ x: 345, y: 245 }" :to="{ x: 200, y: 245 }" stroke="var(--c-accent-2)" :stroke-width="2.6" />
       </g>

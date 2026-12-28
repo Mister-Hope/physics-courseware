@@ -27,17 +27,7 @@
         <stop offset="1" stop-color="#f87171" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <rect
-      x="20"
-      y="28"
-      width="520"
-      height="244"
-      rx="18"
-      :fill="paint('chamber')"
-      stroke="var(--c-line)"
-      stroke-width="1.1"
-      stroke-dasharray="7 6"
-    />
+    <rect x="20" y="28" width="520" height="244" rx="18" :fill="paint('chamber')" stroke="var(--c-line)" stroke-width="1.1" stroke-dasharray="7 6" />
     <text x="34" y="50" font-size="16" font-family="system-ui, sans-serif" fill="var(--c-text-mute)">真空</text>
     <rect x="36" y="106" width="84" height="88" rx="7" :fill="paint('lead')" stroke="var(--c-line)" stroke-width="1.4" />
     <rect x="50" y="120" width="56" height="60" rx="5" fill="var(--c-bg)" />

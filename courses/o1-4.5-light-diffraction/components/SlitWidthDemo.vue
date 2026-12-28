@@ -45,9 +45,26 @@
             />
           </linearGradient>
         </defs>
-        <rect x="20" y="26" width="800" height="156" rx="8" fill="url(#swd-intensity)" opacity="0.6" filter="url(#swd-bloom)" />
+        <rect
+          x="20"
+          y="26"
+          width="800"
+          height="156"
+          rx="8"
+          fill="url(#swd-intensity)"
+          opacity="0.6"
+          filter="url(#swd-bloom)"
+        />
         <rect x="20" y="26" width="800" height="156" rx="8" fill="url(#swd-intensity)" />
-        <rect x="20" y="26" width="800" height="156" rx="8" fill="url(#swd-shade)" pointer-events="none" />
+        <rect
+          x="20"
+          y="26"
+          width="800"
+          height="156"
+          rx="8"
+          fill="url(#swd-shade)"
+          pointer-events="none"
+        />
         <rect
           x="20"
           y="26"
@@ -59,7 +76,15 @@
           stroke-width="1.2"
           pointer-events="none"
         />
-        <line x1="20" y1="25.4" x2="820" y2="25.4" stroke="#e2e8f0" stroke-width="1" opacity="0.18" />
+        <line
+          x1="20"
+          y1="25.4"
+          x2="820"
+          y2="25.4"
+          stroke="#e2e8f0"
+          stroke-width="1"
+          opacity="0.18"
+        />
         <line
           x1="20"
           y1="195"

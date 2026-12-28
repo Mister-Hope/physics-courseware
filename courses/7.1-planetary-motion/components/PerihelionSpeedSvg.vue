@@ -64,16 +64,7 @@ const aria = "开普勒第二定律：近日点 P 的速度大、远日点 A 的
     <!-- 椭圆轨道：柔光底、渐变主线、沿轨道流动的微光 -->
     <ellipse :cx="C.x" :cy="C.y" :rx="A" :ry="B" fill="url(#ps-fill)" />
     <ellipse :cx="C.x" :cy="C.y" :rx="A" :ry="B" fill="none" stroke="#e2a846" stroke-width="9" opacity="0.2" filter="url(#ps-soft)" />
-    <ellipse
-      :cx="C.x"
-      :cy="C.y"
-      :rx="A"
-      :ry="B"
-      fill="none"
-      stroke="url(#ps-gold)"
-      stroke-width="3.2"
-      stroke-linecap="round"
-    />
+    <ellipse :cx="C.x" :cy="C.y" :rx="A" :ry="B" fill="none" stroke="url(#ps-gold)" stroke-width="3.2" stroke-linecap="round" />
     <ellipse
       :cx="C.x"
       :cy="C.y"
@@ -109,15 +100,37 @@ const aria = "开普勒第二定律：近日点 P 的速度大、远日点 A 的
     <text :x="PERI.x + 4" :y="PERI.y + 4" font-size="15.5" font-weight="600" fill="#e0f2fe" class="ps-halo">P</text>
     <text :x="APHE.x - 10" :y="APHE.y + 4" text-anchor="end" font-size="15.5" font-weight="600" fill="#e0f2fe" class="ps-halo">A</text>
     <text :x="PERI.x + 6" :y="PERI.y + 26" font-size="17" fill="#fbbf24" class="ps-halo">
-      <tspan font-family="KaTeX_Math" font-style="italic" font-weight="600">R</tspan><tspan font-family="KaTeX_Math" font-style="italic" font-size="12" dy="4">1</tspan><tspan dy="-4" dx="2" fill="#94a3b8" font-size="14">近日点</tspan>
+      <tspan font-family="KaTeX_Math" font-style="italic" font-weight="600">R</tspan
+      ><tspan font-family="KaTeX_Math" font-style="italic" font-size="12" dy="4">1</tspan><tspan dy="-4" dx="2" fill="#94a3b8" font-size="14">近日点</tspan>
     </text>
     <text :x="APHE.x - 6" :y="APHE.y + 26" text-anchor="end" font-size="17" fill="#fbbf24" class="ps-halo">
-      <tspan font-family="KaTeX_Math" font-style="italic" font-weight="600">R</tspan><tspan font-family="KaTeX_Math" font-style="italic" font-size="12" dy="4">2</tspan><tspan dy="-4" dx="4" fill="#94a3b8" font-size="14">远日点</tspan>
+      <tspan font-family="KaTeX_Math" font-style="italic" font-weight="600">R</tspan
+      ><tspan font-family="KaTeX_Math" font-style="italic" font-size="12" dy="4">2</tspan><tspan dy="-4" dx="4" fill="#94a3b8" font-size="14">远日点</tspan>
     </text>
-    <text :x="PERI.x - 12" :y="PERI.y + 76" text-anchor="end" font-size="19" font-family="KaTeX_Math" font-style="italic" font-weight="600" fill="#93c5fd" class="ps-halo">
+    <text
+      :x="PERI.x - 12"
+      :y="PERI.y + 76"
+      text-anchor="end"
+      font-size="19"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-weight="600"
+      fill="#93c5fd"
+      class="ps-halo"
+    >
       V<tspan font-size="13" dy="4">1</tspan>
     </text>
-    <text :x="APHE.x + 12" :y="APHE.y - 62" text-anchor="start" font-size="19" font-family="KaTeX_Math" font-style="italic" font-weight="600" fill="#93c5fd" class="ps-halo">
+    <text
+      :x="APHE.x + 12"
+      :y="APHE.y - 62"
+      text-anchor="start"
+      font-size="19"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-weight="600"
+      fill="#93c5fd"
+      class="ps-halo"
+    >
       V<tspan font-size="13" dy="4">2</tspan>
     </text>
   </svg>
@@ -127,15 +140,15 @@ const aria = "开普勒第二定律：近日点 P 的速度大、远日点 A 的
 .ps-halo {
   paint-order: stroke;
   stroke: #0f1425;
-  stroke-width: 3.4px;
   stroke-linejoin: round;
+  stroke-width: 3.4px;
 }
 
 .ps-flow {
-  animation: psFlow 5.2s linear infinite;
+  animation: ps-flow 5.2s linear infinite;
 }
 
-@keyframes psFlow {
+@keyframes ps-flow {
   from {
     stroke-dashoffset: 0;
   }
@@ -147,8 +160,8 @@ const aria = "开普勒第二定律：近日点 P 的速度大、远日点 A 的
 
 @media (prefers-reduced-motion: reduce) {
   .ps-flow {
-    animation: none;
     opacity: 0.55;
+    animation: none;
   }
 }
 </style>

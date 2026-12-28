@@ -67,7 +67,15 @@ const { step = 1 } = defineProps<{ step?: number }>();
       <!-- 分析标注：外电路电子由 B 向 A，P 内部把电子由 A 搬到 B -->
       <g v-if="step >= 2">
         <CourseArrow :from="{ x: 368, y: 32 }" :to="{ x: 96, y: 32 }" stroke="var(--c-accent-2)" :stroke-width="2.4" :head-size="10" />
-        <path class="sol-flow" d="M 364 32 H 100" fill="none" stroke="var(--c-accent-light)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.01 13" />
+        <path
+          class="sol-flow"
+          d="M 364 32 H 100"
+          fill="none"
+          stroke="var(--c-accent-light)"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-dasharray="0.01 13"
+        />
         <text x="230" y="62" text-anchor="middle" font-size="13" fill="var(--c-accent-2)">自由电子由 B 向 A 移动</text>
         <CourseArrow :from="{ x: 196, y: 162 }" :to="{ x: 264, y: 162 }" stroke="var(--c-accent-2)" :stroke-width="2.2" :head-size="9" />
         <text x="230" y="196" text-anchor="middle" font-size="13" fill="var(--c-accent-2)">P 不断把电子从 A 搬运到 B</text>

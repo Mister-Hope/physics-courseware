@@ -1,5 +1,7 @@
 <!-- 5.3 P9/P10：比结合能曲线（实测数据折线）—— curve 模式标出 ⁴He / ⁵⁶Fe / ²³⁵U 三点；trend 模式叠加"裂变、聚变都向峰值靠拢"的方向箭头 -->
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 const { step = 0, mode = "curve" } = defineProps<{
   step?: number;
   mode?: "curve" | "trend";
@@ -39,7 +41,7 @@ const POINTS: CurvePoint[] = [
 ];
 
 /** 曲线上的点标注：第一次点击后才出现 */
-const labels = [
+const labels: PointLabel[] = [
   {
     x: 4,
     y: 7.07,
@@ -115,7 +117,12 @@ const areas = [
     >
       <template #overlay="{ x, y, px2user }">
         <g v-if="mode === 'trend' && step >= 1">
-          <animate attributeName="opacity" values="0.62;1;0.62" dur="3.4s" repeatCount="indefinite" />
+          <animate
+            attributeName="opacity"
+            values="0.62;1;0.62"
+            dur="3.4s"
+            repeatCount="indefinite"
+          />
           <CourseArrow
             :from="{ x: x(20), y: y(5.1) }"
             :to="{ x: x(56), y: y(5.1) }"

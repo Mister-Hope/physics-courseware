@@ -21,29 +21,18 @@ const { showForces = false } = defineProps<{
     </defs>
     <SurfaceHatch :from="{ x: 20, y: 172 }" :to="{ x: 400, y: 172 }" side="below" color="#64748b" :line-width="2" :thickness="10" :gap="18" />
     <ellipse cx="210" cy="171" rx="168" ry="3" fill="#000" fill-opacity="0.26" />
-    <rect
-      x="40"
-      y="132"
-      width="340"
-      height="30"
-      rx="4"
-      fill="url(#bkb-board)"
-      stroke="var(--c-accent-light)"
-      stroke-width="2.4"
-    />
+    <rect x="40" y="132" width="340" height="30" rx="4" fill="url(#bkb-board)" stroke="var(--c-accent-light)" stroke-width="2.4" />
     <line x1="54" y1="137.5" x2="366" y2="137.5" stroke="#fff" stroke-opacity="0.26" stroke-width="1.4" stroke-linecap="round" />
-    <path d="M 74 155 C 122 151 166 159 210 155 S 298 151 342 155" fill="none" stroke="var(--c-accent-light)" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round" />
-    <text x="350" y="153" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-accent-light)">M</text>
-    <rect
-      x="72"
-      y="88"
-      width="62"
-      height="44"
-      rx="4"
-      fill="url(#bkb-block)"
-      stroke="var(--c-velocity-light)"
-      stroke-width="2.4"
+    <path
+      d="M 74 155 C 122 151 166 159 210 155 S 298 151 342 155"
+      fill="none"
+      stroke="var(--c-accent-light)"
+      stroke-opacity="0.22"
+      stroke-width="1.2"
+      stroke-linecap="round"
     />
+    <text x="350" y="153" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-accent-light)">M</text>
+    <rect x="72" y="88" width="62" height="44" rx="4" fill="url(#bkb-block)" stroke="var(--c-velocity-light)" stroke-width="2.4" />
     <line x1="80" y1="94" x2="126" y2="94" stroke="#fff" stroke-opacity="0.32" stroke-width="1.8" stroke-linecap="round" />
     <text x="103" y="80" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-text)">m</text>
     <CourseArrow :from="{ x: 156, y: 110 }" :to="{ x: 240, y: 110 }" stroke="var(--c-velocity)" :stroke-width="2.4" />

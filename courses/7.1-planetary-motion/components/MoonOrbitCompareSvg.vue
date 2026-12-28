@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * 练习四（绕月探测器 · 圆轨道与椭圆轨道）：月球（半径 R）在左侧焦点上，内圈是甲的圆形轨道（半径 R + R/2 = 1.5R），外圈是乙的椭圆轨道（近月点 A 与圆轨道相切，远月点 B 与 A 相距 6R）。
- * 由 AB = 6R 得乙的半长轴 a = 3R；点开解析后补上 r甲 = 1.5R 与 a乙 = 3R 的标注。
+ * 练习四（绕月探测器 · 圆轨道与椭圆轨道）：月球（半径 R）在左侧焦点上，内圈是甲的圆形轨道（半径 R + R/2 = 1.5R），外圈是乙的椭圆轨道（近月点 A 与圆轨道相切，远月点 B 与 A 相距 6R）。 由 AB = 6R 得乙的半长轴 a = 3R；点开解析后补上 r甲 = 1.5R 与 a乙 =
+ * 3R 的标注。
  */
 const { showAnalysis = false } = defineProps<{ showAnalysis?: boolean }>();
 
@@ -84,16 +84,7 @@ const aria = "月球在左侧，内圈是甲的圆形轨道（半径 1.5R），�
       opacity="0.16"
       filter="url(#mo-soft)"
     />
-    <ellipse
-      :cx="ELLIPSE_CENTER.x"
-      :cy="ELLIPSE_CENTER.y"
-      :rx="A_SEMI"
-      :ry="B_SEMI"
-      fill="none"
-      stroke="url(#mo-gold)"
-      stroke-width="2.9"
-      class="mo-orbit"
-    />
+    <ellipse :cx="ELLIPSE_CENTER.x" :cy="ELLIPSE_CENTER.y" :rx="A_SEMI" :ry="B_SEMI" fill="none" stroke="url(#mo-gold)" stroke-width="2.9" class="mo-orbit" />
     <ellipse
       :cx="ELLIPSE_CENTER.x"
       :cy="ELLIPSE_CENTER.y"
@@ -140,7 +131,9 @@ const aria = "月球在左侧，内圈是甲的圆形轨道（半径 1.5R），�
 
     <!-- 两条轨道名称 -->
     <text :x="MOON.x" :y="MOON.y - R_CIRCLE - 11" text-anchor="middle" font-size="17.5" font-weight="600" fill="#93c5fd" class="mo-halo">甲（圆）</text>
-    <text :x="ELLIPSE_CENTER.x" :y="MOON.y - B_SEMI - 11" text-anchor="middle" font-size="17.5" font-weight="600" fill="#fbbf24" class="mo-halo">乙（椭圆）</text>
+    <text :x="ELLIPSE_CENTER.x" :y="MOON.y - B_SEMI - 11" text-anchor="middle" font-size="17.5" font-weight="600" fill="#fbbf24" class="mo-halo">
+      乙（椭圆）
+    </text>
 
     <!-- AB = 6R 尺寸线 -->
     <CourseArrow :from="{ x: (A_POINT.x + B_POINT.x) / 2, y: DIM_Y }" :to="{ x: A_POINT.x, y: DIM_Y }" stroke="#94a3b8" :stroke-width="1.8" />
@@ -169,6 +162,7 @@ const aria = "月球在左侧，内圈是甲的圆形轨道（半径 1.5R），�
 <style scoped>
 .mo-svg {
   display: block;
+
   width: 100%;
   max-width: 430px;
   height: auto;
@@ -179,23 +173,23 @@ const aria = "月球在左侧，内圈是甲的圆形轨道（半径 1.5R），�
 .mo-halo {
   paint-order: stroke;
   stroke: #0b1224;
-  stroke-width: 3.6px;
   stroke-linejoin: round;
+  stroke-width: 3.6px;
 }
 
 .mo-breathe {
-  animation: moBreathe 4.2s ease-in-out infinite;
+  animation: mo-breathe 4.2s ease-in-out infinite;
 }
 
 .mo-drift-gold {
-  animation: moDrift 5.6s linear infinite;
+  animation: mo-drift 5.6s linear infinite;
 }
 
 .mo-drift-blue {
-  animation: moDrift 4.4s linear infinite;
+  animation: mo-drift 4.4s linear infinite;
 }
 
-@keyframes moBreathe {
+@keyframes mo-breathe {
   0%,
   100% {
     opacity: 0.78;
@@ -206,7 +200,7 @@ const aria = "月球在左侧，内圈是甲的圆形轨道（半径 1.5R），�
   }
 }
 
-@keyframes moDrift {
+@keyframes mo-drift {
   from {
     stroke-dashoffset: 0;
   }

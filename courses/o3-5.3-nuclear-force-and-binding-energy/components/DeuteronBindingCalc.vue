@@ -122,9 +122,9 @@ const rows: CalcRow[] = [
 
   width: 1.5rem;
   height: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 28%, transparent);
   border-radius: 50%;
 
-  border: 1px solid color-mix(in srgb, var(--c-accent) 28%, transparent);
   background: radial-gradient(
     circle at 35% 30%,
     color-mix(in srgb, var(--c-accent) 30%, transparent),

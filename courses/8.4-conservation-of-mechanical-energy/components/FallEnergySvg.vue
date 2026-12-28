@@ -146,10 +146,10 @@
 }
 
 .fe-breathe {
-  animation: feBreathe 3.2s ease-in-out infinite;
+  animation: fe-breathe 3.2s ease-in-out infinite;
 }
 
-@keyframes feBreathe {
+@keyframes fe-breathe {
   0%,
   100% {
     opacity: 0.55;
@@ -162,8 +162,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fe-breathe {
-    animation: none;
     opacity: 0.8;
+    animation: none;
   }
 }
 </style>

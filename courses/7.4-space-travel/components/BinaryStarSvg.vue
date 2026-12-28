@@ -8,7 +8,13 @@ const M2 = { x: O.x + R2, y: O.y };
 </script>
 
 <template>
-  <svg viewBox="0 0 480 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="质量较大的 m₁ 与质量较小的 m₂ 绕共同圆心 O 转动，r₁ 小于 r₂">
+  <svg
+    viewBox="0 0 480 310"
+    width="100%"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="质量较大的 m₁ 与质量较小的 m₂ 绕共同圆心 O 转动，r₁ 小于 r₂"
+  >
     <defs>
       <radialGradient id="bs-bg" cx="0.46" cy="0.5" r="0.72">
         <stop offset="0" stop-color="#122347" />
@@ -73,7 +79,17 @@ const M2 = { x: O.x + R2, y: O.y };
     <circle :cx="O.x" :cy="O.y" :r="R2" fill="none" stroke="#60a5fa" stroke-width="7" opacity="0.22" filter="url(#bs-glow)" />
     <circle :cx="O.x" :cy="O.y" :r="R1" fill="none" stroke="#fbbf24" stroke-width="7" opacity="0.22" filter="url(#bs-glow)" />
     <circle class="bs-orbit-in" :cx="O.x" :cy="O.y" :r="R1" fill="none" stroke="url(#bs-gold-orbit)" stroke-width="1.9" stroke-dasharray="5 7" opacity="0.9" />
-    <circle class="bs-orbit-out" :cx="O.x" :cy="O.y" :r="R2" fill="none" stroke="url(#bs-blue-orbit)" stroke-width="1.9" stroke-dasharray="5 7" opacity="0.86" />
+    <circle
+      class="bs-orbit-out"
+      :cx="O.x"
+      :cy="O.y"
+      :r="R2"
+      fill="none"
+      stroke="url(#bs-blue-orbit)"
+      stroke-width="1.9"
+      stroke-dasharray="5 7"
+      opacity="0.86"
+    />
     <g class="bs-spin">
       <circle :cx="O.x" :cy="O.y" :r="R1" fill="none" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="26 295" opacity="0.9" />
       <circle :cx="O.x" :cy="O.y" :r="R2" fill="none" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="58 904" opacity="0.88" />
@@ -83,24 +99,104 @@ const M2 = { x: O.x + R2, y: O.y };
     <circle :cx="M2.x" :cy="M2.y" r="34" fill="url(#bs-blue-halo)" />
     <circle class="bs-core-pulse" :cx="O.x" :cy="O.y" r="10" fill="none" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2 3" opacity="0.7" />
     <circle :cx="O.x" :cy="O.y" r="4" fill="url(#bs-core)" stroke="#f8fafc" stroke-width="0.9" />
-    <text :x="O.x" :y="O.y + 27" font-family="KaTeX_Math" font-style="italic" font-size="17" font-weight="700" fill="#e2e8f0" text-anchor="middle" stroke="#0a1530" stroke-width="3.2" paint-order="stroke">O</text>
+    <text
+      :x="O.x"
+      :y="O.y + 27"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="17"
+      font-weight="700"
+      fill="#e2e8f0"
+      text-anchor="middle"
+      stroke="#0a1530"
+      stroke-width="3.2"
+      paint-order="stroke"
+    >
+      O
+    </text>
     <circle :cx="M1.x" :cy="M1.y" r="21" fill="url(#bs-warm)" stroke="#fde68a" stroke-width="1.5" />
     <circle :cx="M2.x" :cy="M2.y" r="13" fill="url(#bs-blue)" stroke="#bfdbfe" stroke-width="1.3" />
     <ellipse :cx="M1.x - 7" :cy="M1.y - 9" rx="8" ry="3.8" :transform="`rotate(-28 ${M1.x - 7} ${M1.y - 9})`" fill="#ffffff" opacity="0.3" />
     <ellipse :cx="M2.x - 4.5" :cy="M2.y - 6" rx="5" ry="2.4" :transform="`rotate(-28 ${M2.x - 4.5} ${M2.y - 6})`" fill="#ffffff" opacity="0.32" />
-    <text :x="M1.x" :y="M1.y - 31" font-family="KaTeX_Math" font-style="italic" font-size="19" font-weight="700" fill="#fde68a" text-anchor="middle" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">
+    <text
+      :x="M1.x"
+      :y="M1.y - 31"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="19"
+      font-weight="700"
+      fill="#fde68a"
+      text-anchor="middle"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
       m<tspan dy="4" font-size="11.5">1</tspan>
     </text>
-    <text :x="M2.x" :y="M2.y - 24" font-family="KaTeX_Math" font-style="italic" font-size="19" font-weight="700" fill="#93c5fd" text-anchor="middle" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">
+    <text
+      :x="M2.x"
+      :y="M2.y - 24"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="19"
+      font-weight="700"
+      fill="#93c5fd"
+      text-anchor="middle"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
       m<tspan dy="4" font-size="11.5">2</tspan>
     </text>
-    <text :x="O.x - R1 / 2" :y="O.y - 14" font-family="KaTeX_Math" font-style="italic" font-size="15.5" font-weight="600" fill="#fde68a" text-anchor="middle" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">
+    <text
+      :x="O.x - R1 / 2"
+      :y="O.y - 14"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="15.5"
+      font-weight="600"
+      fill="#fde68a"
+      text-anchor="middle"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
       r<tspan dy="4" font-size="11">1</tspan>
     </text>
-    <text :x="O.x + R2 / 2" :y="O.y - 14" font-family="KaTeX_Math" font-style="italic" font-size="15.5" font-weight="600" fill="#93c5fd" text-anchor="middle" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">
+    <text
+      :x="O.x + R2 / 2"
+      :y="O.y - 14"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      font-size="15.5"
+      font-weight="600"
+      fill="#93c5fd"
+      text-anchor="middle"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
       r<tspan dy="4" font-size="11">2</tspan>
     </text>
-    <text :x="(M1.x + M2.x) / 2" :y="O.y + 33" font-family="KaTeX_Main" font-size="15" font-weight="600" fill="#e2e8f0" text-anchor="middle" stroke="#0a1530" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">两星间距 L</text>
+    <text
+      :x="(M1.x + M2.x) / 2"
+      :y="O.y + 33"
+      font-family="KaTeX_Main"
+      font-size="15"
+      font-weight="600"
+      fill="#e2e8f0"
+      text-anchor="middle"
+      stroke="#0a1530"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      两星间距 L
+    </text>
   </svg>
 </template>
 
@@ -126,14 +222,14 @@ const M2 = { x: O.x + R2, y: O.y };
 }
 
 .bs-spin {
-  transform-box: view-box;
   transform-origin: 224px 160px;
+  transform-box: view-box;
   animation: bs-spin 6.4s linear infinite;
 }
 
 .bs-core-pulse {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: bs-pulse 2.8s ease-in-out infinite;
 }
 
@@ -142,6 +238,7 @@ const M2 = { x: O.x + R2, y: O.y };
   100% {
     opacity: 0.2;
   }
+
   50% {
     opacity: 0.7;
   }
@@ -171,6 +268,7 @@ const M2 = { x: O.x + R2, y: O.y };
     opacity: 0.45;
     transform: scale(0.82);
   }
+
   50% {
     opacity: 0.95;
     transform: scale(1.18);

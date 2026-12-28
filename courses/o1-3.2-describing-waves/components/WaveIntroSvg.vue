@@ -48,14 +48,7 @@ const ribbonFill = `${wavePath} L ${x1} ${y0} L ${x0} ${y0} Z`;
     <path :d="wavePath" fill="none" stroke="#e2a846" stroke-width="11" stroke-linecap="round" opacity="0.1" />
     <path :d="wavePath" fill="none" stroke="url(#o132-intro-rope)" stroke-width="3.8" stroke-linecap="round" />
     <path :d="wavePath" fill="none" stroke="#fff3d1" stroke-width="0.9" stroke-linecap="round" opacity="0.35" transform="translate(0 -1.4)" />
-    <circle
-      v-for="(b, i) in beads"
-      :key="i"
-      :cx="b.x"
-      :cy="b.y"
-      r="4.8"
-      :fill="b.x === px ? 'url(#o132-intro-gold)' : 'url(#o132-intro-blue)'"
-    />
+    <circle v-for="(b, i) in beads" :key="i" :cx="b.x" :cy="b.y" r="4.8" :fill="b.x === px ? 'url(#o132-intro-gold)' : 'url(#o132-intro-blue)'" />
     <circle :cx="px" :cy="py" r="14" fill="#e2a846" opacity="0.1" />
     <circle :cx="px" :cy="py" r="9" fill="none" stroke="#e2a846" stroke-width="1.4" opacity="0.85" />
     <line :x1="px" :y1="py" :x2="px" y2="160" stroke="var(--c-text-dim)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7" />

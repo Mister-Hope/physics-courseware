@@ -42,7 +42,13 @@ const uid = useId().replaceAll(":", "");
 </script>
 
 <template>
-  <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" class="w-full" role="img" aria-label="绕端点或任意转轴匀速转动的导体棒，各点线速度随半径线性增大">
+  <svg
+    viewBox="0 0 520 330"
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-full"
+    role="img"
+    aria-label="绕端点或任意转轴匀速转动的导体棒，各点线速度随半径线性增大"
+  >
     <defs>
       <linearGradient :id="`rds-${uid}-bg`" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#15233f" />
@@ -75,7 +81,16 @@ const uid = useId().replaceAll(":", "");
     <text :x="oX - 8" :y="rodY + 30" text-anchor="end" font-family="KaTeX_Math, serif" font-style="italic" font-size="19" fill="var(--c-accent)">O</text>
     <!-- 导体棒（瞬时水平） -->
     <line :x1="rodStart" :y1="rodY" :x2="tip" :y2="rodY" stroke="var(--c-accent)" stroke-opacity="0.24" stroke-width="16" stroke-linecap="round" />
-    <line :x1="rodStart" :y1="rodY" :x2="tip" :y2="rodY" :stroke="`url(#rds-${uid}-rod)`" stroke-width="7" stroke-linecap="round" :filter="`url(#rds-${uid}-gold)`" />
+    <line
+      :x1="rodStart"
+      :y1="rodY"
+      :x2="tip"
+      :y2="rodY"
+      :stroke="`url(#rds-${uid}-rod)`"
+      stroke-width="7"
+      stroke-linecap="round"
+      :filter="`url(#rds-${uid}-gold)`"
+    />
     <line :x1="rodStart + 4" :y1="rodY - 2" :x2="tip - 4" :y2="rodY - 2" stroke="#fff7d6" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round" />
     <!-- 各点线速度：r 越大，箭头越长 -->
     <template v-if="step >= 1">

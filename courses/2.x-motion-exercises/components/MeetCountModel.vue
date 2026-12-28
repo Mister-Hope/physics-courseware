@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+import type { Curve } from "../../../workspace/shared/components/coord-types";
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 /**
  * 追及相遇次数（第 ③ 题）：甲车从原点出发、初速度 v₀、加速度 a₁；乙车在正前方 d 处由静止起步、加速度 a₂。
  *
@@ -77,15 +80,15 @@ const sampling = (probe: (t: number) => number): { x: number; y: number }[] =>
 
 /** 交点向两轴作的虚线垂线（只在交点仍在画面里时画） */
 const guides = computed(() => {
-  const out: Record<string, unknown>[] = [];
+  const out: Curve[] = [];
   for (const t of hits.value.slice(0, 2)) {
     const y = SPEED_A * t + 0.5 * accelA.value * t * t;
     if (t > T_MAX || y > X_MAX) continue;
     out.push(
       {
         points: [
-          [t, 0],
-          [t, y],
+          { x: t, y: 0 },
+          { x: t, y },
         ],
         dashed: "4 4",
         stroke: "var(--c-text-dim)",
@@ -94,8 +97,8 @@ const guides = computed(() => {
       },
       {
         points: [
-          [0, y],
-          [t, y],
+          { x: 0, y },
+          { x: t, y },
         ],
         dashed: "4 4",
         stroke: "var(--c-text-dim)",
@@ -121,8 +124,8 @@ const curves = computed(() => [
   ...guides.value,
 ]);
 
-const labels = computed(() => {
-  const out: Record<string, unknown>[] = [];
+const labels = computed<PointLabel[]>(() => {
+  const out: PointLabel[] = [];
   const tJia = 3;
   const tYi = 0.7;
   out.push(

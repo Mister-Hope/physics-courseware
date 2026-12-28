@@ -5,7 +5,13 @@ defineProps<{ step: number }>();
 </script>
 
 <template>
-  <svg viewBox="0 0 460 300" class="w-full" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 100%; height: auto" font-family="system-ui, sans-serif">
+  <svg
+    viewBox="0 0 460 300"
+    class="w-full"
+    xmlns="http://www.w3.org/2000/svg"
+    style="display: block; width: 100%; height: auto"
+    font-family="system-ui, sans-serif"
+  >
     <defs>
       <linearGradient id="lh-sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="var(--c-velocity)" stop-opacity="0.16" />
@@ -72,7 +78,10 @@ defineProps<{ step: number }>();
     </g>
 
     <!-- 天柱峰：层叠岩体 -->
-    <path d="M 22 278 L 44 252 L 64 242 L 84 226 L 98 212 L 108 203 L 124 199 L 198 199 L 212 205 L 228 220 L 244 240 L 262 252 L 282 278 Z" fill="url(#lh-rock)" />
+    <path
+      d="M 22 278 L 44 252 L 64 242 L 84 226 L 98 212 L 108 203 L 124 199 L 198 199 L 212 205 L 228 220 L 244 240 L 262 252 L 282 278 Z"
+      fill="url(#lh-rock)"
+    />
     <path d="M 110 204 L 84 226 L 64 242 L 44 252 L 22 278 L 122 278 L 138 236 Z" fill="url(#lh-rock-light)" />
     <path d="M 152 212 L 172 244 L 180 278 L 282 278 L 262 252 L 244 240 L 228 220 L 212 205 L 198 199 Z" fill="var(--c-neutral-900)" opacity="0.28" />
     <g fill="none" stroke="var(--c-neutral-300)" stroke-linecap="round" opacity="0.2">
@@ -123,7 +132,12 @@ defineProps<{ step: number }>();
     <rect x="122" y="178" width="14" height="14" rx="1" fill="var(--c-neutral-900)" opacity="0.5" stroke="var(--c-accent)" stroke-width="0.8" />
     <rect x="164" y="178" width="14" height="14" rx="1" fill="var(--c-neutral-900)" opacity="0.5" stroke="var(--c-accent)" stroke-width="0.8" />
     <!-- 重檐歇山式金顶 -->
-    <path d="M 142 146 L 158 146 Q 166 161 190 162 Q 195 164 188 168 L 112 168 Q 105 164 110 162 Q 134 161 142 146 Z" fill="url(#lh-roof)" stroke="var(--c-accent-light)" stroke-width="0.8" />
+    <path
+      d="M 142 146 L 158 146 Q 166 161 190 162 Q 195 164 188 168 L 112 168 Q 105 164 110 162 Q 134 161 142 146 Z"
+      fill="url(#lh-roof)"
+      stroke="var(--c-accent-light)"
+      stroke-width="0.8"
+    />
     <path d="M 110 162 Q 102 163 99 158 Q 104 167 114 168 L 122 168 Q 131 162 142 150 Q 134 161 110 162 Z" fill="var(--c-accent-light)" opacity="0.55" />
     <path d="M 190 162 Q 198 163 201 158 Q 196 167 186 168 L 178 168 Q 169 162 158 150 Q 166 161 190 162 Z" fill="var(--c-accent-light)" opacity="0.55" />
     <path d="M 147 149 Q 154 161 178 163.5" fill="none" stroke="var(--c-accent-light)" stroke-width="1.2" stroke-linecap="round" opacity="0.8" />
@@ -191,9 +205,33 @@ defineProps<{ step: number }>();
     <!-- 第 1 步：云层与金殿间空气电离 —— 电弧直击屋脊（装避雷设施后不再击殿） -->
     <g v-if="step >= 1 && step < 3">
       <circle cx="150" cy="147" r="16" fill="var(--c-accent-light)" opacity="0.28" filter="url(#lh-blur)" />
-      <path d="M 126 95 L 114 110 L 124 114 L 136 130 L 148 128 L 143 138 L 150 146" fill="none" stroke="var(--c-accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" filter="url(#lh-blur)" />
-      <path d="M 126 95 L 114 110 L 124 114 L 136 130 L 148 128 L 143 138 L 150 146" fill="none" stroke="var(--c-accent-light)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M 126 95 L 114 110 L 124 114 L 136 130 L 148 128 L 143 138 L 150 146" fill="none" stroke="var(--c-neutral-50)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+      <path
+        d="M 126 95 L 114 110 L 124 114 L 136 130 L 148 128 L 143 138 L 150 146"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        opacity="0.55"
+        filter="url(#lh-blur)"
+      />
+      <path
+        d="M 126 95 L 114 110 L 124 114 L 136 130 L 148 128 L 143 138 L 150 146"
+        fill="none"
+        stroke="var(--c-accent-light)"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 126 95 L 114 110 L 124 114 L 136 130 L 148 128 L 143 138 L 150 146"
+        fill="none"
+        stroke="var(--c-neutral-50)"
+        stroke-width="1.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        opacity="0.9"
+      />
       <path d="M 124 114 L 138 110 L 146 118" fill="none" stroke="var(--c-accent-light)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M 136 130 L 126 136" fill="none" stroke="var(--c-accent-light)" stroke-width="1.4" stroke-linecap="round" />
       <g stroke="var(--c-accent-light)" stroke-width="1.4" stroke-linecap="round" opacity="0.85">

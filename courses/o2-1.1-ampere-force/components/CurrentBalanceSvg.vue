@@ -72,7 +72,14 @@ const uid = useId().replaceAll(":", "");
       <path d="M350 104 L338 114 M350 104 L362 114" stroke-opacity="0.75" />
     </g>
     <ellipse cx="130" cy="123" rx="36" ry="6.5" fill="var(--c-neutral-500)" stroke="var(--c-neutral-200)" stroke-width="1.2" />
-    <path d="M94 124 H166 L154 150 H106 Z" :fill="`url(#cb-${uid}-pan)`" stroke="var(--c-neutral-200)" stroke-opacity="0.75" stroke-width="1.6" stroke-linejoin="round" />
+    <path
+      d="M94 124 H166 L154 150 H106 Z"
+      :fill="`url(#cb-${uid}-pan)`"
+      stroke="var(--c-neutral-200)"
+      stroke-opacity="0.75"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
     <path d="M104 130 H156" stroke="var(--c-neutral-200)" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round" />
     <g :filter="`url(#cb-${uid}-shadow)`">
       <rect x="117" y="99" width="26" height="24" rx="4" :fill="`url(#cb-${uid}-gold)`" />
@@ -81,21 +88,44 @@ const uid = useId().replaceAll(":", "");
       <line x1="122" y1="104" x2="122" y2="118" stroke="var(--c-neutral-50)" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
     </g>
     <text x="130" y="176" text-anchor="middle" fill="var(--c-text-dim)" font-size="16" font-family="KaTeX_Math" font-style="italic">m</text>
-    <rect x="284" y="178" width="132" height="70" rx="10" :fill="`url(#cb-${uid}-field)`" stroke="var(--c-field)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="6 5" />
+    <rect
+      x="284"
+      y="178"
+      width="132"
+      height="70"
+      rx="10"
+      :fill="`url(#cb-${uid}-field)`"
+      stroke="var(--c-field)"
+      stroke-opacity="0.55"
+      stroke-width="1.2"
+      stroke-dasharray="6 5"
+    />
     <FieldDots :x="296" :y="192" dir="in" :cols="5" :rows="2" :spacing="20" :size="3.2" :line-width="1.3" :opacity="0.9" />
     <text x="272" y="190" text-anchor="end" fill="var(--c-field)" font-size="16" font-family="KaTeX_Math" font-style="italic">B</text>
     <g :filter="`url(#cb-${uid}-shadow)`">
       <rect x="310" y="112" width="80" height="112" rx="8" fill="var(--c-accent)" fill-opacity="0.05" stroke="var(--c-copper)" stroke-width="3.4" />
       <rect x="316" y="118" width="68" height="100" rx="5" fill="none" stroke="var(--c-accent)" stroke-opacity="0.45" stroke-width="1.4" />
       <rect x="310" y="220" width="80" height="8" rx="4" :fill="`url(#cb-${uid}-copper)`" />
-      <line class="cb-current" x1="316" y1="224" x2="384" y2="224" stroke="var(--c-accent-2)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="3 12" />
+      <line
+        class="cb-current"
+        x1="316"
+        y1="224"
+        x2="384"
+        y2="224"
+        stroke="var(--c-accent-2)"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-dasharray="3 12"
+      />
     </g>
     <CourseArrow :from="{ x: 322, y: 204 }" :to="{ x: 378, y: 204 }" stroke="var(--c-accent-2)" :stroke-width="2.8" label="I" :label-dx="0" :label-dy="-10" />
     <g v-show="step >= 1">
       <g :filter="`url(#cb-${uid}-force-glow)`">
         <CourseArrow :from="{ x: 350, y: 224 }" :to="{ x: 350, y: 148 }" stroke="var(--c-force)" :stroke-width="3.6" label="F" :label-dx="12" :label-dy="-2" />
       </g>
-      <text x="404" y="248" fill="var(--c-text-dim)" font-size="14"><tspan font-family="KaTeX_Math" font-style="italic">n</tspan><tspan dx="3" font-family="sans-serif">匝</tspan></text>
+      <text x="404" y="248" fill="var(--c-text-dim)" font-size="14">
+        <tspan font-family="KaTeX_Math" font-style="italic">n</tspan><tspan dx="3" font-family="sans-serif">匝</tspan>
+      </text>
     </g>
   </svg>
 </template>

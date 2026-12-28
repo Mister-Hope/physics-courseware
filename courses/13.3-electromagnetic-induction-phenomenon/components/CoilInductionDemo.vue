@@ -131,7 +131,15 @@ const status = computed(() => {
           <feGaussianBlur stdDeviation="12" />
         </filter>
       </defs>
-      <ellipse cx="285" cy="105" rx="62" ry="34" fill="var(--c-accent-2)" :opacity="current * 0.2" filter="url(#cid-glow)" />
+      <ellipse
+        cx="285"
+        cy="105"
+        rx="62"
+        ry="34"
+        fill="var(--c-accent-2)"
+        :opacity="current * 0.2"
+        filter="url(#cid-glow)"
+      />
       <!-- 线圈 A（内，蓝）：半径小的一圈立体螺旋线，与 B 共轴嵌套（先画内圈，外圈盖在上面更像"套在里面"）。
            phase 0 ⇒ 左端在上 (227,77)、右端在下 (343,133) -->
       <Solenoid

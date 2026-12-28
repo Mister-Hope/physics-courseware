@@ -8,13 +8,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
 </script>
 
 <template>
-  <svg
-    viewBox="0 0 440 246"
-    xmlns="http://www.w3.org/2000/svg"
-    role="img"
-    class="nd-svg"
-    aria-label="天王星轨道的偏差、算出的新行星轨道与海王星的预测位置"
-  >
+  <svg viewBox="0 0 440 246" xmlns="http://www.w3.org/2000/svg" role="img" class="nd-svg" aria-label="天王星轨道的偏差、算出的新行星轨道与海王星的预测位置">
     <defs>
       <radialGradient id="nd-bg" cx="30%" cy="48%" r="82%">
         <stop offset="0" stop-color="#14233f" />
@@ -71,11 +65,26 @@ const { step = 0 } = defineProps<{ step?: number }>();
 
     <!-- 万有引力定律算出的理论轨道（银灰虚线） -->
     <path d="M 46 48 A 165 80 0 0 1 46 208" fill="none" stroke="#e2a846" stroke-width="7" opacity="0.1" filter="url(#nd-soft)" />
-    <path d="M 46 48 A 165 80 0 0 1 46 208" fill="none" stroke="url(#nd-theory)" stroke-width="2.2" stroke-dasharray="8 7" stroke-linecap="round" class="nd-dash" />
+    <path
+      d="M 46 48 A 165 80 0 0 1 46 208"
+      fill="none"
+      stroke="url(#nd-theory)"
+      stroke-width="2.2"
+      stroke-dasharray="8 7"
+      stroke-linecap="round"
+      class="nd-dash"
+    />
 
     <!-- 实际观测：蓝色轨迹与三个观测位置 -->
     <path d="M 146 72 L 160 64 L 176 70 L 188 80 L 196 88" fill="none" stroke="#60a5fa" stroke-width="9" opacity="0.22" filter="url(#nd-soft)" />
-    <path d="M 146 72 L 160 64 L 176 70 L 188 80 L 196 88" fill="none" stroke="url(#nd-observed)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+      d="M 146 72 L 160 64 L 176 70 L 188 80 L 196 88"
+      fill="none"
+      stroke="url(#nd-observed)"
+      stroke-width="2.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
     <g fill="#e0f2fe" stroke="#3b82f6" stroke-width="1.4">
       <circle cx="146" cy="72" r="4" />
       <circle cx="160" cy="64" r="3.4" />
@@ -86,7 +95,20 @@ const { step = 0 } = defineProps<{ step?: number }>();
     <CelestialSun :x="46" :y="128" :r="20" label="太阳" :label-size="15" />
     <circle cx="178" cy="73" :r="24" fill="#5eead4" opacity="0.2" filter="url(#nd-soft)" />
     <CelestialPlanet :x="178" :y="71" :r="14" variant="teal" :label="''" />
-    <text x="168" y="106" text-anchor="middle" font-size="15" font-weight="600" fill="#99f6e4" stroke="#0b1328" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">天王星</text>
+    <text
+      x="168"
+      y="106"
+      text-anchor="middle"
+      font-size="15"
+      font-weight="600"
+      fill="#99f6e4"
+      stroke="#0b1328"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      天王星
+    </text>
 
     <!-- 图例 -->
     <g transform="translate(26, 203)" font-size="13.5" fill="#cbd5e1">
@@ -100,12 +122,30 @@ const { step = 0 } = defineProps<{ step?: number }>();
     <!-- 第 1 步：算出的未知行星轨道与预言位置 -->
     <g v-if="step >= 1">
       <path d="M 180.8 36.5 A 235 108 0 0 1 273 153" fill="none" stroke="#e2a846" stroke-width="9" opacity="0.16" filter="url(#nd-soft)" />
-      <path d="M 180.8 36.5 A 235 108 0 0 1 273 153" fill="none" stroke="url(#nd-gold)" stroke-width="2.6" stroke-dasharray="11 8" stroke-linecap="round" class="nd-pred-orbit" />
-      <text x="196" y="30" font-size="13.5" font-weight="600" fill="#fcd34d" stroke="#0b1328" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">亚当斯、勒维耶算出的轨道</text>
+      <path
+        d="M 180.8 36.5 A 235 108 0 0 1 273 153"
+        fill="none"
+        stroke="url(#nd-gold)"
+        stroke-width="2.6"
+        stroke-dasharray="11 8"
+        stroke-linecap="round"
+        class="nd-pred-orbit"
+      />
+      <text x="196" y="30" font-size="13.5" font-weight="600" fill="#fcd34d" stroke="#0b1328" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">
+        亚当斯、勒维耶算出的轨道
+      </text>
       <circle cx="249.5" cy="71" r="30" fill="#fbbf24" opacity="0.14" filter="url(#nd-soft)" class="nd-pulse" />
       <circle cx="249.5" cy="71" r="17" fill="#e2a846" fill-opacity="0.1" stroke="#fcd34d" stroke-width="1.9" stroke-dasharray="5 4" class="nd-pred-ring" />
-      <path d="M 249.5 47 L 249.5 54 M 249.5 88 L 249.5 95 M 225.5 71 L 232.5 71 M 266.5 71 L 273.5 71" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
-      <text x="272" y="65" font-size="13.5" font-weight="600" fill="#fcd34d" stroke="#0b1328" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">预言位置</text>
+      <path
+        d="M 249.5 47 L 249.5 54 M 249.5 88 L 249.5 95 M 225.5 71 L 232.5 71 M 266.5 71 L 273.5 71"
+        stroke="#fcd34d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        opacity="0.8"
+      />
+      <text x="272" y="65" font-size="13.5" font-weight="600" fill="#fcd34d" stroke="#0b1328" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">
+        预言位置
+      </text>
     </g>
 
     <!-- 第 2 步：伽勒在预言位置附近发现海王星 -->
@@ -129,48 +169,48 @@ const { step = 0 } = defineProps<{ step?: number }>();
 }
 
 .nd-dash {
-  animation: ndDash 8s linear infinite;
+  animation: nd-dash 8s linear infinite;
 }
 
 .nd-pred-orbit {
-  animation: ndPred 7s linear infinite;
+  animation: nd-pred 7s linear infinite;
 }
 
 .nd-pred-ring {
-  animation: ndRing 9s linear infinite;
+  animation: nd-ring 9s linear infinite;
 }
 
 .nd-pulse {
-  animation: ndPulse 3.2s ease-in-out infinite;
+  animation: nd-pulse 3.2s ease-in-out infinite;
 }
 
 .nd-ring {
-  animation: ndBreathe 3s ease-in-out infinite;
+  animation: nd-breathe 3s ease-in-out infinite;
 }
 
 .nd-blink {
-  animation: ndBlink 2.4s ease-in-out infinite;
+  animation: nd-blink 2.4s ease-in-out infinite;
 }
 
-@keyframes ndDash {
+@keyframes nd-dash {
   to {
     stroke-dashoffset: -30;
   }
 }
 
-@keyframes ndPred {
+@keyframes nd-pred {
   to {
     stroke-dashoffset: -38;
   }
 }
 
-@keyframes ndRing {
+@keyframes nd-ring {
   to {
     stroke-dashoffset: -36;
   }
 }
 
-@keyframes ndPulse {
+@keyframes nd-pulse {
   0%,
   100% {
     opacity: 0.16;
@@ -181,7 +221,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
   }
 }
 
-@keyframes ndBreathe {
+@keyframes nd-breathe {
   0%,
   100% {
     opacity: 0.25;
@@ -192,7 +232,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
   }
 }
 
-@keyframes ndBlink {
+@keyframes nd-blink {
   0%,
   100% {
     opacity: 0.72;

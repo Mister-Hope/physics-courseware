@@ -75,7 +75,12 @@
       <rect x="89" y="28" width="22" height="46" rx="8" fill="url(#of-tube)" stroke="var(--c-neutral-300)" stroke-opacity="0.5" stroke-width="1.4" />
       <rect x="93" y="34" width="14" height="32" rx="6" fill="url(#of-drop)" opacity="0.85" />
       <path d="M94 74 L106 74 L102 88 L98 88 Z" fill="url(#of-tube)" stroke="var(--c-neutral-300)" stroke-opacity="0.5" stroke-width="1.2" />
-      <path d="M100 94 C 96 102 93 106 93 110 A 7 7 0 0 0 107 110 C 107 106 104 102 100 94 Z" fill="url(#of-drop)" stroke="var(--c-accent-light)" stroke-width="1" />
+      <path
+        d="M100 94 C 96 102 93 106 93 110 A 7 7 0 0 0 107 110 C 107 106 104 102 100 94 Z"
+        fill="url(#of-drop)"
+        stroke="var(--c-accent-light)"
+        stroke-width="1"
+      />
     </g>
     <g fill="none" stroke="var(--c-accent)" stroke-width="1.3">
       <ellipse class="of-ripple" cx="100" cy="124" rx="24" ry="5" opacity="0.6" />
@@ -85,15 +90,17 @@
     <text x="68" y="204" fill="var(--c-velocity-light)" font-size="17" font-family="sans-serif">水面</text>
     <text x="272" y="158" fill="var(--c-accent-light)" font-size="19" font-family="sans-serif" text-anchor="middle">油膜（单分子层）</text>
     <text x="260" y="256" fill="var(--c-text-dim)" font-size="17" font-family="sans-serif" text-anchor="middle">
-      测出油膜面积 <tspan font-family="KaTeX_Math" font-style="italic" font-size="19">S</tspan>，再由一滴油酸的体积 <tspan font-family="KaTeX_Math" font-style="italic" font-size="19">V</tspan> 求厚度 <tspan font-family="KaTeX_Math" font-style="italic" font-size="19">d</tspan>
+      测出油膜面积 <tspan font-family="KaTeX_Math" font-style="italic" font-size="19">S</tspan>，再由一滴油酸的体积
+      <tspan font-family="KaTeX_Math" font-style="italic" font-size="19">V</tspan> 求厚度
+      <tspan font-family="KaTeX_Math" font-style="italic" font-size="19">d</tspan>
     </text>
   </svg>
 </template>
 
 <style scoped>
 .of-drop {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: of-drop 2.6s ease-in-out infinite;
 }
 
@@ -102,8 +109,8 @@
 }
 
 .of-ripple {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: of-ripple 3s ease-out infinite;
 }
 
@@ -134,13 +141,13 @@
 
 @keyframes of-ripple {
   0% {
-    transform: scale(0.55);
     opacity: 0.65;
+    transform: scale(0.55);
   }
 
   100% {
-    transform: scale(1.35);
     opacity: 0;
+    transform: scale(1.35);
   }
 }
 </style>

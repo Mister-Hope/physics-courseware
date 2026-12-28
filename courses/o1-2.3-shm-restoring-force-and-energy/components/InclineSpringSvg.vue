@@ -94,7 +94,15 @@ const angleArcTo = { x: B.x - 58 * UX, y: B.y - 58 * UY };
       <rect :x="support.x - 4" :y="support.y - 20" width="2.4" height="40" rx="1.2" fill="#e2e8f0" opacity="0.5" />
     </g>
     <path :d="springPath" fill="none" :stroke="`url(#is23-${uid}-spring)`" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-    <ellipse :cx="ballOnLine.x" :cy="ballOnLine.y" rx="22" ry="5" :transform="`rotate(${angleDeg} ${ballOnLine.x} ${ballOnLine.y})`" fill="#000" opacity="0.35" />
+    <ellipse
+      :cx="ballOnLine.x"
+      :cy="ballOnLine.y"
+      rx="22"
+      ry="5"
+      :transform="`rotate(${angleDeg} ${ballOnLine.x} ${ballOnLine.y})`"
+      fill="#000"
+      opacity="0.35"
+    />
     <circle :cx="ball.x" :cy="ball.y" :r="BALL_R + 14" :fill="`url(#is23-${uid}-glow)`" />
     <circle :cx="ball.x" :cy="ball.y" :r="BALL_R" :fill="`url(#is23-${uid}-ball)`" stroke="#fde68a" stroke-width="2" />
     <ellipse :cx="ball.x - 6" :cy="ball.y - 7" rx="7" ry="4.2" :transform="`rotate(-26 ${ball.x} ${ball.y})`" fill="#fff" opacity="0.5" />

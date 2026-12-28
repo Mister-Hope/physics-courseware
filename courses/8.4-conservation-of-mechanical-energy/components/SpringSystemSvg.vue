@@ -58,7 +58,16 @@ const SPRING_POINTS: string = ((): string => {
     <SurfaceHatch :from="{ x: 42, y: 136 }" :to="{ x: 438, y: 136 }" side="below" :thickness="12" :gap="22" :line-width="1.8" />
 
     <!-- 弹簧（微光） -->
-    <polyline :points="SPRING_POINTS" fill="none" stroke="url(#sp-coil)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" filter="url(#sp-glow)" class="sp-coil" />
+    <polyline
+      :points="SPRING_POINTS"
+      fill="none"
+      stroke="url(#sp-coil)"
+      stroke-width="3.4"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      filter="url(#sp-glow)"
+      class="sp-coil"
+    />
 
     <!-- 物块 A、B -->
     <g filter="url(#sp-shadow)">
@@ -93,6 +102,7 @@ const SPRING_POINTS: string = ((): string => {
 <style scoped>
 .spring-system {
   display: block;
+
   width: 440px;
   max-width: 100%;
   height: auto;
@@ -100,14 +110,14 @@ const SPRING_POINTS: string = ((): string => {
 }
 
 .sp-breathe {
-  animation: spBreathe 3.4s ease-in-out infinite;
+  animation: sp-breathe 3.4s ease-in-out infinite;
 }
 
 .sp-coil {
-  animation: spPulse 2.8s ease-in-out infinite;
+  animation: sp-pulse 2.8s ease-in-out infinite;
 }
 
-@keyframes spBreathe {
+@keyframes sp-breathe {
   0%,
   100% {
     opacity: 0.45;
@@ -118,7 +128,7 @@ const SPRING_POINTS: string = ((): string => {
   }
 }
 
-@keyframes spPulse {
+@keyframes sp-pulse {
   0%,
   100% {
     opacity: 0.82;

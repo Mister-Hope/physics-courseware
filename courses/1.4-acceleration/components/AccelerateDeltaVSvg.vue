@@ -1,6 +1,18 @@
 <template>
   <!-- 第 9 页左图（加速）：v₁ 短、v₂ 长且同向，Δv 与 v 同向 -->
-  <svg viewBox="0 0 320 160" width="100%" style="display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    viewBox="0 0 320 160"
+    width="100%"
+    style="
+      display: block;
+
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      margin: 0 auto;
+    "
+    xmlns="http://www.w3.org/2000/svg"
+  >
     <!-- v₁（暖金，短） -->
     <line x1="32" y1="40" x2="118" y2="40" stroke="var(--c-accent)" stroke-width="18" stroke-linecap="round" opacity="0.12" />
     <CourseArrow :from="{ x: 32, y: 40 }" :to="{ x: 132, y: 40 }" :head-size="14" stroke="var(--c-accent)" stroke-width="5" />
@@ -15,8 +27,50 @@
     <CourseArrow :from="{ x: 132, y: 122 }" :to="{ x: 238, y: 122 }" :head-size="14" stroke="var(--c-physics)" stroke-width="5" />
     <circle cx="132" cy="122" r="3" fill="var(--c-physics)" />
     <!-- 标注 -->
-    <text x="82" y="26" text-anchor="middle" font-size="19" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">v₁</text>
-    <text x="165" y="66" text-anchor="middle" font-size="19" font-family="KaTeX_Math" font-style="italic" fill="var(--c-velocity)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">v₂</text>
-    <text x="185" y="150" text-anchor="middle" font-size="19" font-family="KaTeX_Math" font-style="italic" fill="var(--c-physics)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Δv</text>
+    <text
+      x="82"
+      y="26"
+      text-anchor="middle"
+      font-size="19"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      fill="var(--c-accent)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      v₁
+    </text>
+    <text
+      x="165"
+      y="66"
+      text-anchor="middle"
+      font-size="19"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      fill="var(--c-velocity)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      v₂
+    </text>
+    <text
+      x="185"
+      y="150"
+      text-anchor="middle"
+      font-size="19"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      fill="var(--c-physics)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      Δv
+    </text>
   </svg>
 </template>

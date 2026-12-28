@@ -122,7 +122,17 @@ const statusText = computed(() => (hasCurrent.value ? "线圈 A 有电流" : "�
           <feGaussianBlur stdDeviation="12" />
         </filter>
       </defs>
-      <circle v-if="hasCurrent" :cx="C.x" :cy="C.y" :r="RING_R" fill="none" stroke="var(--c-accent)" stroke-width="12" opacity="0.35" filter="url(#ei-glow)" />
+      <circle
+        v-if="hasCurrent"
+        :cx="C.x"
+        :cy="C.y"
+        :r="RING_R"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="12"
+        opacity="0.35"
+        filter="url(#ei-glow)"
+      />
       <!-- 铁环中的磁场：线圈 A 有电流时才出现 -->
       <circle
         v-if="hasCurrent"

@@ -85,7 +85,17 @@ const GAPS = PLATE_X.slice(0, -1).map((x, index) => {
     <circle cx="88" cy="86" r="10" fill="#60a5fa" opacity="0.22" />
     <circle cx="88" cy="86" r="4.6" fill="#bfdbfe" :filter="`url(#lc-${uid}-blueGlow)`" />
     <g :filter="`url(#lc-${uid}-blueGlow)`">
-      <line v-for="(gap, index) in GAPS" :key="index" :x1="gap.x1" y1="86" :x2="gap.x2" y2="86" :stroke="`url(#lc-${uid}-beam)`" stroke-width="3.4" stroke-linecap="round" />
+      <line
+        v-for="(gap, index) in GAPS"
+        :key="index"
+        :x1="gap.x1"
+        y1="86"
+        :x2="gap.x2"
+        y2="86"
+        :stroke="`url(#lc-${uid}-beam)`"
+        stroke-width="3.4"
+        stroke-linecap="round"
+      />
     </g>
     <g fill="#dbeafe">
       <circle v-for="(gap, index) in GAPS" :key="`bead-${index}`" :cx="gap.x2" cy="86" :r="2.6 + index * 0.22" opacity="0.9" />
@@ -98,7 +108,17 @@ const GAPS = PLATE_X.slice(0, -1).map((x, index) => {
     <!-- 虚线圆：若让粒子转圈加速，装置可以小得多 -->
     <g opacity="0.8">
       <circle cx="566" cy="88" r="30" fill="var(--c-accent)" fill-opacity="0.07" />
-      <circle cx="566" cy="88" r="30" fill="none" stroke="var(--c-accent)" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" :filter="`url(#lc-${uid}-goldGlow)`" />
+      <circle
+        cx="566"
+        cy="88"
+        r="30"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="2.2"
+        stroke-dasharray="6 6"
+        stroke-linecap="round"
+        :filter="`url(#lc-${uid}-goldGlow)`"
+      />
       <path d="M 582 58 L 571 52.5 L 571 63.5 z" fill="var(--c-accent)" />
     </g>
   </svg>

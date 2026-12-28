@@ -29,9 +29,34 @@
     <path d="M 80 58 L 370 58 L 370 185" fill="none" stroke="var(--c-neutral-300)" stroke-width="8" opacity="0.07" />
     <path d="M 80 58 L 80 185 L 370 185" fill="none" stroke="var(--c-neutral-300)" stroke-width="2" stroke-dasharray="8 6" opacity="0.8" />
     <path d="M 80 58 L 370 58 L 370 185" fill="none" stroke="var(--c-neutral-300)" stroke-width="2" stroke-dasharray="8 6" opacity="0.8" />
-    <path d="M 78 118 L 82 130 L 86 118" fill="none" stroke="var(--c-neutral-300)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-    <path d="M 206 53 L 218 58 L 206 63" fill="none" stroke="var(--c-neutral-300)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-    <SurfaceHatch :from="{ x: 44, y: 185 }" :to="{ x: 404, y: 185 }" side="below" :thickness="14" :gap="22" color="var(--c-neutral-500)" :line-width="1.8" :hatch-width="1" />
+    <path
+      d="M 78 118 L 82 130 L 86 118"
+      fill="none"
+      stroke="var(--c-neutral-300)"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.8"
+    />
+    <path
+      d="M 206 53 L 218 58 L 206 63"
+      fill="none"
+      stroke="var(--c-neutral-300)"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.8"
+    />
+    <SurfaceHatch
+      :from="{ x: 44, y: 185 }"
+      :to="{ x: 404, y: 185 }"
+      side="below"
+      :thickness="14"
+      :gap="22"
+      color="var(--c-neutral-500)"
+      :line-width="1.8"
+      :hatch-width="1"
+    />
     <line x1="42" y1="70" x2="42" y2="181" stroke="var(--c-text-dim)" stroke-width="1.3" stroke-dasharray="4 4" />
     <line x1="34" y1="58" x2="50" y2="58" stroke="var(--c-text-dim)" stroke-width="1.3" />
     <line x1="34" y1="185" x2="50" y2="185" stroke="var(--c-text-dim)" stroke-width="1.3" />

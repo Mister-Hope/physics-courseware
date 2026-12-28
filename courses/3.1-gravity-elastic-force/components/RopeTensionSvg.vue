@@ -31,7 +31,16 @@
 
       <!-- 绷紧的金色麻绳 -->
       <line x1="78" y1="100" x2="262" y2="100" stroke="url(#rt-cord)" stroke-width="3.2" stroke-linecap="round" />
-      <line x1="82" y1="100" x2="258" y2="100" stroke="color-mix(in srgb, var(--c-neutral-50) 48%, transparent)" stroke-width="1" stroke-dasharray="3 5" opacity="0.8" />
+      <line
+        x1="82"
+        y1="100"
+        x2="258"
+        y2="100"
+        stroke="color-mix(in srgb, var(--c-neutral-50) 48%, transparent)"
+        stroke-width="1"
+        stroke-dasharray="3 5"
+        opacity="0.8"
+      />
 
       <!-- 两端物体受到绳的拉力：沿绳指向绳内 -->
       <CourseArrow :from="{ x: 74, y: 100 }" :to="{ x: 118, y: 100 }" stroke="var(--c-accent)" stroke-width="3.4" />
@@ -59,7 +68,14 @@
       <!-- 松弛下垂的绳：轻缓摆动（微动效） -->
       <g class="rt-sway">
         <path d="M 418 100 Q 480 168 542 100" fill="none" stroke="var(--c-neutral-500)" stroke-width="3.2" stroke-linecap="round" />
-        <path d="M 422 101 Q 480 165 538 101" fill="none" stroke="color-mix(in srgb, var(--c-neutral-300) 55%, transparent)" stroke-width="1" stroke-dasharray="3 5" stroke-linecap="round" />
+        <path
+          d="M 422 101 Q 480 165 538 101"
+          fill="none"
+          stroke="color-mix(in srgb, var(--c-neutral-300) 55%, transparent)"
+          stroke-width="1"
+          stroke-dasharray="3 5"
+          stroke-linecap="round"
+        />
         <circle cx="480" cy="134" r="3.8" fill="var(--c-neutral-500)" />
       </g>
       <text x="480" y="170" text-anchor="middle" font-size="16" fill="var(--c-text-dim)">两端靠得更近：绳松弛，张力为 0</text>

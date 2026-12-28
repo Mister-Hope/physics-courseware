@@ -70,8 +70,28 @@ const gravityEnd = { x: ball.x, y: ball.y + 72 };
       <circle :cx="O.x" :cy="O.y" :r="R" fill="none" stroke="var(--c-neutral-700)" stroke-width="31" opacity="0.7" />
       <circle :cx="O.x" :cy="O.y" :r="R - 14" fill="none" stroke="url(#vc-tube)" stroke-width="5.6" />
       <circle :cx="O.x" :cy="O.y" :r="R + 14" fill="none" stroke="url(#vc-tube)" stroke-width="5.6" />
-      <circle :cx="O.x" :cy="O.y" :r="R - 11.4" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.42" stroke-dasharray="88 470" stroke-dashoffset="-214" />
-      <circle :cx="O.x" :cy="O.y" :r="R + 16.8" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.36" stroke-dasharray="110 490" stroke-dashoffset="-246" />
+      <circle
+        :cx="O.x"
+        :cy="O.y"
+        :r="R - 11.4"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="1.1"
+        opacity="0.42"
+        stroke-dasharray="88 470"
+        stroke-dashoffset="-214"
+      />
+      <circle
+        :cx="O.x"
+        :cy="O.y"
+        :r="R + 16.8"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="1.1"
+        opacity="0.36"
+        stroke-dasharray="110 490"
+        stroke-dashoffset="-246"
+      />
     </template>
     <template v-else>
       <!-- 参考圆周：冷蓝柔光底 + 虚线轨迹 + 内侧点状辅助圈 -->

@@ -252,7 +252,20 @@ const ORBIT_R = SCALE * R0;
     <path :d="`M ${PEAK.x} ${PEAK.y} L ${C.x + 9} ${hillBaseY - 1}`" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.38" />
     <circle class="nv-ping" :cx="PEAK.x" :cy="PEAK.y" r="9" fill="none" stroke="#fcd34d" stroke-width="1.4" />
     <circle :cx="PEAK.x" :cy="PEAK.y" r="4.4" fill="#fde68a" stroke="#b45309" stroke-width="1.2" />
-    <text :x="PEAK.x - 25" :y="PEAK.y - 10" text-anchor="end" font-size="15" font-weight="600" fill="#cbd5e1" stroke="#081226" stroke-width="4" paint-order="stroke" stroke-linejoin="round">高山</text>
+    <text
+      :x="PEAK.x - 25"
+      :y="PEAK.y - 10"
+      text-anchor="end"
+      font-size="15"
+      font-weight="600"
+      fill="#cbd5e1"
+      stroke="#081226"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      高山
+    </text>
 
     <!-- 速度足够大：贴着 r₀ 的圆轨道，流光沿轨道行进 -->
     <circle :cx="C.x" :cy="C.y" :r="ORBIT_R" fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.15" />
@@ -323,64 +336,79 @@ const ORBIT_R = SCALE * R0;
   width: 100%;
   height: auto;
 }
+
 .nv-stars circle {
   animation: nv-twinkle 3.8s ease-in-out infinite;
 }
+
 .nv-stars circle:nth-child(3n) {
-  animation-delay: -1.3s;
   animation-duration: 4.6s;
+  animation-delay: -1.3s;
 }
+
 .nv-stars circle:nth-child(3n + 1) {
-  animation-delay: -2.5s;
   animation-duration: 3.2s;
+  animation-delay: -2.5s;
 }
+
 .nv-orbit-flow {
   animation: nv-orbit-flow 7.2s linear infinite;
 }
+
 .nv-trail-flow {
-  animation: nv-trail-flow 3.4s linear infinite;
   opacity: 0.86;
+  animation: nv-trail-flow 3.4s linear infinite;
 }
+
 .nv-ping {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: nv-ping 2.4s ease-out infinite;
 }
+
 @keyframes nv-twinkle {
   0%,
   100% {
     opacity: 0.25;
   }
+
   50% {
     opacity: 0.85;
   }
 }
+
 @keyframes nv-orbit-flow {
   from {
     stroke-dashoffset: 0;
   }
+
   to {
     stroke-dashoffset: -100;
   }
 }
+
 @keyframes nv-trail-flow {
   from {
     stroke-dashoffset: 0;
   }
+
   to {
     stroke-dashoffset: -100;
   }
 }
+
 @keyframes nv-ping {
   0% {
-    transform: scale(0.7);
     opacity: 0.85;
+    transform: scale(0.7);
   }
+
   100% {
-    transform: scale(2.1);
     opacity: 0;
+    transform: scale(2.1);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .nv-stars circle,
   .nv-orbit-flow,
@@ -388,6 +416,7 @@ const ORBIT_R = SCALE * R0;
   .nv-ping {
     animation: none;
   }
+
   .nv-ping {
     opacity: 0;
   }

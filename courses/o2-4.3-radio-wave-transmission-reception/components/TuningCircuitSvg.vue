@@ -97,8 +97,21 @@
     <path d="M 550 188 L 540 190 M 550 188 L 548 198" fill="none" stroke="var(--c-accent-2)" stroke-width="2" stroke-linecap="round" />
     <!-- 线圈：连续半圆 -->
     <g filter="url(#tc-gold)">
-      <path d="M 280 250 A 20 20 0 0 1 320 250 A 20 20 0 0 1 360 250 A 20 20 0 0 1 400 250 A 20 20 0 0 1 440 250" fill="none" stroke="var(--c-accent)" stroke-width="11" stroke-linecap="round" opacity="0.24" />
-      <path d="M 280 250 A 20 20 0 0 1 320 250 A 20 20 0 0 1 360 250 A 20 20 0 0 1 400 250 A 20 20 0 0 1 440 250" fill="none" stroke="url(#tc-coil)" stroke-width="3.1" stroke-linecap="round" />
+      <path
+        d="M 280 250 A 20 20 0 0 1 320 250 A 20 20 0 0 1 360 250 A 20 20 0 0 1 400 250 A 20 20 0 0 1 440 250"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="11"
+        stroke-linecap="round"
+        opacity="0.24"
+      />
+      <path
+        d="M 280 250 A 20 20 0 0 1 320 250 A 20 20 0 0 1 360 250 A 20 20 0 0 1 400 250 A 20 20 0 0 1 440 250"
+        fill="none"
+        stroke="url(#tc-coil)"
+        stroke-width="3.1"
+        stroke-linecap="round"
+      />
     </g>
     <!-- 接地符号 -->
     <g stroke="var(--c-text-dim)" stroke-width="2" stroke-linecap="round">

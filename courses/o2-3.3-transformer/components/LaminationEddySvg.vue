@@ -43,7 +43,18 @@
 
     <!-- 左：整块铁芯 -->
     <text x="84" y="31" text-anchor="middle" font-size="14" font-weight="700" fill="var(--c-text)">整块铁芯</text>
-    <rect x="24" y="40" width="120" height="140" rx="6" fill="url(#lam-block)" fill-opacity="0.82" stroke="#94a3b8" stroke-width="1.6" filter="url(#lam-shadow)" />
+    <rect
+      x="24"
+      y="40"
+      width="120"
+      height="140"
+      rx="6"
+      fill="url(#lam-block)"
+      fill-opacity="0.82"
+      stroke="#94a3b8"
+      stroke-width="1.6"
+      filter="url(#lam-shadow)"
+    />
     <line x1="29" y1="45" x2="139" y2="45" stroke="#e2e8f0" stroke-width="1.3" opacity="0.55" />
     <g filter="url(#lam-red-glow)">
       <ellipse cx="84" cy="110" rx="42" ry="52" fill="none" stroke="var(--c-danger)" stroke-width="10" opacity="0.16" />
@@ -63,8 +74,10 @@
       <rect x="307" y="40" width="22" height="140" rx="2.5" fill="url(#lam-sheet)" stroke="#cbd5e1" stroke-width="0.9" />
     </g>
     <g stroke="#f8fafc" stroke-width="1.1" opacity="0.45">
-      <line x1="216" y1="47" x2="216" y2="173" /><line x1="240" y1="47" x2="240" y2="173" />
-      <line x1="264" y1="47" x2="264" y2="173" /><line x1="288" y1="47" x2="288" y2="173" />
+      <line x1="216" y1="47" x2="216" y2="173" />
+      <line x1="240" y1="47" x2="240" y2="173" />
+      <line x1="264" y1="47" x2="264" y2="173" />
+      <line x1="288" y1="47" x2="288" y2="173" />
       <line x1="312" y1="47" x2="312" y2="173" />
     </g>
     <g filter="url(#lam-red-glow)">

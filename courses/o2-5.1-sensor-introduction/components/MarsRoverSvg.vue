@@ -6,7 +6,13 @@ const uid = useId();
 </script>
 
 <template>
-  <svg viewBox="0 0 520 336" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="祝融号在火星表面巡视：摄像头观察、天线通信、避障传感器感知障碍">
+  <svg
+    viewBox="0 0 520 336"
+    width="100%"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="祝融号在火星表面巡视：摄像头观察、天线通信、避障传感器感知障碍"
+  >
     <defs>
       <linearGradient :id="`rv-${uid}-sky`" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#101a38" />
@@ -52,11 +58,17 @@ const uid = useId();
       </radialGradient>
       <filter :id="`rv-${uid}-goldglow`" x="-40%" y="-40%" width="180%" height="180%">
         <feGaussianBlur stdDeviation="3.4" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
       <filter :id="`rv-${uid}-blueglow`" x="-45%" y="-45%" width="190%" height="190%">
         <feGaussianBlur stdDeviation="3.6" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
       <filter :id="`rv-${uid}-shadow`" x="-20%" y="-20%" width="140%" height="150%">
         <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#050912" flood-opacity="0.7" />

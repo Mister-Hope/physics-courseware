@@ -55,16 +55,26 @@ const { showSigns = false } = defineProps<{
         <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
       </radialGradient>
       <radialGradient id="rps-ball-a" cx="0.34" cy="0.28" r="0.8">
-        <stop offset="0" stop-color="#fffbe8" /><stop offset="0.36" stop-color="#fbd66f" /><stop offset="0.74" stop-color="#e2a846" /><stop offset="1" stop-color="#8a5210" />
+        <stop offset="0" stop-color="#fffbe8" />
+        <stop offset="0.36" stop-color="#fbd66f" />
+        <stop offset="0.74" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#8a5210" />
       </radialGradient>
       <radialGradient id="rps-ball-b" cx="0.34" cy="0.28" r="0.8">
-        <stop offset="0" stop-color="#eff6ff" /><stop offset="0.36" stop-color="#93c5fd" /><stop offset="0.74" stop-color="#3b82f6" /><stop offset="1" stop-color="#1e3a8a" />
+        <stop offset="0" stop-color="#eff6ff" />
+        <stop offset="0.36" stop-color="#93c5fd" />
+        <stop offset="0.74" stop-color="#3b82f6" />
+        <stop offset="1" stop-color="#1e3a8a" />
       </radialGradient>
       <radialGradient id="rps-sign-p" cx="0.34" cy="0.28" r="0.82">
-        <stop offset="0" stop-color="#fff7d6" /><stop offset="0.4" stop-color="#fbbf24" /><stop offset="1" stop-color="#b45309" />
+        <stop offset="0" stop-color="#fff7d6" />
+        <stop offset="0.4" stop-color="#fbbf24" />
+        <stop offset="1" stop-color="#b45309" />
       </radialGradient>
       <radialGradient id="rps-sign-m" cx="0.34" cy="0.28" r="0.82">
-        <stop offset="0" stop-color="#eff6ff" /><stop offset="0.4" stop-color="#60a5fa" /><stop offset="1" stop-color="#1d4ed8" />
+        <stop offset="0" stop-color="#eff6ff" />
+        <stop offset="0.4" stop-color="#60a5fa" />
+        <stop offset="1" stop-color="#1d4ed8" />
       </radialGradient>
       <filter id="rps-soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" /></filter>
       <clipPath id="rps-clip"><rect x="20" y="10" width="540" height="276" rx="22" /></clipPath>
@@ -90,7 +100,9 @@ const { showSigns = false } = defineProps<{
       <line x1="96" y1="140" x2="484" y2="140" stroke="url(#rps-floor)" stroke-width="3.2" stroke-linecap="round" />
       <rect x="126" y="112" width="98" height="24" rx="12" fill="#0a1630" fill-opacity="0.9" stroke="#e2a846" stroke-opacity="0.5" />
       <text x="141" y="129" font-size="16" fill="#fde68a" class="rps-lbl">参考平面</text>
-      <text x="470" y="128" font-size="16" font-family="KaTeX_Math" font-style="italic" fill="#fde68a" text-anchor="end" class="rps-lbl">E<tspan font-size="10.5" dy="3.5" font-style="normal" font-family="KaTeX_Main">p</tspan><tspan dy="-3.5" font-family="KaTeX_Main"> = 0</tspan></text>
+      <text x="470" y="128" font-size="16" font-family="KaTeX_Math" font-style="italic" fill="#fde68a" text-anchor="end" class="rps-lbl">
+        E<tspan font-size="10.5" dy="3.5" font-style="normal" font-family="KaTeX_Main">p</tspan><tspan dy="-3.5" font-family="KaTeX_Main"> = 0</tspan>
+      </text>
 
       <circle cx="290" cy="85" r="33" fill="url(#rps-aura-a)" class="rps-aura" />
       <circle cx="290" cy="185" r="33" fill="url(#rps-aura-b)" class="rps-aura rps-aura-b" />
@@ -118,14 +130,14 @@ const { showSigns = false } = defineProps<{
 .rps-lbl {
   paint-order: stroke;
   stroke: #0a1630;
-  stroke-width: 3.4px;
   stroke-linejoin: round;
+  stroke-width: 3.4px;
 }
 
 .rps-aura {
-  animation: rps-breathe 4s ease-in-out infinite;
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
+  animation: rps-breathe 4s ease-in-out infinite;
 }
 
 .rps-aura-b,
@@ -134,22 +146,40 @@ const { showSigns = false } = defineProps<{
 }
 
 .rps-sign {
-  animation: rps-pop 0.42s cubic-bezier(0.22, 1.2, 0.36, 1) both;
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
+  animation: rps-pop 0.42s cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
 
 @keyframes rps-breathe {
-  0%, 100% { opacity: 0.72; transform: scale(0.95); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
 @keyframes rps-pop {
-  from { opacity: 0; transform: scale(0.55); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rps-aura, .rps-sign { animation: none; }
+  .rps-aura,
+  .rps-sign {
+    animation: none;
+  }
 }
 </style>

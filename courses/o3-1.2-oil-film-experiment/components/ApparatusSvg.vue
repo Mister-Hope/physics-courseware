@@ -15,7 +15,13 @@
       </pattern>
     </defs>
     <!-- 浅盘 -->
-    <path d="M50 212 Q 200 244 350 212 L336 256 Q 200 288 64 256 Z" fill="url(#ap-glass)" stroke="var(--c-neutral-300)" stroke-opacity="0.7" stroke-width="1.6" />
+    <path
+      d="M50 212 Q 200 244 350 212 L336 256 Q 200 288 64 256 Z"
+      fill="url(#ap-glass)"
+      stroke="var(--c-neutral-300)"
+      stroke-opacity="0.7"
+      stroke-width="1.6"
+    />
     <ellipse cx="200" cy="212" rx="150" ry="26" fill="#0b223c" stroke="var(--c-neutral-300)" stroke-opacity="0.8" stroke-width="1.6" />
     <ellipse cx="200" cy="214" rx="138" ry="19" fill="url(#ap-water)" />
     <path d="M104 212 Q 160 222 216 212 M252 218 Q 292 224 326 216" stroke="#93c5fd" stroke-opacity="0.35" stroke-width="1.4" fill="none" />

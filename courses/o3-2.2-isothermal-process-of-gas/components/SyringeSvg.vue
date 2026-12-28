@@ -77,7 +77,17 @@ const gasMoles = [
     <!-- 压力表 -->
     <circle cx="330" cy="132" r="31" fill="url(#sy-gauge)" stroke="var(--c-text-dim)" stroke-width="2" />
     <g clip-path="url(#sy-gaugeclip)">
-      <line v-for="(tick, i) in gaugeTicks" :key="i" :x1="tick.x1" :y1="tick.y1" :x2="tick.x2" :y2="tick.y2" stroke="var(--c-text-dim)" stroke-width="1.3" opacity="0.65" />
+      <line
+        v-for="(tick, i) in gaugeTicks"
+        :key="i"
+        :x1="tick.x1"
+        :y1="tick.y1"
+        :x2="tick.x2"
+        :y2="tick.y2"
+        stroke="var(--c-text-dim)"
+        stroke-width="1.3"
+        opacity="0.65"
+      />
       <path d="M 330 132 L 346 112" stroke="var(--c-accent)" stroke-width="2.6" stroke-linecap="round" />
       <circle cx="330" cy="132" r="3.4" fill="var(--c-text-dim)" />
     </g>

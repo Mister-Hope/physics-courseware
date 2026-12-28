@@ -1,8 +1,5 @@
 <script setup lang="ts">
-/**
- * 第 2 页「头发为什么会张开」：静电转盘上的人，头发因带上同种电荷相互排斥而散开。
- * 纯示意：人物的头发由 11 股向外张开的发丝构成，发梢旁的「+」表示同种电荷。
- */
+/** 第 2 页「头发为什么会张开」：静电转盘上的人，头发因带上同种电荷相互排斥而散开。 纯示意：人物的头发由 11 股向外张开的发丝构成，发梢旁的「+」表示同种电荷。 */
 interface Strand {
   d: string;
   root: { x: number; y: number };
@@ -113,9 +110,19 @@ const charges = strands
     <path d="M 206 262 L 215 308" stroke="url(#hc-pants)" stroke-width="21" stroke-linecap="round" fill="none" />
     <path d="M 168 277 L 162 303" stroke="var(--c-sky-soft)" stroke-width="2" stroke-linecap="round" opacity="0.35" />
     <path d="M 212 277 L 218 303" stroke="var(--c-sky-soft)" stroke-width="2" stroke-linecap="round" opacity="0.35" />
-    <path d="M 152 314 Q 152 307 161 307 L 176 307 Q 182 310 180 321 L 150 321 Q 148 318 152 314 Z" fill="var(--c-neutral-700)" stroke="var(--c-neutral-500)" stroke-width="1.2" />
+    <path
+      d="M 152 314 Q 152 307 161 307 L 176 307 Q 182 310 180 321 L 150 321 Q 148 318 152 314 Z"
+      fill="var(--c-neutral-700)"
+      stroke="var(--c-neutral-500)"
+      stroke-width="1.2"
+    />
     <path d="M 150 321 L 180 321" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" />
-    <path d="M 228 314 Q 228 307 219 307 L 204 307 Q 198 310 200 321 L 230 321 Q 232 318 228 314 Z" fill="var(--c-neutral-700)" stroke="var(--c-neutral-500)" stroke-width="1.2" />
+    <path
+      d="M 228 314 Q 228 307 219 307 L 204 307 Q 198 310 200 321 L 230 321 Q 232 318 228 314 Z"
+      fill="var(--c-neutral-700)"
+      stroke="var(--c-neutral-500)"
+      stroke-width="1.2"
+    />
     <path d="M 200 321 L 230 321" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" />
     <path d="M 156 311 L 169 311" stroke="var(--c-neutral-300)" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
     <path d="M 211 311 L 224 311" stroke="var(--c-neutral-300)" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />

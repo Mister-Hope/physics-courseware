@@ -19,9 +19,13 @@
     <circle cx="308" cy="35" r="1.8" fill="#fff" opacity="0.4" />
     <circle cx="430" cy="37" r="5" fill="var(--c-accent)" opacity="0.6" />
     <!-- 点标注：斜体数学字 + 下标 -->
-    <text x="190" y="13" text-anchor="middle" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text-dim)">N<tspan dy="4" font-size="10.5">−1</tspan></text>
+    <text x="190" y="13" text-anchor="middle" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text-dim)">
+      N<tspan dy="4" font-size="10.5">−1</tspan>
+    </text>
     <text x="310" y="13" text-anchor="middle" font-size="17" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)">N</text>
-    <text x="430" y="13" text-anchor="middle" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text-dim)">N<tspan dy="4" font-size="10.5">+1</tspan></text>
+    <text x="430" y="13" text-anchor="middle" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text-dim)">
+      N<tspan dy="4" font-size="10.5">+1</tspan>
+    </text>
     <!-- 左右两半各自的高亮带：等长、对称 -->
     <line x1="190" y1="70" x2="310" y2="70" stroke="var(--c-accent)" stroke-width="10" stroke-linecap="round" opacity="0.15" />
     <line x1="310" y1="70" x2="430" y2="70" stroke="var(--c-accent)" stroke-width="10" stroke-linecap="round" opacity="0.15" />
@@ -33,8 +37,39 @@
       <line x1="310" y1="63" x2="310" y2="77" stroke-width="2.8" />
     </g>
     <!-- 两半各标 Δt（KaTeX_Math 斜体） -->
-    <text x="250" y="76" text-anchor="middle" font-size="16" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Δt</text>
-    <text x="370" y="76" text-anchor="middle" font-size="16" font-family="KaTeX_Math" font-style="italic" fill="var(--c-accent)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Δt</text>
-    <text x="310" y="97" text-anchor="middle" font-size="12" fill="var(--c-accent)" opacity="0.92">左右各取 <tspan font-family="KaTeX_Math" font-style="italic" font-size="14">Δt</tspan> · 关于 <tspan font-family="KaTeX_Math" font-style="italic" font-size="14">N</tspan> 点对称</text>
+    <text
+      x="250"
+      y="76"
+      text-anchor="middle"
+      font-size="16"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      fill="var(--c-accent)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      Δt
+    </text>
+    <text
+      x="370"
+      y="76"
+      text-anchor="middle"
+      font-size="16"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      fill="var(--c-accent)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      Δt
+    </text>
+    <text x="310" y="97" text-anchor="middle" font-size="12" fill="var(--c-accent)" opacity="0.92">
+      左右各取 <tspan font-family="KaTeX_Math" font-style="italic" font-size="14">Δt</tspan> · 关于
+      <tspan font-family="KaTeX_Math" font-style="italic" font-size="14">N</tspan> 点对称
+    </text>
   </svg>
 </template>

@@ -114,8 +114,24 @@ const activeCx = computed(() => segments[activeIndex.value]?.cx ?? 130);
     </text>
     <CircuitMeter kind="a" :x="455" :y="150" />
     <g v-if="showVoltmeter" pointer-events="none">
-      <rect :x="activeCx - 34" y="32" width="68" height="36" rx="14" fill="var(--c-accent)" opacity="0.26" filter="url(#sfc-soft)" />
-      <circle :cx="activeCx" cy="95" r="30" fill="var(--c-accent)" opacity="0.18" filter="url(#sfc-soft)" />
+      <rect
+        :x="activeCx - 34"
+        y="32"
+        width="68"
+        height="36"
+        rx="14"
+        fill="var(--c-accent)"
+        opacity="0.26"
+        filter="url(#sfc-soft)"
+      />
+      <circle
+        :cx="activeCx"
+        cy="95"
+        r="30"
+        fill="var(--c-accent)"
+        opacity="0.18"
+        filter="url(#sfc-soft)"
+      />
     </g>
     <CircuitResistor
       :x="130"

@@ -4,8 +4,8 @@ export interface ExperimentRow {
   id: number;
   n1: number;
   n2: number;
-  u1: number | null;
-  u2: number | null;
+  u1: number | "" | null;
+  u2: number | "" | null;
 }
 
 /** 六组匝数组合覆盖可拆变压器原线圈 1400/800/200 与副线圈 100/400 的抽头。 */

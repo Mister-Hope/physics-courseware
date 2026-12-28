@@ -84,13 +84,7 @@
       stroke-dasharray="5 5"
       opacity="0.5"
     />
-    <circle
-      :cx="markerX"
-      :cy="markerY"
-      r="15"
-      fill="#f87171"
-      opacity="0.12"
-    />
+    <circle :cx="markerX" :cy="markerY" r="15" fill="#f87171" opacity="0.12" />
     <circle
       :cx="markerX"
       :cy="markerY"

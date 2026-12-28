@@ -177,8 +177,22 @@ onUnmounted(() => cancelAnimationFrame(raf));
       stroke-dasharray="10 9"
       opacity="0.72"
     />
-    <path :d="trailPath" fill="none" stroke="var(--c-accent)" stroke-width="13" opacity="0.1" stroke-linecap="round" />
-    <path :d="trailPath" fill="none" stroke="var(--c-accent-light)" stroke-width="4.2" opacity="0.42" stroke-linecap="round" />
+    <path
+      :d="trailPath"
+      fill="none"
+      stroke="var(--c-accent)"
+      stroke-width="13"
+      opacity="0.1"
+      stroke-linecap="round"
+    />
+    <path
+      :d="trailPath"
+      fill="none"
+      stroke="var(--c-accent-light)"
+      stroke-width="4.2"
+      opacity="0.42"
+      stroke-linecap="round"
+    />
     <CelestialEarth :x="CX" :y="CY" :r="EARTH_R" />
     <text
       :x="CX"
@@ -223,10 +237,36 @@ onUnmounted(() => cancelAnimationFrame(raf));
         <line x1="9" y1="0" x2="25" y2="0" />
       </g>
       <!-- 金色舱体：径向渐变 + 白描边 + 高光与天线 -->
-      <rect x="-9.4" y="-7.4" width="18.8" height="14.8" rx="3.4" fill="url(#odBody)" stroke="#fff3d1" stroke-width="0.9" />
-      <line x1="-5.4" y1="-4.6" x2="5.4" y2="-4.6" stroke="#ffffff" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
+      <rect
+        x="-9.4"
+        y="-7.4"
+        width="18.8"
+        height="14.8"
+        rx="3.4"
+        fill="url(#odBody)"
+        stroke="#fff3d1"
+        stroke-width="0.9"
+      />
+      <line
+        x1="-5.4"
+        y1="-4.6"
+        x2="5.4"
+        y2="-4.6"
+        stroke="#ffffff"
+        stroke-width="1.2"
+        opacity="0.55"
+        stroke-linecap="round"
+      />
       <circle cx="0" cy="0" r="2.4" fill="#ffffff" opacity="0.5" />
-      <line x1="0" y1="7.4" x2="0" y2="12.5" stroke="var(--c-accent-light)" stroke-width="1.4" stroke-linecap="round" />
+      <line
+        x1="0"
+        y1="7.4"
+        x2="0"
+        y2="12.5"
+        stroke="var(--c-accent-light)"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      />
       <circle cx="0" cy="13.2" r="1.8" fill="var(--c-accent-light)" />
     </g>
     <text

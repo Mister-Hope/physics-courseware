@@ -35,7 +35,12 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
       />
     </div>
     <div class="hl-timeline">
-      <div v-for="(n, i) in counts" :key="i" class="hl-stop" :class="{ 'is-pending': step < i, 'is-reached': step >= i }">
+      <div
+        v-for="(n, i) in counts"
+        :key="i"
+        class="hl-stop"
+        :class="{ 'is-pending': step < i, 'is-reached': step >= i }"
+      >
         <div class="hl-when"><Latex :tex="dates[i]" /></div>
         <div class="hl-left"><span class="hl-count">{{ n }}</span><span>个未衰变</span></div>
       </div>
@@ -80,8 +85,7 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   height: 0.7rem;
   border-radius: 50%;
 
-  background:
-    radial-gradient(circle at 34% 28%, #fff6d5 0%, #e2a846 45%, #8a5a10 100%);
+  background: radial-gradient(circle at 34% 28%, #fff6d5 0%, #e2a846 45%, #8a5a10 100%);
   box-shadow: 0 0 0.45rem color-mix(in srgb, var(--c-accent) 45%, transparent);
 }
 
@@ -106,30 +110,30 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   border: 2px solid color-mix(in srgb, var(--c-accent) 36%, transparent);
   border-radius: 50%;
 
-  background:
-    radial-gradient(circle at 34% 28%, #fff6d5 0%, #e2a846 44%, #8a5a10 100%);
+  background: radial-gradient(circle at 34% 28%, #fff6d5 0%, #e2a846 44%, #8a5a10 100%);
   box-shadow:
-    inset 0 -0.24rem 0.45rem rgba(0, 0, 0, 0.24),
+    inset 0 -0.24rem 0.45rem rgb(0 0 0 / 24%),
     0 0 0.75rem color-mix(in srgb, var(--c-accent) 40%, transparent);
-
-  animation: hl-breathe 2.8s ease-in-out infinite;
 
   transition:
     border-color 0.25s,
     opacity 0.25s,
     box-shadow 0.25s;
+
+  animation: hl-breathe 2.8s ease-in-out infinite;
 }
 
 @keyframes hl-breathe {
   0%,
   100% {
     box-shadow:
-      inset 0 -0.24rem 0.45rem rgba(0, 0, 0, 0.24),
+      inset 0 -0.24rem 0.45rem rgb(0 0 0 / 24%),
       0 0 0.65rem color-mix(in srgb, var(--c-accent) 32%, transparent);
   }
+
   50% {
     box-shadow:
-      inset 0 -0.24rem 0.45rem rgba(0, 0, 0, 0.24),
+      inset 0 -0.24rem 0.45rem rgb(0 0 0 / 24%),
       0 0 1rem color-mix(in srgb, var(--c-accent) 55%, transparent);
   }
 }
@@ -141,8 +145,9 @@ const dates = ["t=0", "t=T", "t=2T", "t=3T"];
   background: transparent;
   box-shadow: none;
 
-  animation: none;
   opacity: 0.6;
+
+  animation: none;
 }
 
 .hl-timeline {

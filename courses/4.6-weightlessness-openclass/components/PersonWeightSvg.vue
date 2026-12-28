@@ -451,11 +451,11 @@ const accelArrow = computed(() => motion(accelDir, 74));
 
 <style scoped>
 .pw-aura {
-  animation: pwAura 5.4s ease-in-out infinite;
   pointer-events: none;
+  animation: pw-aura 5.4s ease-in-out infinite;
 }
 
-@keyframes pwAura {
+@keyframes pw-aura {
   50% {
     opacity: 0.58;
   }

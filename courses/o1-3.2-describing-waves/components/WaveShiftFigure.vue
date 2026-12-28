@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 /**
  * 3.2 波的描述 · 第 9 页「微移法」： 点击 1：把同一列波沿传播方向平滑右移 λ/8（0.25 m，历时 0.8 s）， 原来在 P 的质点落到 P′——P 向下运动；点击 2：叠出 P
  * 的速度方向箭头。
@@ -86,7 +88,7 @@ const curves = computed(() => [
     showAt: 1,
   },
 ]);
-const labels = computed(() => [
+const labels = computed<PointLabel[]>(() => [
   {
     x: 0.25,
     y: Math.SQRT1_2,
@@ -97,10 +99,14 @@ const labels = computed(() => [
   },
   { x: 3.1, y: 1.32, text: "传播方向", anchor: "bottom", size: 14, color: "var(--c-text-dim)" },
   ...(step >= 1
-    ? [{ x: 0.25, y: 0, tex: "P'", anchor: "bottom-right", dot: 5, color: "var(--c-accent-2)" }]
+    ? ([
+        { x: 0.25, y: 0, tex: "P'", anchor: "bottom-right", dot: 5, color: "var(--c-accent-2)" },
+      ] satisfies PointLabel[])
     : []),
   ...(step >= 2
-    ? [{ x: 0.36, y: 0.46, tex: "v", anchor: "left", size: 18, color: "var(--c-accent-2)" }]
+    ? ([
+        { x: 0.36, y: 0.46, tex: "v", anchor: "left", size: 18, color: "var(--c-accent-2)" },
+      ] satisfies PointLabel[])
     : []),
 ]);
 </script>

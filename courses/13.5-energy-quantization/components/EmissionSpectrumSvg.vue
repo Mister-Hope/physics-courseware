@@ -46,9 +46,28 @@ const visibleLines = computed(() => SPEC_LINES.filter((line) => step >= line.sho
       </defs>
       <rect x="40" :y="STRIP_Y" width="820" :height="STRIP_H" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.4" />
       <g v-for="line in SPEC_LINES" :key="line.tex">
-        <rect v-if="step >= line.showAt" :x="lineX(line.gap) - 9" :y="STRIP_Y" width="18" :height="STRIP_H" rx="9" :fill="line.color" opacity="0.8" filter="url(#es-glow)" />
+        <rect
+          v-if="step >= line.showAt"
+          :x="lineX(line.gap) - 9"
+          :y="STRIP_Y"
+          width="18"
+          :height="STRIP_H"
+          rx="9"
+          :fill="line.color"
+          opacity="0.8"
+          filter="url(#es-glow)"
+        />
         <rect v-if="step >= line.showAt" :x="lineX(line.gap) - 7" :y="STRIP_Y + 4" width="14" :height="STRIP_H - 8" rx="7" :fill="line.color" opacity="0.22" />
-        <rect v-if="step >= line.showAt" class="es-line" :x="lineX(line.gap) - 2.5" :y="STRIP_Y + 4" width="5" :height="STRIP_H - 8" rx="2.5" :fill="line.color" />
+        <rect
+          v-if="step >= line.showAt"
+          class="es-line"
+          :x="lineX(line.gap) - 2.5"
+          :y="STRIP_Y + 4"
+          width="5"
+          :height="STRIP_H - 8"
+          rx="2.5"
+          :fill="line.color"
+        />
       </g>
       <CourseArrow :from="{ x: 40, y: 146 }" :to="{ x: 800, y: 146 }" stroke="var(--c-text-dim)" stroke-width="1.8" />
       <text x="812" y="152" font-size="16" fill="var(--c-text-dim)">波长增大</text>

@@ -61,6 +61,7 @@ const { stage = 0 } = defineProps<{ stage?: number }>();
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }

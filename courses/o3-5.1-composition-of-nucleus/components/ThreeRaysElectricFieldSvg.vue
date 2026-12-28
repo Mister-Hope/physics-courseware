@@ -45,8 +45,22 @@ const FIELD_X = [112, 168, 226, 284, 340];
         </g>
       </g>
       <text x="362" y="142" font-family="KaTeX_Math" font-style="italic" font-size="17" fill="var(--c-text-dim)">E</text>
-      <path d="M 16 160 L 76 160 C 170 160 232 98 326 98 L 386 98" fill="none" stroke="var(--c-accent)" stroke-width="9" stroke-linecap="round" opacity="0.14" />
-      <path d="M 16 160 L 76 160 C 170 160 232 222 326 222 L 386 222" fill="none" stroke="var(--c-velocity)" stroke-width="9" stroke-linecap="round" opacity="0.14" />
+      <path
+        d="M 16 160 L 76 160 C 170 160 232 98 326 98 L 386 98"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="9"
+        stroke-linecap="round"
+        opacity="0.14"
+      />
+      <path
+        d="M 16 160 L 76 160 C 170 160 232 222 326 222 L 386 222"
+        fill="none"
+        stroke="var(--c-velocity)"
+        stroke-width="9"
+        stroke-linecap="round"
+        opacity="0.14"
+      />
       <line x1="16" y1="160" x2="386" y2="160" stroke="var(--c-text-dim)" stroke-width="8" stroke-linecap="round" opacity="0.12" />
       <path d="M 16 160 L 76 160 C 170 160 232 98 326 98 L 386 98" fill="none" stroke="var(--c-accent)" stroke-width="3" stroke-linecap="round" />
       <polygon points="400,98 386,91 386,105" fill="var(--c-accent)" />

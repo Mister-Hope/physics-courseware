@@ -41,7 +41,7 @@ const showC = computed(() => step >= 3);
           :spacing="44"
           :size="4"
           :line-width="1.3"
-          opacity="0.75"
+          :opacity="0.75"
         />
         <text
           x="222"

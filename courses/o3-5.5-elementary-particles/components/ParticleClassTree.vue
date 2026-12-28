@@ -56,7 +56,13 @@
         stroke-width="1.6"
         stroke-dasharray="4 5"
       >
-        <animate attributeName="stroke-dashoffset" from="0" to="-18" dur="2.8s" repeatCount="indefinite" />
+        <animate
+          attributeName="stroke-dashoffset"
+          from="0"
+          to="-18"
+          dur="2.8s"
+          repeatCount="indefinite"
+        />
       </path>
       <circle cx="252" :cy="item.center" r="2.8" :fill="item.tone" opacity="0.65" />
       <rect
@@ -89,7 +95,12 @@
       />
       <circle cx="352" :cy="item.center" r="12" :fill="item.tone" opacity="0.16">
         <animate attributeName="r" values="10;15;10" dur="3.2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.12;0.24;0.12" dur="3.2s" repeatCount="indefinite" />
+        <animate
+          attributeName="opacity"
+          values="0.12;0.24;0.12"
+          dur="3.2s"
+          repeatCount="indefinite"
+        />
       </circle>
       <circle cx="352" :cy="item.center" r="4.2" :fill="item.tone" />
       <text x="368" :y="item.center - 4" font-size="20" font-weight="700" fill="var(--c-text)">
@@ -118,9 +129,29 @@ const uid = useId().replaceAll(":", "");
 const paint = (name: string): string => `url(#${uid}-${name})`;
 
 const items: TreeNode[] = [
-  { name: "强子", detail: "参与强相互作用，有内部结构：质子、中子、介子、超子", center: 40, tone: "var(--c-accent)" },
-  { name: "轻子", detail: "不参与强相互作用，未发现内部结构：电子、中微子等 6 种", center: 124, tone: "var(--c-accent-2)" },
-  { name: "规范玻色子", detail: "传递相互作用：光子、中间玻色子、胶子", center: 208, tone: "var(--c-physics)" },
-  { name: "希格斯玻色子", detail: "使基本粒子获得质量：2012 年由大型强子对撞机发现", center: 292, tone: "var(--c-danger)" },
+  {
+    name: "强子",
+    detail: "参与强相互作用，有内部结构：质子、中子、介子、超子",
+    center: 40,
+    tone: "var(--c-accent)",
+  },
+  {
+    name: "轻子",
+    detail: "不参与强相互作用，未发现内部结构：电子、中微子等 6 种",
+    center: 124,
+    tone: "var(--c-accent-2)",
+  },
+  {
+    name: "规范玻色子",
+    detail: "传递相互作用：光子、中间玻色子、胶子",
+    center: 208,
+    tone: "var(--c-physics)",
+  },
+  {
+    name: "希格斯玻色子",
+    detail: "使基本粒子获得质量：2012 年由大型强子对撞机发现",
+    center: 292,
+    tone: "var(--c-danger)",
+  },
 ];
 </script>

@@ -50,16 +50,7 @@
     <circle cx="330" cy="60" r="9.5" fill="none" stroke="var(--c-accent)" stroke-opacity="0.72" stroke-width="1.4" />
     <circle cx="330" cy="60" r="4" fill="var(--c-accent-light)" />
     <g transform="translate(174 150) rotate(-30)">
-      <rect
-        x="-30"
-        y="-42"
-        width="60"
-        height="40"
-        rx="4"
-        fill="url(#bi-block)"
-        stroke="var(--c-velocity-light)"
-        stroke-width="2.4"
-      />
+      <rect x="-30" y="-42" width="60" height="40" rx="4" fill="url(#bi-block)" stroke="var(--c-velocity-light)" stroke-width="2.4" />
       <line x1="-22" y1="-35" x2="22" y2="-35" stroke="#fff" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round" />
     </g>
     <text x="164" y="140" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-text)">m</text>

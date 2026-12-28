@@ -194,30 +194,30 @@ const velocityTo = computed(() => {
 }
 
 .og-orbit {
-  animation: ogDash 9s linear infinite;
+  animation: og-dash 9s linear infinite;
 }
 
 .og-flow {
-  animation: ogFlow 5.6s linear infinite;
+  animation: og-flow 5.6s linear infinite;
 }
 
 .og-planet-halo {
-  animation: ogBreathe 3.4s ease-in-out infinite;
+  animation: og-breathe 3.4s ease-in-out infinite;
 }
 
-@keyframes ogDash {
+@keyframes og-dash {
   to {
     stroke-dashoffset: -36;
   }
 }
 
-@keyframes ogFlow {
+@keyframes og-flow {
   to {
     stroke-dashoffset: -100;
   }
 }
 
-@keyframes ogBreathe {
+@keyframes og-breathe {
   0%,
   100% {
     opacity: 0.22;

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
 /** 3.2 波的描述 · 思考与讨论：只给两个时刻的波形，不能唯一判定传播方向 */
 const waveSolid = (x: number): number => Math.sin(Math.PI * x);
 const waveDashed = (x: number): number => Math.sin(Math.PI * (x - 0.3));
@@ -30,7 +31,7 @@ const curves = [
     dashed: true,
   },
 ];
-const labels = [
+const labels: PointLabel[] = [
   { x: 0.95, y: 1.35, text: "实线", anchor: "top-left", size: 14, color: "var(--c-accent)" },
   { x: 0.42, y: -1.24, text: "虚线", anchor: "top-left", size: 14, color: "var(--c-accent-2)" },
 ];

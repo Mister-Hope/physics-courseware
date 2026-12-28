@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 /** 3.2 波的描述 · 练习：质点 P 此时刻的速度与加速度方向（v 向上，a 指向平衡位置向下） */
 const { step = 0 } = defineProps<{ step?: number }>();
 
@@ -10,13 +12,13 @@ const curves = [
   { formula: wavePath, samples: 300, color: "var(--c-accent)", width: 5, opacity: 0.14 },
   { formula: wavePath, samples: 300, color: "url(#w32-particle-wave)", width: 3.2 },
 ];
-const labels = computed(() => [
+const labels = computed<PointLabel[]>(() => [
   { x: 0.75, y: Math.SQRT1_2, tex: "P", anchor: "left", dot: 5, color: "var(--c-accent)" },
   ...(step >= 1
-    ? [
+    ? ([
         { x: 0.88, y: 1.02, tex: "v", anchor: "left", size: 18, color: "var(--c-accent-2)" },
         { x: 0.88, y: 0.4, tex: "a", anchor: "left", size: 18, color: "var(--c-accent)" },
-      ]
+      ] satisfies PointLabel[])
     : []),
 ]);
 </script>

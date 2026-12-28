@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 /**
  * 先后上抛双球相遇（第 ② 题）：A 先以 2v₀ 抛出（t = 0），Δt 后 B 以 v₀ 抛出（同一竖直线）。
  *
@@ -92,9 +94,9 @@ const curves = computed(() => [
   },
 ]);
 
-const labels = computed(() => {
+const labels = computed<PointLabel[]>(() => {
   const tPeakB = dt.value + tBFlight;
-  const out: Record<string, unknown>[] = [
+  const out: PointLabel[] = [
     {
       x: SPEED_A / GRAVITY,
       y: (SPEED_A * SPEED_A) / (2 * GRAVITY),

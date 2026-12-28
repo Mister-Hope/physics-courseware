@@ -16,7 +16,7 @@
     role="img"
     aria-label="天体发出整个电磁波段的辐射，星际尘埃挡住可见光，无线电波穿透尘埃后被射电望远镜接收"
   >
-    <CelestialPlanet :x="96" :y="126" :r="52" variant="amber" label="天体" label-size="30" />
+    <CelestialPlanet :x="96" :y="126" :r="52" variant="amber" label="天体" :label-size="30" />
     <path
       d="M 156 104 q 12 -10 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0"
       fill="none"

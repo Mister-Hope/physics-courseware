@@ -201,6 +201,7 @@ const afterArrows = computed(() => {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }

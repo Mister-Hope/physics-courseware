@@ -85,13 +85,39 @@ const POINTER_Y = CASE.y + 0.8 * CASE_W + 0.7 * CASE_W + (FORCE_N / MAX_FORCE) *
       <!-- 码身中部的槽口 -->
       <line :x1="AXIS_X - 17" :y1="HOOK_END_Y + 31" :x2="AXIS_X + 17" :y2="HOOK_END_Y + 31" stroke="var(--c-neutral-900)" stroke-width="1.6" opacity="0.7" />
       <!-- 码身左侧的一道纵向金属高光 -->
-      <line :x1="AXIS_X - 10" :y1="HOOK_END_Y + 23" :x2="AXIS_X - 10" :y2="HOOK_END_Y + 42" stroke="rgb(255 255 255 / 32%)" stroke-width="2" stroke-linecap="round" />
+      <line
+        :x1="AXIS_X - 10"
+        :y1="HOOK_END_Y + 23"
+        :x2="AXIS_X - 10"
+        :y2="HOOK_END_Y + 42"
+        stroke="rgb(255 255 255 / 32%)"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
     </g>
 
     <!-- ==================== 4. 示数标注（虚线指引指向指针高度） ==================== -->
-    <line class="ss-leader" :x1="CASE.x + CASE_W" :y1="POINTER_Y" x2="96" :y2="POINTER_Y" stroke="var(--c-accent)" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.75" />
+    <line
+      class="ss-leader"
+      :x1="CASE.x + CASE_W"
+      :y1="POINTER_Y"
+      x2="96"
+      :y2="POINTER_Y"
+      stroke="var(--c-accent)"
+      stroke-width="1.6"
+      stroke-dasharray="4 3"
+      opacity="0.75"
+    />
     <text x="100" :y="POINTER_Y + 6" font-size="17" fill="var(--c-neutral-300)">示数</text>
-    <text x="134" :y="POINTER_Y + 7" font-family="KaTeX_Main" font-size="22" font-weight="600" fill="var(--c-accent)" :filter="'url(#' + uid + '-ssNumberGlow)'">
+    <text
+      x="134"
+      :y="POINTER_Y + 7"
+      font-family="KaTeX_Main"
+      font-size="22"
+      font-weight="600"
+      fill="var(--c-accent)"
+      :filter="'url(#' + uid + '-ssNumberGlow)'"
+    >
       <tspan>3.0 N</tspan>
     </text>
 
@@ -136,10 +162,10 @@ const POINTER_Y = CASE.y + 0.8 * CASE_W + 0.7 * CASE_W + (FORCE_N / MAX_FORCE) *
 
 <style scoped>
 .ss-leader {
-  animation: ssLeader 1.8s linear infinite;
+  animation: ss-leader 1.8s linear infinite;
 }
 
-@keyframes ssLeader {
+@keyframes ss-leader {
   to {
     stroke-dashoffset: -14;
   }

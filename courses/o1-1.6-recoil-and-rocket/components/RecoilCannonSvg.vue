@@ -62,9 +62,7 @@ const { after = false, showArrows = false } = defineProps<{
     </g>
     <circle :cx="after ? 782 : 636" :cy="after ? 84 : 96" r="20" fill="url(#rc-shot)" stroke="var(--c-border-glow)" stroke-width="1.4" />
     <circle :cx="(after ? 782 : 636) - 6" :cy="(after ? 84 : 96) - 6" r="6" fill="#fff" opacity="0.23" />
-    <text :x="after ? 756 : 636" :y="after ? 48 : 63" font-family="KaTeX_Math" font-style="italic" font-size="29" fill="#bfdbfe" text-anchor="middle">
-      m
-    </text>
+    <text :x="after ? 756 : 636" :y="after ? 48 : 63" font-family="KaTeX_Math" font-style="italic" font-size="29" fill="#bfdbfe" text-anchor="middle">m</text>
     <g v-if="showArrows && after">
       <CourseArrow :from="{ x: 242, y: 80 }" :to="{ x: 70, y: 80 }" stroke="var(--c-accent)" :stroke-width="4.4" :head-size="16" />
       <text x="156" y="64" font-family="KaTeX_Math" font-style="italic" font-size="30" fill="var(--c-accent)" text-anchor="middle">V</text>

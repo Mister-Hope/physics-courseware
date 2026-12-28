@@ -39,16 +39,7 @@ const { showForces = false } = defineProps<{ showForces?: boolean }>();
     </defs>
     <SurfaceHatch :from="{ x: 16, y: 252 }" :to="{ x: 384, y: 252 }" side="below" color="#64748b" :line-width="2" :thickness="10" :gap="18" />
     <ellipse cx="235" cy="248" rx="112" ry="5" fill="#000" fill-opacity="0.28" />
-    <rect
-      x="140"
-      y="180"
-      width="190"
-      height="44"
-      rx="8"
-      fill="url(#cp-car)"
-      stroke="var(--c-accent-light)"
-      stroke-width="2.4"
-    />
+    <rect x="140" y="180" width="190" height="44" rx="8" fill="url(#cp-car)" stroke="var(--c-accent-light)" stroke-width="2.4" />
     <line x1="152" y1="186" x2="320" y2="186" stroke="#fff" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round" />
     <circle cx="180" cy="236" r="16" fill="url(#cp-tire)" stroke="var(--c-neutral-300)" stroke-width="2" />
     <circle cx="290" cy="236" r="16" fill="url(#cp-tire)" stroke="var(--c-neutral-300)" stroke-width="2" />

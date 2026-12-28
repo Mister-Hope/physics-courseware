@@ -50,10 +50,25 @@ const { showForces = false } = defineProps<{
         <feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#2dd4bf" flood-opacity="0.75" />
       </filter>
       <filter id="lif-gold" filterUnits="userSpaceOnUse" x="0" y="0" width="620" height="400">
-        <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="var(--c-accent)" flood-opacity="0.75" />
+        <feDropShadow
+          dx="0"
+          dy="0"
+          stdDeviation="2.2"
+          flood-color="var(--c-accent)"
+          flood-opacity="0.75"
+        />
       </filter>
     </defs>
-    <rect x="1" y="1" width="618" height="398" rx="20" fill="url(#lif-bg)" stroke="var(--c-border)" stroke-width="1.2" />
+    <rect
+      x="1"
+      y="1"
+      width="618"
+      height="398"
+      rx="20"
+      fill="url(#lif-bg)"
+      stroke="var(--c-border)"
+      stroke-width="1.2"
+    />
     <rect x="1" y="1" width="618" height="398" rx="20" fill="url(#lif-warm)" />
     <rect
       x="40"
@@ -66,7 +81,16 @@ const { showForces = false } = defineProps<{
       stroke-dasharray="8 6"
     />
     <FieldDots :x="56" :y="168" :cols="12" :rows="6" :spacing="46" dir="in" />
-    <rect x="204" y="82" width="212" height="132" rx="8" fill="#bae6fd" opacity="0.08" filter="url(#lif-metal)" />
+    <rect
+      x="204"
+      y="82"
+      width="212"
+      height="132"
+      rx="8"
+      fill="#bae6fd"
+      opacity="0.08"
+      filter="url(#lif-metal)"
+    />
     <rect
       x="210"
       y="88"
@@ -78,34 +102,44 @@ const { showForces = false } = defineProps<{
       stroke-width="5"
       filter="url(#lif-metal)"
     />
-    <rect x="214" y="92" width="192" height="112" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.2" />
+    <rect
+      x="214"
+      y="92"
+      width="192"
+      height="112"
+      rx="3"
+      fill="none"
+      stroke="#ffffff"
+      stroke-opacity="0.3"
+      stroke-width="1.2"
+    />
     <text x="310" y="72" text-anchor="middle" font-size="18" fill="var(--c-text-dim)">线圈</text>
     <g v-if="showForces">
       <g filter="url(#lif-blue)">
-      <CourseArrow
-        :from="{ x: 386, y: 102 }"
-        :to="{ x: 234, y: 102 }"
-        stroke="#60a5fa"
-        stroke-width="2.6"
-      />
-      <CourseArrow
-        :from="{ x: 224, y: 120 }"
-        :to="{ x: 224, y: 188 }"
-        stroke="#60a5fa"
-        stroke-width="2.6"
-      />
-      <CourseArrow
-        :from="{ x: 234, y: 196 }"
-        :to="{ x: 386, y: 196 }"
-        stroke="#60a5fa"
-        stroke-width="2.6"
-      />
-      <CourseArrow
-        :from="{ x: 396, y: 188 }"
-        :to="{ x: 396, y: 120 }"
-        stroke="#60a5fa"
-        stroke-width="2.6"
-      />
+        <CourseArrow
+          :from="{ x: 386, y: 102 }"
+          :to="{ x: 234, y: 102 }"
+          stroke="#60a5fa"
+          stroke-width="2.6"
+        />
+        <CourseArrow
+          :from="{ x: 224, y: 120 }"
+          :to="{ x: 224, y: 188 }"
+          stroke="#60a5fa"
+          stroke-width="2.6"
+        />
+        <CourseArrow
+          :from="{ x: 234, y: 196 }"
+          :to="{ x: 386, y: 196 }"
+          stroke="#60a5fa"
+          stroke-width="2.6"
+        />
+        <CourseArrow
+          :from="{ x: 396, y: 188 }"
+          :to="{ x: 396, y: 120 }"
+          stroke="#60a5fa"
+          stroke-width="2.6"
+        />
       </g>
       <text
         x="310"

@@ -142,7 +142,14 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
             <stop offset="0" stop-color="#60a5fa" stop-opacity="0.3" />
             <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
           </radialGradient>
-          <linearGradient id="dl-orbit" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="242" y2="196">
+          <linearGradient
+            id="dl-orbit"
+            gradientUnits="userSpaceOnUse"
+            x1="40"
+            y1="20"
+            x2="242"
+            y2="196"
+          >
             <stop offset="0" stop-color="#bfdbfe" />
             <stop offset="0.5" stop-color="#60a5fa" />
             <stop offset="1" stop-color="#e2a846" />
@@ -165,7 +172,17 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
         </defs>
 
         <!-- 深空观测窗与星点 -->
-        <rect x="1" y="1" width="258" height="218" rx="22" fill="url(#dl-bg)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.1" />
+        <rect
+          x="1"
+          y="1"
+          width="258"
+          height="218"
+          rx="22"
+          fill="url(#dl-bg)"
+          stroke="#ffffff"
+          stroke-opacity="0.09"
+          stroke-width="1.1"
+        />
         <g fill="#e2e8f0">
           <circle cx="26" cy="32" r="1.3" opacity="0.42" />
           <circle cx="230" cy="38" r="1.2" opacity="0.38" />
@@ -181,10 +198,26 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
 
         <!-- 天体周围的大气柔光与轨道辉光 -->
         <circle cx="130" cy="110" r="92" fill="url(#dl-halo)" />
-        <circle cx="130" cy="110" :r="orbitR" fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.16" filter="url(#dl-soft)" />
+        <circle
+          cx="130"
+          cy="110"
+          :r="orbitR"
+          fill="none"
+          stroke="#60a5fa"
+          stroke-width="8"
+          opacity="0.16"
+          filter="url(#dl-soft)"
+        />
 
         <!-- 中心天体 -->
-        <circle cx="130" cy="110" :r="ORBIT_UNIT + 12" fill="#60a5fa" opacity="0.2" filter="url(#dl-soft)" />
+        <circle
+          cx="130"
+          cy="110"
+          :r="ORBIT_UNIT + 12"
+          fill="#60a5fa"
+          opacity="0.2"
+          filter="url(#dl-soft)"
+        />
         <CelestialEarth v-if="body.kind === 'earth'" :x="130" :y="110" :r="ORBIT_UNIT" />
         <CelestialMoon v-else-if="body.kind === 'moon'" :x="130" :y="110" :r="ORBIT_UNIT" />
         <CelestialPlanet v-else :x="130" :y="110" :r="ORBIT_UNIT" variant="red" />
@@ -252,9 +285,31 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
         </text>
 
         <!-- 卫星：轨道上的金色光点 -->
-        <circle :cx="130 + orbitR" cy="110" r="15" fill="#fbbf24" opacity="0.34" filter="url(#dl-soft)" class="dl-pulse" />
-        <circle :cx="130 + orbitR" cy="110" r="6.6" fill="url(#dl-sat)" stroke="#fff7d6" stroke-width="0.9" />
-        <circle :cx="130 + orbitR + 7" cy="110" r="1.7" fill="#fde68a" opacity="0.45" class="dl-trail" />
+        <circle
+          :cx="130 + orbitR"
+          cy="110"
+          r="15"
+          fill="#fbbf24"
+          opacity="0.34"
+          filter="url(#dl-soft)"
+          class="dl-pulse"
+        />
+        <circle
+          :cx="130 + orbitR"
+          cy="110"
+          r="6.6"
+          fill="url(#dl-sat)"
+          stroke="#fff7d6"
+          stroke-width="0.9"
+        />
+        <circle
+          :cx="130 + orbitR + 7"
+          cy="110"
+          r="1.7"
+          fill="#fde68a"
+          opacity="0.45"
+          class="dl-trail"
+        />
       </svg>
     </div>
   </div>
@@ -373,34 +428,34 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
 }
 
 .dl-orbit {
-  animation: dlDash 8s linear infinite;
+  animation: dl-dash 8s linear infinite;
 }
 
 .dl-flow {
-  animation: dlRun 5.6s linear infinite;
+  animation: dl-run 5.6s linear infinite;
 }
 
 .dl-pulse {
-  animation: dlBreathe 3s ease-in-out infinite;
+  animation: dl-breathe 3s ease-in-out infinite;
 }
 
 .dl-trail {
-  animation: dlTrail 3s ease-in-out infinite;
+  animation: dl-trail 3s ease-in-out infinite;
 }
 
-@keyframes dlDash {
+@keyframes dl-dash {
   to {
     stroke-dashoffset: -32;
   }
 }
 
-@keyframes dlRun {
+@keyframes dl-run {
   to {
     stroke-dashoffset: -100;
   }
 }
 
-@keyframes dlBreathe {
+@keyframes dl-breathe {
   0%,
   100% {
     opacity: 0.2;
@@ -411,7 +466,7 @@ const orbitR = computed(() => ORBIT_UNIT * ratio.value);
   }
 }
 
-@keyframes dlTrail {
+@keyframes dl-trail {
   0%,
   100% {
     opacity: 0.2;

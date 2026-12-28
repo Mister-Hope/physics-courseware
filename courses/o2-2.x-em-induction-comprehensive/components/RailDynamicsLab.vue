@@ -66,7 +66,14 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           <stop offset="0%" stop-color="var(--c-accent)" stop-opacity="0.13" />
           <stop offset="100%" stop-color="var(--c-accent)" stop-opacity="0" />
         </radialGradient>
-        <linearGradient :id="`rl-${uid}-rail`" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="274">
+        <linearGradient
+          :id="`rl-${uid}-rail`"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="62"
+          x2="0"
+          y2="274"
+        >
           <stop offset="0%" stop-color="#f1f5f9" />
           <stop offset="38%" stop-color="#cbd5e1" />
           <stop offset="72%" stop-color="#94a3b8" />
@@ -78,20 +85,81 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
           <stop offset="68%" stop-color="#d97706" />
           <stop offset="100%" stop-color="#fbbf24" />
         </linearGradient>
-        <filter :id="`rl-${uid}-metal`" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="310">
-          <feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#93c5fd" flood-opacity="0.42" />
+        <filter
+          :id="`rl-${uid}-metal`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="560"
+          height="310"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="1.4"
+            flood-color="#93c5fd"
+            flood-opacity="0.42"
+          />
         </filter>
-        <filter :id="`rl-${uid}-gold`" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="310">
-          <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="var(--c-accent)" flood-opacity="0.72" />
+        <filter
+          :id="`rl-${uid}-gold`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="560"
+          height="310"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2.6"
+            flood-color="var(--c-accent)"
+            flood-opacity="0.72"
+          />
         </filter>
-        <filter :id="`rl-${uid}-red`" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="310">
-          <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="var(--c-danger)" flood-opacity="0.72" />
+        <filter
+          :id="`rl-${uid}-red`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="560"
+          height="310"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2.2"
+            flood-color="var(--c-danger)"
+            flood-opacity="0.72"
+          />
         </filter>
-        <filter :id="`rl-${uid}-teal`" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="310">
-          <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="var(--c-physics)" flood-opacity="0.72" />
+        <filter
+          :id="`rl-${uid}-teal`"
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="560"
+          height="310"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2"
+            flood-color="var(--c-physics)"
+            flood-opacity="0.72"
+          />
         </filter>
       </defs>
-      <rect x="1" y="1" width="558" height="308" rx="18" :fill="`url(#rl-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1.2" />
+      <rect
+        x="1"
+        y="1"
+        width="558"
+        height="308"
+        rx="18"
+        :fill="`url(#rl-${uid}-bg)`"
+        stroke="var(--c-border)"
+        stroke-width="1.2"
+      />
       <rect x="1" y="1" width="558" height="308" rx="18" :fill="`url(#rl-${uid}-warm)`" />
       <FieldDots
         :x="188"
@@ -137,7 +205,16 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         label="R"
       />
       <!-- 导体棒 -->
-      <line :x1="rodX" y1="108" :x2="rodX" y2="244" stroke="var(--c-accent)" stroke-opacity="0.24" stroke-width="17" stroke-linecap="round" />
+      <line
+        :x1="rodX"
+        y1="108"
+        :x2="rodX"
+        y2="244"
+        stroke="var(--c-accent)"
+        stroke-opacity="0.24"
+        stroke-width="17"
+        stroke-linecap="round"
+      />
       <line
         :x1="rodX"
         y1="108"
@@ -148,7 +225,16 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         stroke-linecap="round"
         :filter="`url(#rl-${uid}-gold)`"
       />
-      <line :x1="rodX - 2" y1="113" :x2="rodX - 2" y2="239" stroke="#fffbeb" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" />
+      <line
+        :x1="rodX - 2"
+        y1="113"
+        :x2="rodX - 2"
+        y2="239"
+        stroke="#fffbeb"
+        stroke-opacity="0.55"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      />
       <!-- 恒定外力 F -->
       <g :filter="`url(#rl-${uid}-red)`">
         <CourseArrow

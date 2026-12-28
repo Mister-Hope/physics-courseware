@@ -36,6 +36,8 @@
 </template>
 
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 const { step = 0 } = defineProps<{ step?: number }>();
 
 /** 某时刻的电场分布：波长 4 个单位，振幅 1 */
@@ -47,7 +49,7 @@ const curves = [
   },
 ];
 
-const labels = [
+const labels: PointLabel[] = [
   {
     x: 3,
     y: 1.3,

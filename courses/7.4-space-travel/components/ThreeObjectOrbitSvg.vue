@@ -61,10 +61,32 @@ const SURFACE = { x: O.x, y: O.y + 36 };
     </g>
     <circle :cx="O.x" :cy="O.y" :r="R_SYNC + 16" fill="url(#too-aura)" />
     <circle :cx="O.x" :cy="O.y" :r="R_SYNC" fill="none" stroke="#e2a846" stroke-width="7" opacity="0.2" filter="url(#too-glow)" />
-    <circle class="too-sync" :cx="O.x" :cy="O.y" :r="R_SYNC" fill="none" stroke="url(#too-gold-orbit)" stroke-width="1.9" stroke-dasharray="3 8" stroke-linecap="round" opacity="0.82" />
+    <circle
+      class="too-sync"
+      :cx="O.x"
+      :cy="O.y"
+      :r="R_SYNC"
+      fill="none"
+      stroke="url(#too-gold-orbit)"
+      stroke-width="1.9"
+      stroke-dasharray="3 8"
+      stroke-linecap="round"
+      opacity="0.82"
+    />
     <circle :cx="O.x" :cy="O.y" :r="R_NEAR" fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.3" filter="url(#too-glow)" />
     <circle :cx="O.x" :cy="O.y" :r="R_NEAR" fill="none" stroke="url(#too-orbit)" stroke-width="2.4" />
-    <circle class="too-spark" :cx="O.x" :cy="O.y" :r="R_NEAR" fill="none" stroke="#e0f2fe" stroke-width="1.5" stroke-dasharray="14 110" stroke-linecap="round" opacity="0.85" />
+    <circle
+      class="too-spark"
+      :cx="O.x"
+      :cy="O.y"
+      :r="R_NEAR"
+      fill="none"
+      stroke="#e0f2fe"
+      stroke-width="1.5"
+      stroke-dasharray="14 110"
+      stroke-linecap="round"
+      opacity="0.85"
+    />
     <circle :cx="O.x" :cy="O.y" :r="43" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.25" />
     <CelestialEarth :x="O.x" :y="O.y" :r="36" :show-label="false" />
     <line :x1="O.x" :y1="O.y" :x2="NEAR.x" :y2="NEAR.y" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.68" />
@@ -81,7 +103,21 @@ const SURFACE = { x: O.x, y: O.y + 36 };
       <circle r="2" fill="#0f172a" opacity="0.7" />
       <circle cx="-0.6" cy="-0.7" r="0.85" fill="#f8fafc" opacity="0.82" />
     </g>
-    <text :x="NEAR.x + 12" :y="NEAR.y - 7" font-family="KaTeX_Main" font-size="16" font-weight="700" fill="#93c5fd" text-anchor="start" stroke="#0a1430" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">近地卫星</text>
+    <text
+      :x="NEAR.x + 12"
+      :y="NEAR.y - 7"
+      font-family="KaTeX_Main"
+      font-size="16"
+      font-weight="700"
+      fill="#93c5fd"
+      text-anchor="start"
+      stroke="#0a1430"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      近地卫星
+    </text>
     <g :transform="`translate(${SYNC.x} ${SYNC.y})`">
       <circle r="22" fill="#e2a846" opacity="0.28" filter="url(#too-glow)" />
       <circle class="too-halo too-delay" r="15" fill="none" stroke="#fde68a" stroke-width="1.3" opacity="0.62" stroke-dasharray="3 4" />
@@ -94,13 +130,41 @@ const SURFACE = { x: O.x, y: O.y + 36 };
       <circle r="2.2" fill="#0f172a" opacity="0.7" />
       <circle cx="-0.7" cy="-0.8" r="0.9" fill="#f8fafc" opacity="0.82" />
     </g>
-    <text :x="SYNC.x - 10" :y="SYNC.y - 22" font-family="KaTeX_Main" font-size="16" font-weight="600" fill="#fde68a" text-anchor="middle" stroke="#0a1430" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">同步卫星</text>
+    <text
+      :x="SYNC.x - 10"
+      :y="SYNC.y - 22"
+      font-family="KaTeX_Main"
+      font-size="16"
+      font-weight="600"
+      fill="#fde68a"
+      text-anchor="middle"
+      stroke="#0a1430"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      同步卫星
+    </text>
     <circle class="too-equator-ping" :cx="SURFACE.x" :cy="SURFACE.y" r="13" fill="none" stroke="#fbbf24" stroke-width="1.3" opacity="0.65" />
     <circle :cx="SURFACE.x" :cy="SURFACE.y" r="13" fill="#e2a846" opacity="0.36" filter="url(#too-glow)" />
     <rect :x="SURFACE.x - 5.5" :y="SURFACE.y - 7" width="11" height="14" rx="2.6" fill="url(#too-gold)" stroke="#fde68a" stroke-width="1" />
     <circle :cx="SURFACE.x" :cy="SURFACE.y - 0.5" r="2" fill="#0f172a" opacity="0.66" />
     <circle :cx="SURFACE.x - 0.6" :cy="SURFACE.y - 1.2" r="0.8" fill="#f8fafc" opacity="0.8" />
-    <text :x="O.x" :y="SURFACE.y + 40" font-family="KaTeX_Main" font-size="16" font-weight="700" fill="#fcd34d" text-anchor="middle" stroke="#0a1430" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">赤道物体</text>
+    <text
+      :x="O.x"
+      :y="SURFACE.y + 40"
+      font-family="KaTeX_Main"
+      font-size="16"
+      font-weight="700"
+      fill="#fcd34d"
+      text-anchor="middle"
+      stroke="#0a1430"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      赤道物体
+    </text>
   </svg>
 </template>
 
@@ -126,8 +190,8 @@ const SURFACE = { x: O.x, y: O.y + 36 };
 }
 
 .too-halo {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: too-pulse 2.7s ease-in-out infinite;
 }
 
@@ -136,8 +200,8 @@ const SURFACE = { x: O.x, y: O.y + 36 };
 }
 
 .too-equator-ping {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: too-ring 2.1s ease-out infinite;
 }
 
@@ -146,6 +210,7 @@ const SURFACE = { x: O.x, y: O.y + 36 };
   100% {
     opacity: 0.2;
   }
+
   50% {
     opacity: 0.7;
   }
@@ -166,12 +231,13 @@ const SURFACE = { x: O.x, y: O.y + 36 };
 @keyframes too-pulse {
   0%,
   100% {
-    transform: scale(0.88);
     opacity: 0.4;
+    transform: scale(0.88);
   }
+
   50% {
-    transform: scale(1.12);
     opacity: 0.82;
+    transform: scale(1.12);
   }
 }
 
@@ -180,6 +246,7 @@ const SURFACE = { x: O.x, y: O.y + 36 };
     opacity: 0.72;
     transform: scale(0.75);
   }
+
   100% {
     opacity: 0;
     transform: scale(1.55);

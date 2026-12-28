@@ -55,16 +55,77 @@ const AXIS_Y = 150;
       <circle v-for="tick in [128, 210, 322, 392, 514, 574, 692, 730]" :key="`tick-${tick}`" :cx="tick" :cy="AXIS_Y" r="2" />
     </g>
     <g v-for="(node, index) in NODES" :key="node.main">
-      <circle :cx="node.x" :cy="AXIS_Y" :r="node.accent ? 18 : 11" :fill="node.accent ? 'var(--c-accent)' : 'var(--c-accent-2)'" opacity="0.25" filter="url(#ht-aura)" />
-      <circle v-if="node.accent" :cx="node.x" :cy="AXIS_Y" r="21" fill="none" stroke="var(--c-accent)" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.7" />
-      <circle :cx="node.x" :cy="AXIS_Y" :r="node.accent ? 21 : 13" fill="none" :stroke="node.accent ? 'var(--c-accent)' : 'var(--c-neutral-500)'" stroke-width="1.2" opacity="0.48" />
-      <circle :cx="node.x" :cy="AXIS_Y" :r="node.accent ? 10 : 7" :fill="node.accent ? 'url(#ht-glow-gold)' : (index === 3 ? 'url(#ht-glow-gold)' : 'url(#ht-glow-blue)')" :stroke="node.accent ? 'var(--c-accent-light)' : 'var(--c-neutral-300)'" stroke-width="1.1" />
+      <circle
+        :cx="node.x"
+        :cy="AXIS_Y"
+        :r="node.accent ? 18 : 11"
+        :fill="node.accent ? 'var(--c-accent)' : 'var(--c-accent-2)'"
+        opacity="0.25"
+        filter="url(#ht-aura)"
+      />
+      <circle
+        v-if="node.accent"
+        :cx="node.x"
+        :cy="AXIS_Y"
+        r="21"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="1.3"
+        stroke-dasharray="3 4"
+        opacity="0.7"
+      />
+      <circle
+        :cx="node.x"
+        :cy="AXIS_Y"
+        :r="node.accent ? 21 : 13"
+        fill="none"
+        :stroke="node.accent ? 'var(--c-accent)' : 'var(--c-neutral-500)'"
+        stroke-width="1.2"
+        opacity="0.48"
+      />
+      <circle
+        :cx="node.x"
+        :cy="AXIS_Y"
+        :r="node.accent ? 10 : 7"
+        :fill="node.accent ? 'url(#ht-glow-gold)' : index === 3 ? 'url(#ht-glow-gold)' : 'url(#ht-glow-blue)'"
+        :stroke="node.accent ? 'var(--c-accent-light)' : 'var(--c-neutral-300)'"
+        stroke-width="1.1"
+      />
       <circle :cx="node.x - 2" :cy="AXIS_Y - 2.5" r="1.7" fill="var(--c-text)" opacity="0.8" />
-      <line v-if="node.above" :x1="node.x" :y1="AXIS_Y - 23" :x2="node.x" :y2="AXIS_Y - 34" stroke="var(--c-neutral-500)" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.8" />
-      <line v-else :x1="node.x" :y1="AXIS_Y + 23" :x2="node.x" :y2="AXIS_Y + 34" stroke="var(--c-neutral-500)" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.8" />
+      <line
+        v-if="node.above"
+        :x1="node.x"
+        :y1="AXIS_Y - 23"
+        :x2="node.x"
+        :y2="AXIS_Y - 34"
+        stroke="var(--c-neutral-500)"
+        stroke-width="1.2"
+        stroke-dasharray="2 3"
+        opacity="0.8"
+      />
+      <line
+        v-else
+        :x1="node.x"
+        :y1="AXIS_Y + 23"
+        :x2="node.x"
+        :y2="AXIS_Y + 34"
+        stroke="var(--c-neutral-500)"
+        stroke-width="1.2"
+        stroke-dasharray="2 3"
+        opacity="0.8"
+      />
       <template v-if="node.above">
         <text :x="node.x" :y="107" text-anchor="middle" font-size="14" fill="var(--c-text-dim)" font-family="KaTeX_Main">{{ node.sub }}</text>
-        <text :x="node.x" :y="135" text-anchor="middle" font-size="18" font-family="KaTeX_Main" :fill="node.accent ? 'var(--c-accent)' : 'var(--c-text)'" :font-weight="node.accent ? 700 : 400" class="ht-label">
+        <text
+          :x="node.x"
+          :y="135"
+          text-anchor="middle"
+          font-size="18"
+          font-family="KaTeX_Main"
+          :fill="node.accent ? 'var(--c-accent)' : 'var(--c-text)'"
+          :font-weight="node.accent ? 700 : 400"
+          class="ht-label"
+        >
           {{ node.main }}
         </text>
       </template>
@@ -80,7 +141,7 @@ const AXIS_Y = 150;
 .ht-label {
   paint-order: stroke;
   stroke: var(--c-bg);
-  stroke-width: 3px;
   stroke-linejoin: round;
+  stroke-width: 3px;
 }
 </style>

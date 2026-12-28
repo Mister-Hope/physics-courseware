@@ -289,7 +289,14 @@ onUnmounted(stop);
             <stop offset="0.55" stop-color="#0b1630" />
             <stop offset="1" stop-color="#060b18" />
           </radialGradient>
-          <linearGradient id="nc-rim" gradientUnits="userSpaceOnUse" x1="1" y1="1" x2="999" y2="419">
+          <linearGradient
+            id="nc-rim"
+            gradientUnits="userSpaceOnUse"
+            x1="1"
+            y1="1"
+            x2="999"
+            y2="419"
+          >
             <stop offset="0" stop-color="#60a5fa" stop-opacity="0.48" />
             <stop offset="0.5" stop-color="#334155" stop-opacity="0.18" />
             <stop offset="1" stop-color="#60a5fa" stop-opacity="0.36" />
@@ -309,7 +316,16 @@ onUnmounted(stop);
           </filter>
         </defs>
         <rect x="1" y="1" width="998" height="418" rx="26" fill="url(#nc-bg)" />
-        <rect x="1" y="1" width="998" height="418" rx="26" fill="none" stroke="url(#nc-rim)" stroke-width="1.5" />
+        <rect
+          x="1"
+          y="1"
+          width="998"
+          height="418"
+          rx="26"
+          fill="none"
+          stroke="url(#nc-rim)"
+          stroke-width="1.5"
+        />
         <g fill="#cbd5e1">
           <circle class="nc-star" cx="88" cy="72" r="1.6" opacity="0.55" />
           <circle class="nc-star nc-tw2" cx="172" cy="132" r="1" opacity="0.42" />
@@ -350,14 +366,30 @@ onUnmounted(stop);
           stroke-linejoin="round"
         />
         <g>
-          <ellipse :cx="launchPoint.x" :cy="launchPoint.y + 6" rx="23" ry="7" fill="#0b1328" stroke="#64748b" stroke-width="1.2" />
+          <ellipse
+            :cx="launchPoint.x"
+            :cy="launchPoint.y + 6"
+            rx="23"
+            ry="7"
+            fill="#0b1328"
+            stroke="#64748b"
+            stroke-width="1.2"
+          />
           <path
             :d="`M ${launchPoint.x - 13} ${launchPoint.y + 4} L ${launchPoint.x - 9} ${launchPoint.y - 5} L ${launchPoint.x + 9} ${launchPoint.y - 5} L ${launchPoint.x + 13} ${launchPoint.y + 4} Z`"
             fill="url(#nc-pad)"
             stroke="#cbd5e1"
             stroke-width="1"
           />
-          <rect :x="launchPoint.x - 14" :y="launchPoint.y - 7" width="28" height="4" rx="2" fill="#e2e8f0" opacity="0.88" />
+          <rect
+            :x="launchPoint.x - 14"
+            :y="launchPoint.y - 7"
+            width="28"
+            height="4"
+            rx="2"
+            fill="#e2e8f0"
+            opacity="0.88"
+          />
         </g>
         <CourseArrow
           :from="{ x: launchPoint.x + 4, y: launchPoint.y }"
@@ -367,9 +399,34 @@ onUnmounted(stop);
           label="v"
           :label-dy="-14"
         />
-        <circle class="nc-ball-halo" :cx="ball.x" :cy="ball.y" r="19" :fill="regime.color" opacity="0.22" filter="url(#nc-soft)" />
-        <circle class="nc-ball-ring" :cx="ball.x" :cy="ball.y" r="12" fill="none" :stroke="regime.color" stroke-width="1.5" opacity="0.55" />
-        <circle :cx="ball.x" :cy="ball.y" r="7" :fill="regime.color" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
+        <circle
+          class="nc-ball-halo"
+          :cx="ball.x"
+          :cy="ball.y"
+          r="19"
+          :fill="regime.color"
+          opacity="0.22"
+          filter="url(#nc-soft)"
+        />
+        <circle
+          class="nc-ball-ring"
+          :cx="ball.x"
+          :cy="ball.y"
+          r="12"
+          fill="none"
+          :stroke="regime.color"
+          stroke-width="1.5"
+          opacity="0.55"
+        />
+        <circle
+          :cx="ball.x"
+          :cy="ball.y"
+          r="7"
+          :fill="regime.color"
+          stroke="#ffffff"
+          stroke-opacity="0.72"
+          stroke-width="1.2"
+        />
         <circle :cx="ball.x - 2" :cy="ball.y - 2.2" r="2" fill="#ffffff" opacity="0.55" />
       </svg>
     </div>
@@ -389,6 +446,7 @@ onUnmounted(stop);
   flex: 0 0 22%;
   flex-direction: column;
   gap: 0.55rem;
+
   min-width: 0;
 }
 
@@ -417,10 +475,14 @@ onUnmounted(stop);
   padding: 0.15rem 0.62rem;
   border: 1px solid rgb(226 168 70 / 45%);
   border-radius: 2rem;
+
   background: rgb(226 168 70 / 12%);
   color: #e2a846;
+
   font-size: 0.8rem;
+
   cursor: pointer;
+
   transition: all 0.25s ease;
 }
 
@@ -480,8 +542,8 @@ onUnmounted(stop);
 }
 
 .nc-ball-ring {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: nc-ring 1.8s ease-out infinite;
 }
 
@@ -490,6 +552,7 @@ onUnmounted(stop);
   100% {
     opacity: 0.22;
   }
+
   50% {
     opacity: 0.75;
   }
@@ -500,6 +563,7 @@ onUnmounted(stop);
   100% {
     opacity: 0.16;
   }
+
   50% {
     opacity: 0.34;
   }
@@ -510,6 +574,7 @@ onUnmounted(stop);
     opacity: 0.62;
     transform: scale(0.86);
   }
+
   100% {
     opacity: 0;
     transform: scale(1.55);

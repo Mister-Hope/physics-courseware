@@ -31,7 +31,15 @@
 
     <!-- ===== 张紧的上方皮带（金色编织带：主线 + 走线纹理） ===== -->
     <path d="M 98.7 60.1 L 285.9 72.1" stroke="var(--c-accent)" stroke-width="3.4" fill="none" stroke-linecap="round" />
-    <path d="M 112 60.95 L 272 71.2" stroke="var(--c-accent-light)" stroke-width="1.4" fill="none" opacity="0.8" stroke-dasharray="6 5" stroke-linecap="round" />
+    <path
+      d="M 112 60.95 L 272 71.2"
+      stroke="var(--c-accent-light)"
+      stroke-width="1.4"
+      fill="none"
+      opacity="0.8"
+      stroke-dasharray="6 5"
+      stroke-linecap="round"
+    />
 
     <!-- 下方松弛的皮带与两侧包绕弧 -->
     <path d="M 86 142.8 Q 190 166 293 130.6" fill="none" stroke="var(--c-text-dim)" stroke-width="2.4" stroke-dasharray="9 4" />

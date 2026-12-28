@@ -33,7 +33,13 @@ const brightness = computed(() => {
             <feGaussianBlur stdDeviation="7" />
           </filter>
         </defs>
-        <g fill="none" stroke="var(--c-text)" stroke-width="5" stroke-linecap="round" opacity="0.07">
+        <g
+          fill="none"
+          stroke="var(--c-text)"
+          stroke-width="5"
+          stroke-linecap="round"
+          opacity="0.07"
+        >
           <path d="M48 52 V 131" />
           <path d="M48 149 V 236" />
           <path d="M48 52 H 116" />
@@ -74,8 +80,15 @@ const brightness = computed(() => {
         <CircuitBattery :x="48" :y="140" orientation="vertical" polarity emf="E" />
         <CircuitResistor :x="140" :y="52" />
         <CircuitMeter :x="202" :y="52" kind="a" />
-        <circle :cx="290" :cy="130" :r="22 + brightness * 0.2" fill="var(--c-accent)" :opacity="0.08 + brightness * 0.002" filter="url(#dpc-soft)" />
-        <CircuitBulb :x="290" :y="130" orientation="vertical" r="14" label="L" />
+        <circle
+          :cx="290"
+          :cy="130"
+          :r="22 + brightness * 0.2"
+          fill="var(--c-accent)"
+          :opacity="0.08 + brightness * 0.002"
+          filter="url(#dpc-soft)"
+        />
+        <CircuitBulb :x="290" :y="130" orientation="vertical" :r="14" label="L" />
         <CircuitRheostat :x="400" :y="139" orientation="vertical" :slider="(R3 - 2) / 18" />
         <text
           x="372"

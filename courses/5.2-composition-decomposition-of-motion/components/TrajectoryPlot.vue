@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
 /**
  * 第 7 页：x、y 两个方向都匀速时，抓娃娃机爪的轨迹—— 由 x = v_x t、y = v_y t 消去 t 得 y = (v_y/v_x)x，是一条过原点的直线。 坐标轴交给共享
  * CoordAxes（本组件只填 props，不手写坐标轴 SVG）。
@@ -17,7 +18,7 @@ const curves = [
     width: 3.4,
   },
 ];
-const labels = [{ x: 1.7, y: 1.28, math: "v", anchor: "bottom-right" }];
+const labels: PointLabel[] = [{ x: 1.7, y: 1.28, math: "v", anchor: "bottom-right" }];
 </script>
 
 <template>

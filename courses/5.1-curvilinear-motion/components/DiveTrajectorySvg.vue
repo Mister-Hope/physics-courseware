@@ -217,57 +217,70 @@ const path = SEGS.map(
 
 <style scoped>
 .trail-flow {
-  animation: diveFlow 2.4s linear infinite;
+  animation: dive-flow 2.4s linear infinite;
 }
-@keyframes diveFlow {
+
+@keyframes dive-flow {
   from {
     stroke-dashoffset: 19;
   }
+
   to {
     stroke-dashoffset: -19;
   }
 }
+
 .splash-glow {
-  animation: splashGlow 2.6s ease-in-out infinite;
+  animation: splash-glow 2.6s ease-in-out infinite;
 }
-@keyframes splashGlow {
+
+@keyframes splash-glow {
   0%,
   100% {
     opacity: 0.55;
   }
+
   50% {
     opacity: 1;
   }
 }
+
 .splash-ring {
-  animation: splashRing 2.6s ease-in-out infinite;
+  animation: splash-ring 2.6s ease-in-out infinite;
 }
-@keyframes splashRing {
+
+@keyframes splash-ring {
   0% {
-    rx: 8;
     opacity: 0.9;
+    rx: 8px;
   }
+
   70%,
   100% {
-    rx: 34;
     opacity: 0;
+    rx: 34px;
   }
 }
+
 .ripple-lines path {
-  animation: rippleDrift 3.2s ease-in-out infinite;
+  animation: ripple-drift 3.2s ease-in-out infinite;
 }
+
 .ripple-lines path:nth-child(2) {
   animation-delay: -1.2s;
 }
-@keyframes rippleDrift {
+
+@keyframes ripple-drift {
   0%,
   100% {
     transform: translateX(0);
   }
+
   50% {
     transform: translateX(6px);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .trail-flow,
   .splash-glow,

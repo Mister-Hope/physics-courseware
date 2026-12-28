@@ -171,8 +171,18 @@ const bobs = computed(() => {
         stroke-width="2.4"
         stroke-linecap="round"
       />
-      <circle :cx="bobs[0].x" :cy="bobs[0].y" :r="bobs[0].r + 24" :fill="`url(#pc24-${uid}-glow)`" />
-      <circle :cx="bobs[1].x" :cy="bobs[1].y" :r="bobs[1].r + 24" :fill="`url(#pc24-${uid}-glow)`" />
+      <circle
+        :cx="bobs[0].x"
+        :cy="bobs[0].y"
+        :r="bobs[0].r + 24"
+        :fill="`url(#pc24-${uid}-glow)`"
+      />
+      <circle
+        :cx="bobs[1].x"
+        :cy="bobs[1].y"
+        :r="bobs[1].r + 24"
+        :fill="`url(#pc24-${uid}-glow)`"
+      />
       <circle
         :cx="bobs[0].x"
         :cy="bobs[0].y"

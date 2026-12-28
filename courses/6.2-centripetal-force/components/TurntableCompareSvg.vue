@@ -46,7 +46,19 @@ const FB = arrowToCenter(B, 80);
     <path d="M 197.6 47.3 A 126 126 0 0 1 292.5 59.7" fill="none" stroke="var(--c-accent)" stroke-width="9" opacity="0.16" stroke-linecap="round" />
     <path d="M 197.6 47.3 A 126 126 0 0 1 292.5 59.7" fill="none" stroke="var(--c-accent)" stroke-width="2.6" stroke-linecap="round" />
     <path d="M 300.3 64.2 L 287.5 62.9 L 293.5 54.5 Z" fill="var(--c-accent-light)" />
-    <text x="252" y="34" font-family="KaTeX_Main" font-size="17" fill="var(--c-accent-light)" text-anchor="middle" stroke="var(--c-bg-soft)" stroke-width="3" paint-order="stroke">匀速转动</text>
+    <text
+      x="252"
+      y="34"
+      font-family="KaTeX_Main"
+      font-size="17"
+      fill="var(--c-accent-light)"
+      text-anchor="middle"
+      stroke="var(--c-bg-soft)"
+      stroke-width="3"
+      paint-order="stroke"
+    >
+      匀速转动
+    </text>
     <circle :cx="O.x" :cy="O.y" r="9" fill="var(--c-accent)" opacity="0.2" />
     <circle :cx="O.x" :cy="O.y" r="5" fill="var(--c-bg-soft)" stroke="var(--c-neutral-200)" stroke-width="1.4" />
     <circle :cx="O.x" :cy="O.y" r="2.2" fill="var(--c-neutral-200)" />

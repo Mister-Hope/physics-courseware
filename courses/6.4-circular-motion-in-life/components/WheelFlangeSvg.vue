@@ -238,9 +238,24 @@ const caption = { x: 100, y: 104 };
           <line :x1="wheel.center.x - 4.5" :y1="wheel.center.y - 4.5" :x2="wheel.center.x + 4.5" :y2="wheel.center.y + 4.5" />
           <line :x1="wheel.center.x - 4.5" :y1="wheel.center.y + 4.5" :x2="wheel.center.x + 4.5" :y2="wheel.center.y - 4.5" />
         </g>
-        <circle :cx="wheel.center.x" :cy="wheel.center.y" r="4.6" fill="url(#wheel-flange-rim)" :stroke="wheel.outer ? '#f8fafc' : '#cbd5e1'" stroke-width="0.7" />
+        <circle
+          :cx="wheel.center.x"
+          :cy="wheel.center.y"
+          r="4.6"
+          fill="url(#wheel-flange-rim)"
+          :stroke="wheel.outer ? '#f8fafc' : '#cbd5e1'"
+          stroke-width="0.7"
+        />
         <circle :cx="wheel.center.x - 1.2" :cy="wheel.center.y - 1.3" r="1.2" fill="#ffffff" opacity="0.9" />
-        <path :class="{ 'turn-hidden': !showForces }" :d="wheel.flange" fill="none" stroke="var(--c-accent)" stroke-width="11" stroke-linecap="round" opacity="0.22" />
+        <path
+          :class="{ 'turn-hidden': !showForces }"
+          :d="wheel.flange"
+          fill="none"
+          stroke="var(--c-accent)"
+          stroke-width="11"
+          stroke-linecap="round"
+          opacity="0.22"
+        />
         <path :class="{ 'turn-hidden': !showForces }" :d="wheel.flange" fill="none" stroke="var(--c-accent-light)" stroke-width="4.6" stroke-linecap="round" />
       </g>
       <!-- 车厢：半透明玻璃蓝金属顶棚（能透出下面车轮与轨道）+ 高光边 + 车顶压筋/空调包 -->
@@ -265,12 +280,48 @@ const caption = { x: 100, y: 104 };
         stroke-width="1"
         opacity="0.28"
       />
-      <line :x1="CAR.x - CAR.halfWidth + 16" :y1="CAR.y - CAR.halfLength + 6.4" :x2="CAR.x + CAR.halfWidth - 16" :y2="CAR.y - CAR.halfLength + 6.4" stroke="#ffffff" stroke-width="1.4" opacity="0.46" stroke-linecap="round" />
+      <line
+        :x1="CAR.x - CAR.halfWidth + 16"
+        :y1="CAR.y - CAR.halfLength + 6.4"
+        :x2="CAR.x + CAR.halfWidth - 16"
+        :y2="CAR.y - CAR.halfLength + 6.4"
+        stroke="#ffffff"
+        stroke-width="1.4"
+        opacity="0.46"
+        stroke-linecap="round"
+      />
       <g stroke="var(--c-velocity-light)" stroke-width="1.1" opacity="0.25" stroke-linecap="round">
-        <line v-for="ry in 4" :key="`rib-${ry}`" :x1="CAR.x - CAR.halfWidth + 21" :y1="CAR.y + 14 + ry * 11" :x2="CAR.x + CAR.halfWidth - 21" :y2="CAR.y + 14 + ry * 11" />
+        <line
+          v-for="ry in 4"
+          :key="`rib-${ry}`"
+          :x1="CAR.x - CAR.halfWidth + 21"
+          :y1="CAR.y + 14 + ry * 11"
+          :x2="CAR.x + CAR.halfWidth - 21"
+          :y2="CAR.y + 14 + ry * 11"
+        />
       </g>
-      <rect :x="CAR.x - 23" :y="CAR.y + 19" :width="46" :height="24" rx="8" fill="color-mix(in srgb, var(--c-velocity) 35%, transparent)" stroke="var(--c-velocity-light)" stroke-width="0.9" opacity="0.55" />
-      <rect :x="CAR.x - 26" :y="CAR.y + 49" :width="52" :height="17" rx="6" fill="color-mix(in srgb, var(--c-accent) 18%, transparent)" stroke="var(--c-accent)" stroke-width="0.8" opacity="0.5" />
+      <rect
+        :x="CAR.x - 23"
+        :y="CAR.y + 19"
+        :width="46"
+        :height="24"
+        rx="8"
+        fill="color-mix(in srgb, var(--c-velocity) 35%, transparent)"
+        stroke="var(--c-velocity-light)"
+        stroke-width="0.9"
+        opacity="0.55"
+      />
+      <rect
+        :x="CAR.x - 26"
+        :y="CAR.y + 49"
+        :width="52"
+        :height="17"
+        rx="6"
+        fill="color-mix(in srgb, var(--c-accent) 18%, transparent)"
+        stroke="var(--c-accent)"
+        stroke-width="0.8"
+        opacity="0.5"
+      />
       <text :x="carLabel.x" :y="carLabel.y" text-anchor="middle" font-size="16" fill="var(--c-velocity-light)">车</text>
       <!-- 接触点与弹力：外轨对轮缘的弹力沿半径指向圆心 -->
       <g :class="{ 'turn-hidden': !showForces }">

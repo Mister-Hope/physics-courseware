@@ -9,7 +9,15 @@
       </radialGradient>
     </defs>
     <g fill="none" stroke="#38bdf8" stroke-width="6" opacity="0.35">
-      <circle v-for="ring in rings" :key="`glow-${ring.key}`" :cx="ring.cx" :cy="ring.cy" :r="ring.r" :stroke-dasharray="ring.dash" :opacity="ring.opacity * 0.24" />
+      <circle
+        v-for="ring in rings"
+        :key="`glow-${ring.key}`"
+        :cx="ring.cx"
+        :cy="ring.cy"
+        :r="ring.r"
+        :stroke-dasharray="ring.dash"
+        :opacity="ring.opacity * 0.24"
+      />
     </g>
     <g fill="none" stroke="var(--c-physics)" stroke-width="1.4">
       <circle v-for="ring in rings" :key="ring.key" :cx="ring.cx" :cy="ring.cy" :r="ring.r" :stroke-dasharray="ring.dash" :opacity="ring.opacity" />

@@ -12,8 +12,49 @@
     <circle cx="140" cy="32" r="6.4" fill="var(--c-physics)" opacity="0.2" />
     <circle cx="140" cy="32" r="3.2" fill="var(--c-physics)" />
     <!-- 标注 -->
-    <text x="60" y="119" font-size="15" font-family="KaTeX_Math" font-style="italic" text-anchor="middle" fill="var(--c-accent)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">a</text>
-    <text x="130" y="70" font-size="15" font-family="KaTeX_Math" font-style="italic" fill="var(--c-velocity)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">b</text>
-    <text x="62" y="60" font-size="15" font-family="KaTeX_Math" font-style="italic" text-anchor="middle" fill="var(--c-physics)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">a + b</text>
+    <text
+      x="60"
+      y="119"
+      font-size="15"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      text-anchor="middle"
+      fill="var(--c-accent)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      a
+    </text>
+    <text
+      x="130"
+      y="70"
+      font-size="15"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      fill="var(--c-velocity)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      b
+    </text>
+    <text
+      x="62"
+      y="60"
+      font-size="15"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      text-anchor="middle"
+      fill="var(--c-physics)"
+      stroke="var(--c-bg-soft)"
+      stroke-width="4"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
+      a + b
+    </text>
   </svg>
 </template>

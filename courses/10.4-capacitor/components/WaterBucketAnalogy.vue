@@ -356,8 +356,24 @@ onUnmounted(() => {
         stroke-width="5"
         stroke-linecap="round"
       />
-      <line x1="420" y1="96.4" x2="530" y2="96.4" stroke="var(--c-neutral-50)" stroke-width="1.2" opacity="0.22" />
-      <line x1="420" y1="153.4" x2="530" y2="153.4" stroke="var(--c-neutral-50)" stroke-width="1.2" opacity="0.22" />
+      <line
+        x1="420"
+        y1="96.4"
+        x2="530"
+        y2="96.4"
+        stroke="var(--c-neutral-50)"
+        stroke-width="1.2"
+        opacity="0.22"
+      />
+      <line
+        x1="420"
+        y1="153.4"
+        x2="530"
+        y2="153.4"
+        stroke="var(--c-neutral-50)"
+        stroke-width="1.2"
+        opacity="0.22"
+      />
 
       <text
         v-for="x in chargeXs"

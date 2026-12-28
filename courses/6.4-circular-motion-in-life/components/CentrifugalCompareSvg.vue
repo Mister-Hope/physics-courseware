@@ -136,21 +136,24 @@ const legend = { x: CX - 76, swatch: 22, textX: CX - 46, firstY: CY - 86, gap: 2
 
 <style scoped>
 .cmp-start-halo {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: cmp-pulse 2.4s ease-in-out infinite;
 }
+
 @keyframes cmp-pulse {
   0%,
   100% {
-    transform: scale(0.85);
     opacity: 0.55;
+    transform: scale(0.85);
   }
+
   50% {
-    transform: scale(1.25);
     opacity: 0.2;
+    transform: scale(1.25);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .cmp-start-halo {
     animation: none;

@@ -16,7 +16,7 @@
       stroke-width="1.4"
       stroke-dasharray="7 6"
     />
-    <FieldDots :x="56" :y="52" dir="in" :cols="5" :rows="3" :spacing="36" :size="3" :line-width="1.2" opacity="0.55" />
+    <FieldDots :x="56" :y="52" dir="in" :cols="5" :rows="3" :spacing="36" :size="3" :line-width="1.2" :opacity="0.55" />
     <line x1="38" y1="92" x2="222" y2="92" stroke="var(--c-accent)" stroke-width="9" stroke-linecap="round" opacity="0.18" />
     <line x1="38" y1="92" x2="222" y2="92" stroke="var(--c-accent)" stroke-width="4.6" stroke-linecap="round" />
     <CourseArrow :from="{ x: 96, y: 92 }" :to="{ x: 146, y: 92 }" stroke="var(--c-accent-2)" :stroke-width="3.2" label="I" :label-dx="0" :label-dy="-14" />

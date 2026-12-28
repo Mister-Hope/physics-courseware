@@ -28,16 +28,41 @@
       <rect :x="panel.cx - 170" y="200" width="340" height="58" rx="5" fill="url(#li-coat-base)" />
       <rect :x="panel.cx - 170" y="144" width="340" height="56" rx="5" fill="url(#li-coat-sheen)" />
       <rect :x="panel.cx - 170" y="200" width="340" height="58" rx="5" fill="url(#li-coat-sheen)" />
-      <line :x1="panel.cx - 170" y1="144" :x2="panel.cx + 170" y2="144" stroke="var(--c-accent-light)" stroke-width="6" opacity="0.2" filter="url(#li-coat-glow)" />
+      <line
+        :x1="panel.cx - 170"
+        y1="144"
+        :x2="panel.cx + 170"
+        y2="144"
+        stroke="var(--c-accent-light)"
+        stroke-width="6"
+        opacity="0.2"
+        filter="url(#li-coat-glow)"
+      />
       <line :x1="panel.cx - 170" y1="200" :x2="panel.cx + 170" y2="200" stroke="var(--c-accent)" stroke-width="5" opacity="0.24" filter="url(#li-coat-glow)" />
       <line :x1="panel.cx - 170" y1="144" :x2="panel.cx + 170" y2="144" stroke="var(--c-accent-light)" stroke-width="3" />
       <line :x1="panel.cx - 170" y1="200" :x2="panel.cx + 170" y2="200" stroke="var(--c-accent)" stroke-width="3" />
       <text :x="panel.cx - 153" y="183" font-size="28" fill="var(--c-text)">薄膜</text>
       <text :x="panel.cx - 153" y="239" font-size="28" fill="var(--c-text-dim)">基底</text>
       <g filter="url(#li-coat-glow)" opacity="0.3">
-        <line v-for="(beam, bi) in beamsOf(panel.cx)" :key="bi" :x1="beam.x1" :y1="beam.y1" :x2="beam.x2" :y2="beam.y2" :stroke="beam.stroke" stroke-width="7" />
+        <line
+          v-for="(beam, bi) in beamsOf(panel.cx)"
+          :key="bi"
+          :x1="beam.x1"
+          :y1="beam.y1"
+          :x2="beam.x2"
+          :y2="beam.y2"
+          :stroke="beam.stroke"
+          stroke-width="7"
+        />
       </g>
-      <CourseArrow v-for="(beam, bi) in beamsOf(panel.cx)" :key="bi" :from="{ x: beam.x1, y: beam.y1 }" :to="{ x: beam.x2, y: beam.y2 }" :stroke="beam.stroke" :stroke-width="beam.width" />
+      <CourseArrow
+        v-for="(beam, bi) in beamsOf(panel.cx)"
+        :key="bi"
+        :from="{ x: beam.x1, y: beam.y1 }"
+        :to="{ x: beam.x2, y: beam.y2 }"
+        :stroke="beam.stroke"
+        :stroke-width="beam.width"
+      />
       <circle :cx="panel.cx - 18" cy="144" r="3.2" fill="var(--c-accent-light)" opacity="0.9" />
       <circle :cx="panel.cx - 6" cy="200" r="3.2" fill="var(--c-accent-light)" opacity="0.9" />
       <circle :cx="panel.cx + 6" cy="144" r="3.2" fill="var(--c-accent-light)" opacity="0.9" />

@@ -510,8 +510,26 @@ onUnmounted(() => {
             stroke-linecap="round"
             class="transition-colors duration-300"
           />
-          <line x1="127" y1="108.4" x2="173" y2="108.4" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.24" stroke-linecap="round" />
-          <line x1="127" y1="128.4" x2="173" y2="128.4" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.24" stroke-linecap="round" />
+          <line
+            x1="127"
+            y1="108.4"
+            x2="173"
+            y2="108.4"
+            stroke="var(--c-neutral-50)"
+            stroke-width="1.4"
+            opacity="0.24"
+            stroke-linecap="round"
+          />
+          <line
+            x1="127"
+            y1="128.4"
+            x2="173"
+            y2="128.4"
+            stroke="var(--c-neutral-50)"
+            stroke-width="1.4"
+            opacity="0.24"
+            stroke-linecap="round"
+          />
           <text
             x="150"
             y="155"
@@ -606,8 +624,26 @@ onUnmounted(() => {
             stroke-linecap="round"
             class="transition-colors duration-300"
           />
-          <line x1="397" y1="108.4" x2="443" y2="108.4" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.24" stroke-linecap="round" />
-          <line x1="397" y1="128.4" x2="443" y2="128.4" stroke="var(--c-neutral-50)" stroke-width="1.4" opacity="0.24" stroke-linecap="round" />
+          <line
+            x1="397"
+            y1="108.4"
+            x2="443"
+            y2="108.4"
+            stroke="var(--c-neutral-50)"
+            stroke-width="1.4"
+            opacity="0.24"
+            stroke-linecap="round"
+          />
+          <line
+            x1="397"
+            y1="128.4"
+            x2="443"
+            y2="128.4"
+            stroke="var(--c-neutral-50)"
+            stroke-width="1.4"
+            opacity="0.24"
+            stroke-linecap="round"
+          />
           <text
             x="420"
             y="155"
@@ -658,7 +694,15 @@ onUnmounted(() => {
           stroke-width="2.5"
         />
         <g class="cursor-pointer" @click="performReset">
-          <circle cx="500" cy="120" r="27" fill="none" stroke="var(--c-ok)" stroke-width="6" opacity="0.1" />
+          <circle
+            cx="500"
+            cy="120"
+            r="27"
+            fill="none"
+            stroke="var(--c-ok)"
+            stroke-width="6"
+            opacity="0.1"
+          />
           <circle
             cx="500"
             cy="120"
@@ -667,7 +711,15 @@ onUnmounted(() => {
             stroke="var(--c-ok)"
             stroke-width="2.5"
           />
-          <circle cx="500" cy="120" r="15" fill="none" stroke="var(--c-ok)" stroke-width="1" opacity="0.22" />
+          <circle
+            cx="500"
+            cy="120"
+            r="15"
+            fill="none"
+            stroke="var(--c-ok)"
+            stroke-width="1"
+            opacity="0.22"
+          />
           <text
             x="500"
             y="128"
@@ -737,7 +789,11 @@ onUnmounted(() => {
   border: 1px solid color-mix(in srgb, var(--c-neutral-700) 30%, transparent);
   border-radius: var(--radius-md);
   background:
-    radial-gradient(90% 120% at 28% 18%, color-mix(in srgb, var(--c-accent) 7%, transparent), transparent 62%),
+    radial-gradient(
+      90% 120% at 28% 18%,
+      color-mix(in srgb, var(--c-accent) 7%, transparent),
+      transparent 62%
+    ),
     color-mix(in srgb, var(--c-neutral-900) 50%, transparent);
 }
 

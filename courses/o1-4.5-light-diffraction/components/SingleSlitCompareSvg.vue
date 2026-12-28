@@ -59,7 +59,17 @@
       <circle cx="180" cy="87" r="57" fill="url(#ssc-top-slit-glow)" stroke="none" />
       <g filter="url(#ssc-bloom)" opacity="0.6">
         <line v-for="x in topIncoming" :key="'tig' + x" :x1="x" y1="56" :x2="x" y2="125" stroke="var(--c-accent-2)" stroke-width="7" opacity="0.36" />
-        <line v-for="x in topOutgoing" :key="'tog' + x" :x1="x" :y1="topEdge(x)" :x2="x" :y2="bottomEdge(x)" stroke="var(--c-accent-2)" stroke-width="7" opacity="0.42" />
+        <line
+          v-for="x in topOutgoing"
+          :key="'tog' + x"
+          :x1="x"
+          :y1="topEdge(x)"
+          :x2="x"
+          :y2="bottomEdge(x)"
+          stroke="var(--c-accent-2)"
+          stroke-width="7"
+          opacity="0.42"
+        />
       </g>
       <line v-for="x in topIncoming" :key="'ti' + x" :x1="x" y1="56" :x2="x" y2="125" stroke="url(#ssc-top-wave-grad)" stroke-width="3" opacity="0.8" />
       <line

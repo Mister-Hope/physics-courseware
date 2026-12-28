@@ -29,18 +29,23 @@
 
     <!-- 斜面上的木块（沿斜面倾斜，底边贴合坡面） -->
     <g transform="translate(148,129.1) rotate(-29.54)">
-      <rect
-        x="-28"
-        y="-22"
-        width="56"
-        height="22"
-        rx="4"
-        fill="url(#boi-wood)"
-        stroke="var(--c-accent)"
-        stroke-width="2.4"
+      <rect x="-28" y="-22" width="56" height="22" rx="4" fill="url(#boi-wood)" stroke="var(--c-accent)" stroke-width="2.4" />
+      <line
+        x1="-22"
+        y1="-17.8"
+        x2="12"
+        y2="-17.8"
+        stroke="color-mix(in srgb, var(--c-accent-light) 68%, transparent)"
+        stroke-width="1.5"
+        stroke-linecap="round"
       />
-      <line x1="-22" y1="-17.8" x2="12" y2="-17.8" stroke="color-mix(in srgb, var(--c-accent-light) 68%, transparent)" stroke-width="1.5" stroke-linecap="round" />
-      <path d="M -17 -8 q 8 -2.6 16 0 t 16 0" fill="none" stroke="color-mix(in srgb, var(--c-accent) 46%, transparent)" stroke-width="1.3" stroke-linecap="round" />
+      <path
+        d="M -17 -8 q 8 -2.6 16 0 t 16 0"
+        fill="none"
+        stroke="color-mix(in srgb, var(--c-accent) 46%, transparent)"
+        stroke-width="1.3"
+        stroke-linecap="round"
+      />
     </g>
 
     <!-- 静摩擦力沿斜面向上；虚线箭头表示相对运动趋势沿斜面向下 -->
@@ -50,6 +55,8 @@
       <tspan font-family="KaTeX_Math" font-style="italic">F</tspan>
       <tspan dy="5" font-size="11">静</tspan>
     </text>
-    <text x="26" y="168" font-size="14" fill="var(--c-text-dim)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">相对运动趋势</text>
+    <text x="26" y="168" font-size="14" fill="var(--c-text-dim)" stroke="var(--c-bg-soft)" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
+      相对运动趋势
+    </text>
   </svg>
 </template>

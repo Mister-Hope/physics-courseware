@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useId } from 'vue';
+import { useId } from "vue";
 
-const uid = `bh-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, '')}`;
+const uid = `bh-${useId().replaceAll(/[^a-zA-Z0-9_-]/gu, "")}`;
 
 const { showForces = false, showLength = false } = defineProps<{
   showForces?: boolean;
@@ -51,16 +51,7 @@ const { showForces = false, showLength = false } = defineProps<{
     <circle cx="357" cy="125" r="12" :fill="`url(#${uid}-roller)`" stroke="var(--c-accent-light)" stroke-width="2.4" />
     <circle cx="357" cy="125" r="7.5" fill="none" stroke="var(--c-accent)" stroke-opacity="0.7" stroke-width="1.2" />
     <circle cx="357" cy="125" r="3.2" fill="var(--c-accent-light)" />
-    <rect
-      x="112"
-      y="70"
-      width="60"
-      height="42"
-      rx="4"
-      :fill="`url(#${uid}-block)`"
-      stroke="var(--c-velocity-light)"
-      stroke-width="2.4"
-    />
+    <rect x="112" y="70" width="60" height="42" rx="4" :fill="`url(#${uid}-block)`" stroke="var(--c-velocity-light)" stroke-width="2.4" />
     <line x1="122" y1="77" x2="162" y2="77" stroke="#fff" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round" />
     <text x="92" y="97" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="22" fill="var(--c-text)">m</text>
     <CourseArrow :from="{ x: 212, y: 125 }" :to="{ x: 288, y: 125 }" stroke="var(--c-accent)" :stroke-width="2.4" />

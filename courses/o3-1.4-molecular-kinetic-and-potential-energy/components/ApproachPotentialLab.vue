@@ -191,10 +191,28 @@ const labels = computed(() => [
           {{ forceLabel }}
         </text>
         <g>
-          <line :x1="aX" y1="88" :x2="bX" y2="88" stroke="var(--c-text-mute)" stroke-width="1" stroke-dasharray="3 4" />
+          <line
+            :x1="aX"
+            y1="88"
+            :x2="bX"
+            y2="88"
+            stroke="var(--c-text-mute)"
+            stroke-width="1"
+            stroke-dasharray="3 4"
+          />
           <line :x1="aX" y1="83" :x2="aX" y2="93" stroke="var(--c-text-mute)" stroke-width="1" />
           <line :x1="bX" y1="83" :x2="bX" y2="93" stroke="var(--c-text-mute)" stroke-width="1" />
-          <text :x="centerX" y="109" text-anchor="middle" fill="var(--c-text-dim)" font-size="16" font-family="KaTeX_Math" font-style="italic">r</text>
+          <text
+            :x="centerX"
+            y="109"
+            text-anchor="middle"
+            fill="var(--c-text-dim)"
+            font-size="16"
+            font-family="KaTeX_Math"
+            font-style="italic"
+          >
+            r
+          </text>
         </g>
       </svg>
     </div>
@@ -216,7 +234,7 @@ const labels = computed(() => [
       <CoordAxes
         :x-range="[0, 4.2]"
         :y-range="[-1.32, 1.5]"
-        :x-axis="{ quantity: 'r', side: 'bottom' }"
+        :x-axis="{ quantity: 'r', side: 'below' }"
         :y-axis="{ quantity: 'E', sub: 'p', side: 'left' }"
         :curves="curvePoints"
         :labels="labels"

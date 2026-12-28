@@ -73,8 +73,29 @@ const uid = useId().replaceAll(":", "");
     </g>
     <CircuitResistor :x="120" :y="160" orientation="vertical" label="R" />
     <!-- 扫过的面积 -->
-    <rect v-if="step >= 2" x="230" y="80" width="110" height="160" :fill="`url(#cds-${uid}-area)`" stroke="var(--c-accent)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="5 4" />
-    <text v-if="step >= 2" x="285" y="166" text-anchor="middle" font-family="KaTeX_Math, serif" font-style="italic" font-size="20" fill="var(--c-accent)" :filter="`url(#cds-${uid}-gold)`">
+    <rect
+      v-if="step >= 2"
+      x="230"
+      y="80"
+      width="110"
+      height="160"
+      :fill="`url(#cds-${uid}-area)`"
+      stroke="var(--c-accent)"
+      stroke-opacity="0.45"
+      stroke-width="1.2"
+      stroke-dasharray="5 4"
+    />
+    <text
+      v-if="step >= 2"
+      x="285"
+      y="166"
+      text-anchor="middle"
+      font-family="KaTeX_Math, serif"
+      font-style="italic"
+      font-size="20"
+      fill="var(--c-accent)"
+      :filter="`url(#cds-${uid}-gold)`"
+    >
       ΔS
     </text>
     <!-- 末位置（虚线棒） -->

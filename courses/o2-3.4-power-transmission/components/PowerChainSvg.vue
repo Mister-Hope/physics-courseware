@@ -49,7 +49,7 @@ const boxes = [
     <line x1="282" y1="68" x2="314" y2="68" stroke-width="2" :stroke="wireStroke" />
     <line x1="358" y1="68" x2="390" y2="68" stroke-width="2" :stroke="wireStroke" />
     <line v-if="active" x1="282" y1="68" x2="390" y2="68" stroke="var(--c-accent)" stroke-width="10" opacity="0.1" />
-    <CircuitResistor :x="336" :y="68" orientation="horizontal" length="44" label="r" :color="active ? 'var(--c-accent)' : 'var(--c-text-dim)'" />
+    <CircuitResistor :x="336" :y="68" orientation="horizontal" :length="44" label="r" :color="active ? 'var(--c-accent)' : 'var(--c-text-dim)'" />
     <text x="336" y="34" text-anchor="middle" font-size="12" :fill="active ? 'var(--c-accent)' : 'var(--c-text-dim)'">高压输电线</text>
   </svg>
 </template>

@@ -124,10 +124,26 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
           </defs>
 
           <rect x="1" y="1" width="378" height="134" rx="17" fill="url(#tf-bg-a)" />
-          <rect x="1" y="1" width="378" height="134" rx="17" fill="none" stroke="#60a5fa" stroke-opacity="0.3" stroke-width="1.3" />
+          <rect
+            x="1"
+            y="1"
+            width="378"
+            height="134"
+            rx="17"
+            fill="none"
+            stroke="#60a5fa"
+            stroke-opacity="0.3"
+            stroke-width="1.3"
+          />
 
           <!-- 车外的世界正向后掠过：用流光短线表现相对运动 -->
-          <g class="tf-streaks" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.34">
+          <g
+            class="tf-streaks"
+            stroke="#60a5fa"
+            stroke-width="2"
+            stroke-linecap="round"
+            opacity="0.34"
+          >
             <line x1="10" y1="50" x2="50" y2="50" />
             <line x1="22" y1="67" x2="48" y2="67" />
             <line x1="4" y1="86" x2="54" y2="86" />
@@ -137,7 +153,6 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
             <line x1="320" y1="89" x2="368" y2="89" />
             <line x1="330" y1="104" x2="354" y2="104" />
           </g>
-
 
           <!-- 车厢壳体 -->
           <rect
@@ -220,8 +235,22 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
 
           <!-- 两束光：柔光层 + 亮芯层，同时向两侧推进 -->
           <g opacity="0.34" filter="url(#tf-soft-a)">
-            <line :x1="CAR_CENTER_A" :y1="MID_Y" :x2="CAR_CENTER_A - carFrameReach" :y2="MID_Y" stroke="#fbbf24" stroke-width="8" />
-            <line :x1="CAR_CENTER_A" :y1="MID_Y" :x2="CAR_CENTER_A + carFrameReach" :y2="MID_Y" stroke="#fbbf24" stroke-width="8" />
+            <line
+              :x1="CAR_CENTER_A"
+              :y1="MID_Y"
+              :x2="CAR_CENTER_A - carFrameReach"
+              :y2="MID_Y"
+              stroke="#fbbf24"
+              stroke-width="8"
+            />
+            <line
+              :x1="CAR_CENTER_A"
+              :y1="MID_Y"
+              :x2="CAR_CENTER_A + carFrameReach"
+              :y2="MID_Y"
+              stroke="#fbbf24"
+              stroke-width="8"
+            />
           </g>
           <line
             :x1="CAR_CENTER_A - carFrameReach"
@@ -251,18 +280,86 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
 
           <!-- 到达瞬间：两壁各亮起一枚光斑 -->
           <g :opacity="carFrameHit ? 1 : 0">
-            <circle :cx="carFrameWallLeft" :cy="MID_Y" r="9.5" fill="#fde68a" opacity="0.3" filter="url(#tf-soft-a)" />
-            <circle :cx="carFrameWallRight" :cy="MID_Y" r="9.5" fill="#fde68a" opacity="0.3" filter="url(#tf-soft-a)" />
-            <circle :cx="carFrameWallLeft" :cy="MID_Y" r="4" fill="#fffbe8" filter="url(#tf-glow-a)" />
-            <circle :cx="carFrameWallRight" :cy="MID_Y" r="4" fill="#fffbe8" filter="url(#tf-glow-a)" />
+            <circle
+              :cx="carFrameWallLeft"
+              :cy="MID_Y"
+              r="9.5"
+              fill="#fde68a"
+              opacity="0.3"
+              filter="url(#tf-soft-a)"
+            />
+            <circle
+              :cx="carFrameWallRight"
+              :cy="MID_Y"
+              r="9.5"
+              fill="#fde68a"
+              opacity="0.3"
+              filter="url(#tf-soft-a)"
+            />
+            <circle
+              :cx="carFrameWallLeft"
+              :cy="MID_Y"
+              r="4"
+              fill="#fffbe8"
+              filter="url(#tf-glow-a)"
+            />
+            <circle
+              :cx="carFrameWallRight"
+              :cy="MID_Y"
+              r="4"
+              fill="#fffbe8"
+              filter="url(#tf-glow-a)"
+            />
           </g>
 
           <!-- 中央光源 -->
-          <circle class="tf-source-pulse" :cx="CAR_CENTER_A" :cy="MID_Y" r="12" fill="none" stroke="#fbbf24" stroke-width="1.3" />
-          <circle :cx="CAR_CENTER_A" :cy="MID_Y" r="5.2" fill="url(#tf-src-a)" stroke="#fffbe8" stroke-width="0.9" filter="url(#tf-glow-a)" />
+          <circle
+            class="tf-source-pulse"
+            :cx="CAR_CENTER_A"
+            :cy="MID_Y"
+            r="12"
+            fill="none"
+            stroke="#fbbf24"
+            stroke-width="1.3"
+          />
+          <circle
+            :cx="CAR_CENTER_A"
+            :cy="MID_Y"
+            r="5.2"
+            fill="url(#tf-src-a)"
+            stroke="#fffbe8"
+            stroke-width="0.9"
+            filter="url(#tf-glow-a)"
+          />
 
-          <text :x="carFrameWallLeft" y="19" fill="#bfdbfe" stroke="#071120" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-size="14.5" font-weight="600" text-anchor="middle">后壁</text>
-          <text :x="carFrameWallRight" y="19" fill="#bfdbfe" stroke="#071120" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-size="14.5" font-weight="600" text-anchor="middle">前壁</text>
+          <text
+            :x="carFrameWallLeft"
+            y="19"
+            fill="#bfdbfe"
+            stroke="#071120"
+            stroke-width="4"
+            paint-order="stroke"
+            stroke-linejoin="round"
+            font-size="14.5"
+            font-weight="600"
+            text-anchor="middle"
+          >
+            后壁
+          </text>
+          <text
+            :x="carFrameWallRight"
+            y="19"
+            fill="#bfdbfe"
+            stroke="#071120"
+            stroke-width="4"
+            paint-order="stroke"
+            stroke-linejoin="round"
+            font-size="14.5"
+            font-weight="600"
+            text-anchor="middle"
+          >
+            前壁
+          </text>
         </svg>
       </div>
 
@@ -308,7 +405,17 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
           </defs>
 
           <rect x="1" y="1" width="378" height="134" rx="17" fill="url(#tf-bg-b)" />
-          <rect x="1" y="1" width="378" height="134" rx="17" fill="none" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1.3" />
+          <rect
+            x="1"
+            y="1"
+            width="378"
+            height="134"
+            rx="17"
+            fill="none"
+            stroke="#2dd4bf"
+            stroke-opacity="0.24"
+            stroke-width="1.3"
+          />
           <ellipse cx="190" cy="120" rx="176" ry="7" fill="#2dd4bf" opacity="0.08" />
 
           <SurfaceHatch
@@ -406,8 +513,22 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
 
           <!-- 光对地仍以 c 向两侧传播；左束先到后壁，右束后到前壁 -->
           <g opacity="0.34" filter="url(#tf-soft-b)">
-            <line :x1="EMIT_X" :y1="MID_Y" :x2="lightBack" :y2="MID_Y" stroke="#fbbf24" stroke-width="8" />
-            <line :x1="EMIT_X" :y1="MID_Y" :x2="lightFront" :y2="MID_Y" stroke="#fbbf24" stroke-width="8" />
+            <line
+              :x1="EMIT_X"
+              :y1="MID_Y"
+              :x2="lightBack"
+              :y2="MID_Y"
+              stroke="#fbbf24"
+              stroke-width="8"
+            />
+            <line
+              :x1="EMIT_X"
+              :y1="MID_Y"
+              :x2="lightFront"
+              :y2="MID_Y"
+              stroke="#fbbf24"
+              stroke-width="8"
+            />
           </g>
           <line
             :x1="EMIT_X"
@@ -429,8 +550,24 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
           />
 
           <!-- 闪光发出点 -->
-          <circle class="tf-source-pulse" :cx="EMIT_X" :cy="MID_Y" r="11" fill="none" stroke="#fbbf24" stroke-width="1.3" />
-          <circle :cx="EMIT_X" :cy="MID_Y" r="4.6" fill="url(#tf-src-b)" stroke="#fffbe8" stroke-width="0.8" filter="url(#tf-glow-b)" />
+          <circle
+            class="tf-source-pulse"
+            :cx="EMIT_X"
+            :cy="MID_Y"
+            r="11"
+            fill="none"
+            stroke="#fbbf24"
+            stroke-width="1.3"
+          />
+          <circle
+            :cx="EMIT_X"
+            :cy="MID_Y"
+            r="4.6"
+            fill="url(#tf-src-b)"
+            stroke="#fffbe8"
+            stroke-width="0.8"
+            filter="url(#tf-glow-b)"
+          />
 
           <!-- 波前；到达壁后消失 -->
           <circle
@@ -452,16 +589,55 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
 
           <!-- 到达瞬间的壁面光斑 -->
           <g :opacity="hitRear ? 1 : 0">
-            <circle :cx="rearWall" :cy="MID_Y" r="9.5" fill="#fde68a" opacity="0.3" filter="url(#tf-soft-b)" />
+            <circle
+              :cx="rearWall"
+              :cy="MID_Y"
+              r="9.5"
+              fill="#fde68a"
+              opacity="0.3"
+              filter="url(#tf-soft-b)"
+            />
             <circle :cx="rearWall" :cy="MID_Y" r="4" fill="#fffbe8" filter="url(#tf-glow-b)" />
           </g>
           <g :opacity="hitFront ? 1 : 0">
-            <circle :cx="frontWall" :cy="MID_Y" r="9.5" fill="#fde68a" opacity="0.3" filter="url(#tf-soft-b)" />
+            <circle
+              :cx="frontWall"
+              :cy="MID_Y"
+              r="9.5"
+              fill="#fde68a"
+              opacity="0.3"
+              filter="url(#tf-soft-b)"
+            />
             <circle :cx="frontWall" :cy="MID_Y" r="4" fill="#fffbe8" filter="url(#tf-glow-b)" />
           </g>
 
-          <text :x="rearWall + 6" y="22" fill="#bfdbfe" stroke="#071120" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-size="14.5" font-weight="600">后壁</text>
-          <text :x="frontWall - 6" y="22" fill="#bfdbfe" stroke="#071120" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-size="14.5" font-weight="600" text-anchor="end">前壁</text>
+          <text
+            :x="rearWall + 6"
+            y="22"
+            fill="#bfdbfe"
+            stroke="#071120"
+            stroke-width="4"
+            paint-order="stroke"
+            stroke-linejoin="round"
+            font-size="14.5"
+            font-weight="600"
+          >
+            后壁
+          </text>
+          <text
+            :x="frontWall - 6"
+            y="22"
+            fill="#bfdbfe"
+            stroke="#071120"
+            stroke-width="4"
+            paint-order="stroke"
+            stroke-linejoin="round"
+            font-size="14.5"
+            font-weight="600"
+            text-anchor="end"
+          >
+            前壁
+          </text>
         </svg>
       </div>
     </div>
@@ -531,7 +707,6 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
   display: block;
   width: 100%;
   height: auto;
-
   filter: drop-shadow(0 8px 16px rgb(2 6 23 / 55%));
 }
 
@@ -540,8 +715,8 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
 }
 
 .tf-source-pulse {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: tf-ping 2.2s ease-out infinite;
 }
 
@@ -556,14 +731,17 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
   border-radius: 999px;
 
   background: linear-gradient(180deg, rgb(30 41 59 / 82%), rgb(15 23 42 / 82%));
-  box-shadow: inset 0 1px rgb(255 255 255 / 6%);
   color: #cbd5e1;
+  box-shadow: inset 0 1px rgb(255 255 255 / 6%);
 
   font-size: 0.76rem;
   font-family: inherit;
 
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .tf-btn:hover {
@@ -573,26 +751,29 @@ const hitFront = computed(() => time.value >= T_FRONT - 1e-9);
 
 @keyframes tf-whiz {
   0% {
-    transform: translateX(8px);
     opacity: 0.12;
+    transform: translateX(8px);
   }
+
   35% {
     opacity: 0.4;
   }
+
   100% {
-    transform: translateX(-14px);
     opacity: 0.12;
+    transform: translateX(-14px);
   }
 }
 
 @keyframes tf-ping {
   0% {
-    transform: scale(0.55);
     opacity: 0.8;
+    transform: scale(0.55);
   }
+
   100% {
-    transform: scale(1.7);
     opacity: 0;
+    transform: scale(1.7);
   }
 }
 

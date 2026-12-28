@@ -113,20 +113,113 @@ const pathD = ((): string => {
       :thickness="12"
       :gap="20"
     />
-    <rect x="72" y="255" width="62" height="8" rx="4" fill="url(#tbdBase)" stroke="var(--c-neutral-500)" stroke-width="0.9" />
+    <rect
+      x="72"
+      y="255"
+      width="62"
+      height="8"
+      rx="4"
+      fill="url(#tbdBase)"
+      stroke="var(--c-neutral-500)"
+      stroke-width="0.9"
+    />
     <!-- 支架立柱：金属拉丝高光 -->
-    <rect x="96" y="40" width="14" height="222" rx="6" fill="url(#tbdPost)" stroke="var(--c-neutral-500)" stroke-width="0.8" />
-    <line x1="99.5" y1="46" x2="99.5" y2="252" stroke="#ffffff" stroke-width="1.6" opacity="0.28" stroke-linecap="round" />
+    <rect
+      x="96"
+      y="40"
+      width="14"
+      height="222"
+      rx="6"
+      fill="url(#tbdPost)"
+      stroke="var(--c-neutral-500)"
+      stroke-width="0.8"
+    />
+    <line
+      x1="99.5"
+      y1="46"
+      x2="99.5"
+      y2="252"
+      stroke="#ffffff"
+      stroke-width="1.6"
+      opacity="0.28"
+      stroke-linecap="round"
+    />
     <!-- 弹性金属片：暖金渐变 + 外发光 + 上沿高光 -->
-    <line x1="103" y1="78" x2="240" y2="78" stroke="var(--c-accent)" stroke-width="13" stroke-linecap="round" opacity="0.16" />
-    <line x1="103" y1="78" x2="240" y2="78" stroke="url(#tbdPlate)" stroke-width="5.4" stroke-linecap="round" />
-    <line x1="110" y1="76" x2="232" y2="76" stroke="#fff7d6" stroke-width="1.2" opacity="0.65" stroke-linecap="round" />
+    <line
+      x1="103"
+      y1="78"
+      x2="240"
+      y2="78"
+      stroke="var(--c-accent)"
+      stroke-width="13"
+      stroke-linecap="round"
+      opacity="0.16"
+    />
+    <line
+      x1="103"
+      y1="78"
+      x2="240"
+      y2="78"
+      stroke="url(#tbdPlate)"
+      stroke-width="5.4"
+      stroke-linecap="round"
+    />
+    <line
+      x1="110"
+      y1="76"
+      x2="232"
+      y2="76"
+      stroke="#fff7d6"
+      stroke-width="1.2"
+      opacity="0.65"
+      stroke-linecap="round"
+    />
     <!-- 小锤：握柄转轴 + 金属锤头 -->
-    <rect x="158" y="38" width="30" height="17" rx="5" fill="var(--c-neutral-600)" stroke="var(--c-neutral-500)" stroke-width="0.9" />
-    <line x1="188" y1="46" x2="226" y2="14" stroke="url(#tbdHammer)" stroke-width="5.4" stroke-linecap="round" />
-    <line x1="190" y1="44" x2="224" y2="15" stroke="#ffffff" stroke-width="1" opacity="0.4" stroke-linecap="round" />
-    <circle cx="173" cy="46.5" r="3.6" fill="var(--c-accent-light)" stroke="var(--c-accent)" stroke-width="1" />
-    <circle cx="227" cy="13" r="4.6" fill="var(--c-accent-light)" stroke="#fff7d6" stroke-width="1" />
+    <rect
+      x="158"
+      y="38"
+      width="30"
+      height="17"
+      rx="5"
+      fill="var(--c-neutral-600)"
+      stroke="var(--c-neutral-500)"
+      stroke-width="0.9"
+    />
+    <line
+      x1="188"
+      y1="46"
+      x2="226"
+      y2="14"
+      stroke="url(#tbdHammer)"
+      stroke-width="5.4"
+      stroke-linecap="round"
+    />
+    <line
+      x1="190"
+      y1="44"
+      x2="224"
+      y2="15"
+      stroke="#ffffff"
+      stroke-width="1"
+      opacity="0.4"
+      stroke-linecap="round"
+    />
+    <circle
+      cx="173"
+      cy="46.5"
+      r="3.6"
+      fill="var(--c-accent-light)"
+      stroke="var(--c-accent)"
+      stroke-width="1"
+    />
+    <circle
+      cx="227"
+      cy="13"
+      r="4.6"
+      fill="var(--c-accent-light)"
+      stroke="#fff7d6"
+      stroke-width="1"
+    />
 
     <!-- 两球的路径预告 -->
     <path
@@ -170,33 +263,73 @@ const pathD = ((): string => {
     />
     <!-- A 球（暖金，抛出）柔光 + 立体球 -->
     <circle class="tbd-halo" :cx="ballA.x" :cy="ballA.y" r="23" fill="url(#tbdHaloA)" />
-    <circle :cx="ballA.x" :cy="ballA.y" r="11" fill="url(#tbdBallA)" stroke="#f5d08a" stroke-width="1.6" />
-    <ellipse :cx="ballA.x - 3.6" :cy="ballA.y - 4.4" rx="3.4" ry="2.2" fill="#ffffff" opacity="0.72" />
+    <circle
+      :cx="ballA.x"
+      :cy="ballA.y"
+      r="11"
+      fill="url(#tbdBallA)"
+      stroke="#f5d08a"
+      stroke-width="1.6"
+    />
+    <ellipse
+      :cx="ballA.x - 3.6"
+      :cy="ballA.y - 4.4"
+      rx="3.4"
+      ry="2.2"
+      fill="#ffffff"
+      opacity="0.72"
+    />
     <!-- B 球（蓝色，自由下落）柔光 + 立体球 -->
     <circle class="tbd-halo" :cx="ballB.x" :cy="ballB.y" r="21" fill="url(#tbdHaloB)" />
-    <circle :cx="ballB.x" :cy="ballB.y" r="11" fill="url(#tbdBallB)" stroke="var(--c-velocity-light)" stroke-width="1.6" />
-    <ellipse :cx="ballB.x - 3.6" :cy="ballB.y - 4.4" rx="3.4" ry="2.2" fill="#ffffff" opacity="0.72" />
+    <circle
+      :cx="ballB.x"
+      :cy="ballB.y"
+      r="11"
+      fill="url(#tbdBallB)"
+      stroke="var(--c-velocity-light)"
+      stroke-width="1.6"
+    />
+    <ellipse
+      :cx="ballB.x - 3.6"
+      :cy="ballB.y - 4.4"
+      rx="3.4"
+      ry="2.2"
+      fill="#ffffff"
+      opacity="0.72"
+    />
     <!-- 球标（带深色描边，任何位置都可读） -->
-    <g font-size="18" font-weight="700" stroke="var(--c-bg-soft)" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">
+    <g
+      font-size="18"
+      font-weight="700"
+      stroke="var(--c-bg-soft)"
+      stroke-width="3.6"
+      paint-order="stroke"
+      stroke-linejoin="round"
+    >
       <text :x="ballA.x + 16" :y="ballA.y + 7" fill="var(--c-accent-light)">A</text>
       <text :x="ballB.x - 29" :y="ballB.y + 7" fill="var(--c-velocity-light)">B</text>
     </g>
-    <text x="132" y="292" text-anchor="middle" font-size="16" fill="var(--c-text-dim)">同时落地</text>
+    <text x="132" y="292" text-anchor="middle" font-size="16" fill="var(--c-text-dim)">
+      同时落地
+    </text>
   </svg>
 </template>
 
 <style scoped>
 .tbd-halo {
-  animation: tbdPulse 1.8s ease-in-out infinite alternate;
+  animation: tbd-pulse 1.8s ease-in-out infinite alternate;
 }
-@keyframes tbdPulse {
+
+@keyframes tbd-pulse {
   from {
     opacity: 0.55;
   }
+
   to {
     opacity: 1;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .tbd-halo {
     animation: none;

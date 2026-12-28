@@ -1,10 +1,29 @@
 <template>
   <!-- 第 15 页例题：从 h 高处以 30° 斜向上抛出的石块，标出抛出点、初速度方向、仰角与落地点 -->
-  <svg width="340" height="320" viewBox="0 0 340 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; margin: 0 auto" aria-label="从离地 10 米高处以 30 度仰角斜向上抛出的石块，沿虚线抛物线落到地面">
+  <svg
+    width="340"
+    height="320"
+    viewBox="0 0 340 320"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    style="display: block; margin: 0 auto"
+    aria-label="从离地 10 米高处以 30 度仰角斜向上抛出的石块，沿虚线抛物线落到地面"
+  >
     <defs>
-      <linearGradient id="pj-ground" x1="20" y1="290" x2="330" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#475569" /><stop offset="0.5" stop-color="#94a3b8" /><stop offset="1" stop-color="#475569" /></linearGradient>
-      <radialGradient id="pj-ball" cx="0.35" cy="0.3" r="0.76"><stop stop-color="#fff1c2" /><stop offset="0.42" stop-color="#f0b858" /><stop offset="1" stop-color="#b76815" /></radialGradient>
-      <radialGradient id="pj-aura" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#60a5fa" stop-opacity="0.2" /><stop offset="1" stop-color="#60a5fa" stop-opacity="0" /></radialGradient>
+      <linearGradient id="pj-ground" x1="20" y1="290" x2="330" y2="290" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#475569" />
+        <stop offset="0.5" stop-color="#94a3b8" />
+        <stop offset="1" stop-color="#475569" />
+      </linearGradient>
+      <radialGradient id="pj-ball" cx="0.35" cy="0.3" r="0.76">
+        <stop stop-color="#fff1c2" />
+        <stop offset="0.42" stop-color="#f0b858" />
+        <stop offset="1" stop-color="#b76815" />
+      </radialGradient>
+      <radialGradient id="pj-aura" cx="0.5" cy="0.5" r="0.5">
+        <stop stop-color="#60a5fa" stop-opacity="0.2" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+      </radialGradient>
       <filter id="pj-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" /></filter>
       <filter id="pj-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" /></filter>
     </defs>
@@ -26,15 +45,37 @@
     <CourseArrow :from="{ x: 100, y: 80 }" :to="{ x: 182, y: 33.4 }" stroke="#60a5fa" :stroke-width="3.4" />
     <path d="M 145 80 A 45 45 0 0 0 138.4 57.1" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" />
     <text x="152" y="71" font-size="16" fill="#bfdbfe" font-family="KaTeX_Main" font-weight="600">30°</text>
-    <text x="184" y="25" font-size="19" fill="#93c5fd" font-family="KaTeX_Math" font-style="italic" font-weight="600">v<tspan dy="4" font-size="12">0</tspan></text>
+    <text x="184" y="25" font-size="19" fill="#93c5fd" font-family="KaTeX_Math" font-style="italic" font-weight="600">
+      v<tspan dy="4" font-size="12">0</tspan>
+    </text>
     <line x1="55" y1="88" x2="55" y2="282" stroke="#34d399" stroke-width="2.2" />
     <path d="M 48 96 L 55 86 L 62 96 M 48 274 L 55 284 L 62 274" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
     <rect x="66" y="168" width="102" height="28" rx="14" fill="#090d1a" fill-opacity="0.78" stroke="#34d399" stroke-opacity="0.28" />
-    <text x="76" y="188" font-size="17" fill="#5eead4" font-family="KaTeX_Math" font-style="italic" font-weight="600">h<tspan dx="2" font-family="KaTeX_Main" font-style="normal">= 10 m</tspan></text>
+    <text x="76" y="188" font-size="17" fill="#5eead4" font-family="KaTeX_Math" font-style="italic" font-weight="600">
+      h<tspan dx="2" font-family="KaTeX_Main" font-style="normal">= 10 m</tspan>
+    </text>
   </svg>
 </template>
 <style scoped>
-.pj-breathe { animation: pjBreathe 3s ease-in-out infinite; }
-@keyframes pjBreathe { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.78; } }
-@media (prefers-reduced-motion: reduce) { .pj-breathe { animation: none; opacity: 0.58; } }
+.pj-breathe {
+  animation: pj-breathe 3s ease-in-out infinite;
+}
+
+@keyframes pj-breathe {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-breathe {
+    opacity: 0.58;
+    animation: none;
+  }
+}
 </style>

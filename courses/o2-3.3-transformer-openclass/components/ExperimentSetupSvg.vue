@@ -303,7 +303,6 @@
 <style scoped>
 .exp-halo {
   filter: drop-shadow(0 0 4px rgb(96 165 250 / 45%));
-
   animation: exp-halo-pulse 3.2s ease-in-out infinite;
 }
 
@@ -313,7 +312,6 @@
 
 .exp-halo-teal {
   filter: drop-shadow(0 0 4px rgb(45 212 191 / 45%));
-
   animation-delay: 2.1s;
 }
 

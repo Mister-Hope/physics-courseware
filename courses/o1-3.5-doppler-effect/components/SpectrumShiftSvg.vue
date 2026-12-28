@@ -16,7 +16,10 @@
       </linearGradient>
       <filter id="dp-spectrum-line-glow" x="-80%" y="-40%" width="260%" height="180%">
         <feGaussianBlur stdDeviation="2.2" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
     </defs>
 

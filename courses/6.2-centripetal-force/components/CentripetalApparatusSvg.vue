@@ -9,7 +9,13 @@ const marks = [0, 1, 2, 3, 4, 5, 6];
 </script>
 
 <template>
-  <svg viewBox="60 55 600 390" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="向心力演示器：手柄、变速塔轮、长短槽、两球与挡板、弹簧测力套筒与标尺">
+  <svg
+    viewBox="60 55 600 390"
+    width="100%"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="向心力演示器：手柄、变速塔轮、长短槽、两球与挡板、弹簧测力套筒与标尺"
+  >
     <defs>
       <linearGradient id="caBase" x1="0" y1="384" x2="0" y2="404" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--c-neutral-500)" />
@@ -116,15 +122,63 @@ const marks = [0, 1, 2, 3, 4, 5, 6];
     <text x="606" y="240" font-family="KaTeX_Main" font-size="22" fill="var(--c-accent)" text-anchor="start">挡板</text>
     <!-- 弹簧测力套筒与标尺：弹簧圈 + 套筒金属外框 + 红白标尺 -->
     <line x1="576" y1="282" x2="576" y2="310" stroke="var(--c-text-dim)" stroke-width="1.6" />
-    <path d="M 576 282 L 570 285.5 L 582 288.5 L 570 292 L 582 295.5 L 570 299 L 582 302.5 L 570 306 L 576 310" fill="none" stroke="var(--c-neutral-300)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="565" y="310" width="22" height="56" fill="color-mix(in srgb, var(--c-bg-soft) 85%, transparent)" stroke="var(--c-neutral-500)" stroke-width="1.4" />
+    <path
+      d="M 576 282 L 570 285.5 L 582 288.5 L 570 292 L 582 295.5 L 570 299 L 582 302.5 L 570 306 L 576 310"
+      fill="none"
+      stroke="var(--c-neutral-300)"
+      stroke-width="1.7"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <rect
+      x="565"
+      y="310"
+      width="22"
+      height="56"
+      fill="color-mix(in srgb, var(--c-bg-soft) 85%, transparent)"
+      stroke="var(--c-neutral-500)"
+      stroke-width="1.4"
+    />
     <rect x="565" y="310" width="22" height="56" fill="url(#caScale)" />
-    <rect v-for="i in marks" :key="`r${i}`" :x="565" :y="310 + (i - 1) * 8" width="22" height="8" :fill="i % 2 ? '#ef4444' : 'rgba(226,232,240,0.9)'" opacity="0.82" />
+    <rect
+      v-for="i in marks"
+      :key="`r${i}`"
+      :x="565"
+      :y="310 + (i - 1) * 8"
+      width="22"
+      height="8"
+      :fill="i % 2 ? '#ef4444' : 'rgba(226,232,240,0.9)'"
+      opacity="0.82"
+    />
     <line x1="576" y1="282" x2="576" y2="310" stroke="var(--c-text-dim)" stroke-width="1.2" opacity="0.5" />
-    <path d="M 144 282 L 138 285.5 L 150 288.5 L 138 292 L 150 295.5 L 138 299 L 150 302.5 L 138 306 L 144 310" fill="none" stroke="var(--c-neutral-300)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="133" y="310" width="22" height="56" fill="color-mix(in srgb, var(--c-bg-soft) 85%, transparent)" stroke="var(--c-neutral-500)" stroke-width="1.4" />
+    <path
+      d="M 144 282 L 138 285.5 L 150 288.5 L 138 292 L 150 295.5 L 138 299 L 150 302.5 L 138 306 L 144 310"
+      fill="none"
+      stroke="var(--c-neutral-300)"
+      stroke-width="1.7"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    />
+    <rect
+      x="133"
+      y="310"
+      width="22"
+      height="56"
+      fill="color-mix(in srgb, var(--c-bg-soft) 85%, transparent)"
+      stroke="var(--c-neutral-500)"
+      stroke-width="1.4"
+    />
     <rect x="133" y="310" width="22" height="56" fill="url(#caScale)" />
-    <rect v-for="i in marks" :key="`l${i}`" :x="133" :y="310 + (i - 1) * 8" width="22" height="8" :fill="i % 2 ? '#ef4444' : 'rgba(226,232,240,0.9)'" opacity="0.82" />
+    <rect
+      v-for="i in marks"
+      :key="`l${i}`"
+      :x="133"
+      :y="310 + (i - 1) * 8"
+      width="22"
+      height="8"
+      :fill="i % 2 ? '#ef4444' : 'rgba(226,232,240,0.9)'"
+      opacity="0.82"
+    />
     <text x="606" y="348" font-family="KaTeX_Main" font-size="22" fill="var(--c-text-dim)" text-anchor="start">标尺</text>
     <!-- step 1：挡板对球的压力提供向心力 -->
     <g v-if="step >= 1">

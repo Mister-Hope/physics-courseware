@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
 /**
  * 练习页（课堂小结之前）：两根材料相同的均匀导体柱 m（长 l）、n（长 2l）串联的示意图（甲）， 以及沿 x 轴方向的电势变化图（乙）。 题目数据：φ(0) = 10 V、φ(l) = 4
  * V、φ(3l) = 0 V ⇒ 两段电压 6 V : 4 V ⇒ R_m : R_n = 3 : 2 ⇒ S_m : S_n = (l/R_m) : (2l/R_n) = 1 : 3（答案
@@ -14,7 +15,7 @@ const phiCurve = {
   width: 3,
 };
 
-const labels = [
+const labels: PointLabel[] = [
   { x: 0, y: 10, tex: "10", anchor: "left" },
   { x: 0, y: 4, tex: "4", anchor: "left" },
   { x: 0.45, y: 8.2, tex: "m", anchor: "left" },

@@ -45,7 +45,15 @@
       <!-- 负离子：由 B 向 A 移动 -->
       <text x="215" y="132" text-anchor="middle" font-size="13" fill="var(--c-accent-2)">负离子</text>
       <CourseArrow :from="{ x: 206, y: 150 }" :to="{ x: 144, y: 150 }" stroke="var(--c-accent-2)" :stroke-width="2.4" :head-size="9" />
-      <path class="ec-flow ec-flow-neg" d="M 204 150 H 148" fill="none" stroke="var(--c-sky)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.01 11" />
+      <path
+        class="ec-flow ec-flow-neg"
+        d="M 204 150 H 148"
+        fill="none"
+        stroke="var(--c-sky)"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-dasharray="0.01 11"
+      />
       <circle cx="215" cy="150" r="11" fill="var(--c-accent-2)" opacity="0.22" filter="url(#ec-soft)" />
       <circle cx="215" cy="150" r="8" fill="rgba(96,165,250,0.22)" stroke="var(--c-accent-2)" stroke-width="1.6" />
       <text x="215" y="155" text-anchor="middle" font-family="KaTeX_Main" font-size="13" fill="var(--c-accent-2)">−</text>

@@ -1,9 +1,5 @@
 <script setup lang="ts">
-/**
- * 练习二（二十四节气 · 地球公转）：椭圆是地球的公转轨道，太阳在右侧焦点上。
- * 冬至在长轴右端（离太阳最近，约为近日点），夏至在长轴左端（约为远日点），春分、秋分在短轴两端；地球公转方向是逆时针（正对纸面）。
- * 点开解析后才补上“近日点 / 远日点”与公转方向箭头。
- */
+/** 练习二（二十四节气 · 地球公转）：椭圆是地球的公转轨道，太阳在右侧焦点上。 冬至在长轴右端（离太阳最近，约为近日点），夏至在长轴左端（约为远日点），春分、秋分在短轴两端；地球公转方向是逆时针（正对纸面）。 点开解析后才补上“近日点 / 远日点”与公转方向箭头。 */
 const { showAnalysis = false } = defineProps<{ showAnalysis?: boolean }>();
 
 /** 椭圆中心、半长轴、离心率 */
@@ -104,7 +100,16 @@ const aria = "地球沿椭圆轨道绕太阳公转的示意图：太阳在右侧
 
     <!-- 四个节气位置的地球：带光晕的玻璃蓝小球 -->
     <g v-for="(pt, i) in [WINTER, SPRING, SUMMER, AUTUMN]" :key="i">
-      <circle :cx="pt.x" :cy="pt.y" r="15" fill="#7dd3fc" opacity="0.32" filter="url(#so-soft)" class="so-node-glow" :style="{ animationDelay: `${i * -0.6}s` }" />
+      <circle
+        :cx="pt.x"
+        :cy="pt.y"
+        r="15"
+        fill="#7dd3fc"
+        opacity="0.32"
+        filter="url(#so-soft)"
+        class="so-node-glow"
+        :style="{ animationDelay: `${i * -0.6}s` }"
+      />
       <circle :cx="pt.x" :cy="pt.y" r="6.8" fill="url(#so-earth)" stroke="#e0f2fe" stroke-width="1" stroke-opacity="0.8" />
       <circle :cx="pt.x - 2.1" :cy="pt.y - 2.2" r="1.7" fill="#ffffff" opacity="0.72" />
     </g>
@@ -128,6 +133,7 @@ const aria = "地球沿椭圆轨道绕太阳公转的示意图：太阳在右侧
 <style scoped>
 .so-svg {
   display: block;
+
   width: 100%;
   max-width: 470px;
   height: auto;
@@ -138,19 +144,19 @@ const aria = "地球沿椭圆轨道绕太阳公转的示意图：太阳在右侧
 .so-halo {
   paint-order: stroke;
   stroke: #0b1224;
-  stroke-width: 3.8px;
   stroke-linejoin: round;
+  stroke-width: 3.8px;
 }
 
 .so-flow {
-  animation: soFlow 6.4s linear infinite;
+  animation: so-flow 6.4s linear infinite;
 }
 
 .so-node-glow {
-  animation: soBreathe 3.6s ease-in-out infinite;
+  animation: so-breathe 3.6s ease-in-out infinite;
 }
 
-@keyframes soFlow {
+@keyframes so-flow {
   from {
     stroke-dashoffset: 0;
   }
@@ -160,7 +166,7 @@ const aria = "地球沿椭圆轨道绕太阳公转的示意图：太阳在右侧
   }
 }
 
-@keyframes soBreathe {
+@keyframes so-breathe {
   0%,
   100% {
     opacity: 0.2;

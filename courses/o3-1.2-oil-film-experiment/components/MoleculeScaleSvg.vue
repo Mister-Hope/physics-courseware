@@ -44,12 +44,7 @@ const molecules = [
       <clipPath id="ms-plus"><circle cx="330" cy="138" r="86" /></clipPath>
     </defs>
     <!-- 水滴 -->
-    <path
-      d="M86 42 C 62 84 40 112 40 142 A 46 46 0 0 0 132 142 C 132 112 110 84 86 42 Z"
-      fill="url(#ms-drop)"
-      stroke="#60a5fa"
-      stroke-width="2.2"
-    />
+    <path d="M86 42 C 62 84 40 112 40 142 A 46 46 0 0 0 132 142 C 132 112 110 84 86 42 Z" fill="url(#ms-drop)" stroke="#60a5fa" stroke-width="2.2" />
     <path d="M64 138 C 64 120 74 104 86 92" stroke="#dbeafe" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round" />
     <ellipse cx="70" cy="152" rx="4.5" ry="8" fill="#dbeafe" opacity="0.28" transform="rotate(18 70 152)" />
     <text x="86" y="214" fill="var(--c-text-dim)" font-size="17" text-anchor="middle">一滴水</text>

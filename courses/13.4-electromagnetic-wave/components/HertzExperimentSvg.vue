@@ -31,7 +31,15 @@ defineProps<{ step?: number }>();
     <text x="145" y="144" text-anchor="middle" font-size="19" font-family="KaTeX_Math" font-style="italic" fill="var(--c-text)">G</text>
     <CircuitMeter :x="360" :y="167" kind="a" :r="14" />
     <g v-if="(step ?? 0) >= 1" class="hz-spark">
-      <path d="M 342 41 L 350 33 L 356 45 L 364 34 L 372 41" fill="none" stroke="var(--c-accent)" stroke-width="14" opacity="0.5" stroke-linecap="round" filter="url(#hz-glow)" />
+      <path
+        d="M 342 41 L 350 33 L 356 45 L 364 34 L 372 41"
+        fill="none"
+        stroke="var(--c-accent)"
+        stroke-width="14"
+        opacity="0.5"
+        stroke-linecap="round"
+        filter="url(#hz-glow)"
+      />
       <path d="M 342 41 L 350 33 L 356 45 L 364 34 L 372 41" fill="none" stroke="var(--c-accent)" stroke-width="6" opacity="0.3" stroke-linecap="round" />
       <path d="M 342 41 L 350 33 L 356 45 L 364 34 L 372 41" fill="none" stroke="var(--c-accent)" stroke-width="2.6" stroke-linecap="round" />
       <text x="360" y="72" text-anchor="middle" font-size="15" fill="var(--c-accent)">放电火花</text>

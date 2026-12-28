@@ -1,5 +1,5 @@
 /**
- * 把 Slidev 客户端自带的 `shim-vue.d.ts` 拉进 `vue-tsc` 的程序。
+ * 把 Slidev 客户端自带的 `shim-vue.d.ts` 拉进 `tsc` 的程序。
  *
  * `@slidev/client` 53.x 只发布源码，它自带的 `shim-vue.d.ts`（给 `vue-router` 的 `RouteMeta` 补 `slide` /
  * `frontmatter` / `filepath`…，给 `vue` 补 `ComponentCustomProperties`）**没有被包的入口引用** —— 只有 Slidev

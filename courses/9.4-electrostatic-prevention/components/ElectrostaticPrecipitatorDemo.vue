@@ -113,7 +113,7 @@ const collected = computed(() => step >= 3);
                 dur="2.2s"
                 :begin="`${(i - 1) * 0.35}s`"
                 repeatCount="indefinite"
-                path="M 90 70 L 360 70"
+                v-bind="{ path: 'M 90 70 L 360 70' }"
               />
             </circle>
           </g>
@@ -126,7 +126,7 @@ const collected = computed(() => step >= 3);
                 :begin="`${(i - 1) * 0.18}s`"
                 repeatCount="1"
                 fill="freeze"
-                path="M 90 70 L 362 70"
+                v-bind="{ path: 'M 90 70 L 362 70' }"
               />
             </circle>
           </g>
@@ -136,7 +136,7 @@ const collected = computed(() => step >= 3);
                 dur="1.6s"
                 :begin="`${1.1 + (i - 1) * 0.3}s`"
                 repeatCount="indefinite"
-                path="M 364 150 L 386 214"
+                v-bind="{ path: 'M 364 150 L 386 214' }"
               />
             </circle>
           </g>

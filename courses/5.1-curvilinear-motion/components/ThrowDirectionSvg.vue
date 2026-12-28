@@ -44,13 +44,27 @@
     <!-- 2. 平抛：起点 O 处切线严格水平（控制点 y=250），向下弯曲的真抛物线 -->
     <path d="M 150 250 Q 405 250 660 420" fill="none" stroke="var(--c-physics)" stroke-width="13" opacity="0.14" stroke-linecap="round" />
     <path d="M 150 250 Q 405 250 660 420" fill="none" stroke="url(#ftpCurveFlat)" stroke-width="3.2" stroke-linecap="round" />
-    <path class="traj-flow traj-flow-late" d="M 150 250 Q 405 250 660 420" fill="none" stroke="var(--c-velocity-light)" stroke-width="3.2" stroke-linecap="round" />
+    <path
+      class="traj-flow traj-flow-late"
+      d="M 150 250 Q 405 250 660 420"
+      fill="none"
+      stroke="var(--c-velocity-light)"
+      stroke-width="3.2"
+      stroke-linecap="round"
+    />
     <CourseArrow :from="{ x: 636.7, y: 404.5 }" :to="{ x: 660, y: 420 }" stroke="var(--c-physics)" stroke-width="3.2" />
 
     <!-- 3. 斜下抛：起点沿右下方（切线指向控制点 335,305），受重力持续向下弯曲的真抛物线（消除原版 S 形拐点） -->
     <path d="M 150 250 Q 335 305 520 420" fill="none" stroke="var(--c-physics)" stroke-width="13" opacity="0.14" stroke-linecap="round" />
     <path d="M 150 250 Q 335 305 520 420" fill="none" stroke="url(#ftpCurveDown)" stroke-width="3.2" stroke-linecap="round" />
-    <path class="traj-flow traj-flow-slow" d="M 150 250 Q 335 305 520 420" fill="none" stroke="var(--c-velocity-light)" stroke-width="3.2" stroke-linecap="round" />
+    <path
+      class="traj-flow traj-flow-slow"
+      d="M 150 250 Q 335 305 520 420"
+      fill="none"
+      stroke="var(--c-velocity-light)"
+      stroke-width="3.2"
+      stroke-linecap="round"
+    />
     <CourseArrow :from="{ x: 496.2, y: 405.2 }" :to="{ x: 520, y: 420 }" stroke="var(--c-physics)" stroke-width="3.2" />
 
     <!-- 4. 竖直上抛 与 5. 竖直下抛（直线轨迹，带光晕底线） -->
@@ -74,7 +88,14 @@
 
     <!-- 公共抛出点 O（外圈呼吸光晕 + 金属质感小球） -->
     <circle class="origin-halo" cx="150" cy="250" r="24" fill="var(--c-accent)" opacity="0.16" />
-    <circle cx="150" cy="250" r="14" fill="color-mix(in srgb, var(--c-accent) 20%, transparent)" stroke="color-mix(in srgb, var(--c-accent) 45%, transparent)" stroke-width="1.4" />
+    <circle
+      cx="150"
+      cy="250"
+      r="14"
+      fill="color-mix(in srgb, var(--c-accent) 20%, transparent)"
+      stroke="color-mix(in srgb, var(--c-accent) 45%, transparent)"
+      stroke-width="1.4"
+    />
     <circle cx="150" cy="250" r="8.5" fill="url(#ftpBallGrad)" stroke="#fef08a" stroke-width="1.5" />
     <ellipse cx="147" cy="246.5" rx="3" ry="2" fill="#fffbe6" opacity="0.85" />
     <text
@@ -105,57 +126,70 @@
 <style scoped>
 /* 沿轨迹流动的高光虚线：让“抛出的方向感”一眼可见 */
 .traj-flow {
+  animation: traj-flow 2.6s linear infinite;
   stroke-dasharray: 2 30;
   stroke-dashoffset: 0;
-  animation: trajFlow 2.6s linear infinite;
 }
+
 .traj-flow-late {
   animation-delay: -0.7s;
 }
+
 .traj-flow-slow {
   animation-duration: 3.1s;
   animation-delay: -1.3s;
 }
-@keyframes trajFlow {
+
+@keyframes traj-flow {
   from {
     stroke-dashoffset: 32;
   }
+
   to {
     stroke-dashoffset: -32;
   }
 }
+
 .origin-halo {
-  animation: originBreath 3.2s ease-in-out infinite;
+  animation: origin-breath 3.2s ease-in-out infinite;
 }
-@keyframes originBreath {
+
+@keyframes origin-breath {
   0%,
   100% {
     opacity: 0.1;
-    r: 22;
+    r: 22px;
   }
+
   50% {
     opacity: 0.24;
-    r: 28;
+    r: 28px;
   }
 }
+
 .strobe {
-  animation: strobePulse 2.8s ease-in-out infinite;
+  animation: strobe-pulse 2.8s ease-in-out infinite;
 }
+
 .strobe-b {
   animation-delay: -0.9s;
 }
+
 .strobe-c {
   animation-delay: -1.8s;
 }
-@keyframes strobePulse {
+
+@keyframes strobe-pulse {
   0%,
   100% {
     opacity: 0.45;
   }
+
   50% {
     opacity: 1;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .traj-flow,
   .origin-halo,

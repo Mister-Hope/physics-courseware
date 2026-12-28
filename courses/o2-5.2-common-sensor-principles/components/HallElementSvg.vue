@@ -40,11 +40,17 @@ const uid = useId();
       </linearGradient>
       <filter :id="`hale-${uid}-blue`" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="3" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
       <filter :id="`hale-${uid}-gold`" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="2.8" result="blur" />
-        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
       </filter>
       <filter :id="`hale-${uid}-shadow`" x="-30%" y="-30%" width="160%" height="160%">
         <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#02040a" flood-opacity="0.6" />

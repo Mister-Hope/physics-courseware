@@ -55,7 +55,14 @@ const target = { x: B.x + (dx / d) * 70, y: B.y + (dy / d) * 70 };
     <g class="tether-spin">
       <circle :cx="O.x" :cy="O.y" r="101" fill="none" stroke="var(--c-velocity-light)" stroke-width="1.6" stroke-dasharray="26 16 5 16" opacity="0.32" />
       <g stroke="var(--c-neutral-200)" stroke-width="1.2" opacity="0.3" stroke-linecap="round">
-        <line v-for="k in 12" :key="`tk-${k}`" :x1="O.x + 108 * Math.cos(((k - 1) * Math.PI) / 6)" :y1="O.y + 108 * Math.sin(((k - 1) * Math.PI) / 6)" :x2="O.x + 114 * Math.cos(((k - 1) * Math.PI) / 6)" :y2="O.y + 114 * Math.sin(((k - 1) * Math.PI) / 6)" />
+        <line
+          v-for="k in 12"
+          :key="`tk-${k}`"
+          :x1="O.x + 108 * Math.cos(((k - 1) * Math.PI) / 6)"
+          :y1="O.y + 108 * Math.sin(((k - 1) * Math.PI) / 6)"
+          :x2="O.x + 114 * Math.cos(((k - 1) * Math.PI) / 6)"
+          :y2="O.y + 114 * Math.sin(((k - 1) * Math.PI) / 6)"
+        />
       </g>
       <circle :cx="O.x" :cy="O.y" r="68" fill="none" stroke="var(--c-velocity)" stroke-width="1.2" stroke-dasharray="3 11" opacity="0.28" />
     </g>
@@ -76,16 +83,7 @@ const target = { x: B.x + (dx / d) * 70, y: B.y + (dy / d) * 70 };
     <!-- 物块：投影 + 金色渐变倒角 + 顶面高光/凹槽 -->
     <circle :cx="B.x" :cy="B.y" r="27" fill="url(#tether-blockGlow)" />
     <rect :x="B.x - 11" :y="B.y - 9" width="24" height="24" rx="6" fill="#020617" opacity="0.4" />
-    <rect
-      :x="B.x - 12"
-      :y="B.y - 12"
-      width="24"
-      height="24"
-      rx="5.5"
-      fill="url(#tether-block)"
-      stroke="#fff3d1"
-      stroke-width="1.6"
-    />
+    <rect :x="B.x - 12" :y="B.y - 12" width="24" height="24" rx="5.5" fill="url(#tether-block)" stroke="#fff3d1" stroke-width="1.6" />
     <rect :x="B.x - 9" :y="B.y - 9" width="18" height="18" rx="3.4" fill="none" stroke="#7c4a0a" stroke-width="1" opacity="0.36" />
     <line :x1="B.x - 7.6" :y1="B.y - 9.2" :x2="B.x + 6.8" :y2="B.y - 9.2" stroke="#ffffff" stroke-width="1.4" opacity="0.78" stroke-linecap="round" />
     <rect :x="B.x - 3.4" :y="B.y - 3.4" width="6.8" height="6.8" rx="2" fill="#5b3606" opacity="0.42" />
@@ -129,8 +127,8 @@ const target = { x: B.x + (dx / d) * 70, y: B.y + (dy / d) * 70 };
 
 <style scoped>
 .tether-spin {
-  transform-box: view-box;
   transform-origin: 210px 150px;
+  transform-box: view-box;
   animation: tether-slow-spin 16s linear infinite;
 }
 

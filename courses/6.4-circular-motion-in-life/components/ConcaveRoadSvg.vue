@@ -133,22 +133,22 @@ const groundGradientId = `concave-ground-${useId()}`;
       <path :d="roadBandPath" fill="url(#concave-roadBand)" />
       <path :d="surfacePath" fill="none" stroke="var(--c-velocity)" stroke-width="15" opacity="0.07" stroke-linecap="round" stroke-linejoin="round" />
       <path :d="surfacePath" fill="none" stroke="url(#concave-surface)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-      <path :d="surfacePath" transform="translate(0 7.2)" fill="none" stroke="var(--c-accent-light)" stroke-width="1.6" stroke-dasharray="11 11" opacity="0.58" stroke-linecap="round" />
+      <path
+        :d="surfacePath"
+        transform="translate(0 7.2)"
+        fill="none"
+        stroke="var(--c-accent-light)"
+        stroke-width="1.6"
+        stroke-dasharray="11 11"
+        opacity="0.58"
+        stroke-linecap="round"
+      />
       <path :d="surfacePath" transform="translate(0 10.6)" fill="none" stroke="var(--c-neutral-500)" stroke-width="0.9" opacity="0.35" />
       <!-- 汽车：停在谷底，车轮贴在路面上 -->
       <g>
         <ellipse cx="230" :cy="wheelY + WHEEL_R + 1" rx="49" ry="3.4" fill="#020617" opacity="0.4" />
         <!-- 车身：金属蓝渐变 + 上缘高光/下缘暗影 + 灯与门线 -->
-        <rect
-          x="182"
-          :y="bodyTop"
-          width="96"
-          :height="bodyBottom - bodyTop"
-          rx="9"
-          fill="url(#concave-body)"
-          stroke="#bfdbfe"
-          stroke-width="2.4"
-        />
+        <rect x="182" :y="bodyTop" width="96" :height="bodyBottom - bodyTop" rx="9" fill="url(#concave-body)" stroke="#bfdbfe" stroke-width="2.4" />
         <line x1="192" :y1="bodyTop + 3.4" x2="268" :y2="bodyTop + 3.4" stroke="#ffffff" stroke-width="1.4" opacity="0.6" stroke-linecap="round" />
         <line x1="186" :y1="bodyBottom - 3.2" x2="274" :y2="bodyBottom - 3.2" stroke="#0b1220" stroke-width="1.6" opacity="0.35" stroke-linecap="round" />
         <line x1="230" :y1="bodyTop + 3" x2="230" :y2="bodyBottom - 3" stroke="#0b1220" stroke-width="1.1" opacity="0.35" />
@@ -163,7 +163,12 @@ const groundGradientId = `concave-ground-${useId()}`;
           stroke-linejoin="round"
         />
         <line x1="211" :y1="cabinTop + 2.6" x2="247" :y2="cabinTop + 2.6" stroke="#ffffff" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
-        <path :d="`M 207 ${bodyTop - 2.6} L 214.5 ${cabinTop + 5} L 244.5 ${cabinTop + 5} L 252 ${bodyTop - 2.6} Z`" fill="url(#concave-glass)" stroke="#e0f2fe" stroke-width="0.9" />
+        <path
+          :d="`M 207 ${bodyTop - 2.6} L 214.5 ${cabinTop + 5} L 244.5 ${cabinTop + 5} L 252 ${bodyTop - 2.6} Z`"
+          fill="url(#concave-glass)"
+          stroke="#e0f2fe"
+          stroke-width="0.9"
+        />
         <line x1="213" :y1="cabinTop + 7.4" x2="229" :y2="bodyTop - 4" stroke="#ffffff" stroke-width="1.4" opacity="0.48" stroke-linecap="round" />
         <line x1="234" :y1="cabinTop + 7.4" x2="244" :y2="bodyTop - 4" stroke="#ffffff" stroke-width="1.1" opacity="0.34" stroke-linecap="round" />
         <!-- 车轮：径向胎面 + 轮毂/辐条/高光 -->

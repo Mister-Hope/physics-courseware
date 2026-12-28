@@ -56,8 +56,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .n3-cover-halo {
-    animation: none;
     opacity: 0.3;
+    animation: none;
   }
 }
 </style>

@@ -54,7 +54,17 @@ const plane = computed(() => `M ${CX - RX} ${CY} L ${CX} ${CY - RY} L ${CX + RX}
           <feGaussianBlur stdDeviation="9" />
         </filter>
       </defs>
-      <line :x1="CX" :y1="CY - 200" :x2="CX" :y2="CY + 120" stroke="var(--c-force)" stroke-width="18" stroke-linecap="round" opacity="0.16" filter="url(#sw-glow)" />
+      <line
+        :x1="CX"
+        :y1="CY - 200"
+        :x2="CX"
+        :y2="CY + 120"
+        stroke="var(--c-force)"
+        stroke-width="18"
+        stroke-linecap="round"
+        opacity="0.16"
+        filter="url(#sw-glow)"
+      />
       <line :x1="CX" :y1="CY - 200" :x2="CX" :y2="CY + 120" stroke="var(--c-text)" stroke-width="6" stroke-linecap="round" />
       <!-- 电流方向箭头 -->
       <g v-if="step >= 1">

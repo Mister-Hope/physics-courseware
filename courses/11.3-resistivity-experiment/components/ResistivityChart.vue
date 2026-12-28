@@ -7,6 +7,7 @@
  */
 import { computed } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
 import { MEASURED_POINTS, fittedResistance } from "./resistivityData";
 
 const { step = 0 } = defineProps<{ step?: number }>();
@@ -25,7 +26,7 @@ const curves = computed(() => [
   },
 ]);
 
-const labels = computed(() => [
+const labels = computed<PointLabel[]>(() => [
   ...MEASURED_POINTS.map((point) => ({ x: point.i, y: point.u, dot: 5, showAt: 1 })),
   {
     x: 0.36,

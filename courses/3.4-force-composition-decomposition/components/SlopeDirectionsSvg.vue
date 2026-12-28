@@ -138,12 +138,23 @@ const pctY = (value: number): number => (value / VIEW.height) * 100;
       </defs>
       <!-- 地面：斜线只画在表面下方 -->
       <SurfaceHatch :from="{ x: 10, y: GROUND_Y }" :to="{ x: VIEW.width - 10, y: GROUND_Y }" side="below" :thickness="13" :gap="30" />
-      <polygon :points="`${BASE.x},${BASE.y} ${TOP.x},${TOP.y} ${TOP.x},${GROUND_Y}`" fill="url(#sd-slope)" stroke="var(--c-accent-2)" stroke-opacity="0.28" stroke-width="1" />
+      <polygon
+        :points="`${BASE.x},${BASE.y} ${TOP.x},${TOP.y} ${TOP.x},${GROUND_Y}`"
+        fill="url(#sd-slope)"
+        stroke="var(--c-accent-2)"
+        stroke-opacity="0.28"
+        stroke-width="1"
+      />
       <line :x1="BASE.x" :y1="BASE.y" :x2="TOP.x" :y2="TOP.y" stroke="var(--c-text-dim)" stroke-width="2.4" />
       <line :x1="BASE.x" :y1="BASE.y" :x2="TOP.x" :y2="TOP.y" stroke="var(--c-accent-2)" stroke-width="1.1" opacity="0.6" />
       <line :x1="TOP.x" :y1="TOP.y" :x2="TOP.x" :y2="GROUND_Y" stroke="var(--c-text-dim)" stroke-width="1.6" opacity="0.55" />
       <!-- 物块：坐在斜面上，8 个方向从它的中心引出 -->
-      <polygon :points="BLOCK_POINTS.map((p) => `${p.x},${p.y}`).join(' ')" fill="url(#sd-block)" stroke="color-mix(in srgb, var(--c-accent) 70%, var(--c-text))" stroke-width="2" />
+      <polygon
+        :points="BLOCK_POINTS.map((p) => `${p.x},${p.y}`).join(' ')"
+        fill="url(#sd-block)"
+        stroke="color-mix(in srgb, var(--c-accent) 70%, var(--c-text))"
+        stroke-width="2"
+      />
       <CourseArrow v-for="dir in dirs" :key="dir.text" :from="ORIGIN" :to="dir.tip" :stroke="dir.color" stroke-width="3.2" pointer-events="none" />
       <circle :cx="ORIGIN.x" :cy="ORIGIN.y" r="4.5" fill="var(--c-text)" />
     </svg>

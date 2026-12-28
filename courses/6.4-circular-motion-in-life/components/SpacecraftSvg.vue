@@ -89,7 +89,14 @@ const stars = [
       </g>
       <g fill="none" stroke="#e0f2fe" stroke-width="0.7" opacity="0.42" stroke-linecap="round">
         <line v-for="s in stars.filter((p, i) => i === 3 || i === 0 || i === 7)" :key="`spark-${s.x}-${s.y}`" :x1="s.x - 4" :y1="s.y" :x2="s.x + 4" :y2="s.y" />
-        <line v-for="s in stars.filter((p, i) => i === 3 || i === 0 || i === 7)" :key="`sparkv-${s.x}-${s.y}`" :x1="s.x" :y1="s.y - 4" :x2="s.x" :y2="s.y + 4" />
+        <line
+          v-for="s in stars.filter((p, i) => i === 3 || i === 0 || i === 7)"
+          :key="`sparkv-${s.x}-${s.y}`"
+          :x1="s.x"
+          :y1="s.y - 4"
+          :x2="s.x"
+          :y2="s.y + 4"
+        />
       </g>
       <!-- 地球：共享天体图元（球心在画布下方，视口里只露出上缘一段弧） -->
       <CelestialEarth :x="O.x" :y="O.y" :r="R_EARTH" />
@@ -125,26 +132,11 @@ const stars = [
         <circle cx="-42" cy="-38" r="8" fill="var(--c-accent)" opacity="0.2" />
         <circle cx="-42" cy="-38" r="3.2" fill="var(--c-accent-light)" stroke="#fff7e6" stroke-width="0.8" />
         <!-- 尾部喷口：金色渐变金属 -->
-        <path
-          d="M -46 -8 L -56 -13 L -56 13 L -46 8 Z"
-          fill="url(#ship-nozzle)"
-          stroke="var(--c-accent-light)"
-          stroke-width="1.6"
-          stroke-linejoin="round"
-        />
+        <path d="M -46 -8 L -56 -13 L -56 13 L -46 8 Z" fill="url(#ship-nozzle)" stroke="var(--c-accent-light)" stroke-width="1.6" stroke-linejoin="round" />
         <line x1="-54.2" y1="-10.2" x2="-54.2" y2="10.2" stroke="#fff7e6" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
         <!-- 舱体：外层柔光 + 蓝白金属渐变机身 + 下腹暗部 + 高光带 + 铆钉 -->
         <rect x="-48" y="-25" width="96" height="50" rx="19" fill="none" stroke="var(--c-velocity)" stroke-width="8" opacity="0.14" />
-        <rect
-          x="-46"
-          y="-23"
-          width="92"
-          height="46"
-          rx="17"
-          fill="url(#ship-hull)"
-          stroke="#dbeafe"
-          stroke-width="2.4"
-        />
+        <rect x="-46" y="-23" width="92" height="46" rx="17" fill="url(#ship-hull)" stroke="#dbeafe" stroke-width="2.4" />
         <rect x="-43" y="12" width="86" height="8" rx="4" fill="#0b1220" opacity="0.34" />
         <line x1="-34" y1="-19.2" x2="31" y2="-19.2" stroke="#ffffff" stroke-width="1.6" opacity="0.66" stroke-linecap="round" />
         <g fill="var(--c-accent-light)" stroke="#8a5a16" stroke-width="0.6">

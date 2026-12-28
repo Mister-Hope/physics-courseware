@@ -102,12 +102,12 @@ const boundaries = [
   border-radius: var(--radius-md);
 
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 46%),
+    linear-gradient(180deg, rgb(255 255 255 / 5%), transparent 46%),
     linear-gradient(125deg, #15233e, #0c1426 58%, #111a2e);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -16px 26px rgba(3, 7, 18, 0.42),
-    0 14px 32px rgba(2, 6, 18, 0.34);
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    inset 0 -16px 26px rgb(3 7 18 / 42%),
+    0 14px 32px rgb(2 6 18 / 34%);
 }
 
 .em-seg {
@@ -136,13 +136,13 @@ const boundaries = [
 }
 
 .em-seg-on {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    inset 0 0 26px rgb(255 255 255 / 7%),
+    inset 0 -14px 24px rgb(4 8 20 / 28%);
+  text-shadow: 0 0 14px rgb(255 255 255 / 24%);
   opacity: 1;
   filter: saturate(1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 0 26px rgba(255, 255, 255, 0.07),
-    inset 0 -14px 24px rgba(4, 8, 20, 0.28);
-  text-shadow: 0 0 14px rgba(255, 255, 255, 0.24);
 }
 
 .em-seg-name,

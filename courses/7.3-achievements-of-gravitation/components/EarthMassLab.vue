@@ -109,7 +109,17 @@ const deviationText = computed(
         </defs>
 
         <!-- 深空观测窗与星点 -->
-        <rect x="1" y="1" width="238" height="198" rx="20" fill="url(#em-bg)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.1" />
+        <rect
+          x="1"
+          y="1"
+          width="238"
+          height="198"
+          rx="20"
+          fill="url(#em-bg)"
+          stroke="#ffffff"
+          stroke-opacity="0.09"
+          stroke-width="1.1"
+        />
         <g fill="#e2e8f0">
           <circle cx="24" cy="32" r="1.2" opacity="0.42" />
           <circle cx="212" cy="30" r="1.1" opacity="0.4" />
@@ -124,12 +134,38 @@ const deviationText = computed(
 
         <!-- 地球：大气辉光、环绕柔光与本体 -->
         <circle cx="104" cy="122" r="78" fill="url(#em-atmosphere)" />
-        <circle cx="104" cy="122" r="66" fill="#3b82f6" opacity="0.28" filter="url(#em-soft)" class="em-atmo" />
-        <circle cx="104" cy="122" r="62" fill="none" stroke="#93c5fd" stroke-width="1.1" opacity="0.36" stroke-dasharray="2 9" stroke-linecap="round" />
+        <circle
+          cx="104"
+          cy="122"
+          r="66"
+          fill="#3b82f6"
+          opacity="0.28"
+          filter="url(#em-soft)"
+          class="em-atmo"
+        />
+        <circle
+          cx="104"
+          cy="122"
+          r="62"
+          fill="none"
+          stroke="#93c5fd"
+          stroke-width="1.1"
+          opacity="0.36"
+          stroke-dasharray="2 9"
+          stroke-linecap="round"
+        />
         <CelestialEarth :x="104" :y="122" :r="56" />
 
         <!-- 地面上的物体 m -->
-        <circle cx="104" cy="60" r="19" fill="#fbbf24" opacity="0.22" filter="url(#em-soft)" class="em-pulse" />
+        <circle
+          cx="104"
+          cy="60"
+          r="19"
+          fill="#fbbf24"
+          opacity="0.22"
+          filter="url(#em-soft)"
+          class="em-pulse"
+        />
         <rect
           x="95"
           y="53"
@@ -140,7 +176,16 @@ const deviationText = computed(
           stroke="#fde68a"
           stroke-width="1.4"
         />
-        <line x1="98.5" y1="56" x2="109.5" y2="56" stroke="#fff7d6" stroke-width="1.1" opacity="0.75" stroke-linecap="round" />
+        <line
+          x1="98.5"
+          y1="56"
+          x2="109.5"
+          y2="56"
+          stroke="#fff7d6"
+          stroke-width="1.1"
+          opacity="0.75"
+          stroke-linecap="round"
+        />
         <text
           x="104"
           y="44.5"
@@ -258,14 +303,14 @@ const deviationText = computed(
 }
 
 .em-atmo {
-  animation: emBreathe 3.6s ease-in-out infinite;
+  animation: em-breathe 3.6s ease-in-out infinite;
 }
 
 .em-pulse {
-  animation: emPulse 3.6s ease-in-out infinite;
+  animation: em-pulse 3.6s ease-in-out infinite;
 }
 
-@keyframes emBreathe {
+@keyframes em-breathe {
   0%,
   100% {
     opacity: 0.18;
@@ -276,7 +321,7 @@ const deviationText = computed(
   }
 }
 
-@keyframes emPulse {
+@keyframes em-pulse {
   0%,
   100% {
     opacity: 0.18;

@@ -167,7 +167,11 @@ const areas = computed(() => {
   border-radius: 1.05rem;
 
   background:
-    radial-gradient(120% 90% at 18% 0%, color-mix(in srgb, var(--c-accent-2) 9%, transparent), transparent 55%),
+    radial-gradient(
+      120% 90% at 18% 0%,
+      color-mix(in srgb, var(--c-accent-2) 9%, transparent),
+      transparent 55%
+    ),
     color-mix(in srgb, var(--c-neutral-900) 24%, transparent);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 5%),
@@ -211,10 +215,16 @@ const areas = computed(() => {
 
 .dal-voltage.selected {
   border-color: var(--c-accent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c-accent) 82%, white), var(--c-accent));
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c-accent) 82%, #fff),
+    var(--c-accent)
+  );
   color: var(--c-bg);
-  font-weight: 700;
   box-shadow: 0 0 0.6rem color-mix(in srgb, var(--c-accent) 35%, transparent);
+
+  font-weight: 700;
 }
 
 .dal-fixed {
@@ -248,7 +258,11 @@ const areas = computed(() => {
   padding: 0.35rem 0.7rem;
   border-radius: 0.65rem;
 
-  background: linear-gradient(90deg, color-mix(in srgb, var(--c-accent-2) 18%, transparent), color-mix(in srgb, var(--c-accent-2) 6%, transparent));
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c-accent-2) 18%, transparent),
+    color-mix(in srgb, var(--c-accent-2) 6%, transparent)
+  );
   color: var(--c-accent-2);
 
   font-variant-numeric: tabular-nums;
@@ -273,12 +287,16 @@ const areas = computed(() => {
   margin-right: 0.32rem;
   border-radius: 50%;
 
-  background: linear-gradient(145deg, color-mix(in srgb, var(--c-accent) 70%, white), var(--c-accent));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--c-accent) 70%, #fff),
+    var(--c-accent)
+  );
   color: var(--c-bg);
+  box-shadow: 0 0 0.45rem color-mix(in srgb, var(--c-accent) 30%, transparent);
 
   font-weight: 800;
   font-size: 0.78rem;
-  box-shadow: 0 0 0.45rem color-mix(in srgb, var(--c-accent) 30%, transparent);
 }
 
 .dal-hint {
@@ -297,7 +315,11 @@ const areas = computed(() => {
   border-left: 3px solid var(--c-accent);
   border-radius: 0.35rem 0.75rem 0.75rem 0.35rem;
 
-  background: linear-gradient(90deg, color-mix(in srgb, var(--c-accent) 16%, transparent), color-mix(in srgb, var(--c-accent) 4%, transparent));
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c-accent) 16%, transparent),
+    color-mix(in srgb, var(--c-accent) 4%, transparent)
+  );
 
   font-size: 0.95rem;
 }

@@ -112,16 +112,7 @@ const genLabels = [
     <CourseArrow :from="{ x: 450, y: 28 }" :to="{ x: 450, y: 45 }" stroke="var(--c-velocity)" stroke-width="2" />
     <text x="462" y="27" font-family="KaTeX_Math" font-style="italic" font-size="14" fill="var(--c-velocity)">n</text>
     <g v-for="edge in edges" :key="`edge-${edge.gen}-${edge.x2}`" :style="reveal(edge.gen)">
-      <line
-        :x1="edge.x1"
-        :y1="edge.y1"
-        :x2="edge.x2"
-        :y2="edge.y2"
-        stroke="var(--c-accent)"
-        stroke-opacity="0.35"
-        stroke-width="1.3"
-        stroke-dasharray="3 6"
-      >
+      <line :x1="edge.x1" :y1="edge.y1" :x2="edge.x2" :y2="edge.y2" stroke="var(--c-accent)" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="3 6">
         <animate attributeName="stroke-dashoffset" from="0" to="-18" dur="2.8s" repeatCount="indefinite" />
       </line>
       <circle :cx="midX(edge)" :cy="midY(edge)" r="6" :fill="paint('neutron-halo')" />

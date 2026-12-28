@@ -110,8 +110,8 @@ const totalText = computed((): string => TOTAL.toFixed(3));
   border: 1px solid var(--c-border);
   border-radius: 0.6rem;
 
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(30, 41, 59, 0.25)), var(--c-bg-soft);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(180deg, rgb(15 23 42 / 55%), rgb(30 41 59 / 25%)), var(--c-bg-soft);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 40%);
 }
 
 .em-energy-seg {
@@ -122,17 +122,17 @@ const totalText = computed((): string => TOTAL.toFixed(3));
 .em-energy-seg.ep {
   background: linear-gradient(180deg, #f6d48a 0%, var(--c-accent) 52%, #a2661d 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.22),
-    0 0 14px rgba(226, 168, 70, 0.25);
+    inset 0 1px 0 rgb(255 255 255 / 42%),
+    inset 0 -2px 4px rgb(0 0 0 / 22%),
+    0 0 14px rgb(226 168 70 / 25%);
 }
 
 .em-energy-seg.ek {
   background: linear-gradient(180deg, #93c5fd 0%, var(--c-accent-2) 52%, #1d4ed8 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.22),
-    0 0 14px rgba(59, 130, 246, 0.25);
+    inset 0 1px 0 rgb(255 255 255 / 42%),
+    inset 0 -2px 4px rgb(0 0 0 / 22%),
+    0 0 14px rgb(59 130 246 / 25%);
 }
 
 .em-energy-legend {

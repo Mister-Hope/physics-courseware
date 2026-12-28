@@ -223,7 +223,12 @@ const labelFill = (n: number): string => {
           opacity="0.24"
           :filter="paint('aura')"
         >
-          <animate attributeName="opacity" values="0.18;0.34;0.18" dur="2.8s" repeatCount="indefinite" />
+          <animate
+            attributeName="opacity"
+            values="0.18;0.34;0.18"
+            dur="2.8s"
+            repeatCount="indefinite"
+          />
         </rect>
         <rect
           :x="line.x - (line.n === selected ? 2.25 : 1.5)"

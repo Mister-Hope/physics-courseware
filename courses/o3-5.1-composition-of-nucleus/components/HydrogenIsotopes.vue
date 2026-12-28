@@ -89,7 +89,11 @@ const NEUTRON_SLOTS = [
           :fill="paint('proton')"
           stroke="var(--c-bg)"
           stroke-width="3"
-          style="transition: cx 0.28s ease, cy 0.28s ease"
+          style="
+            transition:
+              cx 0.28s ease,
+              cy 0.28s ease;
+          "
         />
         <text
           :x="protonCenter.x"
@@ -99,7 +103,11 @@ const NEUTRON_SLOTS = [
           font-style="italic"
           font-size="32"
           fill="var(--c-bg)"
-          style="transition: x 0.28s ease, y 0.28s ease"
+          style="
+            transition:
+              x 0.28s ease,
+              y 0.28s ease;
+          "
         >
           p
         </text>

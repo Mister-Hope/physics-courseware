@@ -78,7 +78,18 @@ const CHARGE_Y = [110, 160, 210];
 
     <!-- 导线：竖直 -->
     <rect x="224" y="51" width="40" height="238" rx="8" fill="var(--c-text)" opacity="0.12" />
-    <rect x="228" y="55" width="32" height="230" rx="4" :fill="`url(#cs-${uid}-rod)`" fill-opacity="0.25" stroke="#cbd5e1" stroke-width="1.6" :filter="`url(#cs-${uid}-metal)`" />
+    <rect
+      x="228"
+      y="55"
+      width="32"
+      height="230"
+      rx="4"
+      :fill="`url(#cs-${uid}-rod)`"
+      fill-opacity="0.25"
+      stroke="#cbd5e1"
+      stroke-width="1.6"
+      :filter="`url(#cs-${uid}-metal)`"
+    />
     <line x1="233" y1="61" x2="233" y2="279" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" />
 
     <!-- 运动方向 -->

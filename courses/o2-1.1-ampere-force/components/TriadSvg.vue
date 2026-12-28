@@ -48,7 +48,15 @@ const uid = useId().replaceAll(":", "");
       <line x1="264" y1="150" x2="330" y2="238" stroke="var(--c-accent-2)" stroke-width="0.9" />
       <line x1="338" y1="150" x2="404" y2="238" stroke="var(--c-accent-2)" stroke-width="0.9" />
     </g>
-    <polygon points="80,238 352,238 430,150 158,150" fill="none" stroke="var(--c-accent-2)" stroke-opacity="0.62" stroke-width="1.8" stroke-dasharray="8 6" stroke-linejoin="round" />
+    <polygon
+      points="80,238 352,238 430,150 158,150"
+      fill="none"
+      stroke="var(--c-accent-2)"
+      stroke-opacity="0.62"
+      stroke-width="1.8"
+      stroke-dasharray="8 6"
+      stroke-linejoin="round"
+    />
     <line x1="80" y1="238" x2="352" y2="238" stroke="var(--c-accent-2)" stroke-opacity="0.85" stroke-width="2.2" />
     <g :filter="`url(#tri-${uid}-glow)`">
       <CourseArrow :from="{ x: 150, y: 210 }" :to="{ x: 356, y: 210 }" stroke="var(--c-accent-2)" :stroke-width="3.8" label="I" :label-dx="0" :label-dy="18" />
@@ -60,7 +68,15 @@ const uid = useId().replaceAll(":", "");
     <g v-show="showF" :filter="`url(#tri-${uid}-force-glow)`">
       <line x1="150" y1="210" x2="150" y2="74" stroke="var(--c-danger)" stroke-opacity="0.18" stroke-width="12" stroke-linecap="round" />
       <CourseArrow :from="{ x: 150, y: 210 }" :to="{ x: 150, y: 74 }" stroke="var(--c-danger)" :stroke-width="4.2" label="F" :label-dx="-20" :label-dy="0" />
-      <path d="M150 196 L164 196 L164 210" fill="none" stroke="var(--c-danger)" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path
+        d="M150 196 L164 196 L164 210"
+        fill="none"
+        stroke="var(--c-danger)"
+        stroke-opacity="0.75"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </g>
   </svg>
 </template>

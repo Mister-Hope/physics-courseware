@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
 /** 3.2 波的描述 · 例题：波长 0.24 m 的正弦波，0.5 s 后的波形（虚线） */
 const waveSolid = (x: number): number => Math.sin((2 * Math.PI * x) / 0.24);
 const waveDashed = (x: number): number => Math.sin((2 * Math.PI * (x - 0.18)) / 0.24);
@@ -30,7 +31,7 @@ const curves = [
     dashed: true,
   },
 ];
-const labels = [
+const labels: PointLabel[] = [
   { x: 0.12, y: 1.28, text: "实线", anchor: "top-left", size: 14, color: "var(--c-accent)" },
   { x: 0.27, y: 1.22, text: "虚线", anchor: "top-left", size: 14, color: "var(--c-accent-2)" },
 ];

@@ -490,10 +490,10 @@ onBeforeUnmount(stop);
 }
 
 .bbr-surface {
-  animation: bbrSurface 3.8s ease-in-out infinite;
+  animation: bbr-surface 3.8s ease-in-out infinite;
 }
 
-@keyframes bbrSurface {
+@keyframes bbr-surface {
   50% {
     stroke-opacity: 0.35;
   }

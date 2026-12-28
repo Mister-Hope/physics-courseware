@@ -18,16 +18,54 @@ const GROUND = 235;
 </script>
 
 <template>
-  <svg viewBox="0 0 580 274" width="100%" style="max-width: 500px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="物体竖直下落与竖直抬升时重力做的功">
+  <svg
+    viewBox="0 0 580 274"
+    width="100%"
+    style="max-width: 500px"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="物体竖直下落与竖直抬升时重力做的功"
+  >
     <defs>
-      <linearGradient id="vrf-panel-a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#13233d" /><stop offset="0.55" stop-color="#0d1930" /><stop offset="1" stop-color="#0a1324" /></linearGradient>
-      <linearGradient id="vrf-panel-b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c2238" /><stop offset="0.55" stop-color="#141a2d" /><stop offset="1" stop-color="#0c1221" /></linearGradient>
-      <linearGradient id="vrf-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#93c5fd" stop-opacity="0.55" /><stop offset="0.45" stop-color="#cbd5e1" stop-opacity="0.16" /><stop offset="1" stop-color="#f6c65b" stop-opacity="0.48" /></linearGradient>
-      <linearGradient id="vrf-ground-a" x1="48" y1="235" x2="240" y2="235" gradientUnits="userSpaceOnUse"><stop stop-color="#60a5fa" stop-opacity="0" /><stop offset="0.5" stop-color="#7dd3fc" stop-opacity="0.9" /><stop offset="1" stop-color="#60a5fa" stop-opacity="0" /></linearGradient>
-      <linearGradient id="vrf-ground-b" x1="340" y1="235" x2="532" y2="235" gradientUnits="userSpaceOnUse"><stop stop-color="#e2a846" stop-opacity="0" /><stop offset="0.5" stop-color="#fcd34d" stop-opacity="0.9" /><stop offset="1" stop-color="#e2a846" stop-opacity="0" /></linearGradient>
-      <linearGradient id="vrf-obj" x1="0" y1="0" x2="0.25" y2="1"><stop stop-color="#fff7d6" /><stop offset="0.3" stop-color="#f7c960" /><stop offset="0.75" stop-color="#e2a846" /><stop offset="1" stop-color="#a86416" /></linearGradient>
-      <radialGradient id="vrf-aura-a" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#38bdf8" stop-opacity="0.24" /><stop offset="1" stop-color="#38bdf8" stop-opacity="0" /></radialGradient>
-      <radialGradient id="vrf-aura-b" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#f6c65b" stop-opacity="0.22" /><stop offset="1" stop-color="#f6c65b" stop-opacity="0" /></radialGradient>
+      <linearGradient id="vrf-panel-a" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#13233d" />
+        <stop offset="0.55" stop-color="#0d1930" />
+        <stop offset="1" stop-color="#0a1324" />
+      </linearGradient>
+      <linearGradient id="vrf-panel-b" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#1c2238" />
+        <stop offset="0.55" stop-color="#141a2d" />
+        <stop offset="1" stop-color="#0c1221" />
+      </linearGradient>
+      <linearGradient id="vrf-rim" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#93c5fd" stop-opacity="0.55" />
+        <stop offset="0.45" stop-color="#cbd5e1" stop-opacity="0.16" />
+        <stop offset="1" stop-color="#f6c65b" stop-opacity="0.48" />
+      </linearGradient>
+      <linearGradient id="vrf-ground-a" x1="48" y1="235" x2="240" y2="235" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#60a5fa" stop-opacity="0" />
+        <stop offset="0.5" stop-color="#7dd3fc" stop-opacity="0.9" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="vrf-ground-b" x1="340" y1="235" x2="532" y2="235" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#e2a846" stop-opacity="0" />
+        <stop offset="0.5" stop-color="#fcd34d" stop-opacity="0.9" />
+        <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="vrf-obj" x1="0" y1="0" x2="0.25" y2="1">
+        <stop stop-color="#fff7d6" />
+        <stop offset="0.3" stop-color="#f7c960" />
+        <stop offset="0.75" stop-color="#e2a846" />
+        <stop offset="1" stop-color="#a86416" />
+      </linearGradient>
+      <radialGradient id="vrf-aura-a" cx="0.5" cy="0.5" r="0.5">
+        <stop stop-color="#38bdf8" stop-opacity="0.24" />
+        <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="vrf-aura-b" cx="0.5" cy="0.5" r="0.5">
+        <stop stop-color="#f6c65b" stop-opacity="0.22" />
+        <stop offset="1" stop-color="#f6c65b" stop-opacity="0" />
+      </radialGradient>
       <filter id="vrf-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" /></filter>
     </defs>
 
@@ -60,10 +98,34 @@ const GROUND = 235;
 
     <rect x="110" y="40" width="64" height="30" rx="9" fill="url(#vrf-obj)" stroke="#fde68a" stroke-width="1.6" class="vrf-obj" />
     <path d="M120 47 H164" stroke="#fffbe6" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
-    <rect x="110" y="135" width="64" height="30" rx="9" fill="#60a5fa" fill-opacity="0.08" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 5" class="vrf-ghost" />
+    <rect
+      x="110"
+      y="135"
+      width="64"
+      height="30"
+      rx="9"
+      fill="#60a5fa"
+      fill-opacity="0.08"
+      stroke="#93c5fd"
+      stroke-width="2"
+      stroke-dasharray="6 5"
+      class="vrf-ghost"
+    />
     <rect x="390" y="135" width="64" height="30" rx="9" fill="url(#vrf-obj)" stroke="#fde68a" stroke-width="1.6" class="vrf-obj" />
     <path d="M400 142 H444" stroke="#fffbe6" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
-    <rect x="390" y="40" width="64" height="30" rx="9" fill="#60a5fa" fill-opacity="0.08" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 5" class="vrf-ghost" />
+    <rect
+      x="390"
+      y="40"
+      width="64"
+      height="30"
+      rx="9"
+      fill="#60a5fa"
+      fill-opacity="0.08"
+      stroke="#93c5fd"
+      stroke-width="2"
+      stroke-dasharray="6 5"
+      class="vrf-ghost"
+    />
 
     <g class="vrf-brace">
       <line x1="214" y1="70" x2="214" y2="165" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" />
@@ -100,7 +162,8 @@ const GROUND = 235;
       </text>
       <rect x="52" y="184" width="92" height="28" rx="10" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.42" />
       <text x="98" y="204" font-size="19" fill="#fda4af" text-anchor="middle" class="vrf-lbl">
-        <tspan font-family="KaTeX_Math" font-style="italic">W</tspan><tspan font-family="KaTeX_Main" font-size="13" dy="4">G</tspan><tspan dy="-4" font-family="KaTeX_Main"> &gt; 0</tspan>
+        <tspan font-family="KaTeX_Math" font-style="italic">W</tspan><tspan font-family="KaTeX_Main" font-size="13" dy="4">G</tspan
+        ><tspan dy="-4" font-family="KaTeX_Main"> &gt; 0</tspan>
       </text>
       <rect x="334" y="22" width="62" height="28" rx="10" fill="#38bdf8" fill-opacity="0.1" stroke="#7dd3fc" stroke-opacity="0.4" />
       <text x="386" y="42" font-size="21" fill="#7dd3fc" text-anchor="end" class="vrf-lbl">
@@ -112,7 +175,8 @@ const GROUND = 235;
       </text>
       <rect x="344" y="184" width="92" height="28" rx="10" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.42" />
       <text x="390" y="204" font-size="19" fill="#fda4af" text-anchor="middle" class="vrf-lbl">
-        <tspan font-family="KaTeX_Math" font-style="italic">W</tspan><tspan font-family="KaTeX_Main" font-size="13" dy="4">G</tspan><tspan dy="-4" font-family="KaTeX_Main"> &lt; 0</tspan>
+        <tspan font-family="KaTeX_Math" font-style="italic">W</tspan><tspan font-family="KaTeX_Main" font-size="13" dy="4">G</tspan
+        ><tspan dy="-4" font-family="KaTeX_Main"> &lt; 0</tspan>
       </text>
     </g>
 
@@ -127,37 +191,45 @@ const GROUND = 235;
 .vrf-lbl {
   paint-order: stroke;
   stroke: #0b1424;
-  stroke-width: 3.8px;
   stroke-linejoin: round;
+  stroke-width: 3.8px;
 }
+
 .vrf-obj {
   filter: drop-shadow(0 3px 6px rgb(226 168 70 / 38%));
 }
+
 .vrf-ghost {
   filter: drop-shadow(0 0 4px rgb(96 165 250 / 28%));
 }
+
 .vrf-breath {
-  animation: vrfBreath 4s ease-in-out infinite;
+  animation: vrf-breath 4s ease-in-out infinite;
 }
+
 .vrf-delay {
   animation-delay: 1.4s;
 }
+
 .vrf-brace {
   filter: drop-shadow(0 0 4px rgb(251 191 36 / 28%));
 }
-@keyframes vrfBreath {
+
+@keyframes vrf-breath {
   0%,
   100% {
     opacity: 0.58;
   }
+
   50% {
     opacity: 0.96;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .vrf-breath {
-    animation: none;
     opacity: 0.78;
+    animation: none;
   }
 }
 </style>

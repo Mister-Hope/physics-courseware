@@ -26,7 +26,16 @@
     <g v-if="showRay">
       <g stroke-linecap="round" opacity="0.14">
         <line :x1="source.x" :y1="source.y" :x2="entry.x" :y2="entry.y" stroke="#e2a846" stroke-width="13" />
-        <line v-for="(seg, index) in trace.segments" :key="`glow-${index}`" :x1="seg.from.x" :y1="seg.from.y" :x2="seg.to.x" :y2="seg.to.y" stroke="#60a5fa" stroke-width="13" />
+        <line
+          v-for="(seg, index) in trace.segments"
+          :key="`glow-${index}`"
+          :x1="seg.from.x"
+          :y1="seg.from.y"
+          :x2="seg.to.x"
+          :y2="seg.to.y"
+          stroke="#60a5fa"
+          stroke-width="13"
+        />
       </g>
       <CourseArrow :from="source" :to="entry" stroke="var(--c-accent)" :stroke-width="4.2" :head-size="12" />
       <CourseArrow v-for="(seg, index) in trace.segments" :key="index" :from="seg.from" :to="seg.to" stroke="#7dd3fc" :stroke-width="4.2" :head-size="12" />

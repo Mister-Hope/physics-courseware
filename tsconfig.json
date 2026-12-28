@@ -9,5 +9,15 @@
     // 若哪天想让这条规则重新生效，可以给 @slidev/client 打一个"把该形参改名成 _state"的 pnpm patch。
     "noUnusedParameters": false
   },
-  "include": ["**/*.ts", "**/*.vue"]
+  "include": ["**/*.ts", "**/*.vue"],
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [".vue"],
+      "include": ["**/*.vue"],
+      "options": {
+        "target": 3.5
+      }
+    }
+  ]
 }

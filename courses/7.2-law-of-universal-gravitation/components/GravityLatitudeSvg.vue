@@ -117,7 +117,16 @@ const weightTip = computed(() => ({
     <circle :cx="P.x" :cy="P.y" r="10" fill="url(#gl-object)" stroke="#fde68a" stroke-width="1.4" />
 
     <!-- 矢量关系：万有引力 = 重力 + 向心力（虚线补成三角形） -->
-    <line :x1="weightTip.x" :y1="weightTip.y" :x2="gravityTip.x" :y2="gravityTip.y" stroke="#cbd5e1" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="6 5" />
+    <line
+      :x1="weightTip.x"
+      :y1="weightTip.y"
+      :x2="gravityTip.x"
+      :y2="gravityTip.y"
+      stroke="#cbd5e1"
+      stroke-opacity="0.72"
+      stroke-width="1.8"
+      stroke-dasharray="6 5"
+    />
     <line
       :x1="centripetalTip.x"
       :y1="centripetalTip.y"
@@ -152,15 +161,15 @@ const weightTip = computed(() => ({
 .gl-halo {
   paint-order: stroke;
   stroke: #0b1328;
-  stroke-width: 3.4px;
   stroke-linejoin: round;
+  stroke-width: 3.4px;
 }
 
 .gl-spin {
-  animation: glSpin 8s linear infinite;
+  animation: gl-spin 8s linear infinite;
 }
 
-@keyframes glSpin {
+@keyframes gl-spin {
   to {
     stroke-dashoffset: -52;
   }

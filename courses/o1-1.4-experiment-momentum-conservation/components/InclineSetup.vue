@@ -40,7 +40,15 @@ const { step = 0 } = defineProps<{ step?: number }>();
         stroke-width="4.4"
         stroke-linecap="round"
       />
-      <line x1="131.5" y1="62" x2="131.5" y2="328" stroke="#fff" stroke-width="1.1" opacity="0.22" />
+      <line
+        x1="131.5"
+        y1="62"
+        x2="131.5"
+        y2="328"
+        stroke="#fff"
+        stroke-width="1.1"
+        opacity="0.22"
+      />
       <rect
         x="72"
         y="335"
@@ -111,7 +119,15 @@ const { step = 0 } = defineProps<{ step?: number }>();
       stroke="var(--c-accent-2)"
       stroke-width="2"
     />
-    <ellipse cx="553" cy="202" rx="7" ry="4.2" fill="#fff" opacity="0.2" transform="rotate(-32 553 202)" />
+    <ellipse
+      cx="553"
+      cy="202"
+      rx="7"
+      ry="4.2"
+      fill="#fff"
+      opacity="0.2"
+      transform="rotate(-32 553 202)"
+    />
     <circle
       cx="600"
       cy="212"
@@ -120,7 +136,15 @@ const { step = 0 } = defineProps<{ step?: number }>();
       stroke="var(--c-accent)"
       stroke-width="2"
     />
-    <ellipse cx="593" cy="202" rx="7" ry="4.2" fill="#fff" opacity="0.24" transform="rotate(-32 593 202)" />
+    <ellipse
+      cx="593"
+      cy="202"
+      rx="7"
+      ry="4.2"
+      fill="#fff"
+      opacity="0.24"
+      transform="rotate(-32 593 202)"
+    />
     <text
       x="560"
       y="220"
@@ -258,6 +282,7 @@ const { step = 0 } = defineProps<{ step?: number }>();
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }

@@ -43,19 +43,29 @@ const { step = 0 } = defineProps<{ step?: number }>();
         <stop offset="1" stop-color="#60a5fa" stop-opacity="0.12" />
       </linearGradient>
       <radialGradient id="tp-head" cx="0.35" cy="0.28" r="0.8">
-        <stop offset="0" stop-color="#ffffff" /><stop offset="0.45" stop-color="#e2e8f0" /><stop offset="1" stop-color="#94a3b8" />
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.45" stop-color="#e2e8f0" />
+        <stop offset="1" stop-color="#94a3b8" />
       </radialGradient>
       <linearGradient id="tp-body" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#e2e8f0" /><stop offset="0.5" stop-color="#93c5fd" /><stop offset="1" stop-color="#3b82f6" />
+        <stop offset="0" stop-color="#e2e8f0" />
+        <stop offset="0.5" stop-color="#93c5fd" />
+        <stop offset="1" stop-color="#3b82f6" />
       </linearGradient>
       <linearGradient id="tp-table" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#6ee7b7" /><stop offset="1" stop-color="#0d9488" />
+        <stop offset="0" stop-color="#6ee7b7" />
+        <stop offset="1" stop-color="#0d9488" />
       </linearGradient>
       <radialGradient id="tp-ball" cx="0.35" cy="0.3" r="0.8">
-        <stop offset="0" stop-color="#fffbe8" /><stop offset="0.4" stop-color="#fcd34d" /><stop offset="0.82" stop-color="#f59e0b" /><stop offset="1" stop-color="#b45309" />
+        <stop offset="0" stop-color="#fffbe8" />
+        <stop offset="0.4" stop-color="#fcd34d" />
+        <stop offset="0.82" stop-color="#f59e0b" />
+        <stop offset="1" stop-color="#b45309" />
       </radialGradient>
       <radialGradient id="tp-halo" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stop-color="#fde68a" stop-opacity="0.65" /><stop offset="0.55" stop-color="#fbbf24" stop-opacity="0.2" /><stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
+        <stop offset="0" stop-color="#fde68a" stop-opacity="0.65" />
+        <stop offset="0.55" stop-color="#fbbf24" stop-opacity="0.2" />
+        <stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
       </radialGradient>
       <filter id="tp-soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" /></filter>
       <clipPath id="tp-clip-l"><rect x="18" y="18" width="392" height="100" rx="12" /></clipPath>
@@ -67,7 +77,12 @@ const { step = 0 } = defineProps<{ step?: number }>();
     <g clip-path="url(#tp-clip-l)">
       <ellipse cx="214" cy="78" rx="150" ry="42" fill="#3b82f6" opacity="0.16" filter="url(#tp-soft)" />
       <path d="M 26 32 H 402" stroke="#93c5fd" stroke-opacity="0.2" stroke-width="1.2" />
-      <g fill="#dbeafe"><circle cx="62" cy="45" r="1" opacity="0.36" /><circle cx="170" cy="66" r="0.9" opacity="0.3" /><circle cx="390" cy="48" r="1.2" opacity="0.36" /><circle cx="342" cy="92" r="0.8" opacity="0.28" /></g>
+      <g fill="#dbeafe">
+        <circle cx="62" cy="45" r="1" opacity="0.36" />
+        <circle cx="170" cy="66" r="0.9" opacity="0.3" />
+        <circle cx="390" cy="48" r="1.2" opacity="0.36" />
+        <circle cx="342" cy="92" r="0.8" opacity="0.28" />
+      </g>
     </g>
     <rect x="18" y="18" width="392" height="100" rx="12" fill="none" stroke="url(#tp-rim-l)" stroke-width="1.8" />
 
@@ -101,7 +116,12 @@ const { step = 0 } = defineProps<{ step?: number }>();
     <g clip-path="url(#tp-clip-r)">
       <ellipse cx="649" cy="78" rx="150" ry="42" fill="#8b5cf6" opacity="0.15" filter="url(#tp-soft)" />
       <path d="M 461 32 H 837" stroke="#c4b5fd" stroke-opacity="0.2" stroke-width="1.2" />
-      <g fill="#ede9fe"><circle cx="498" cy="46" r="1.1" opacity="0.34" /><circle cx="604" cy="66" r="0.9" opacity="0.3" /><circle cx="824" cy="48" r="1.2" opacity="0.34" /><circle cx="778" cy="93" r="0.8" opacity="0.28" /></g>
+      <g fill="#ede9fe">
+        <circle cx="498" cy="46" r="1.1" opacity="0.34" />
+        <circle cx="604" cy="66" r="0.9" opacity="0.3" />
+        <circle cx="824" cy="48" r="1.2" opacity="0.34" />
+        <circle cx="778" cy="93" r="0.8" opacity="0.28" />
+      </g>
     </g>
     <rect x="453" y="18" width="392" height="100" rx="12" fill="none" stroke="url(#tp-rim-r)" stroke-width="1.8" />
 
@@ -144,9 +164,9 @@ const { step = 0 } = defineProps<{ step?: number }>();
 
 <style scoped>
 .tp-halo {
-  animation: tp-glow 2.8s ease-in-out infinite;
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
+  animation: tp-glow 2.8s ease-in-out infinite;
 }
 
 .tp-halo-r {
@@ -154,11 +174,21 @@ const { step = 0 } = defineProps<{ step?: number }>();
 }
 
 @keyframes tp-glow {
-  0%, 100% { opacity: 0.65; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.1); }
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tp-halo { animation: none; }
+  .tp-halo {
+    animation: none;
+  }
 }
 </style>

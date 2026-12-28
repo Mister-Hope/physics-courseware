@@ -30,16 +30,7 @@ const paint = (name: string): string => `url(#${uid}-${name})`;
         <stop offset="1" stop-color="#f87171" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <circle
-      cx="210"
-      cy="158"
-      r="126"
-      :fill="paint('cloud')"
-      stroke="var(--c-accent-2)"
-      stroke-width="1.3"
-      stroke-dasharray="5 7"
-      stroke-opacity="0.45"
-    />
+    <circle cx="210" cy="158" r="126" :fill="paint('cloud')" stroke="var(--c-accent-2)" stroke-width="1.3" stroke-dasharray="5 7" stroke-opacity="0.45" />
     <circle cx="299" cy="69" r="5.2" :fill="paint('electron')" />
     <circle cx="121" cy="69" r="5.2" :fill="paint('electron')" />
     <circle cx="299" cy="247" r="5.2" :fill="paint('electron')" />

@@ -57,34 +57,34 @@
     <path d="M 116 54 H 194 M 116 156 H 194" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round" />
     <!-- 原线圈：5 匝连续绕组，接线端在左侧 (98,70) / (98,126) -->
     <g filter="url(#tf-gold)">
-    <Solenoid
-      :x="110"
-      :y="98"
-      :length="56"
-      :radius="12"
-      :turns="5"
-      direction="ccw"
-      orientation="vertical"
-      :phase="180"
-      :line-width="2.6"
-      :back-opacity="0.32"
-    />
+      <Solenoid
+        :x="110"
+        :y="98"
+        :length="56"
+        :radius="12"
+        :turns="5"
+        direction="ccw"
+        orientation="vertical"
+        :phase="180"
+        :line-width="2.6"
+        :back-opacity="0.32"
+      />
     </g>
     <!-- 副线圈：5 匝连续绕组，接线端在右侧 (212,70) / (212,126) -->
     <g filter="url(#tf-cyan)">
-    <Solenoid
-      :x="200"
-      :y="98"
-      :length="56"
-      :radius="12"
-      :turns="5"
-      direction="cw"
-      orientation="vertical"
-      :phase="0"
-      :line-width="2.6"
-      :back-opacity="0.32"
-      color="var(--c-accent-2)"
-    />
+      <Solenoid
+        :x="200"
+        :y="98"
+        :length="56"
+        :radius="12"
+        :turns="5"
+        direction="cw"
+        orientation="vertical"
+        :phase="0"
+        :line-width="2.6"
+        :back-opacity="0.32"
+        color="var(--c-accent-2)"
+      />
     </g>
     <!-- 原线圈回路：交流电源 -->
     <g fill="none" stroke="#94a3b8" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round">

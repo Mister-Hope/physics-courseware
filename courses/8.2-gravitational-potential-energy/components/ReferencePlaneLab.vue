@@ -50,7 +50,7 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
     <svg
       viewBox="0 0 600 162"
       width="100%"
-      style="max-width: 560px; flex-shrink: 0"
+      style="flex-shrink: 0; max-width: 560px"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label="改变零势能面高度时两点重力势能与重力做功的变化"
@@ -88,7 +88,14 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
           <stop offset="0.72" stop-color="#3b82f6" />
           <stop offset="1" stop-color="#1e3a8a" />
         </radialGradient>
-        <linearGradient id="rpl-plane" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="540" y2="0">
+        <linearGradient
+          id="rpl-plane"
+          gradientUnits="userSpaceOnUse"
+          x1="60"
+          y1="0"
+          x2="540"
+          y2="0"
+        >
           <stop offset="0" stop-color="#e2a846" stop-opacity="0.15" />
           <stop offset="0.22" stop-color="#fcd34d" stop-opacity="0.95" />
           <stop offset="0.78" stop-color="#fcd34d" stop-opacity="0.95" />
@@ -100,7 +107,10 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
         </linearGradient>
         <filter id="rpl-glow" x="-80%" y="-80%" width="260%" height="260%">
           <feGaussianBlur stdDeviation="2.6" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
         </filter>
         <filter id="rpl-soft" x="-120%" y="-120%" width="340%" height="340%">
           <feGaussianBlur stdDeviation="5" />
@@ -110,7 +120,15 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
 
       <g clip-path="url(#rpl-clip)">
         <rect x="1" y="1" width="598" height="160" rx="22" fill="url(#rpl-bg)" />
-        <ellipse cx="330" cy="84" rx="150" ry="58" fill="url(#rpl-halo-b)" opacity="0.2" filter="url(#rpl-soft)" />
+        <ellipse
+          cx="330"
+          cy="84"
+          rx="150"
+          ry="58"
+          fill="url(#rpl-halo-b)"
+          opacity="0.2"
+          filter="url(#rpl-soft)"
+        />
         <g fill="#dbeafe">
           <circle cx="58" cy="30" r="1.2" opacity="0.55" />
           <circle cx="112" cy="58" r="0.9" opacity="0.4" />
@@ -127,7 +145,15 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
           :thickness="10"
           :gap="18"
         />
-        <line x1="68" :y1="y(0)" x2="532" :y2="y(0)" stroke="#93c5fd" stroke-opacity="0.38" stroke-width="1.2" />
+        <line
+          x1="68"
+          :y1="y(0)"
+          x2="532"
+          :y2="y(0)"
+          stroke="#93c5fd"
+          stroke-opacity="0.38"
+          stroke-width="1.2"
+        />
 
         <line
           :x1="330"
@@ -139,7 +165,17 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
           stroke-dasharray="5 5"
           opacity="0.9"
         />
-        <line x1="330" :y1="y(H_B)" x2="330" :y2="y(H_A)" stroke="#fcd34d" stroke-width="6" stroke-linecap="round" opacity="0.12" filter="url(#rpl-soft)" />
+        <line
+          x1="330"
+          :y1="y(H_B)"
+          x2="330"
+          :y2="y(H_A)"
+          stroke="#fcd34d"
+          stroke-width="6"
+          stroke-linecap="round"
+          opacity="0.12"
+          filter="url(#rpl-soft)"
+        />
 
         <line
           :x1="58"
@@ -162,7 +198,17 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
           stroke-dasharray="12 7"
           stroke-linecap="round"
         />
-        <rect x="62" :y="labelY - 17" width="178" height="23" rx="11.5" fill="#0a1630" fill-opacity="0.95" stroke="#e2a846" stroke-opacity="0.55" />
+        <rect
+          x="62"
+          :y="labelY - 17"
+          width="178"
+          height="23"
+          rx="11.5"
+          fill="#0a1630"
+          fill-opacity="0.95"
+          stroke="#e2a846"
+          stroke-opacity="0.55"
+        />
         <circle cx="77" :cy="labelY - 5.5" r="3" fill="#fcd34d" />
         <text
           :x="150"
@@ -180,9 +226,25 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
 
         <circle :cx="330" :cy="y(H_A)" r="31" fill="url(#rpl-halo-a)" class="rpl-aura" />
         <circle :cx="330" :cy="y(H_B)" r="31" fill="url(#rpl-halo-b)" class="rpl-aura" />
-        <circle :cx="330" :cy="y(H_A)" r="11.5" fill="url(#rpl-ball-a)" stroke="#fff7d6" stroke-opacity="0.62" stroke-width="1.2" />
+        <circle
+          :cx="330"
+          :cy="y(H_A)"
+          r="11.5"
+          fill="url(#rpl-ball-a)"
+          stroke="#fff7d6"
+          stroke-opacity="0.62"
+          stroke-width="1.2"
+        />
         <circle :cx="326.5" :cy="y(H_A) - 3.5" r="2.4" fill="#ffffff" opacity="0.52" />
-        <circle :cx="330" :cy="y(H_B)" r="11.5" fill="url(#rpl-ball-b)" stroke="#dbeafe" stroke-opacity="0.62" stroke-width="1.2" />
+        <circle
+          :cx="330"
+          :cy="y(H_B)"
+          r="11.5"
+          fill="url(#rpl-ball-b)"
+          stroke="#dbeafe"
+          stroke-opacity="0.62"
+          stroke-width="1.2"
+        />
         <circle :cx="326.5" :cy="y(H_B) - 3.5" r="2.4" fill="#ffffff" opacity="0.52" />
 
         <text
@@ -207,10 +269,39 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
         >
           {{ H_B.toFixed(2) }} m
         </text>
-        <text :x="350" :y="y(H_A) + 6" font-size="20" font-weight="700" font-family="KaTeX_Main" fill="#fde68a" class="rpl-lbl">A</text>
-        <text :x="350" :y="y(H_B) + 6" font-size="20" font-weight="700" font-family="KaTeX_Main" fill="#bfdbfe" class="rpl-lbl">B</text>
+        <text
+          :x="350"
+          :y="y(H_A) + 6"
+          font-size="20"
+          font-weight="700"
+          font-family="KaTeX_Main"
+          fill="#fde68a"
+          class="rpl-lbl"
+        >
+          A
+        </text>
+        <text
+          :x="350"
+          :y="y(H_B) + 6"
+          font-size="20"
+          font-weight="700"
+          font-family="KaTeX_Main"
+          fill="#bfdbfe"
+          class="rpl-lbl"
+        >
+          B
+        </text>
       </g>
-      <rect x="1" y="1" width="598" height="160" rx="22" fill="none" stroke="url(#rpl-rim)" stroke-width="1.6" />
+      <rect
+        x="1"
+        y="1"
+        width="598"
+        height="160"
+        rx="22"
+        fill="none"
+        stroke="url(#rpl-rim)"
+        stroke-width="1.6"
+      />
     </svg>
 
     <div class="rpl-slider">
@@ -241,27 +332,36 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
 <style scoped>
 .rpl {
   position: relative;
+
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   align-items: center;
 
+  overflow: hidden;
+
   width: 100%;
   padding: 0.6rem 1rem 0.65rem;
-  overflow: hidden;
-  border: 1px solid rgb(147 197 253 / 0.24);
+  border: 1px solid rgb(147 197 253 / 24%);
   border-radius: var(--radius-lg);
 
   background: linear-gradient(160deg, #0b1630 0%, #0f2342 48%, #0a1428 100%);
-  box-shadow: 0 18px 42px rgb(2 6 23 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  box-shadow:
+    0 18px 42px rgb(2 6 23 / 42%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
 }
 
 .rpl::before {
+  content: "";
+
   position: absolute;
   inset: 0;
+
+  background:
+    radial-gradient(ellipse at 18% 0%, rgb(96 165 250 / 14%), transparent 46%),
+    radial-gradient(ellipse at 88% 100%, rgb(226 168 70 / 12%), transparent 46%);
+
   pointer-events: none;
-  content: "";
-  background: radial-gradient(ellipse at 18% 0%, rgb(96 165 250 / 0.14), transparent 46%), radial-gradient(ellipse at 88% 100%, rgb(226 168 70 / 0.12), transparent 46%);
 }
 
 .rpl > * {
@@ -271,8 +371,8 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
 .rpl-lbl {
   paint-order: stroke;
   stroke: #0b1830;
-  stroke-width: 3.2px;
   stroke-linejoin: round;
+  stroke-width: 3.2px;
 }
 
 .rpl-plane-txt {
@@ -280,9 +380,9 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
 }
 
 .rpl-aura {
-  animation: rpl-breathe 3.8s ease-in-out infinite;
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
+  animation: rpl-breathe 3.8s ease-in-out infinite;
 }
 
 .rpl-aura:nth-of-type(2) {
@@ -299,9 +399,11 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
+
   width: 100%;
   max-width: 600px;
   margin-top: 0.1rem;
+
   text-align: center;
 }
 
@@ -309,13 +411,16 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
   display: flex;
   align-items: center;
   justify-content: center;
+
   min-width: 0;
   padding: 0.24rem 0.3rem;
-  border: 1px solid rgb(148 163 184 / 0.22);
+  border: 1px solid rgb(148 163 184 / 22%);
   border-radius: 0.7rem;
+
+  background: rgb(15 23 42 / 55%);
+
   font-size: 0.9rem;
   white-space: nowrap;
-  background: rgb(15 23 42 / 0.55);
 }
 
 .rpl-chip :deep(.katex) {
@@ -323,23 +428,23 @@ const labelY = computed(() => Math.max(y(h0.value) - 9, 19));
 }
 
 .rpl-chip-a {
-  border-color: rgb(251 191 36 / 0.42);
-  background: linear-gradient(180deg, rgb(251 191 36 / 0.16), rgb(251 191 36 / 0.06));
+  border-color: rgb(251 191 36 / 42%);
+  background: linear-gradient(180deg, rgb(251 191 36 / 16%), rgb(251 191 36 / 6%));
 }
 
 .rpl-chip-b {
-  border-color: rgb(96 165 250 / 0.42);
-  background: linear-gradient(180deg, rgb(96 165 250 / 0.16), rgb(96 165 250 / 0.06));
+  border-color: rgb(96 165 250 / 42%);
+  background: linear-gradient(180deg, rgb(96 165 250 / 16%), rgb(96 165 250 / 6%));
 }
 
 .rpl-chip-w {
-  border-color: rgb(74 222 128 / 0.38);
-  background: linear-gradient(180deg, rgb(74 222 128 / 0.14), rgb(74 222 128 / 0.05));
+  border-color: rgb(74 222 128 / 38%);
+  background: linear-gradient(180deg, rgb(74 222 128 / 14%), rgb(74 222 128 / 5%));
 }
 
 .rpl-chip-d {
-  border-color: rgb(244 114 182 / 0.36);
-  background: linear-gradient(180deg, rgb(244 114 182 / 0.14), rgb(244 114 182 / 0.05));
+  border-color: rgb(244 114 182 / 36%);
+  background: linear-gradient(180deg, rgb(244 114 182 / 14%), rgb(244 114 182 / 5%));
 }
 
 @keyframes rpl-breathe {

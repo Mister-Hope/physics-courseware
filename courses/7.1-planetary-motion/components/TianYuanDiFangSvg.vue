@@ -21,7 +21,12 @@ const STARS = [
 </script>
 
 <template>
-  <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="天圆地方示意图：半圆形穹盖上挂着太阳和月亮，星辰点缀其间；下方方形棋盘格代表大地。">
+  <svg
+    viewBox="0 0 420 300"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="天圆地方示意图：半圆形穹盖上挂着太阳和月亮，星辰点缀其间；下方方形棋盘格代表大地。"
+  >
     <defs>
       <radialGradient id="tyd-sky" cx="50%" cy="92%" r="70%">
         <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.18" />
@@ -48,9 +53,28 @@ const STARS = [
       </filter>
     </defs>
     <path :d="`M ${DOME.cx - DOME.r} ${DOME.cy} A ${DOME.r} ${DOME.r} 0 0 1 ${DOME.cx + DOME.r} ${DOME.cy} Z`" fill="url(#tyd-sky)" />
-    <path :d="`M ${DOME.cx - DOME.r + 10} ${DOME.cy - 3} A ${DOME.r - 10} ${DOME.r - 10} 0 0 1 ${DOME.cx + DOME.r - 10} ${DOME.cy - 3}`" fill="none" stroke="var(--c-accent-2)" stroke-width="4" opacity="0.24" filter="url(#tyd-glow)" />
-    <path :d="`M ${DOME.cx - DOME.r} ${DOME.cy} A ${DOME.r} ${DOME.r} 0 0 1 ${DOME.cx + DOME.r} ${DOME.cy}`" fill="none" stroke="url(#tyd-rim)" stroke-width="2.4" stroke-linecap="round" />
-    <path :d="`M ${DOME.cx - DOME.r - 9} ${DOME.cy + 2} H ${DOME.cx - DOME.r + 9} M ${DOME.cx + DOME.r - 9} ${DOME.cy + 2} H ${DOME.cx + DOME.r + 9}`" stroke="var(--c-accent-2)" stroke-width="2.2" stroke-linecap="round" opacity="0.6" />
+    <path
+      :d="`M ${DOME.cx - DOME.r + 10} ${DOME.cy - 3} A ${DOME.r - 10} ${DOME.r - 10} 0 0 1 ${DOME.cx + DOME.r - 10} ${DOME.cy - 3}`"
+      fill="none"
+      stroke="var(--c-accent-2)"
+      stroke-width="4"
+      opacity="0.24"
+      filter="url(#tyd-glow)"
+    />
+    <path
+      :d="`M ${DOME.cx - DOME.r} ${DOME.cy} A ${DOME.r} ${DOME.r} 0 0 1 ${DOME.cx + DOME.r} ${DOME.cy}`"
+      fill="none"
+      stroke="url(#tyd-rim)"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+    <path
+      :d="`M ${DOME.cx - DOME.r - 9} ${DOME.cy + 2} H ${DOME.cx - DOME.r + 9} M ${DOME.cx + DOME.r - 9} ${DOME.cy + 2} H ${DOME.cx + DOME.r + 9}`"
+      stroke="var(--c-accent-2)"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      opacity="0.6"
+    />
     <g stroke="var(--c-accent-2)" stroke-width="0.9" opacity="0.22">
       <path d="M168 152 L210 118 L254 150 L168 152" fill="none" />
       <path d="M126 190 L168 152" fill="none" />
@@ -67,11 +91,23 @@ const STARS = [
       </g>
     </g>
     <g opacity="0.65" fill="var(--c-accent-light)">
-      <circle cx="238" cy="190" r="1.4" /><circle cx="182" cy="176" r="1.2" /><circle cx="304" cy="204" r="1.4" /><circle cx="132" cy="166" r="1.2" />
+      <circle cx="238" cy="190" r="1.4" />
+      <circle cx="182" cy="176" r="1.2" />
+      <circle cx="304" cy="204" r="1.4" />
+      <circle cx="132" cy="166" r="1.2" />
     </g>
     <CelestialSun :x="SUN.x" :y="SUN.y" :r="15" />
     <CelestialMoon :x="MOON.x" :y="MOON.y" :r="11" />
-    <rect :x="GROUND.x - 4" :y="GROUND.y + 4" :width="GROUND.w + 8" :height="GROUND.h + 6" rx="6" fill="var(--c-accent-2)" opacity="0.16" filter="url(#tyd-glow)" />
+    <rect
+      :x="GROUND.x - 4"
+      :y="GROUND.y + 4"
+      :width="GROUND.w + 8"
+      :height="GROUND.h + 6"
+      rx="6"
+      fill="var(--c-accent-2)"
+      opacity="0.16"
+      filter="url(#tyd-glow)"
+    />
     <rect :x="GROUND.x" :y="GROUND.y" :width="GROUND.w" :height="GROUND.h" rx="3" fill="url(#tyd-ground)" stroke="var(--c-neutral-500)" stroke-width="2" />
     <line :x1="GROUND.x + 2" :y1="GROUND.y + 1.5" :x2="GROUND.x + GROUND.w - 2" :y2="GROUND.y + 1.5" stroke="var(--c-accent)" stroke-width="1" opacity="0.65" />
     <g stroke="url(#tyd-grid)" stroke-width="1.4" opacity="0.65" stroke-linecap="round">
@@ -91,7 +127,7 @@ const STARS = [
 .tyd-title {
   paint-order: stroke;
   stroke: var(--c-bg);
-  stroke-width: 4px;
   stroke-linejoin: round;
+  stroke-width: 4px;
 }
 </style>

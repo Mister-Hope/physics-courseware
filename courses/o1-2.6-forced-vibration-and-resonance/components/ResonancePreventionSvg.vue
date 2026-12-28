@@ -55,7 +55,14 @@ const uid = useId();
     <text x="682" y="148" text-anchor="middle" font-size="20" fill="var(--c-text-dim)">建筑</text>
     <rect x="644" y="30" width="76" height="30" rx="7" :fill="`url(#rp26-${uid}-mass)`" />
     <line x1="652" y1="35" x2="712" y2="35" stroke="#fff" stroke-width="1.5" opacity="0.3" stroke-linecap="round" />
-    <path d="M 682 60 L 669 67 L 695 75 L 669 83 L 695 91 L 682 92" fill="none" stroke="var(--c-accent)" stroke-width="8" stroke-linejoin="round" opacity="0.14" />
+    <path
+      d="M 682 60 L 669 67 L 695 75 L 669 83 L 695 91 L 682 92"
+      fill="none"
+      stroke="var(--c-accent)"
+      stroke-width="8"
+      stroke-linejoin="round"
+      opacity="0.14"
+    />
     <path d="M 682 60 L 669 67 L 695 75 L 669 83 L 695 91 L 682 92" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linejoin="round" />
     <rect x="742" y="64" width="28" height="26" rx="4" fill="var(--c-accent-2)" fill-opacity="0.08" stroke="var(--c-accent-2)" stroke-width="1.8" />
     <line x1="682" y1="88" x2="742" y2="88" stroke="var(--c-accent-2)" stroke-width="1.8" />

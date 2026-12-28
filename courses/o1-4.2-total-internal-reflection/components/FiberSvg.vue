@@ -26,7 +26,16 @@
     <path :d="arcPath(1116)" fill="none" stroke="#bae6fd" stroke-width="1.8" opacity="0.72" />
     <g v-if="showRays">
       <g stroke-linecap="round" opacity="0.15">
-        <line v-for="(seg, index) in trace.segments" :key="`glow-${index}`" :x1="seg.from.x" :y1="seg.from.y" :x2="seg.to.x" :y2="seg.to.y" stroke="#e2a846" stroke-width="12" />
+        <line
+          v-for="(seg, index) in trace.segments"
+          :key="`glow-${index}`"
+          :x1="seg.from.x"
+          :y1="seg.from.y"
+          :x2="seg.to.x"
+          :y2="seg.to.y"
+          stroke="#e2a846"
+          stroke-width="12"
+        />
         <line :x1="trace.exit.x" :y1="trace.exit.y" :x2="trace.outgoingEnd.x" :y2="trace.outgoingEnd.y" stroke="#e2a846" stroke-width="12" />
       </g>
       <CourseArrow v-for="(seg, index) in trace.segments" :key="index" :from="seg.from" :to="seg.to" stroke="var(--c-accent)" :stroke-width="3.6" />

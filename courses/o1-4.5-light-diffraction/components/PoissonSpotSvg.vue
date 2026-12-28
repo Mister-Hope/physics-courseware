@@ -44,14 +44,29 @@
       <g :style="{ opacity: showSpot ? 1 : 0 }">
         <g filter="url(#poisson-bloom)" opacity="0.7">
           <path d="M 24 88 L 170 88 C 196 88 204 114 226 115 C 282 118 346 150 430 150 L 766 150" stroke="url(#poisson-ray)" stroke-width="6" opacity="0.6" />
-          <path d="M 24 216 L 170 216 C 196 216 204 190 226 189 C 282 186 346 154 430 150 L 766 150" stroke="url(#poisson-ray)" stroke-width="6" opacity="0.6" />
+          <path
+            d="M 24 216 L 170 216 C 196 216 204 190 226 189 C 282 186 346 154 430 150 L 766 150"
+            stroke="url(#poisson-ray)"
+            stroke-width="6"
+            opacity="0.6"
+          />
           <path d="M 24 64 L 164 64 C 190 64 206 96 236 98 C 302 104 356 132 456 134 L 770 142" stroke="url(#poisson-ray)" stroke-width="4" opacity="0.4" />
-          <path d="M 24 240 L 164 240 C 190 240 206 208 236 206 C 302 200 356 172 456 166 L 770 162" stroke="url(#poisson-ray)" stroke-width="4" opacity="0.4" />
+          <path
+            d="M 24 240 L 164 240 C 190 240 206 208 236 206 C 302 200 356 172 456 166 L 770 162"
+            stroke="url(#poisson-ray)"
+            stroke-width="4"
+            opacity="0.4"
+          />
         </g>
         <path d="M 24 88 L 170 88 C 196 88 204 114 226 115 C 282 118 346 150 430 150 L 766 150" stroke="url(#poisson-ray)" stroke-width="2.6" />
         <path d="M 24 216 L 170 216 C 196 216 204 190 226 189 C 282 186 346 154 430 150 L 766 150" stroke="url(#poisson-ray)" stroke-width="2.6" />
         <path d="M 24 64 L 164 64 C 190 64 206 96 236 98 C 302 104 356 132 456 134 L 770 142" stroke="url(#poisson-ray)" stroke-width="1.7" opacity="0.5" />
-        <path d="M 24 240 L 164 240 C 190 240 206 208 236 206 C 302 200 356 172 456 166 L 770 162" stroke="url(#poisson-ray)" stroke-width="1.7" opacity="0.5" />
+        <path
+          d="M 24 240 L 164 240 C 190 240 206 208 236 206 C 302 200 356 172 456 166 L 770 162"
+          stroke="url(#poisson-ray)"
+          stroke-width="1.7"
+          opacity="0.5"
+        />
       </g>
       <circle cx="232" cy="150" r="44" fill="url(#poisson-aura)" stroke="none" />
       <circle cx="232" cy="150" r="37" fill="url(#poisson-disc)" stroke="var(--c-neutral-200)" stroke-width="1.8" />

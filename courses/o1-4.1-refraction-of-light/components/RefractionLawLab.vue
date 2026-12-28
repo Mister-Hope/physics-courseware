@@ -146,6 +146,7 @@ const ratio = computed(() => {
 
 .medium-btn::before {
   content: "";
+
   flex: none;
 
   width: 0.34rem;
@@ -154,6 +155,7 @@ const ratio = computed(() => {
 
   background: radial-gradient(circle at 35% 30%, #f0f9ff, #7dd3fc 42%, #3b82f6 85%);
   box-shadow: 0 0 8px rgb(125 211 252 / 45%);
+
   opacity: 0.7;
 }
 
@@ -163,8 +165,8 @@ const ratio = computed(() => {
 }
 
 .medium-btn.active::before {
-  opacity: 1;
   box-shadow: 0 0 10px rgb(251 191 36 / 55%);
+  opacity: 1;
 }
 
 .medium-btn.active {

@@ -49,7 +49,7 @@ const noTicks = { x: [], y: [], origin: false };
       <CoordAxes
         :x-range="[0, 400]"
         :y-range="[0, 1.12]"
-        :x-axis="{ quantity: 'T', unit: 'K', side: 'bottom' }"
+        :x-axis="{ quantity: 'T', unit: 'K', side: 'below' }"
         :y-axis="{ quantity: 'X', side: 'left' }"
         :ticks="noTicks"
         :curves="curvesXT"
@@ -61,7 +61,7 @@ const noTicks = { x: [], y: [], origin: false };
       <CoordAxes
         :x-range="[-330, 110]"
         :y-range="[0, 1.12]"
-        :x-axis="{ quantity: 't', unit: '°C', side: 'bottom' }"
+        :x-axis="{ quantity: 't', unit: '°C', side: 'below' }"
         :y-axis="{ quantity: 'X', side: 'left' }"
         :ticks="noTicks"
         :curves="curvesXt"

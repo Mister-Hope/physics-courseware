@@ -88,15 +88,7 @@ const coilTurns = [1, 2, 3, 4, 5, 6, 7];
       </g>
 
       <g v-if="step >= 2" class="sf-flow" fill="none" stroke="var(--c-field)" stroke-width="4.4" stroke-linecap="round" opacity="0.6">
-        <line
-          v-for="(y, i) in innerYs"
-          :key="`ff${i}`"
-          :x1="reverse ? 452 : 128"
-          :y1="CY + y"
-          :x2="reverse ? 128 : 452"
-          :y2="CY + y"
-          stroke-dasharray="1 26"
-        />
+        <line v-for="(y, i) in innerYs" :key="`ff${i}`" :x1="reverse ? 452 : 128" :y1="CY + y" :x2="reverse ? 128 : 452" :y2="CY + y" stroke-dasharray="1 26" />
       </g>
       <!-- N / S 极 -->
       <g v-if="step >= 2">

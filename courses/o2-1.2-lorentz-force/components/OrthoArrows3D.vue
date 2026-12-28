@@ -12,7 +12,13 @@ const uid = useId().replaceAll(":", "");
 </script>
 
 <template>
-  <svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" class="w-full oa3" role="img" aria-label="洛伦兹力与速度、磁场两两垂直">
+  <svg
+    viewBox="0 0 460 340"
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-full oa3"
+    role="img"
+    aria-label="洛伦兹力与速度、磁场两两垂直"
+  >
     <defs>
       <radialGradient :id="`oa-${uid}-bg`" cx="36%" cy="72%" r="82%">
         <stop offset="0%" stop-color="var(--c-physics)" stop-opacity="0.14" />
@@ -27,25 +33,129 @@ const uid = useId().replaceAll(":", "");
       <pattern :id="`oa-${uid}-grid`" width="26" height="26" patternUnits="userSpaceOnUse">
         <path d="M 26 0 L 0 0 0 26" fill="none" stroke="var(--c-border)" stroke-width="0.8" />
       </pattern>
-      <filter :id="`oa-${uid}-glow`" filterUnits="userSpaceOnUse" x="0" y="0" width="460" height="340">
-        <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="var(--c-neutral-50)" flood-opacity="0.35" />
+      <filter
+        :id="`oa-${uid}-glow`"
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="460"
+        height="340"
+      >
+        <feDropShadow
+          dx="0"
+          dy="0"
+          stdDeviation="3.4"
+          flood-color="var(--c-neutral-50)"
+          flood-opacity="0.35"
+        />
       </filter>
-      <filter :id="`oa-${uid}-teal`" filterUnits="userSpaceOnUse" x="0" y="0" width="460" height="340">
-        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="var(--c-physics)" flood-opacity="0.55" />
+      <filter
+        :id="`oa-${uid}-teal`"
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="460"
+        height="340"
+      >
+        <feDropShadow
+          dx="0"
+          dy="0"
+          stdDeviation="4"
+          flood-color="var(--c-physics)"
+          flood-opacity="0.55"
+        />
       </filter>
-      <filter :id="`oa-${uid}-blue`" filterUnits="userSpaceOnUse" x="0" y="0" width="460" height="340">
-        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="var(--c-velocity)" flood-opacity="0.55" />
+      <filter
+        :id="`oa-${uid}-blue`"
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="460"
+        height="340"
+      >
+        <feDropShadow
+          dx="0"
+          dy="0"
+          stdDeviation="4"
+          flood-color="var(--c-velocity)"
+          flood-opacity="0.55"
+        />
       </filter>
-      <filter :id="`oa-${uid}-gold`" filterUnits="userSpaceOnUse" x="0" y="0" width="460" height="340">
-        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="var(--c-accent)" flood-opacity="0.55" />
+      <filter
+        :id="`oa-${uid}-gold`"
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="460"
+        height="340"
+      >
+        <feDropShadow
+          dx="0"
+          dy="0"
+          stdDeviation="4"
+          flood-color="var(--c-accent)"
+          flood-opacity="0.55"
+        />
       </filter>
     </defs>
-    <rect x="10" y="10" width="440" height="320" rx="22" fill="var(--c-bg-soft)" fill-opacity="0.55" />
-    <rect x="14" y="14" width="432" height="312" rx="19" :fill="`url(#oa-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1.2" />
-    <rect x="18" y="18" width="424" height="304" rx="16" :fill="`url(#oa-${uid}-grid)`" opacity="0.45" />
-    <line x1="58" y1="268" x2="414" y2="268" stroke="var(--c-velocity)" stroke-opacity="0.12" stroke-width="16" stroke-linecap="round" />
-    <line x1="150" y1="274" x2="150" y2="80" stroke="var(--c-physics)" stroke-opacity="0.12" stroke-width="16" stroke-linecap="round" />
-    <line x1="150" y1="268" x2="52" y2="156" stroke="var(--c-accent)" stroke-opacity="0.12" stroke-width="16" stroke-linecap="round" />
+    <rect
+      x="10"
+      y="10"
+      width="440"
+      height="320"
+      rx="22"
+      fill="var(--c-bg-soft)"
+      fill-opacity="0.55"
+    />
+    <rect
+      x="14"
+      y="14"
+      width="432"
+      height="312"
+      rx="19"
+      :fill="`url(#oa-${uid}-bg)`"
+      stroke="var(--c-border)"
+      stroke-width="1.2"
+    />
+    <rect
+      x="18"
+      y="18"
+      width="424"
+      height="304"
+      rx="16"
+      :fill="`url(#oa-${uid}-grid)`"
+      opacity="0.45"
+    />
+    <line
+      x1="58"
+      y1="268"
+      x2="414"
+      y2="268"
+      stroke="var(--c-velocity)"
+      stroke-opacity="0.12"
+      stroke-width="16"
+      stroke-linecap="round"
+    />
+    <line
+      x1="150"
+      y1="274"
+      x2="150"
+      y2="80"
+      stroke="var(--c-physics)"
+      stroke-opacity="0.12"
+      stroke-width="16"
+      stroke-linecap="round"
+    />
+    <line
+      x1="150"
+      y1="268"
+      x2="52"
+      y2="156"
+      stroke="var(--c-accent)"
+      stroke-opacity="0.12"
+      stroke-width="16"
+      stroke-linecap="round"
+    />
     <g :filter="`url(#oa-${uid}-teal)`">
       <CourseArrow
         :from="{ x: 150, y: 268 }"
@@ -85,7 +195,16 @@ const uid = useId().replaceAll(":", "");
       stroke-linecap="round"
     />
     <circle cx="150" cy="268" r="26" :fill="`url(#oa-${uid}-node)`" opacity="0.55" />
-    <circle class="oa3-pulse" cx="150" cy="268" r="12" fill="none" stroke="var(--c-neutral-50)" stroke-opacity="0.4" stroke-width="1.5" />
+    <circle
+      class="oa3-pulse"
+      cx="150"
+      cy="268"
+      r="12"
+      fill="none"
+      stroke="var(--c-neutral-50)"
+      stroke-opacity="0.4"
+      stroke-width="1.5"
+    />
     <circle cx="150" cy="268" r="5.4" fill="var(--c-neutral-50)" />
     <text x="128" y="66" text-anchor="end" font-size="27" fill="var(--c-physics)">
       <tspan font-family="KaTeX_Math" font-style="italic">F</tspan>
@@ -125,8 +244,8 @@ const uid = useId().replaceAll(":", "");
 
 <style scoped>
 .oa3-pulse {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: oa3-pulse 2s ease-out infinite;
 }
 

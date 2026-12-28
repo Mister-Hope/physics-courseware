@@ -39,16 +39,35 @@ const rightPath = `M ${rightA.x.toFixed(1)} ${rightA.y.toFixed(1)} L ${rightB.x.
 <template>
   <svg viewBox="80 14 220 254" width="230" height="266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="秋千摆到一侧的摆球，绳的拉力与速度垂直">
     <defs>
-      <linearGradient id="pd-beam" x1="150" y1="34" x2="270" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#475569" /><stop offset="0.5" stop-color="#cbd5e1" /><stop offset="1" stop-color="#475569" /></linearGradient>
-      <linearGradient id="pd-rope" x1="210" y1="34" x2="123" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#cbd5e1" /><stop offset="0.5" stop-color="#94a3b8" /><stop offset="1" stop-color="#e2e8f0" /></linearGradient>
-      <linearGradient id="pd-trail" x1="123" y1="220" x2="210" y2="239" gradientUnits="userSpaceOnUse"><stop stop-color="#e2a846" stop-opacity="0.8" /><stop offset="1" stop-color="#60a5fa" stop-opacity="0.22" /></linearGradient>
-      <radialGradient id="pd-ball" cx="0.34" cy="0.28" r="0.82"><stop stop-color="#fff5cc" /><stop offset="0.38" stop-color="#f0b858" /><stop offset="1" stop-color="#9a4f0a" /></radialGradient>
-      <radialGradient id="pd-aura" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#e2a846" stop-opacity="0.34" /><stop offset="1" stop-color="#e2a846" stop-opacity="0" /></radialGradient>
+      <linearGradient id="pd-beam" x1="150" y1="34" x2="270" y2="34" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#475569" />
+        <stop offset="0.5" stop-color="#cbd5e1" />
+        <stop offset="1" stop-color="#475569" />
+      </linearGradient>
+      <linearGradient id="pd-rope" x1="210" y1="34" x2="123" y2="220" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#cbd5e1" />
+        <stop offset="0.5" stop-color="#94a3b8" />
+        <stop offset="1" stop-color="#e2e8f0" />
+      </linearGradient>
+      <linearGradient id="pd-trail" x1="123" y1="220" x2="210" y2="239" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#e2a846" stop-opacity="0.8" />
+        <stop offset="1" stop-color="#60a5fa" stop-opacity="0.22" />
+      </linearGradient>
+      <radialGradient id="pd-ball" cx="0.34" cy="0.28" r="0.82">
+        <stop stop-color="#fff5cc" />
+        <stop offset="0.38" stop-color="#f0b858" />
+        <stop offset="1" stop-color="#9a4f0a" />
+      </radialGradient>
+      <radialGradient id="pd-aura" cx="0.5" cy="0.5" r="0.5">
+        <stop stop-color="#e2a846" stop-opacity="0.34" />
+        <stop offset="1" stop-color="#e2a846" stop-opacity="0" />
+      </radialGradient>
       <filter id="pd-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" /></filter>
     </defs>
     <rect x="144" y="27" width="132" height="11" rx="5.5" fill="url(#pd-beam)" stroke="#64748b" stroke-width="1" />
     <path d="M 194 26 Q 210 20 226 26" fill="none" stroke="#64748b" stroke-width="3" />
-    <line x1="156" y1="29" x2="156" y2="37" stroke="#334155" stroke-width="1.5" /><line x1="264" y1="29" x2="264" y2="37" stroke="#334155" stroke-width="1.5" />
+    <line x1="156" y1="29" x2="156" y2="37" stroke="#334155" stroke-width="1.5" />
+    <line x1="264" y1="29" x2="264" y2="37" stroke="#334155" stroke-width="1.5" />
     <path :d="arcPath" fill="none" stroke="#60a5fa" stroke-width="8" opacity="0.2" filter="url(#pd-glow)" />
     <path :d="arcPath" fill="none" stroke="url(#pd-trail)" stroke-width="2.2" stroke-dasharray="2 7" stroke-linecap="round" />
     <circle :cx="ball.x" :cy="ball.y" r="37" fill="url(#pd-aura)" class="pd-pulse" />
@@ -73,8 +92,31 @@ const rightPath = `M ${rightA.x.toFixed(1)} ${rightA.y.toFixed(1)} L ${rightB.x.
 </template>
 
 <style scoped>
-.pd-lbl { paint-order: stroke; stroke: var(--c-bg-soft); stroke-width: 3.4px; }
-.pd-pulse { animation: pdPulse 3.2s ease-in-out infinite; }
-@keyframes pdPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.95; } }
-@media (prefers-reduced-motion: reduce) { .pd-pulse { animation: none; opacity: 0.76; } }
+.pd-lbl {
+  paint-order: stroke;
+  stroke: var(--c-bg-soft);
+  stroke-width: 3.4px;
+}
+
+.pd-pulse {
+  animation: pd-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes pd-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-pulse {
+    opacity: 0.76;
+    animation: none;
+  }
+}
 </style>

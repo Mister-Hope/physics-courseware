@@ -79,14 +79,7 @@
 
     <!-- ==================== 4. 中心 SI 枢纽（带深色遮罩底盘，避免内部公式弦穿过 SI 文字） ==================== -->
     <circle cx="0" cy="0" r="30" fill="var(--c-bg-soft)" />
-    <circle
-      cx="0"
-      cy="0"
-      r="27"
-      fill="url(#u44-si)"
-      stroke="color-mix(in srgb, var(--c-accent) 78%, transparent)"
-      stroke-width="1.9"
-    />
+    <circle cx="0" cy="0" r="27" fill="url(#u44-si)" stroke="color-mix(in srgb, var(--c-accent) 78%, transparent)" stroke-width="1.9" />
     <circle cx="0" cy="0" r="33" fill="none" stroke="color-mix(in srgb, var(--c-accent) 24%, transparent)" stroke-width="1" />
     <text x="0" y="9" text-anchor="middle" font-family="KaTeX_Main" font-size="25" fill="var(--c-accent)">SI</text>
 

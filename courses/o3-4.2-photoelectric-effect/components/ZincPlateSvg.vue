@@ -21,17 +21,7 @@
       </radialGradient>
     </defs>
     <g v-for="panel in panels" :key="panel.key">
-      <rect
-        :x="panel.cx - 56"
-        y="92"
-        width="112"
-        height="118"
-        rx="10"
-        :fill="paint('panel')"
-        stroke="var(--c-text-dim)"
-        stroke-width="1.2"
-        opacity="0.7"
-      />
+      <rect :x="panel.cx - 56" y="92" width="112" height="118" rx="10" :fill="paint('panel')" stroke="var(--c-text-dim)" stroke-width="1.2" opacity="0.7" />
       <rect :x="panel.cx - 44" y="22" width="88" height="13" rx="3" :fill="paint('zinc')" stroke="var(--c-text-dim)" stroke-width="1.4" />
       <line :x1="panel.cx" y1="35" :x2="panel.cx" y2="156" stroke="var(--c-text)" stroke-width="1.8" />
       <circle :cx="panel.cx" cy="50" r="10" fill="rgba(226, 168, 70, 0.18)" stroke="var(--c-accent)" stroke-width="1.5" />

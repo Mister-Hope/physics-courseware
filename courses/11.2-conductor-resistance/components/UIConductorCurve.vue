@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 /**
  * 第 3 页：导体 A、B 的 U–I 图像。 数据由真实关系 U = RI 给出（导体 A：R = 5 ohm；导体 B：R = 10 ohm，两段导体中的电流相同）。
  * 分步：先只有实验描点（学生看规律），点击后才连出两条过原点的直线。
@@ -16,20 +18,20 @@ const rows = computed(() =>
 );
 
 /** 实验描点（常显） */
-const dots = computed(() => [
+const dots = computed<PointLabel[]>(() => [
   ...currents.map((current) => ({
     x: current,
     y: rA * current,
     dot: 5,
     dotColor: "var(--c-accent-2)",
-    parts: [] as { tex?: string; text?: string }[],
+    parts: [],
   })),
   ...currents.map((current) => ({
     x: current,
     y: rB * current,
     dot: 5,
     dotColor: "var(--c-accent)",
-    parts: [] as { tex?: string; text?: string }[],
+    parts: [],
   })),
 ]);
 

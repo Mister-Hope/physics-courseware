@@ -33,7 +33,9 @@ const MINOR_TICKS = [-1.5, -0.5, 0.5, 1.5];
     <circle :cx="xOf(0)" :cy="AXIS_Y" r="4.6" fill="var(--c-surface-solid)" stroke="var(--c-text-dim)" stroke-width="1.8" />
     <!-- 刻度数字 -->
     <g font-family="KaTeX_Main" style="font-size: 20px" text-anchor="middle">
-      <text v-for="v in TICKS" :key="v" :x="xOf(v)" :y="AXIS_Y + 31" :fill="v === 0 ? 'var(--c-text)' : 'var(--c-text-dim)'" :font-weight="v === 0 ? 600 : 400">{{ v < 0 ? `−${-v}` : v }}</text>
+      <text v-for="v in TICKS" :key="v" :x="xOf(v)" :y="AXIS_Y + 31" :fill="v === 0 ? 'var(--c-text)' : 'var(--c-text-dim)'" :font-weight="v === 0 ? 600 : 400">
+        {{ v < 0 ? `−${-v}` : v }}
+      </text>
     </g>
     <!-- 位移矢量：柔光底衬 + 主箭头（尖端正好落在末位置） -->
     <line :x1="xOf(from)" :y1="AXIS_Y" :x2="xOf(to)" :y2="AXIS_Y" stroke="var(--c-accent)" stroke-width="13" stroke-linecap="round" opacity="0.16" />
@@ -42,7 +44,17 @@ const MINOR_TICKS = [-1.5, -0.5, 0.5, 1.5];
     <circle :cx="xOf(from)" :cy="AXIS_Y" r="8.5" fill="var(--c-surface-solid)" stroke="var(--c-accent)" stroke-width="3.4" />
     <circle :cx="xOf(from)" :cy="AXIS_Y" r="3.2" fill="var(--c-accent)" />
     <!-- Δx 标注：放在箭头上方中点 -->
-    <text :x="(xOf(from) + xOf(to)) / 2" :y="AXIS_Y - 24" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" style="font-size: 22px" fill="var(--c-accent)">Δx</text>
+    <text
+      :x="(xOf(from) + xOf(to)) / 2"
+      :y="AXIS_Y - 24"
+      text-anchor="middle"
+      font-family="KaTeX_Math"
+      font-style="italic"
+      style="font-size: 22px"
+      fill="var(--c-accent)"
+    >
+      Δx
+    </text>
     <path :d="`M ${(xOf(from) + xOf(to)) / 2} ${AXIS_Y - 20} l 0 12`" stroke="var(--c-accent)" stroke-width="1.3" stroke-dasharray="2.5 3" opacity="0.7" />
   </svg>
 </template>

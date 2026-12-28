@@ -60,7 +60,15 @@ const { step = 1 } = defineProps<{ step?: number }>();
       <!-- 分析标注：自由电子沿导线由 B 向 A 定向移动 -->
       <g v-if="step >= 2">
         <CourseArrow :from="{ x: 330, y: 84 }" :to="{ x: 138, y: 84 }" stroke="var(--c-accent-2)" :stroke-width="2.8" :head-size="11" />
-        <path class="wol-flow" d="M 326 84 H 142" fill="none" stroke="var(--c-accent-light)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.01 13" />
+        <path
+          class="wol-flow"
+          d="M 326 84 H 142"
+          fill="none"
+          stroke="var(--c-accent-light)"
+          stroke-width="3.4"
+          stroke-linecap="round"
+          stroke-dasharray="0.01 13"
+        />
         <text x="230" y="120" text-anchor="middle" font-size="14" fill="var(--c-accent-2)">自由电子由 B 向 A 定向移动</text>
       </g>
     </svg>

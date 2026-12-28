@@ -31,7 +31,15 @@ const barWidth = computed(() => `${(energy.value * 100).toFixed(1)}%`);
           </radialGradient>
         </defs>
         <circle cx="76" cy="74" r="17" fill="url(#nsl-neutron)" />
-        <ellipse cx="69" cy="67" rx="7" ry="4" fill="#fff" opacity="0.35" transform="rotate(-30 69 67)" />
+        <ellipse
+          cx="69"
+          cy="67"
+          rx="7"
+          ry="4"
+          fill="#fff"
+          opacity="0.35"
+          transform="rotate(-30 69 67)"
+        />
         <text
           x="76"
           y="120"
@@ -62,7 +70,15 @@ const barWidth = computed(() => `${(energy.value * 100).toFixed(1)}%`);
           :head-size="11"
         />
         <circle cx="350" cy="74" r="38" fill="url(#nsl-target)" />
-        <ellipse cx="338" cy="60" rx="11" ry="6.5" fill="#fff" opacity="0.28" transform="rotate(-30 338 60)" />
+        <ellipse
+          cx="338"
+          cy="60"
+          rx="11"
+          ry="6.5"
+          fill="#fff"
+          opacity="0.28"
+          transform="rotate(-30 338 60)"
+        />
         <text
           x="350"
           y="84"

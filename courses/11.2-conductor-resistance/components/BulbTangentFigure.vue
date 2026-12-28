@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
 /**
  * 例题页（非线性元件之后）：小灯泡的 I–U 图线与过 P 点的切线。 横轴 U、纵轴 I；曲线取 I = 1.6√U，P 点 (U₁, I₂) = (4, 3.2)， 该点切线斜率 dI/dU
  * = 0.4 ⇒ 切线在 I 轴上的截距 I₁ = I₂ − 0.4·U₁ = 1.6（即 N 点）。 于是 U₁/(I₂−I₁) 正好是切线斜率的倒数——选项 D 的干扰项由此而来。
@@ -43,7 +44,7 @@ const curves = [
   },
 ];
 
-const labels = [
+const labels: PointLabel[] = [
   { x: U1, y: I2, tex: "P", anchor: "top-right", dot: 4.5 },
   { x: 0, y: I2, tex: "I_2", anchor: "left" },
   { x: 0, y: I2, tex: "M", anchor: "right" },

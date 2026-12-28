@@ -75,13 +75,35 @@ const meterR = 14;
     <rect x="3" y="3" width="234" height="194" rx="16" :fill="`url(#vt-${uid}-bg)`" stroke="var(--c-border)" stroke-width="1" />
     <rect x="3" y="3" width="234" height="194" rx="16" :fill="`url(#vt-${uid}-warm)`" />
     <!-- 火线、零线：都从画面左边整根贯穿到右边（原线路照常供电，互感器只是并上去取样） -->
-    <path :d="`M 12 ${liveY} H ${lineRightX}`" fill="none" :stroke="`url(#vt-${uid}-wire)`" stroke-width="2.1" stroke-linecap="round" :filter="`url(#vt-${uid}-shadow)`" />
-    <path :d="`M 12 ${neutralY} H ${lineRightX}`" fill="none" :stroke="`url(#vt-${uid}-wire)`" stroke-width="2.1" stroke-linecap="round" :filter="`url(#vt-${uid}-shadow)`" />
+    <path
+      :d="`M 12 ${liveY} H ${lineRightX}`"
+      fill="none"
+      :stroke="`url(#vt-${uid}-wire)`"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      :filter="`url(#vt-${uid}-shadow)`"
+    />
+    <path
+      :d="`M 12 ${neutralY} H ${lineRightX}`"
+      fill="none"
+      :stroke="`url(#vt-${uid}-wire)`"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      :filter="`url(#vt-${uid}-shadow)`"
+    />
     <text x="12" y="15" font-size="12" fill="var(--c-text-dim)">火线</text>
     <text x="12" y="37" font-size="12" fill="var(--c-text-dim)">零线</text>
 
     <!-- 铁芯 -->
-    <path :d="corePath" fill-rule="evenodd" :fill="`url(#vt-${uid}-core)`" stroke="#cbd5e1" stroke-width="1.4" stroke-linejoin="round" :filter="`url(#vt-${uid}-shadow)`" />
+    <path
+      :d="corePath"
+      fill-rule="evenodd"
+      :fill="`url(#vt-${uid}-core)`"
+      stroke="#cbd5e1"
+      stroke-width="1.4"
+      stroke-linejoin="round"
+      :filter="`url(#vt-${uid}-shadow)`"
+    />
 
     <!-- 原线圈：绕上横轭的连续螺旋线，左端引线接到零线、右端引线接到火线（右端那根跨过零线，交叉处不画连接点） -->
     <g :filter="`url(#vt-${uid}-blue)`">

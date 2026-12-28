@@ -4,8 +4,7 @@
  *
  * 细银丝的下端悬挂一根绝缘棒：一端是小球 A、另一端通过物体 B 使棒平衡（悬丝自然状态）。 带电的金属小球 C 与 A 带同种电荷；C 靠近 A 时，A 因斥力远离（图上用虚线"被推开的位置"+ 力箭头 F 表示）。 扭转悬丝（扭转顶部旋钮）使 A 回到初始位置并静止，**扭转的角度可以比较力的大小**。
  *
- * 装置不画数值：教材没给 r、F 的数值 ⇒ 屏幕上只有符号（A、B、C、F、θ）。
- * 视觉：玻璃罩、金属顶座与底座、滚花旋钮、带高光的银丝、黄铜横梁、陶瓷质感带电球。
+ * 装置不画数值：教材没给 r、F 的数值 ⇒ 屏幕上只有符号（A、B、C、F、θ）。 视觉：玻璃罩、金属顶座与底座、滚花旋钮、带高光的银丝、黄铜横梁、陶瓷质感带电球。
  */
 const { showForce = false, showTwistAngle = false } = defineProps<{
   showForce?: boolean;
@@ -101,7 +100,13 @@ const BEAM_HL = { x1: 164, y1: 163, x2: 438, y2: 68 };
       <path d="M 52 86 C 52 68 66 60 88 60" fill="none" stroke="var(--c-neutral-50)" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
       <path d="M 36 112 C 35 96 40 80 50 68" fill="none" stroke="var(--c-neutral-50)" stroke-width="1.4" stroke-linecap="round" opacity="0.28" />
       <path d="M 462 60 C 484 64 498 82 500 104" fill="none" stroke="var(--c-neutral-50)" stroke-width="1.8" stroke-linecap="round" opacity="0.22" />
-      <path d="M 40 230 C 70 244 112 248 160 248 L 380 248 C 430 248 472 242 492 228" fill="none" stroke="var(--c-neutral-200)" stroke-width="1.2" opacity="0.25" />
+      <path
+        d="M 40 230 C 70 244 112 248 160 248 L 380 248 C 430 248 472 242 492 228"
+        fill="none"
+        stroke="var(--c-neutral-200)"
+        stroke-width="1.2"
+        opacity="0.25"
+      />
 
       <!-- 底座：配重台、橡胶脚垫 -->
       <rect x="66" y="252" width="388" height="20" rx="8" fill="url(#tb-metal)" opacity="0.92" />
@@ -128,7 +133,16 @@ const BEAM_HL = { x1: 164, y1: 163, x2: 438, y2: 68 };
       <!-- 黄铜横梁（A—转轴—B）：高光 + 芯线 -->
       <line :x1="A.x" :y1="A.y" :x2="B.x" :y2="B.y" stroke="var(--c-neutral-900)" stroke-width="6.4" stroke-linecap="round" opacity="0.55" />
       <line :x1="A.x" :y1="A.y" :x2="B.x" :y2="B.y" stroke="url(#tb-beam)" stroke-width="4" stroke-linecap="round" />
-      <line :x1="BEAM_HL.x1" :y1="BEAM_HL.y1" :x2="BEAM_HL.x2" :y2="BEAM_HL.y2" stroke="var(--c-accent-light)" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+      <line
+        :x1="BEAM_HL.x1"
+        :y1="BEAM_HL.y1"
+        :x2="BEAM_HL.x2"
+        :y2="BEAM_HL.y2"
+        stroke="var(--c-accent-light)"
+        stroke-width="1.1"
+        stroke-linecap="round"
+        opacity="0.85"
+      />
       <circle :cx="A.x" :cy="A.y" r="5.4" fill="var(--c-neutral-600)" />
       <circle :cx="B.x" :cy="B.y" r="5.4" fill="var(--c-neutral-600)" />
 
@@ -136,7 +150,18 @@ const BEAM_HL = { x1: 164, y1: 163, x2: 438, y2: 68 };
       <circle :cx="A.x" :cy="A.y" r="30" fill="url(#tb-halo)" />
       <circle :cx="A.x" :cy="A.y" r="16" fill="url(#tb-pos)" stroke="var(--c-danger)" stroke-width="1.2" />
       <ellipse :cx="A.x - 5.4" :cy="A.y - 6.4" rx="5.2" ry="3.2" fill="var(--c-neutral-50)" opacity="0.55" transform="rotate(-28 152 160)" />
-      <text :x="A.x" :y="A.y + 1" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-weight="bold" font-size="18" fill="var(--c-neutral-900)">+</text>
+      <text
+        :x="A.x"
+        :y="A.y + 1"
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-family="KaTeX_Main"
+        font-weight="bold"
+        font-size="18"
+        fill="var(--c-neutral-900)"
+      >
+        +
+      </text>
       <text :x="A.x" :y="202" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="var(--c-text)">A</text>
 
       <!-- 配重 B -->
@@ -149,14 +174,27 @@ const BEAM_HL = { x1: 164, y1: 163, x2: 438, y2: 68 };
       <circle :cx="C.x" :cy="C.y" r="30" fill="url(#tb-halo)" />
       <circle :cx="C.x" :cy="C.y" r="16" fill="url(#tb-pos)" stroke="var(--c-danger)" stroke-width="1.2" />
       <ellipse :cx="C.x - 5.4" :cy="C.y - 6.4" rx="5.2" ry="3.2" fill="var(--c-neutral-50)" opacity="0.55" transform="rotate(-28 62 160)" />
-      <text :x="C.x" :y="C.y + 1" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-weight="bold" font-size="18" fill="var(--c-neutral-900)">+</text>
+      <text
+        :x="C.x"
+        :y="C.y + 1"
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-family="KaTeX_Main"
+        font-weight="bold"
+        font-size="18"
+        fill="var(--c-neutral-900)"
+      >
+        +
+      </text>
       <text :x="C.x" :y="202" text-anchor="middle" font-family="KaTeX_Math" font-style="italic" font-size="18" fill="var(--c-text)">C</text>
 
       <!-- 被推开的位置（虚影）与斥力 F -->
       <g v-if="showForce">
         <circle cx="208" cy="166" r="22" fill="var(--c-danger)" opacity="0.08" />
         <circle cx="208" cy="166" r="16" fill="none" stroke="var(--c-danger)" stroke-width="1.8" stroke-dasharray="5.5 4.5" opacity="0.9" />
-        <text x="208" y="167" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="16" fill="var(--c-danger)" opacity="0.75">+</text>
+        <text x="208" y="167" text-anchor="middle" dominant-baseline="central" font-family="KaTeX_Main" font-size="16" fill="var(--c-danger)" opacity="0.75">
+          +
+        </text>
         <line x1="176" y1="166" x2="186" y2="166" stroke="var(--c-force)" stroke-width="11" stroke-linecap="round" opacity="0.14" />
         <CourseArrow :from="{ x: A.x + 12, y: A.y }" :to="{ x: 188, y: 166 }" stroke="var(--c-force)" stroke-width="3.4" label="F" :label-dy="24" />
       </g>

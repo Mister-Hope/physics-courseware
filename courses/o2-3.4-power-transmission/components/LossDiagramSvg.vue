@@ -74,7 +74,9 @@
 
     <!-- 两条输电线（上导线在电阻处断开） -->
     <g fill="none" stroke="#60a5fa" stroke-width="9" stroke-linecap="round" opacity="0.2" filter="url(#loss-blue-glow)">
-      <path d="M 102 96 H 196" /><path d="M 240 96 H 330" /><path d="M 102 148 H 330" />
+      <path d="M 102 96 H 196" />
+      <path d="M 240 96 H 330" />
+      <path d="M 102 148 H 330" />
     </g>
     <g fill="none" stroke="url(#loss-wire)" stroke-width="2.2" stroke-linecap="round" filter="url(#loss-shadow)">
       <path d="M 102 96 H 196" />

@@ -144,15 +144,15 @@ const centripetalArrow = arrow(ARROW_LEN.centripetal, 21);
 .eq-halo {
   paint-order: stroke;
   stroke: #0b1328;
-  stroke-width: 3.4px;
   stroke-linejoin: round;
+  stroke-width: 3.4px;
 }
 
 .eq-spin {
-  animation: eqSpin 8s linear infinite;
+  animation: eq-spin 8s linear infinite;
 }
 
-@keyframes eqSpin {
+@keyframes eq-spin {
   to {
     stroke-dashoffset: -52;
   }

@@ -63,8 +63,26 @@
       stroke="var(--c-text)"
       stroke-width="1.6"
     />
-    <line x1="130" y1="38" x2="470" y2="38" stroke="var(--c-text)" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
-    <line x1="130" y1="127" x2="470" y2="127" stroke="var(--c-text)" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
+    <line
+      x1="130"
+      y1="38"
+      x2="470"
+      y2="38"
+      stroke="var(--c-text)"
+      stroke-width="1.2"
+      stroke-linecap="round"
+      opacity="0.45"
+    />
+    <line
+      x1="130"
+      y1="127"
+      x2="470"
+      y2="127"
+      stroke="var(--c-text)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      opacity="0.45"
+    />
     <g stroke="var(--c-text-dim)" stroke-width="1.3" stroke-linecap="round">
       <line x1="120" y1="70" x2="480" y2="70" />
       <line x1="120" y1="63" x2="120" y2="77" />

@@ -95,14 +95,8 @@ export const writeWaveColor = (
   // 峰顶叠一层偏白的热核高光：越靠近峰顶越亮，不改变波场相位与冷暖方向
   const glow = f >= 0 ? f ** 4 * 46 : mix ** 4 * 14;
   data[index] = Math.min(255, palette.base[0] + (target[0] - palette.base[0]) * mix + glow);
-  data[index + 1] = Math.min(
-    255,
-    palette.base[1] + (target[1] - palette.base[1]) * mix + glow,
-  );
-  data[index + 2] = Math.min(
-    255,
-    palette.base[2] + (target[2] - palette.base[2]) * mix + glow,
-  );
+  data[index + 1] = Math.min(255, palette.base[1] + (target[1] - palette.base[1]) * mix + glow);
+  data[index + 2] = Math.min(255, palette.base[2] + (target[2] - palette.base[2]) * mix + glow);
   data[index + 3] = 255;
 };
 

@@ -97,7 +97,7 @@ const applyPreset = (v: number): void => {
 <template>
   <div class="ml-root">
     <div class="ml-dial">
-      <MultimeterDial :deflection="deflection" :gear="gear" view-box="8 8 684 430" />
+      <MultimeterDial :deflection="deflection" :gear-id="gear.id" view-box="8 8 684 430" />
     </div>
     <div class="ml-side">
       <div class="ml-gears">

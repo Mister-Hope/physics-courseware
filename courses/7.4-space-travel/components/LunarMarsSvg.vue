@@ -131,8 +131,8 @@ const STARS = [
 }
 
 .lm-orbit-ping {
-  transform-box: fill-box;
   transform-origin: center;
+  transform-box: fill-box;
   animation: lm-ping 2.2s ease-out infinite;
 }
 
@@ -145,6 +145,7 @@ const STARS = [
   100% {
     opacity: 0.2;
   }
+
   50% {
     opacity: 0.72;
   }
@@ -161,6 +162,7 @@ const STARS = [
     opacity: 0.85;
     transform: scale(0.72);
   }
+
   70%,
   100% {
     opacity: 0.2;

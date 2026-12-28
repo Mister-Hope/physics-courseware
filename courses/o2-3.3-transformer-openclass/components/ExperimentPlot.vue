@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
 import { experimentRows } from "./experimentData";
 
 const { step = 0 } = defineProps<{ step?: number }>();
@@ -47,7 +48,7 @@ const curves = computed(() => [
   },
 ]);
 
-const labels = computed(() => [
+const labels = computed<PointLabel[]>(() => [
   {
     x: 16.8,
     y: 0,

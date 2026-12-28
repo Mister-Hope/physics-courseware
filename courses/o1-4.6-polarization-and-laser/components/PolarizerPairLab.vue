@@ -23,12 +23,26 @@
           <stop offset="0" stop-color="#ffffff" stop-opacity="0.2" />
           <stop offset="0.6" stop-color="#ffffff" stop-opacity="0" />
         </radialGradient>
-        <linearGradient id="pz-pair-wave-p" x1="324" y1="0" x2="494" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="pz-pair-wave-p"
+          x1="324"
+          y1="0"
+          x2="494"
+          y2="0"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.62" />
           <stop offset="0.45" stop-color="var(--c-accent-light)" />
           <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.62" />
         </linearGradient>
-        <linearGradient id="pz-pair-wave-q" x1="626" y1="0" x2="856" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="pz-pair-wave-q"
+          x1="626"
+          y1="0"
+          x2="856"
+          y2="0"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0" stop-color="var(--c-accent)" stop-opacity="0.7" />
           <stop offset="0.5" stop-color="var(--c-accent-light)" />
           <stop offset="1" stop-color="var(--c-accent)" stop-opacity="0.7" />

@@ -69,16 +69,7 @@
       </g>
     </g>
     <g v-if="type === 'rutherford'">
-      <circle
-        cx="210"
-        cy="150"
-        r="132"
-        :fill="paint('orbit')"
-        stroke="var(--c-accent-2)"
-        stroke-width="1.2"
-        stroke-dasharray="5 7"
-        stroke-opacity="0.45"
-      />
+      <circle cx="210" cy="150" r="132" :fill="paint('orbit')" stroke="var(--c-accent-2)" stroke-width="1.2" stroke-dasharray="5 7" stroke-opacity="0.45" />
       <g transform="rotate(-18 210 150)">
         <ellipse cx="210" cy="150" rx="118" ry="62" fill="none" stroke="var(--c-line)" stroke-width="1.2" stroke-dasharray="4 6" />
         <circle cx="328" cy="150" r="6" :fill="paint('electron')" />

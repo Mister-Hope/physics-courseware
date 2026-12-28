@@ -42,6 +42,7 @@
   --ball: var(--c-accent);
 
   position: relative;
+
   display: grid;
   place-items: center;
 
@@ -49,21 +50,28 @@
   border-radius: 50%;
 
   background:
-    radial-gradient(circle at 31% 25%, color-mix(in srgb, var(--ball) 30%, white) 0%, transparent 44%),
-    radial-gradient(circle at 70% 88%, rgba(0, 0, 0, 0.18) 0%, transparent 55%),
+    radial-gradient(
+      circle at 31% 25%,
+      color-mix(in srgb, var(--ball) 30%, #fff) 0%,
+      transparent 44%
+    ),
+    radial-gradient(circle at 70% 88%, rgb(0 0 0 / 18%) 0%, transparent 55%),
     color-mix(in srgb, var(--ball) 12%, var(--c-surface));
   color: var(--c-text);
   box-shadow:
-    inset 0 0.15rem 0.45rem color-mix(in srgb, white 12%, transparent),
+    inset 0 0.15rem 0.45rem color-mix(in srgb, #fff 12%, transparent),
     0 0 1.25rem color-mix(in srgb, var(--ball) 18%, transparent);
 }
 
 .decay-ball::before {
   content: "";
+
   position: absolute;
   inset: -0.22rem;
+
   border: 1px dashed color-mix(in srgb, var(--ball) 46%, transparent);
   border-radius: 50%;
+
   opacity: 0.55;
   pointer-events: none;
 }
@@ -91,7 +99,7 @@
 
 .decay-arrow {
   color: var(--c-accent);
-  filter: drop-shadow(0 0 0.4rem currentColor);
+  filter: drop-shadow(0 0 0.4rem currentcolor);
 }
 
 .decay-plus {

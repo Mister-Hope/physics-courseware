@@ -235,7 +235,6 @@ const plotLabels = computed(() => [
           :show-numbers="true"
           unit="cm"
           color="#cbd5e1"
-          body-color="rgba(148,163,184,0.18)"
         />
       </svg>
     </div>

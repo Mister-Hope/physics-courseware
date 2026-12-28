@@ -211,7 +211,14 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
             <stop offset="0.55" stop-color="#fbbf24" />
             <stop offset="1" stop-color="#b45309" />
           </radialGradient>
-          <linearGradient id="cm-orbit" gradientUnits="userSpaceOnUse" x1="46" y1="50" x2="196" y2="170">
+          <linearGradient
+            id="cm-orbit"
+            gradientUnits="userSpaceOnUse"
+            x1="46"
+            y1="50"
+            x2="196"
+            y2="170"
+          >
             <stop offset="0" stop-color="#fde68a" stop-opacity="0.4" />
             <stop offset="0.5" stop-color="#e2a846" />
             <stop offset="1" stop-color="#60a5fa" stop-opacity="0.75" />
@@ -229,7 +236,17 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
         </defs>
 
         <!-- 深空观测窗与星点 -->
-        <rect x="1" y="1" width="228" height="214" rx="20" fill="url(#cm-bg)" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.1" />
+        <rect
+          x="1"
+          y="1"
+          width="228"
+          height="214"
+          rx="20"
+          fill="url(#cm-bg)"
+          stroke="#ffffff"
+          stroke-opacity="0.09"
+          stroke-width="1.1"
+        />
         <g fill="#e2e8f0">
           <circle cx="22" cy="32" r="1.2" opacity="0.42" />
           <circle cx="206" cy="40" r="1.1" opacity="0.38" />
@@ -243,10 +260,40 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
 
         <!-- 中心天体柔光与轨道 -->
         <circle cx="108" cy="108" :r="82" fill="url(#cm-halo)" />
-        <circle cx="108" cy="108" r="72" fill="none" stroke="#e2a846" stroke-width="7" opacity="0.12" filter="url(#cm-soft)" />
-        <circle cx="108" cy="108" r="72" fill="none" stroke="url(#cm-orbit)" stroke-width="2.2" stroke-dasharray="9 7" stroke-linecap="round" class="cm-orbit" />
+        <circle
+          cx="108"
+          cy="108"
+          r="72"
+          fill="none"
+          stroke="#e2a846"
+          stroke-width="7"
+          opacity="0.12"
+          filter="url(#cm-soft)"
+        />
+        <circle
+          cx="108"
+          cy="108"
+          r="72"
+          fill="none"
+          stroke="url(#cm-orbit)"
+          stroke-width="2.2"
+          stroke-dasharray="9 7"
+          stroke-linecap="round"
+          class="cm-orbit"
+        />
         <!-- 轨道上的流动微光 -->
-        <circle cx="108" cy="108" r="72" fill="none" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="4 96" class="cm-flow" />
+        <circle
+          cx="108"
+          cy="108"
+          r="72"
+          fill="none"
+          stroke="#fef3c7"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="4 96"
+          class="cm-flow"
+        />
 
         <!-- 放在天体后面的柔光层 -->
         <circle cx="108" cy="108" r="42" fill="#fbbf24" opacity="0.16" filter="url(#cm-soft)" />
@@ -271,7 +318,15 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
         <!-- 环绕天体：发光核心 + 沿轨拖尾 -->
         <circle cx="174" cy="102" r="2.2" fill="#fde68a" opacity="0.38" class="cm-trail" />
         <circle cx="170" cy="98" r="1.6" fill="#fde68a" opacity="0.24" />
-        <circle cx="180" cy="108" r="24" fill="#fbbf24" opacity="0.32" filter="url(#cm-soft)" class="cm-pulse" />
+        <circle
+          cx="180"
+          cy="108"
+          r="24"
+          fill="#fbbf24"
+          opacity="0.32"
+          filter="url(#cm-soft)"
+          class="cm-pulse"
+        />
         <CelestialEarth
           v-if="current.orbitingKind === 'earth'"
           :x="180"
@@ -280,8 +335,26 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
           :show-halo="false"
         />
         <CelestialMoon v-else :x="180" :y="108" :r="13" class="cm-flow-sat" />
-        <circle v-if="current.orbitingKind === 'moon'" cx="180" cy="108" r="15" fill="none" stroke="url(#cm-orbit)" stroke-width="1.2" opacity="0.55" />
-        <circle v-else cx="180" cy="108" r="15.5" fill="none" stroke="#93c5fd" stroke-width="1.2" opacity="0.6" />
+        <circle
+          v-if="current.orbitingKind === 'moon'"
+          cx="180"
+          cy="108"
+          r="15"
+          fill="none"
+          stroke="url(#cm-orbit)"
+          stroke-width="1.2"
+          opacity="0.55"
+        />
+        <circle
+          v-else
+          cx="180"
+          cy="108"
+          r="15.5"
+          fill="none"
+          stroke="#93c5fd"
+          stroke-width="1.2"
+          opacity="0.6"
+        />
       </svg>
     </div>
   </div>
@@ -381,34 +454,34 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
 }
 
 .cm-orbit {
-  animation: cmDash 9s linear infinite;
+  animation: cm-dash 9s linear infinite;
 }
 
 .cm-flow {
-  animation: cmFlow 6.4s linear infinite;
+  animation: cm-flow 6.4s linear infinite;
 }
 
 .cm-pulse {
-  animation: cmBreathe 3.2s ease-in-out infinite;
+  animation: cm-breathe 3.2s ease-in-out infinite;
 }
 
 .cm-trail {
-  animation: cmTrail 3.2s ease-in-out infinite;
+  animation: cm-trail 3.2s ease-in-out infinite;
 }
 
-@keyframes cmDash {
+@keyframes cm-dash {
   to {
     stroke-dashoffset: -38;
   }
 }
 
-@keyframes cmFlow {
+@keyframes cm-flow {
   to {
     stroke-dashoffset: -100;
   }
 }
 
-@keyframes cmBreathe {
+@keyframes cm-breathe {
   0%,
   100% {
     opacity: 0.2;
@@ -419,7 +492,7 @@ const massTex = computed(() => sciTex(mass.value, 3, "kg"));
   }
 }
 
-@keyframes cmTrail {
+@keyframes cm-trail {
   0%,
   100% {
     opacity: 0.2;

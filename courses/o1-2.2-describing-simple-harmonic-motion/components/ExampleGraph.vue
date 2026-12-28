@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+import type { PointLabel } from "../../../workspace/shared/components/label-text";
+
 // 第 11 页：教材 2.2 例题，从 B 点（正向最大位移）开始计时，x = 0.1 cos(2πt) m
 const samples = computed(() =>
   Array.from({ length: 201 }, (_, i) => {
@@ -9,7 +11,7 @@ const samples = computed(() =>
   }),
 );
 
-const labels = [
+const labels: PointLabel[] = [
   { x: 0, y: 0.1, text: "B", anchor: "top", dx: 12, dy: -4, dot: 3, dotColor: "var(--c-accent)" },
   {
     x: 0.5,

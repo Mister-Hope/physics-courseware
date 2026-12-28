@@ -20,16 +20,7 @@ const { showDecomp = false } = defineProps<{ showDecomp?: boolean }>();
         <stop offset="1" stop-color="var(--c-neutral-50)" stop-opacity="0" />
       </linearGradient>
     </defs>
-    <rect
-      x="60"
-      y="60"
-      width="90"
-      height="60"
-      rx="6"
-      fill="url(#fde-block)"
-      stroke="var(--c-accent)"
-      stroke-width="2.2"
-    />
+    <rect x="60" y="60" width="90" height="60" rx="6" fill="url(#fde-block)" stroke="var(--c-accent)" stroke-width="2.2" />
     <rect x="62" y="62" width="86" height="18" rx="4" fill="url(#fde-sheen)" />
     <line x1="70" y1="66.5" x2="138" y2="66.5" stroke="var(--c-neutral-50)" stroke-width="1.3" stroke-linecap="round" opacity="0.4" />
     <text x="105" y="78" font-family="KaTeX_Math" font-style="italic" font-size="21" fill="var(--c-text)" text-anchor="middle">m</text>
